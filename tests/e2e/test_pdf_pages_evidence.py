@@ -282,6 +282,45 @@ def test_a_scope_that_also_holds_other_sources_returns_only_pages(tmp_path) -> N
     asyncio.run(scenario())
 
 
+def test_a_question_in_analyst_vocabulary_reaches_the_page_that_documents_it(tmp_path) -> None:
+    """A report states a concept in its own words, so the question must reach it anyway."""
+
+    pages = (
+        _page(DOCUMENT_ID, "7" * 64, 1, "Consolidated Statement of Cash Flows\nCapital spending (5,207)\n"),
+        _page(DOCUMENT_ID, "7" * 64, 2, "Unrelated exhibit about indenture agreements between the parties.\n"),
+    )
+    config = _config(tmp_path)
+
+    async def scenario() -> None:
+        async with open_builtin_runtime(config) as runtime:
+            assert runtime.scopes is not None
+            scope = await runtime.scopes.create(
+                ScopeDraft(title="Report", summary="PDF pages", idempotency_key="pdf-pages-concept")
+            )
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            for observation in await _observations(pages):
+                await runtime.ingestion.submit(
+                    SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
+                )
+
+        async with open_builtin_runtime(config, candidate_pipeline=_PDFPagePipeline()) as runtime:
+            memory = runtime.memory.for_scope(scope.scope_id)
+            for _ in range(len(pages) + 1):
+                if not (await memory.flush()).processed:
+                    break
+
+            citations = await search_pdf_pages(memory, "What was the FY2022 capex of the company?", limit=10)
+
+            assert citations
+            numbers = set()
+            for citation in citations:
+                record = await memory.get(GetMemoryEntryRequest(citation=citation))
+                numbers.update(reference.source_id.rsplit(":", 1)[1] for reference in record.entry.sources)
+            assert numbers == {"1"}, "the page that documents capital spending must be reachable"
+
+    asyncio.run(scenario())
+
+
 def test_scoped_memories_keep_their_own_documents(tmp_path) -> None:
     first = (_page(DOCUMENT_ID, "f" * 64, 1, PAGE_TEXT),)
     second = (_page(OTHER_DOCUMENT_ID, "0" * 64, 1, OTHER_PAGE_TEXT),)

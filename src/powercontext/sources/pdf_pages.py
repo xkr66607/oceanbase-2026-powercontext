@@ -223,7 +223,80 @@ _QUERY_STOP_WORDS = frozenset({
 
 _MAX_QUERY_TERMS = 20
 _MAX_SEARCHES = 24
+_MAX_LOOKUPS = 32
 _CANDIDATES_PER_TERM = 40
+
+# Financial concepts and the surface forms a report uses for them. The list
+# describes the language of financial statements in general, so a question that
+# names one concept in the vocabulary of an analyst can still reach the page
+# that documents it in the vocabulary of the filing.
+_FINANCE_CONCEPT_GROUPS: tuple[tuple[str, ...], ...] = (
+    ("revenue", "revenues", "sales"),
+    ("income", "profit", "earnings"),
+    ("ebitda", "depreciation", "amortization"),
+    ("capex", "capital", "expenditure", "expenditures", "spending"),
+    ("restructuring", "impairment", "severance"),
+    ("pension", "retirement", "postretirement", "benefits"),
+    ("tax", "taxes"),
+    ("cash", "flow", "flows"),
+    ("debt", "borrowings", "credit"),
+    ("liquidity",),
+    ("equity", "stockholders"),
+    ("assets", "liabilities"),
+    ("segment", "segments", "division", "divisions"),
+    ("geography", "geographies", "geographic", "region", "regions"),
+    ("competition", "competitors", "competitive"),
+    ("market", "markets", "risk", "risks"),
+    ("legal", "litigation", "claim", "claims", "dispute", "disputes"),
+    ("property", "properties", "facility", "facilities", "plant", "plants"),
+    ("employee", "employees", "workforce"),
+    ("share", "shares", "stock", "dividend", "dividends"),
+    ("lease", "leases"),
+    ("goodwill",),
+    ("inventory", "inventories"),
+    ("receivable", "receivables", "payable", "payables"),
+    ("acquisition", "acquisitions", "divestiture"),
+    ("commodity", "commodities"),
+    ("currency", "currencies", "exchange"),
+    ("insurance",),
+    ("compensation",),
+    ("compliance",),
+)
+
+
+def _singular(term: str) -> str:
+    """Reduce one term to its singular form for concept lookup."""
+
+    if len(term) > 4 and term.endswith("ies"):
+        return term[:-3] + "y"
+    if len(term) > 4 and term.endswith("sses"):
+        return term[:-2]
+    if len(term) > 3 and term.endswith("s") and not term.endswith(("ss", "us", "is")):
+        return term[:-1]
+    return term
+
+
+def _finance_concepts() -> dict[str, tuple[str, ...]]:
+    """Index every surface form of every financial concept by its variants."""
+
+    index: dict[str, tuple[str, ...]] = {}
+    for group in _FINANCE_CONCEPT_GROUPS:
+        for member in group:
+            index[_singular(member)] = tuple(form for form in group if form != member)
+    return index
+
+
+_FINANCE_CONCEPTS = _finance_concepts()
+
+
+def _finance_related(term: str) -> tuple[str, ...]:
+    """Return the other surface forms of the financial concept of one term."""
+
+    for key in (_singular(term), term, _stem(term)):
+        related = _FINANCE_CONCEPTS.get(key)
+        if related:
+            return related
+    return ()
 
 
 class PDFDocumentInput(BaseModel):
@@ -400,8 +473,11 @@ async def search_pdf_pages(
     pages. Every query term is looked up on its own and the per-term rankings
     are fused, because a page that answers the question with one decisive term
     is otherwise dropped by a coverage gate that expects the whole question.
-    Each returned citation is resolved back to the Memory entry that owns it,
-    and one physical page is returned at most once.
+    A question that names a financial concept in the vocabulary of an analyst
+    also looks up the other surface forms of that concept, because a report
+    documents the concept in its own words. Each returned citation is
+    resolved back to the Memory entry that owns it, and one physical page is
+    returned at most once.
     """
 
     from powercontext.artifacts import MemoryCitation
@@ -413,7 +489,7 @@ async def search_pdf_pages(
     if not terms:
         return ()
 
-    candidates = await _collect_candidates(memory, terms)
+    candidates = await _collect_candidates(memory, _concept_lookups(terms))
     if not candidates:
         return ()
 
@@ -453,7 +529,7 @@ def _single_page_source(sources: Sequence[SourceRef]) -> SourceRef | None:
 
 
 async def _collect_candidates(
-    memory: _ScopedMemory, terms: Sequence[str]
+    memory: _ScopedMemory, lookups: Sequence[str]
 ) -> dict[tuple[str, str], tuple[float, MemoryHit]]:
     """Gather the page candidates that mention any query term.
 
@@ -466,7 +542,7 @@ async def _collect_candidates(
     from powercontext.builtin.runtime import SearchMemoryRequest
 
     collected: dict[tuple[str, str], tuple[float, MemoryHit]] = {}
-    for variant in _lookups(terms)[:_MAX_SEARCHES]:
+    for variant in lookups:
         page = await memory.search(SearchMemoryRequest(query=variant, mode="fts", limit=_CANDIDATES_PER_TERM))
         for hit in page.hits:
             key = (hit.entry_id, hit.entry_version_id)
@@ -491,6 +567,27 @@ def _lookups(terms: Sequence[str]) -> list[str]:
             if variant and variant not in lookups:
                 lookups.append(variant)
     return lookups
+
+
+def _concept_lookups(terms: Sequence[str]) -> tuple[str, ...]:
+    """Return the lookups of one question, including its financial concepts.
+
+    A question often names a financial concept in the vocabulary of an
+    analyst, while the report documents that concept in its own words. The
+    other surface forms of every concept the question mentions are added as
+    further lookups, so the page that carries the concept is reachable even
+    when the question never repeats the wording of the report.
+    """
+
+    lookups = list(_lookups(terms)[:_MAX_SEARCHES])
+    seen = set(lookups)
+    for term in terms:
+        for related in _finance_related(term):
+            if related in seen:
+                continue
+            seen.add(related)
+            lookups.append(related)
+    return tuple(lookups[:_MAX_LOOKUPS])
 
 
 def _query_terms(question: str) -> tuple[str, ...]:

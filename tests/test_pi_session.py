@@ -302,6 +302,39 @@ def test_source_identity_stays_within_the_supported_length() -> None:
     assert identity != pi_event_source_id("s" * 200, "e" * 199 + "f")
 
 
+def test_long_identities_never_collide_through_the_digest() -> None:
+    session = "a" * 260
+    first = pi_event_source_id(session + "\x00b", "c")
+    second = pi_event_source_id(session, "b\x00c")
+    assert first != second
+    assert len(first) <= 256
+    assert len(second) <= 256
+
+
+def test_digest_identities_do_not_collide_across_ambiguous_splits() -> None:
+    session = "s" * 300
+    identities = {
+        pi_event_source_id(session + "\x00", "b"),
+        pi_event_source_id(session, "\x00b"),
+        pi_event_source_id(session + "x", "b"),
+        pi_event_source_id(session, "xb"),
+        pi_event_source_id(session + "\x00b", "c"),
+        pi_event_source_id(session, "b\x00c"),
+    }
+    assert len(identities) == 6
+
+
+@pytest.mark.parametrize("separator", ["\u2028", "\u2029", "\u0085"])
+@pytest.mark.parametrize("terminator", ["\n", "\r\n"])
+def test_unicode_line_separators_inside_a_record_are_preserved(separator: str, terminator: str) -> None:
+    header = {"type": "session", "version": 3, "id": "s1"}
+    record = _message("a", None, "user", f"hello{separator}world")
+    raw = (terminator.join(json.dumps(row, ensure_ascii=False) for row in (header, record)) + terminator).encode()
+    events = _parse(raw)
+    assert [event.content for event in events] == [f"user: hello{separator}world"]
+    assert events[0].record["message"]["content"] == f"hello{separator}world"
+
+
 def test_projection_keeps_the_event_identity_and_body() -> None:
     events = _parse(_archive(_message("a", None, "user", "hello")))
     registry = SourceDefinitionRegistry((PI_EVENT_SOURCE_DEFINITION,))

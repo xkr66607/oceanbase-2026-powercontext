@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -51,6 +52,7 @@ PI_SESSION_CONNECTOR_VERSION = "1"
 _SESSION_HEADER_TYPE = "session"
 _SESSION_VERSION = 3
 _UTF8_BOM = "\ufeff"
+_JSONL_LINE_BREAK = re.compile(r"\r\n|\r|\n")
 
 _IDENTITY_PREFIX = "pi:"
 _IDENTITY_SEPARATOR = ":"
@@ -119,8 +121,23 @@ def pi_event_source_id(session_id: str, event_id: str) -> str:
     identity = f"{_IDENTITY_PREFIX}{quote(session_id, safe='')}{_IDENTITY_SEPARATOR}{quote(event_id, safe='')}"
     if len(identity) <= MAX_SOURCE_ID_LENGTH:
         return identity
-    digest = hashlib.sha256(f"{session_id}\x00{event_id}".encode()).hexdigest()
-    return f"{_HASHED_IDENTITY_PREFIX}{digest}"
+    return f"{_HASHED_IDENTITY_PREFIX}{_identity_digest(session_id, event_id)}"
+
+
+def _identity_digest(session_id: str, event_id: str) -> str:
+    """Digest one identity pair without letting the two components be ambiguous.
+
+    The pair is encoded as a JSON array, so an id that contains a NUL or any
+    other separator can never be read as a different pair of ids. The array is
+    escaped to ASCII, which keeps the digest input encodable for every id a
+    JSON session file can carry.
+
+    >>> _identity_digest("a\\x00b", "c") == _identity_digest("a", "b\\x00c")
+    False
+    """
+
+    encoded = json.dumps([session_id, event_id], ensure_ascii=True, separators=(",", ":"))
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
 def parse_pi_session(value: PiSessionInput, /) -> tuple[PiEventInput, ...]:
@@ -275,7 +292,12 @@ def _parse_session(
 
 
 def _decode_records(content: bytes) -> list[dict[str, Any]]:
-    """Decode every JSONL record of one archive, rejecting malformed input."""
+    """Decode every JSONL record of one archive, rejecting malformed input.
+
+    A record ends at a carriage return or a line feed, which is what JSONL
+    uses. Unicode line separators stay part of the record, so a message that
+    carries one keeps its exact text instead of being split into two records.
+    """
 
     try:
         text = content.decode("utf-8")
@@ -285,7 +307,7 @@ def _decode_records(content: bytes) -> list[dict[str, Any]]:
         text = text[len(_UTF8_BOM) :]
 
     records: list[dict[str, Any]] = []
-    for number, line in enumerate(text.splitlines(), start=1):
+    for number, line in enumerate(_JSONL_LINE_BREAK.split(text), start=1):
         if not line.strip():
             continue
         try:

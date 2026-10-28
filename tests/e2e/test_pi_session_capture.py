@@ -129,6 +129,10 @@ def _records() -> list[dict[str, Any]]:
     ]
 
 
+def _binding() -> ConnectorBinding:
+    return ConnectorBinding(scope_id="pi", binding_id="pi", connector_name="pi-session-history", connector_version="1")
+
+
 def _config(tmp_path: Path) -> BuiltinConfig:
     return BuiltinConfig(database=SQLiteConfig(url=f"sqlite+aiosqlite:///{tmp_path / 'pi.db'}"))
 
@@ -262,6 +266,105 @@ def test_a_rewritten_history_is_refused_and_keeps_the_evidence(tmp_path: Path) -
         stored[pi_event_source_id(SESSION_ID, "root")].projection(TEXT_EVIDENCE_PROJECTION_KEY)
     )
     assert evidence.content == "user: Shared request"
+    assert asyncio.run(_checkpoint(config, scope_id, binding)) == first.committed_checkpoint
+
+
+def test_switching_branches_keeps_the_other_branch_history(tmp_path: Path) -> None:
+    path = tmp_path / "session.jsonl"
+    records = _records()
+    _write(path, records)
+    binding = _binding()
+
+    first, entries, scope_id, config = asyncio.run(_run(tmp_path, path, "left", binding))
+    assert len(entries) == 2
+
+    # The abandoned branch stays in the archive, so nothing counts as deleted.
+    assert any(record["id"] == "left" for record in records)
+    second, entries, _, _ = asyncio.run(_run(tmp_path, path, "right", binding))
+    assert len(second.items) == 1
+    assert second.previous_checkpoint == first.committed_checkpoint
+    assert len(entries) == 3
+
+    stored = {entry.source_ref.source_id: entry.source for entry in entries}
+    evidence = TextEvidence.model_validate(
+        stored[pi_event_source_id(SESSION_ID, "left")].projection(TEXT_EVIDENCE_PROJECTION_KEY)
+    )
+    assert evidence.content == "assistant: Left evidence"
+    assert asyncio.run(_checkpoint(config, scope_id, binding)) == second.committed_checkpoint
+
+
+def test_a_deleted_imported_event_is_refused_and_keeps_the_evidence(tmp_path: Path) -> None:
+    path = tmp_path / "session.jsonl"
+    records = _records()
+    _write(path, records)
+    binding = _binding()
+
+    first, entries, scope_id, config = asyncio.run(_run(tmp_path, path, "left", binding))
+    assert len(entries) == 2
+
+    _write(path, [record for record in records if record["id"] != "left"])
+
+    with pytest.raises(ValueError):
+        asyncio.run(_run(tmp_path, path, "right", binding))
+
+    kept = asyncio.run(_journal(config, scope_id))
+    assert len(kept) == len(entries)
+    stored = {entry.source_ref.source_id: entry.source for entry in kept}
+    evidence = TextEvidence.model_validate(
+        stored[pi_event_source_id(SESSION_ID, "left")].projection(TEXT_EVIDENCE_PROJECTION_KEY)
+    )
+    assert evidence.content == "assistant: Left evidence"
+    assert asyncio.run(_checkpoint(config, scope_id, binding)) == first.committed_checkpoint
+
+
+def test_a_truncated_archive_is_refused_and_keeps_the_progress(tmp_path: Path) -> None:
+    path = tmp_path / "session.jsonl"
+    records = _records()
+    _write(path, records)
+    binding = _binding()
+
+    first, entries, scope_id, config = asyncio.run(_run(tmp_path, path, "right", binding))
+    assert len(entries) == 2
+
+    _write(path, [records[0]])
+
+    with pytest.raises(ValueError):
+        asyncio.run(_run(tmp_path, path, "root", binding))
+
+    assert len(asyncio.run(_journal(config, scope_id))) == len(entries)
+    assert asyncio.run(_checkpoint(config, scope_id, binding)) == first.committed_checkpoint
+
+
+def test_a_restored_event_lets_the_capture_continue(tmp_path: Path) -> None:
+    path = tmp_path / "session.jsonl"
+    records = _records()
+    _write(path, records)
+    binding = _binding()
+
+    first, _, scope_id, config = asyncio.run(_run(tmp_path, path, "left", binding))
+    _write(path, [record for record in records if record["id"] != "left"])
+    with pytest.raises(ValueError):
+        asyncio.run(_run(tmp_path, path, "right", binding))
+    assert asyncio.run(_checkpoint(config, scope_id, binding)) == first.committed_checkpoint
+
+    _write(path, records)
+    resumed, entries, _, _ = asyncio.run(_run(tmp_path, path, "right", binding))
+    assert [outcome.item_id for outcome in resumed.items] == [pi_event_source_id(SESSION_ID, "right")]
+    assert len(entries) == 3
+
+
+def test_a_deleted_event_is_still_refused_after_a_restart(tmp_path: Path) -> None:
+    path = tmp_path / "session.jsonl"
+    records = _records()
+    _write(path, records)
+    binding = _binding()
+
+    first, _, scope_id, config = asyncio.run(_run(tmp_path, path, "left", binding))
+    _write(path, [record for record in records if record["id"] != "left"])
+
+    # A fresh process reads the committed checkpoint and still refuses the archive.
+    with pytest.raises(ValueError):
+        asyncio.run(_run(tmp_path, path, "right", binding))
     assert asyncio.run(_checkpoint(config, scope_id, binding)) == first.committed_checkpoint
 
 

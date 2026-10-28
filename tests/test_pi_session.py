@@ -174,6 +174,81 @@ def test_bash_execution_renders_command_and_output() -> None:
     assert events[0].role == "bashExecution"
 
 
+@pytest.mark.parametrize(
+    ("message", "expected"),
+    [
+        (
+            {"role": "bashExecution", "command": "printf result", "output": "result"},
+            "bashExecution: $ printf result\nresult",
+        ),
+        ({"role": "bashExecution", "command": "true", "output": ""}, "bashExecution: $ true\n"),
+        ({"role": "bashExecution", "command": "true"}, "bashExecution: $ true\n"),
+        (
+            {"role": "bashExecution", "command": "printf a\nprintf b", "output": "first\nsecond\n"},
+            "bashExecution: $ printf a\nprintf b\nfirst\nsecond\n",
+        ),
+    ],
+)
+def test_bash_execution_always_separates_the_command_from_its_output(
+    message: dict[str, Any],
+    expected: str,
+) -> None:
+    events = _parse(_archive({"type": "message", "id": "a", "parentId": None, "message": message}))
+    assert events[0].content == expected
+
+
+def test_a_null_parent_declares_a_root_entry() -> None:
+    events = _parse(_archive(_message("a", None, "user", "root")))
+    assert events[0].parent_id is None
+
+
+@pytest.mark.parametrize("parent", ["", "missing", 7, ["a"]])
+def test_an_invalid_parent_id_is_rejected(parent: Any) -> None:
+    with pytest.raises(ValueError):
+        _parse(_archive({"type": "message", "id": "a", "parentId": parent, "message": {"role": "user"}}))
+    with pytest.raises(ValueError):
+        _parse(
+            _archive(
+                {"type": "message", "id": "a", "parentId": parent, "message": {"role": "user"}},
+                _message("b", "a", "assistant", "child"),
+            )
+        )
+
+
+def test_a_missing_parent_id_field_is_rejected() -> None:
+    with pytest.raises(ValueError):
+        _parse(_archive({"type": "message", "id": "a", "message": {"role": "user", "content": "x"}}))
+    with pytest.raises(ValueError):
+        _parse(
+            _archive(
+                {"type": "message", "id": "a", "message": {"role": "user", "content": "x"}},
+                _message("b", "a", "assistant", "child"),
+            )
+        )
+
+
+def test_a_forward_reference_to_a_later_entry_is_rejected() -> None:
+    with pytest.raises(ValueError):
+        _parse(
+            _archive(
+                _message("a", "b", "user", "child"),
+                _message("b", None, "assistant", "parent"),
+            )
+        )
+
+
+def test_a_control_entry_keeps_its_declared_parent() -> None:
+    events = _parse(
+        _archive(
+            _message("a", None, "user", "request"),
+            {"type": "thinking_level_change", "id": "b", "parentId": "a"},
+            _message("c", "b", "assistant", "answer"),
+        )
+    )
+    assert events[1].event_id == "c"
+    assert events[1].parent_id == "b"
+
+
 def test_custom_message_renders_visible_text_only() -> None:
     events = _parse(
         _archive({

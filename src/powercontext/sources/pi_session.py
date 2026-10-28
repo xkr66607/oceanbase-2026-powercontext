@@ -338,7 +338,11 @@ def _session_id(header: dict[str, Any]) -> str:
 
 
 def _session_entries(records: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    """Index every tree entry and reject an invalid parent or duplicate id."""
+    """Index every tree entry and reject an invalid parent or duplicate id.
+
+    Every entry declares its parent. A null parent marks a root entry, and any
+    other parent has to name an entry that already appeared in the archive.
+    """
 
     entries: dict[str, dict[str, Any]] = {}
     for record in records:
@@ -350,10 +354,16 @@ def _session_entries(records: list[dict[str, Any]]) -> dict[str, dict[str, Any]]
         event_type = record.get("type")
         if not isinstance(event_type, str) or not event_type.strip():
             raise ValueError(f"Pi session entry {event_id!r} must declare a type")  # noqa: TRY003
-        parent_id = record.get("parentId")
-        if parent_id is not None and not isinstance(parent_id, str):
+        if "parentId" not in record:
+            raise ValueError(f"Pi session entry {event_id!r} must declare a parent id")  # noqa: TRY003
+        parent_id = record["parentId"]
+        if parent_id is None:
+            pass
+        elif not isinstance(parent_id, str):
             raise ValueError(f"Pi session entry {event_id!r} has an invalid parent id")  # noqa: TRY003
-        if parent_id and parent_id not in entries:
+        elif not parent_id:
+            raise ValueError(f"Pi session entry {event_id!r} must use null to declare a root entry")  # noqa: TRY003
+        elif parent_id not in entries:
             raise ValueError(f"Pi session entry {event_id!r} refers to the missing parent {parent_id!r}")  # noqa: TRY003
         entries[event_id] = record
     return entries
@@ -379,8 +389,8 @@ def _branch_chain(entries: dict[str, dict[str, Any]], leaf_id: str | None) -> tu
             raise ValueError(f"Pi session entry {current!r} forms a cycle")  # noqa: TRY003
         visited.add(current)
         chain.append(current)
-        parent_id = entries[current].get("parentId")
-        if not parent_id:
+        parent_id = entries[current]["parentId"]
+        if parent_id is None:
             break
         current = parent_id
     return tuple(reversed(chain))
@@ -395,11 +405,11 @@ def _visible_event(session_id: str, event_id: str, record: dict[str, Any]) -> Pi
     role, text = body
     if not text:
         return None
-    parent_id = record.get("parentId")
+    parent_id = record["parentId"]
     return PiEventInput(
         session_id=session_id,
         event_id=event_id,
-        parent_id=parent_id if isinstance(parent_id, str) and parent_id else None,
+        parent_id=parent_id,
         event_type=record["type"],
         role=role,
         content=f"{role}: {text}",
@@ -456,14 +466,17 @@ def _tool_result_body(message: dict[str, Any]) -> str:
 
 
 def _bash_execution_body(message: dict[str, Any]) -> str:
-    """Render one bash execution as its command and the complete output."""
+    """Render one bash execution as its command and the complete output.
+
+    The newline that separates the command from its output is part of the
+    contract, so it stays in place when the output is empty or absent.
+    """
 
     command = message.get("command")
     output = message.get("output")
-    body = f"$ {command if isinstance(command, str) else ''}"
-    if isinstance(output, str) and output:
-        body = f"{body}\n{output}"
-    return body
+    command_text = command if isinstance(command, str) else ""
+    output_text = output if isinstance(output, str) else ""
+    return f"$ {command_text}\n{output_text}"
 
 
 def _content_parts(content: Any) -> list[str]:
@@ -569,12 +582,17 @@ def _verify_imported_history(
     digests: dict[str, str],
     records: dict[str, dict[str, Any]],
 ) -> None:
-    """Refuse a history whose already imported events were rewritten."""
+    """Refuse a history whose already imported events were rewritten or removed.
+
+    A persisted event belongs to the session forever. It may still be present
+    with the same record, but a rewritten record or a vanished entry both mean
+    that the archive no longer describes the history that was captured.
+    """
 
     for event_id, digest in digests.items():
         record = records.get(event_id)
         if record is None:
-            continue
+            raise ValueError(f"Pi event {event_id!r} disappeared from the session archive")  # noqa: TRY003
         if _record_digest(record) != digest:
             raise ValueError(f"Pi event {event_id!r} was rewritten after it was imported")  # noqa: TRY003
 

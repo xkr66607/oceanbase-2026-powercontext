@@ -1,0 +1,253 @@
+# Copyright (c) 2026 OceanBase.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Observable behavior of page-level PDF capture."""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import io
+
+import pytest
+from pypdf import PdfWriter
+
+from powercontext.sources import SourceDefinitionRegistry, TextEvidence, project_source_for_transport
+from powercontext.sources.pdf_pages import (
+    PDF_PAGE_SOURCE_DEFINITION,
+    PDF_PAGE_SOURCE_NAME,
+    PDF_PAGE_SOURCE_VERSION,
+    PDFDocumentInput,
+    PDFPageInput,
+    PDFPageSource,
+    parse_pdf_document,
+    pdf_page_source_id,
+)
+from powercontext.sources.projections import TEXT_EVIDENCE_PROJECTION_KEY
+
+
+def _pdf_with_text(page_texts: list[str]) -> bytes:
+    """Build a minimal PDF whose pages carry the given text lines."""
+
+    count = len(page_texts)
+    page_ids = [4 + index for index in range(count)]
+    content_ids = [4 + count + index for index in range(count)]
+    objects: dict[int, bytes] = {}
+    kids = " ".join(f"{page_id} 0 R" for page_id in page_ids)
+    objects[1] = b"<< /Type /Catalog /Pages 2 0 R >>"
+    objects[2] = f"<< /Type /Pages /Kids [{kids}] /Count {count} >>".encode()
+    objects[3] = b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
+    for index, text in enumerate(page_texts):
+        objects[page_ids[index]] = (
+            f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+            f"/Contents {content_ids[index]} 0 R /Resources << /Font << /F1 3 0 R >> >> >>"
+        ).encode()
+        escaped = text.replace("\\", r"\\").replace("(", r"\(").replace(")", r"\)")
+        draws = " ".join(f"({line}) Tj 0 -14 Td" for line in escaped.split("\n"))
+        stream = f"BT /F1 12 Tf 72 720 Td {draws} ET".encode("latin-1")
+        objects[content_ids[index]] = (
+            b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream"
+        )
+
+    document = bytearray(b"%PDF-1.4\n")
+    offsets: dict[int, int] = {}
+    for number in sorted(objects):
+        offsets[number] = len(document)
+        document += f"{number} 0 obj\n".encode() + objects[number] + b"\nendobj\n"
+    xref_offset = len(document)
+    size = max(objects) + 1
+    document += f"xref\n0 {size}\n".encode()
+    document += b"0000000000 65535 f \n"
+    for number in range(1, size):
+        document += f"{offsets[number]:010d} 00000 n \n".encode()
+    document += f"trailer\n<< /Size {size} /Root 1 0 R >>\nstartxref\n{xref_offset}\n%%EOF\n".encode()
+    return bytes(document)
+
+
+def _blank_pdf(count: int) -> bytes:
+    writer = PdfWriter()
+    for _ in range(count):
+        writer.add_blank_page(width=100, height=200)
+    buffer = io.BytesIO()
+    writer.write(buffer)
+    return buffer.getvalue()
+
+
+def _parse(content: bytes, document_id: str = "report"):
+    return parse_pdf_document(PDFDocumentInput(document_id=document_id, content=content))
+
+
+def test_every_physical_page_is_kept_in_document_order() -> None:
+    pages = _parse(_pdf_with_text(["First page", "Second page", "Third page"]))
+
+    assert [page.page_number for page in pages] == [1, 2, 3]
+    assert all(page.document_id == "report" for page in pages)
+    assert "First page" in pages[0].text
+    assert "Third page" in pages[2].text
+
+
+def test_document_digest_covers_the_whole_input_file() -> None:
+    content = _pdf_with_text(["Only page"])
+
+    pages = _parse(content)
+
+    assert pages[0].document_sha256 == hashlib.sha256(content).hexdigest()
+    assert pages[0].document_sha256 == pages[0].document_sha256.lower()
+
+
+def test_blank_pages_are_kept_as_empty_pages() -> None:
+    pages = _parse(_blank_pdf(3))
+
+    assert [page.page_number for page in pages] == [1, 2, 3]
+    assert [page.text for page in pages] == ["", "", ""]
+
+
+def test_a_blank_page_keeps_its_physical_position_between_text_pages() -> None:
+    pages = _parse(_pdf_with_text(["First page", "", "Third page"]))
+
+    assert [page.page_number for page in pages] == [1, 2, 3]
+    assert "First page" in pages[0].text
+    assert pages[1].text.strip() == ""
+    assert "Third page" in pages[2].text
+
+
+@pytest.mark.parametrize("raw", [b"", b"not a PDF", b"%PDF-1.7\ntruncated"])
+def test_unusable_documents_fail_atomically(raw: bytes) -> None:
+    with pytest.raises(ValueError):
+        _parse(raw)
+
+
+@pytest.mark.parametrize("document_id", ["", "   "])
+def test_a_blank_document_id_is_rejected(document_id: str) -> None:
+    with pytest.raises(ValueError):
+        parse_pdf_document(PDFDocumentInput(document_id=document_id, content=_blank_pdf(1)))
+
+
+def test_a_document_without_pages_is_rejected() -> None:
+    writer = PdfWriter()
+    buffer = io.BytesIO()
+    writer.write(buffer)
+
+    with pytest.raises(ValueError):
+        _parse(buffer.getvalue())
+
+
+def test_a_pdf_that_needs_a_real_password_is_rejected() -> None:
+    writer = PdfWriter()
+    writer.add_blank_page(width=100, height=200)
+    writer.encrypt(user_password="secret", owner_password="owner")  # noqa: S106 - test PDF credential, not a secret.
+    buffer = io.BytesIO()
+    writer.write(buffer)
+
+    with pytest.raises(ValueError):
+        _parse(buffer.getvalue())
+
+
+def test_a_pdf_with_an_empty_user_password_is_readable() -> None:
+    writer = PdfWriter()
+    writer.add_blank_page(width=100, height=200)
+    writer.encrypt(user_password="", owner_password="owner")  # noqa: S106 - test PDF credential, not a secret.
+    buffer = io.BytesIO()
+    writer.write(buffer)
+
+    pages = _parse(buffer.getvalue())
+
+    assert [page.page_number for page in pages] == [1]
+    assert pages[0].text == ""
+
+
+def test_a_revised_document_produces_new_page_identities() -> None:
+    original = _pdf_with_text(["First page"])
+    revised = _pdf_with_text(["First page", "Second page"])
+
+    original_pages = _parse(original)
+    revised_pages = _parse(revised)
+
+    original_source = pdf_page_source_id(original_pages[0].document_id, original_pages[0].document_sha256, 1)
+    revised_source = pdf_page_source_id(revised_pages[0].document_id, revised_pages[0].document_sha256, 1)
+    assert original_source != revised_source
+
+
+def test_page_identity_is_stable_and_separates_documents() -> None:
+    digest = "a" * 64
+
+    first = pdf_page_source_id("report", digest, 7)
+    again = pdf_page_source_id("report", digest, 7)
+
+    assert first == again
+    assert first != pdf_page_source_id("report", digest, 8)
+    assert first != pdf_page_source_id("other", digest, 7)
+
+
+def test_page_identity_separates_documents_that_contain_the_separator() -> None:
+    digest = "b" * 64
+
+    assert pdf_page_source_id("a:b", digest, 1) != pdf_page_source_id("a", digest, 1)
+
+
+def test_page_identity_stays_within_the_source_id_limit() -> None:
+    digest = "c" * 64
+
+    identity = pdf_page_source_id("d" * 400, digest, 12)
+
+    assert len(identity) <= 256
+    assert identity != pdf_page_source_id("e" * 400, digest, 12)
+
+
+def test_the_definition_describes_the_page_source() -> None:
+    assert PDF_PAGE_SOURCE_NAME == "pdf-page"
+    assert PDF_PAGE_SOURCE_VERSION == "1"
+    assert PDF_PAGE_SOURCE_DEFINITION.name == "pdf-page"
+    assert PDF_PAGE_SOURCE_DEFINITION.version == "1"
+    assert PDF_PAGE_SOURCE_DEFINITION.input_class is PDFPageInput
+    assert PDF_PAGE_SOURCE_DEFINITION.source_class is PDFPageSource
+
+
+def test_a_captured_page_exposes_its_document_identity_and_text() -> None:
+    page = _parse(_pdf_with_text(["Net revenue 86,392"]))[0]
+    registry = SourceDefinitionRegistry((PDF_PAGE_SOURCE_DEFINITION,))
+
+    source = asyncio.run(registry.resolve(page))
+
+    assert source.name == pdf_page_source_id(page.document_id, page.document_sha256, page.page_number)
+    assert source.materialization.value == "captured"
+    assert asyncio.run(registry.read(source)) == page
+    assert asyncio.run(registry.resolve(page)).name == source.name
+
+
+def test_the_text_evidence_projection_matches_the_page_contract() -> None:
+    page = _parse(_pdf_with_text(["Net revenue 86,392"]))[0]
+    registry = SourceDefinitionRegistry((PDF_PAGE_SOURCE_DEFINITION,))
+    source = asyncio.run(registry.resolve(page))
+
+    observation = project_source_for_transport(registry, source)
+    evidence = TextEvidence.model_validate(observation.projection(TEXT_EVIDENCE_PROJECTION_KEY))
+
+    assert evidence.source_type == "pdf-page"
+    assert evidence.source_id == source.name
+    assert evidence.content == f"{page.document_id}\n{page.text}"
+    assert evidence.metadata == {
+        "document_id": page.document_id,
+        "document_sha256": page.document_sha256,
+        "page_number": page.page_number,
+    }
+
+
+def test_distinct_pages_of_one_document_have_distinct_identities() -> None:
+    pages = _parse(_pdf_with_text(["First page", "Second page"]))
+    registry = SourceDefinitionRegistry((PDF_PAGE_SOURCE_DEFINITION,))
+
+    names = {asyncio.run(registry.resolve(page)).name for page in pages}
+
+    assert len(names) == len(pages)

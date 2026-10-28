@@ -321,6 +321,100 @@ def test_a_question_in_analyst_vocabulary_reaches_the_page_that_documents_it(tmp
     asyncio.run(scenario())
 
 
+def test_a_year_never_outranks_the_words_of_the_question(tmp_path) -> None:
+    """A year appears on most pages of a report, so it may only order the pages."""
+
+    filler = " ".join(f"exhibit {index} indenture agreements" for index in range(12))
+    pages = (
+        _page(DOCUMENT_ID, "e" * 64, 1, "Revenue Revenue Revenue Revenue Revenue\n"),
+        _page(DOCUMENT_ID, "e" * 64, 2, f"Revenue 2022 2022 2022 {filler}\n"),
+        *(
+            _page(DOCUMENT_ID, "e" * 64, number, f"Schedule {number} of the indenture agreements.\n")
+            for number in range(3, 15)
+        ),
+    )
+    config = _config(tmp_path)
+
+    async def scenario() -> None:
+        async with open_builtin_runtime(config) as runtime:
+            assert runtime.scopes is not None
+            scope = await runtime.scopes.create(
+                ScopeDraft(title="Report", summary="PDF pages", idempotency_key="pdf-pages-year-order")
+            )
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            for observation in await _observations(pages):
+                await runtime.ingestion.submit(
+                    SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
+                )
+
+        async with open_builtin_runtime(config, candidate_pipeline=_PDFPagePipeline()) as runtime:
+            memory = runtime.memory.for_scope(scope.scope_id)
+            for _ in range(len(pages) + 1):
+                if not (await memory.flush()).processed:
+                    break
+
+            citations = await search_pdf_pages(memory, "revenue 2022", limit=10)
+
+            assert citations
+            first = await memory.get(GetMemoryEntryRequest(citation=citations[0]))
+            page = first.entry.sources[0].source_id.rsplit(":", 1)[1]
+            assert page == "1", "the page that carries the words of the question must come first"
+
+    asyncio.run(scenario())
+
+
+def test_a_scope_that_holds_two_documents_keeps_every_citation_on_its_own_page(tmp_path) -> None:
+    """A scope may hold several documents, and a citation still names one page of one document."""
+
+    pages = (
+        _page(
+            DOCUMENT_ID, "b" * 64, 1, "Consolidated Statement of Income\nNet Revenue 86,392\nOperating Profit 11,512\n"
+        ),
+        _page(OTHER_DOCUMENT_ID, "c" * 64, 1, "Consolidated Statement of Income\nNet Revenue 4,321\n"),
+    )
+    config = _config(tmp_path)
+
+    async def scenario() -> None:
+        async with open_builtin_runtime(config) as runtime:
+            assert runtime.scopes is not None
+            scope = await runtime.scopes.create(
+                ScopeDraft(title="Report", summary="PDF pages", idempotency_key="pdf-pages-two-documents")
+            )
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            for observation in await _observations(pages):
+                await runtime.ingestion.submit(
+                    SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
+                )
+
+        async with open_builtin_contexts(config) as contexts:
+            entries = await (await contexts.get(scope.scope_id)).sources.journal.entries()
+        persisted = {entry.source_ref.source_id: entry.source for entry in entries}
+
+        async with open_builtin_runtime(config, candidate_pipeline=_PDFPagePipeline()) as runtime:
+            memory = runtime.memory.for_scope(scope.scope_id)
+            for _ in range(len(pages) + 1):
+                if not (await memory.flush()).processed:
+                    break
+
+            citations = await search_pdf_pages(memory, "operating profit net revenue", limit=10)
+
+            assert citations
+            locations = set()
+            for citation in citations:
+                record = await memory.get(GetMemoryEntryRequest(citation=citation))
+                for reference in record.entry.sources:
+                    source = persisted[reference.source_id]
+                    assert isinstance(source, SourceObservation)
+                    evidence = TextEvidence.model_validate(source.projection(TEXT_EVIDENCE_PROJECTION_KEY))
+                    assert record.entry.text == evidence.content.strip()
+                    locations.add((evidence.metadata["document_id"], evidence.metadata["page_number"]))
+            assert ("annual-report", 1) in locations, "the page of the first document must be reachable"
+            for document_id, _page_number in locations:
+                assert document_id in {DOCUMENT_ID, OTHER_DOCUMENT_ID}
+
+    asyncio.run(scenario())
+
+
 def test_scoped_memories_keep_their_own_documents(tmp_path) -> None:
     first = (_page(DOCUMENT_ID, "f" * 64, 1, PAGE_TEXT),)
     second = (_page(OTHER_DOCUMENT_ID, "0" * 64, 1, OTHER_PAGE_TEXT),)

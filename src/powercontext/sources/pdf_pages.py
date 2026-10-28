@@ -34,7 +34,7 @@ import io
 import json
 import re
 from collections.abc import Sequence
-from typing import TYPE_CHECKING, Protocol
+from typing import TYPE_CHECKING, NamedTuple, Protocol
 from urllib.parse import quote
 
 from pydantic import BaseModel
@@ -63,6 +63,7 @@ _HASHED_IDENTITY_PREFIX = "pdf-h:"
 _IDENTITY_SEPARATOR = ":"
 
 _TOKEN = re.compile(r"[a-z0-9]+")
+_ALNUM_PARTS = re.compile(r"[a-z]+|[0-9]+")
 
 # Question-frame words carry no evidence signal for a financial report. A rare
 # but useless term would otherwise dominate an inverse-document-weighted
@@ -219,49 +220,110 @@ _QUERY_STOP_WORDS = frozenset({
     "used",
     "using",
     "within",
+    # question frame of a retrieval request
+    "according",
+    "based",
+    "contained",
+    "contains",
+    "describe",
+    "described",
+    "describes",
+    "explain",
+    "explained",
+    "explains",
+    "include",
+    "included",
+    "includes",
+    "including",
+    "know",
+    "list",
+    "listed",
+    "lists",
+    "many",
+    "may",
+    "might",
+    "much",
+    "must",
+    "please",
+    "refer",
+    "referred",
+    "tell",
+    "want",
 })
 
 _MAX_QUERY_TERMS = 20
-_MAX_SEARCHES = 24
-_MAX_LOOKUPS = 32
+_MAX_ALIAS_LOOKUPS = 6
+_MAX_VARIANT_LOOKUPS = 6
+_MAX_CONCEPT_LOOKUPS = 10
+_MAX_LOOKUPS = 40
 _CANDIDATES_PER_TERM = 40
 
-# Financial concepts and the surface forms a report uses for them. The list
-# describes the language of financial statements in general, so a question that
-# names one concept in the vocabulary of an analyst can still reach the page
+# An ordering lookup only has to separate the pages that the evidence leaves
+# equal, and it never decides the answer on its own. It therefore asks for
+# fewer candidates than a decisive lookup, which keeps the cost of a year or
+# an abbreviation small.
+_CANDIDATES_PER_ORDERING = 10
+
+# How much a lookup weighs in the fused score, and whether it decides the
+# evidence or only orders the pages the evidence cannot tell apart.
+#
+# The words of the question decide the evidence. The other wordings of the
+# financial concepts the question names decide it as well, because a report
+# documents a concept in its own words. A year and the wording an abbreviation
+# stands for only order the pages: a year appears on most pages of a report and
+# an abbreviation is a guess about a wording, so neither of them may outrank
+# the words of the question.
+_WEIGHT_TERM = 1.0
+_WEIGHT_YEAR = 0.25
+_WEIGHT_ALIAS = 0.5
+_WEIGHT_VARIANT = 1.0
+_WEIGHT_CONCEPT = 1.0
+
+# Financial concepts and the surface forms a report uses for them. Each group
+# holds one concept and the wordings that mean the same thing, so a question
+# that names a concept in the vocabulary of an analyst can still reach the page
 # that documents it in the vocabulary of the filing.
 _FINANCE_CONCEPT_GROUPS: tuple[tuple[str, ...], ...] = (
     ("revenue", "revenues", "sales"),
     ("income", "profit", "earnings"),
     ("ebitda", "depreciation", "amortization"),
-    ("capex", "capital", "expenditure", "expenditures", "spending"),
+    ("capex", "capital", "spending"),
     ("restructuring", "impairment", "severance"),
-    ("pension", "retirement", "postretirement", "benefits"),
+    ("pension", "retirement", "benefits"),
     ("tax", "taxes"),
-    ("cash", "flow", "flows"),
-    ("debt", "borrowings", "credit"),
-    ("liquidity",),
+    ("debt", "borrowings"),
     ("equity", "stockholders"),
-    ("assets", "liabilities"),
     ("segment", "segments", "division", "divisions"),
     ("geography", "geographies", "geographic", "region", "regions"),
     ("competition", "competitors", "competitive"),
-    ("market", "markets", "risk", "risks"),
-    ("legal", "litigation", "claim", "claims", "dispute", "disputes"),
-    ("property", "properties", "facility", "facilities", "plant", "plants"),
+    ("legal", "litigation", "claim", "claims", "dispute", "disputes", "proceedings"),
+    ("property", "properties", "facility", "facilities"),
     ("employee", "employees", "workforce"),
-    ("share", "shares", "stock", "dividend", "dividends"),
+    ("share", "shares", "stock"),
+    ("dividend", "dividends"),
     ("lease", "leases"),
     ("goodwill",),
     ("inventory", "inventories"),
-    ("receivable", "receivables", "payable", "payables"),
-    ("acquisition", "acquisitions", "divestiture"),
+    ("receivable", "receivables"),
+    ("payable", "payables"),
+    ("acquisition", "acquisitions"),
+    ("divestiture", "divestitures"),
     ("commodity", "commodities"),
-    ("currency", "currencies", "exchange"),
+    ("currency", "currencies"),
     ("insurance",),
     ("compensation",),
     ("compliance",),
 )
+
+# Abbreviations an analyst uses for a financial concept, with the wordings a
+# report uses for it. The list stays generic: it names no document, no page
+# and no question.
+_FINANCIAL_ABBREVIATIONS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("d&a", ("depreciation", "amortization")),
+    ("p&l", ("profit", "loss", "income")),
+)
+
+_ABBREVIATION_PATTERN = re.compile(r"(?<![a-z0-9])(d\s*&\s*a|p\s*&\s*l)(?![a-z0-9])")
 
 
 def _singular(term: str) -> str:
@@ -292,11 +354,25 @@ _FINANCE_CONCEPTS = _finance_concepts()
 def _finance_related(term: str) -> tuple[str, ...]:
     """Return the other surface forms of the financial concept of one term."""
 
-    for key in (_singular(term), term, _stem(term)):
+    for key in (_singular(term), term):
         related = _FINANCE_CONCEPTS.get(key)
         if related:
             return related
     return ()
+
+
+class _Lookup(NamedTuple):
+    """One lookup of one question and the role its hits play in the ranking.
+
+    A decisive lookup carries the evidence of the question. An ordering lookup
+    only breaks the tie between pages that the decisive lookups cannot tell
+    apart, so a word that appears on most pages of a report cannot push the
+    pages that answer the question out of the answer.
+    """
+
+    query: str
+    weight: float
+    decisive: bool = True
 
 
 class PDFDocumentInput(BaseModel):
@@ -470,12 +546,17 @@ async def search_pdf_pages(
     """Return exact page citations for one natural-language question.
 
     Candidates come from the scoped Memory that already holds the captured
-    pages. Every query term is looked up on its own and the per-term rankings
-    are fused, because a page that answers the question with one decisive term
-    is otherwise dropped by a coverage gate that expects the whole question.
-    A question that names a financial concept in the vocabulary of an analyst
-    also looks up the other surface forms of that concept, because a report
-    documents the concept in its own words. Each returned citation is
+    pages. Every term of the question is looked up on its own and the
+    per-term rankings are fused, because a page that answers the question with
+    one decisive term is otherwise dropped by a coverage gate that expects the
+    whole question. The terms of the question are looked up first and are
+    never dropped, and the wordings a report may use instead are looked up
+    afterwards: the abbreviations an analyst writes and the other surface
+    forms of the financial concepts the question names. The words of the
+    question and the wordings of its financial concepts decide the evidence;
+    a year and an abbreviation only order the pages that carry the same
+    evidence, because a year appears on most pages of a report and an
+    abbreviation is a guess about a wording. Every returned citation is
     resolved back to the Memory entry that owns it, and one physical page is
     returned at most once.
     """
@@ -485,11 +566,11 @@ async def search_pdf_pages(
 
     if limit < 1:
         return ()
-    terms = _query_terms(question)
-    if not terms:
+    lookups = _query_lookups(question)
+    if not lookups:
         return ()
 
-    candidates = await _collect_candidates(memory, _concept_lookups(terms))
+    candidates = await _collect_candidates(memory, lookups)
     if not candidates:
         return ()
 
@@ -529,48 +610,145 @@ def _single_page_source(sources: Sequence[SourceRef]) -> SourceRef | None:
 
 
 async def _collect_candidates(
-    memory: _ScopedMemory, lookups: Sequence[str]
-) -> dict[tuple[str, str], tuple[float, MemoryHit]]:
+    memory: _ScopedMemory, lookups: Sequence[_Lookup]
+) -> dict[tuple[str, str], tuple[float, float, MemoryHit]]:
     """Gather the page candidates that mention any query term.
 
     Every term is looked up on its own, so the scoped Memory keeps all pages
     that mention it instead of only the pages that cover a quarter of the
     whole question. The per-term rankings are fused by reciprocal rank
     fusion, which is the score the Memory service already reports per hit.
+    The decisive lookups build the evidence of a page and the ordering lookups
+    only order the pages that carry the same evidence.
     """
 
     from powercontext.builtin.runtime import SearchMemoryRequest
 
-    collected: dict[tuple[str, str], tuple[float, MemoryHit]] = {}
-    for variant in lookups:
-        page = await memory.search(SearchMemoryRequest(query=variant, mode="fts", limit=_CANDIDATES_PER_TERM))
+    collected: dict[tuple[str, str], tuple[float, float, MemoryHit]] = {}
+    for lookup in lookups:
+        limit = _CANDIDATES_PER_TERM if lookup.decisive else _CANDIDATES_PER_ORDERING
+        page = await memory.search(SearchMemoryRequest(query=lookup.query, mode="fts", limit=limit))
         for hit in page.hits:
             key = (hit.entry_id, hit.entry_version_id)
-            score, existing = collected.get(key, (0.0, hit))
-            collected[key] = (score + float(hit.score), existing)
+            evidence, order, existing = collected.get(key, (0.0, 0.0, hit))
+            if lookup.decisive:
+                collected[key] = (evidence + lookup.weight * float(hit.score), order, existing)
+            else:
+                collected[key] = (evidence, order + lookup.weight * float(hit.score), existing)
     return collected
 
 
-def _rank(candidates: dict[tuple[str, str], tuple[float, MemoryHit]]) -> list[MemoryHit]:
+def _rank(candidates: dict[tuple[str, str], tuple[float, float, MemoryHit]]) -> list[MemoryHit]:
     """Order the fused candidates, breaking ties deterministically."""
 
-    ordered = sorted(candidates.items(), key=lambda item: (-item[1][0], item[0]))
-    return [hit for _, (_, hit) in ordered]
+    ordered = sorted(candidates.items(), key=lambda item: (-item[1][0], -item[1][1], item[0]))
+    return [hit for _, (_, _, hit) in ordered]
 
 
-def _lookups(terms: Sequence[str]) -> list[str]:
-    """Return the distinct search terms, including a stemmed variant."""
+def _query_lookups(question: str) -> tuple[_Lookup, ...]:
+    """Return every lookup of one question with the role it plays.
+
+    The original terms of the question come first and are never dropped, so a
+    long question cannot lose a keyword to the budget of the steps that
+    follow it. The steps that follow add the wordings a report may use
+    instead: one morphological variant per term, the other surface forms of the
+    financial concepts the question names, and the abbreviations an analyst
+    writes. Each step has its own budget and the total is bounded, so no step
+    can crowd out the terms of the question itself.
+
+    The words of the question, their morphological variants and the other
+    wordings of the financial concepts they name decide the evidence. A year
+    and the wording an abbreviation stands for only order the pages that
+    carry the same evidence, so they never push the pages that answer the
+    question out of the answer.
+    """
+
+    terms = _query_terms(question)
+    seen: set[str] = set()
+    decisive: list[_Lookup] = []
+    ordering: list[_Lookup] = []
+
+    _collect_terms(terms, seen, decisive, ordering)
+    _collect_variants(terms, seen, decisive)
+    _collect_concepts(terms, seen, decisive)
+    _collect_aliases(question, seen, ordering)
+
+    return tuple((decisive + ordering)[:_MAX_LOOKUPS])
+
+
+def _collect_terms(terms: Sequence[str], seen: set[str], decisive: list[_Lookup], ordering: list[_Lookup]) -> None:
+    """Collect the lookup of every word of the question.
+
+    A word of the question decides the evidence. A year is a word of the
+    question as well, but it appears on most pages of a report, so it only
+    orders the pages.
+    """
+
+    for term in terms:
+        if term in seen:
+            continue
+        seen.add(term)
+        if term.isalpha():
+            decisive.append(_Lookup(term, _WEIGHT_TERM))
+        else:
+            ordering.append(_Lookup(term, _WEIGHT_YEAR, decisive=False))
+
+
+def _collect_variants(terms: Sequence[str], seen: set[str], decisive: list[_Lookup]) -> None:
+    """Collect the comparable form of the words of the question."""
+
+    variants = 0
+    for term in terms:
+        if variants >= _MAX_VARIANT_LOOKUPS:
+            break
+        for variant in _variants(term):
+            if variants >= _MAX_VARIANT_LOOKUPS:
+                break
+            if variant in seen:
+                continue
+            seen.add(variant)
+            decisive.append(_Lookup(variant, _WEIGHT_VARIANT))
+            variants += 1
+
+
+def _collect_concepts(terms: Sequence[str], seen: set[str], decisive: list[_Lookup]) -> None:
+    """Collect the other wordings of the financial concepts of the question."""
+
+    for related in _concept_lookups(terms)[:_MAX_CONCEPT_LOOKUPS]:
+        if related in seen:
+            continue
+        seen.add(related)
+        decisive.append(_Lookup(related, _WEIGHT_CONCEPT))
+
+
+def _collect_aliases(question: str, seen: set[str], ordering: list[_Lookup]) -> None:
+    """Collect the wordings the abbreviations of the question stand for.
+
+    An abbreviation is a guess about the wording of a report, so the wordings
+    it stands for only order the pages that the evidence cannot tell apart.
+    """
+
+    for alias in _abbreviation_lookups(question)[:_MAX_ALIAS_LOOKUPS]:
+        if alias in seen:
+            continue
+        seen.add(alias)
+        ordering.append(_Lookup(alias, _WEIGHT_ALIAS, decisive=False))
+
+
+def _abbreviation_lookups(question: str) -> tuple[str, ...]:
+    """Return the wordings that the abbreviations of a question stand for."""
 
     lookups: list[str] = []
-    for term in terms:
-        for variant in (term, _stem(term)):
-            if variant and variant not in lookups:
-                lookups.append(variant)
-    return lookups
+    for match in _ABBREVIATION_PATTERN.findall(question.lower()):
+        key = re.sub(r"\s+", "", match)
+        for expansion in dict(_FINANCIAL_ABBREVIATIONS).get(key, ()):
+            if expansion not in lookups:
+                lookups.append(expansion)
+    return tuple(lookups)
 
 
 def _concept_lookups(terms: Sequence[str]) -> tuple[str, ...]:
-    """Return the lookups of one question, including its financial concepts.
+    """Return the other surface forms of the financial concepts of the terms.
 
     A question often names a financial concept in the vocabulary of an
     analyst, while the report documents that concept in its own words. The
@@ -579,50 +757,73 @@ def _concept_lookups(terms: Sequence[str]) -> tuple[str, ...]:
     when the question never repeats the wording of the report.
     """
 
-    lookups = list(_lookups(terms)[:_MAX_SEARCHES])
-    seen = set(lookups)
+    lookups: list[str] = []
+    seen: set[str] = set()
     for term in terms:
         for related in _finance_related(term):
-            if related in seen:
-                continue
-            seen.add(related)
-            lookups.append(related)
-    return tuple(lookups[:_MAX_LOOKUPS])
+            if related not in seen:
+                seen.add(related)
+                lookups.append(related)
+    return tuple(lookups)
 
 
 def _query_terms(question: str) -> tuple[str, ...]:
-    """Extract the distinct content terms of one question."""
+    """Extract the distinct content terms of one question.
+
+    A token that mixes letters and digits carries a year the document states
+    on its own, so ``fy2022`` contributes ``2022`` rather than a word that no
+    report contains. Numbers too short to carry a year are dropped, because
+    they are mostly fragments of the formatted figures a question quotes.
+    """
 
     terms: list[str] = []
-    for token in _TOKEN.findall(question.lower()):
+    for token in _tokens(question.lower()):
         if token in _QUERY_STOP_WORDS:
             continue
-        if len(token) < 2 and not token.isdigit():
+        if token.isalpha() and len(token) < 3:
+            continue
+        if token.isdigit() and len(token) < 4:
             continue
         if token not in terms:
             terms.append(token)
     return tuple(terms[:_MAX_QUERY_TERMS])
 
 
-def _stem(token: str) -> str:
-    """Reduce one token to a comparable form so related wordings still match."""
+def _tokens(text: str) -> list[str]:
+    """Split one text into the tokens a document could contain."""
 
-    value = token
-    if len(value) > 4 and value.endswith("ies"):
-        return value[:-3] + "y"
-    if len(value) > 4 and value.endswith("sses"):
-        return value[:-2]
-    if len(value) > 3 and value.endswith("s") and not value.endswith(("ss", "us", "is")):
-        value = value[:-1]
-    if len(value) > 6 and value.endswith("ally"):
-        return value[:-4] + "al"
-    if len(value) > 5 and value.endswith("ing"):
-        return value[:-3]
-    if len(value) > 5 and value.endswith("ed"):
-        return value[:-2]
-    if len(value) > 5 and value.endswith("ly"):
-        return value[:-2]
-    return value
+    tokens: list[str] = []
+    for raw in _TOKEN.findall(text):
+        if raw.isalpha():
+            tokens.append(raw)
+            continue
+        tokens.extend(_ALNUM_PARTS.findall(raw))
+    return tokens
+
+
+def _variants(term: str) -> tuple[str, ...]:
+    """Return the comparable form of one content term, when it has one.
+
+    Only one form is produced, because a term that already has a comparable
+    form rarely needs a second one. A kept form is the same word written
+    another way: the singular of a plural, the base of an adverb that ends in
+    ``ally`` and the base of a past participle. An adverb that ends in ``ly``
+    or ``ing`` is left alone, because dropping that ending does not leave the
+    same word: it leaves another word, which the report uses in an unrelated
+    sense, or a fragment that no page of the report contains at all.
+    """
+
+    if len(term) > 4 and term.endswith("ies"):
+        return (term[:-3] + "y",)
+    if len(term) > 4 and term.endswith("sses"):
+        return (term[:-2],)
+    if len(term) > 3 and term.endswith("s") and not term.endswith(("ss", "us", "is")):
+        return (term[:-1],)
+    if len(term) > 6 and term.endswith("ally"):
+        return (term[:-4] + "al",)
+    if len(term) > 5 and term.endswith("ed"):
+        return (term[:-2],)
+    return ()
 
 
 def _validate_document_id(document_id: str) -> None:
@@ -630,8 +831,6 @@ def _validate_document_id(document_id: str) -> None:
         raise ValueError("document_id must not be empty")  # noqa: TRY003
     if not document_id.strip():
         raise ValueError("document_id must not be blank")  # noqa: TRY003
-    if document_id != document_id.strip():
-        raise ValueError("document_id must not contain leading or trailing whitespace")  # noqa: TRY003
 
 
 def _extract_pages(content: bytes) -> list[str]:
@@ -648,7 +847,9 @@ def _extract_pages(content: bytes) -> list[str]:
             text = page.extract_text() or ""
         except Exception as error:
             raise ValueError(f"PDF page {number} could not be parsed: {type(error).__name__}") from error  # noqa: TRY003
-        texts.append(text)
+        # A page that carries no word of its own is a page without text, and
+        # the whitespace around it is not part of the report.
+        texts.append(text if text.strip() else "")
     return texts
 
 

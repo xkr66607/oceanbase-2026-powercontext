@@ -23,6 +23,7 @@ import io
 import pytest
 from pypdf import PdfWriter
 
+from powercontext.builtin.runtime import MemoryEntryRecord, MemorySearchPage
 from powercontext.sources import SourceDefinitionRegistry, TextEvidence, project_source_for_transport
 from powercontext.sources.pdf_pages import (
     PDF_PAGE_SOURCE_DEFINITION,
@@ -33,8 +34,31 @@ from powercontext.sources.pdf_pages import (
     PDFPageSource,
     parse_pdf_document,
     pdf_page_source_id,
+    search_pdf_pages,
 )
 from powercontext.sources.projections import TEXT_EVIDENCE_PROJECTION_KEY
+
+
+class _RecordingMemory:
+    """A scoped Memory that records the lookups a retrieval performs."""
+
+    def __init__(self) -> None:
+        self.queries: list[str] = []
+
+    async def search(self, request, /) -> MemorySearchPage:
+        self.queries.append(request.query)
+        return MemorySearchPage(memory_ref=None, mode=None)
+
+    async def get(self, request, /) -> MemoryEntryRecord:
+        raise AssertionError
+
+
+def _lookups_of(question: str) -> list[str]:
+    """Return the lookups the product sends to the Memory for one question."""
+
+    memory = _RecordingMemory()
+    assert asyncio.run(search_pdf_pages(memory, question, limit=5)) == ()
+    return memory.queries
 
 
 def _pdf_with_text(page_texts: list[str]) -> bytes:
@@ -251,3 +275,87 @@ def test_distinct_pages_of_one_document_have_distinct_identities() -> None:
     names = {asyncio.run(registry.resolve(page)).name for page in pages}
 
     assert len(names) == len(pages)
+
+
+def test_every_original_keyword_of_a_long_question_is_looked_up() -> None:
+    """A long question must not lose a keyword to the budget of the steps after it."""
+
+    keywords = [
+        "alphas",
+        "bravos",
+        "charlies",
+        "deltas",
+        "echos",
+        "foxtrots",
+        "gammas",
+        "hotels",
+        "indias",
+        "juliets",
+        "kilos",
+        "lambdas",
+        "mikes",
+        "novas",
+        "osagas",
+        "papas",
+        "queens",
+        "romeos",
+        "santas",
+        "tangos",
+    ]
+
+    queries = _lookups_of(" ".join(keywords))
+
+    for keyword in keywords:
+        assert keyword in queries, f"the keyword {keyword} must reach the Memory"
+    assert len(queries) <= 40, "the number of lookups must stay bounded"
+
+
+def test_a_fiscal_year_is_looked_up_as_the_year_the_document_states() -> None:
+    queries = _lookups_of("What was the FY2022 net revenue?")
+
+    assert "2022" in queries
+    assert "fy2022" not in queries
+
+
+def test_a_financial_abbreviation_is_looked_up_as_the_concept_it_names() -> None:
+    depreciation_queries = _lookups_of("How much was the D&A charge in FY2022?")
+
+    assert "depreciation" in depreciation_queries
+    assert "amortization" in depreciation_queries
+
+    profit_queries = _lookups_of("Where does the filing present the P&L?")
+
+    assert "profit" in profit_queries
+    assert "loss" in profit_queries
+    assert "income" in profit_queries
+
+
+def test_a_term_is_not_looked_up_as_a_different_word() -> None:
+    """An adverb must not reach the pages that only use another word."""
+
+    queries = _lookups_of("Which geographies does the company primarily operate in?")
+
+    assert "primarily" in queries
+    assert "primary" not in queries
+    assert "operate" in queries
+
+
+def test_a_document_id_with_surrounding_whitespace_is_kept_as_it_is() -> None:
+    pages = _parse(_pdf_with_text(["Only page"]), document_id=" annual report ")
+    registry = SourceDefinitionRegistry((PDF_PAGE_SOURCE_DEFINITION,))
+
+    source = asyncio.run(registry.resolve(pages[0]))
+
+    assert pages[0].document_id == " annual report "
+    assert source.name == pdf_page_source_id(" annual report ", pages[0].document_sha256, 1)
+    observation = project_source_for_transport(registry, source)
+    evidence = TextEvidence.model_validate(observation.projection(TEXT_EVIDENCE_PROJECTION_KEY))
+    assert evidence.content == f"{pages[0].document_id}\n{pages[0].text}"
+    assert evidence.metadata["document_id"] == " annual report "
+
+
+def test_a_page_that_carries_only_whitespace_has_no_text() -> None:
+    pages = _parse(_pdf_with_text(["   \t  ", "Real content"]))
+
+    assert pages[0].text == ""
+    assert "Real content" in pages[1].text

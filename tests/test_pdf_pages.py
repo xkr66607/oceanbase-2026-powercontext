@@ -473,3 +473,37 @@ def test_es_plural_lookup_does_not_generate_a_nonword(word, wanted, unwanted):
     queries = _lookups_of(word)
     assert wanted in queries
     assert unwanted not in queries
+
+
+@pytest.mark.parametrize("count", [45, 100, 256])
+def test_long_question_preserves_all_words_with_a_finite_lookup_budget(count):
+    words = [f"word{chr(97 + i // 26)}{chr(97 + i % 26)}" for i in range(count)]
+    queries = _lookups_of(" ".join(words))
+    assert set(words) <= set(queries)
+    assert len(queries) <= 256
+
+
+def test_over_budget_question_fails_before_any_memory_search():
+    words = [f"word{chr(97 + i // 26)}{chr(97 + i % 26)}" for i in range(257)]
+    memory = _RecordingMemory()
+    with pytest.raises(ValueError, match="requires 257 searches; limit is 256"):
+        asyncio.run(search_pdf_pages(memory, " ".join(words)))
+    assert memory.queries == []
+
+
+def test_search_cancellation_is_propagated_without_returning_partial_results():
+    class WaitingMemory(_RecordingMemory):
+        async def search(self, request, /):
+            self.queries.append(request.query)
+            await asyncio.Event().wait()
+
+    async def scenario():
+        memory = WaitingMemory()
+        task = asyncio.create_task(search_pdf_pages(memory, "revenue"))
+        await asyncio.sleep(0)
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+        assert len(memory.queries) == 1
+
+    asyncio.run(scenario())

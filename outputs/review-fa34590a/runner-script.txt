@@ -1,0 +1,23 @@
+import json,os,subprocess,sys
+from pathlib import Path
+root=Path('/tmp/pc-pdf-r4-NoM7Wc');version=sys.argv[1]
+env=os.environ.copy();paths=([str(root/'v621')] if version=='621' else [])+[str(root/'src'),str(root/'competition')]
+env.update(PYTHONPATH=':'.join(paths),PYTHONDONTWRITEBYTECODE='1',PYTHONHASHSEED='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',TZ='UTC')
+P='/home/dev/venvs/pc-csv/bin/python';records=[]
+def run(name,args,cwd=root,timeout=300,official=False):
+ taskenv=env.copy()
+ if official:taskenv['PYTEST_DISABLE_PLUGIN_AUTOLOAD']='1'
+ command=[P,*args]
+ try:
+  cp=subprocess.run(command,cwd=cwd,env=taskenv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=timeout)
+  code=cp.returncode;output=cp.stdout
+ except subprocess.TimeoutExpired as e:code=124;output=(e.stdout or b'').decode() if isinstance(e.stdout,bytes) else (e.stdout or '')
+ path=root/'outputs'/f'{name}-{version}.log';path.write_text(output)
+ records.append({'name':name,'command':command,'cwd':str(cwd),'environment':{k:taskenv[k] for k in ('PYTHONPATH','PYTHONDONTWRITEBYTECODE','PYTHONHASHSEED')},'exit_code':code,'timeout_seconds':timeout,'log':path.name})
+ (root/'outputs'/f'commands-{version}.json').write_text(json.dumps(records,indent=2))
+ print(version,name,'exit',code,output[-200:].strip(),flush=True)
+run('version',['-c','import sys,pypdf,importlib.metadata as m;print(sys.version);print(pypdf.__version__,m.version("pypdf"),pypdf.__file__)'])
+run('acceptance',['-m','pytest','-q','-c','pytest.ini','--confcutdir=.',f'--basetemp={root}/acceptance-{version}','challenges/source-03-pdf-retrieval/acceptance','challenges/source-01-table-evidence/acceptance','challenges/source-02-pi-history/acceptance'],root/'competition',official=True)
+run('regression',['-m','pytest','-q',f'--basetemp={root}/regression-{version}','tests/test_csv_rows.py','tests/test_pi_session.py','tests/e2e/test_csv_row_persistence.py','tests/e2e/test_pi_session_capture.py','--doctest-modules','src/powercontext/sources/pdf_pages.py'])
+pdfs=sorted(Path('/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs').glob('*.pdf'))+[root/'competition/challenges/source-03-pdf-retrieval/workload/public/pdfs/PEPSICO_2022_10K.pdf']
+run('scan',['scripts/verify_pdf_pages.py','--pdf',*[str(x) for x in pdfs],'--output',str(root/'outputs'/f'scan-{version}.json'),'--timeout','180'],timeout=600)

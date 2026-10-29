@@ -1,0 +1,118 @@
+[
+  {
+    "name": "version",
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-c",
+      "import sys,pypdf,importlib.metadata as m;print(sys.version);print(pypdf.__version__,m.version(\"pypdf\"),pypdf.__file__)"
+    ],
+    "cwd": "/tmp/pc-pdf-r4-NoM7Wc",
+    "environment": {
+      "PYTHONPATH": "/tmp/pc-pdf-r4-NoM7Wc/v621:/tmp/pc-pdf-r4-NoM7Wc/src:/tmp/pc-pdf-r4-NoM7Wc/competition",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "exit_code": 0,
+    "timeout_seconds": 300,
+    "log": "version-621.log"
+  },
+  {
+    "name": "acceptance",
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-c",
+      "pytest.ini",
+      "--confcutdir=.",
+      "--basetemp=/tmp/pc-pdf-r4-NoM7Wc/acceptance-621",
+      "challenges/source-03-pdf-retrieval/acceptance",
+      "challenges/source-01-table-evidence/acceptance",
+      "challenges/source-02-pi-history/acceptance"
+    ],
+    "cwd": "/tmp/pc-pdf-r4-NoM7Wc/competition",
+    "environment": {
+      "PYTHONPATH": "/tmp/pc-pdf-r4-NoM7Wc/v621:/tmp/pc-pdf-r4-NoM7Wc/src:/tmp/pc-pdf-r4-NoM7Wc/competition",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "exit_code": 0,
+    "timeout_seconds": 300,
+    "log": "acceptance-621.log"
+  },
+  {
+    "name": "regression",
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--basetemp=/tmp/pc-pdf-r4-NoM7Wc/regression-621",
+      "tests/test_csv_rows.py",
+      "tests/test_pi_session.py",
+      "tests/e2e/test_csv_row_persistence.py",
+      "tests/e2e/test_pi_session_capture.py",
+      "--doctest-modules",
+      "src/powercontext/sources/pdf_pages.py"
+    ],
+    "cwd": "/tmp/pc-pdf-r4-NoM7Wc",
+    "environment": {
+      "PYTHONPATH": "/tmp/pc-pdf-r4-NoM7Wc/v621:/tmp/pc-pdf-r4-NoM7Wc/src:/tmp/pc-pdf-r4-NoM7Wc/competition",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "exit_code": 0,
+    "timeout_seconds": 300,
+    "log": "regression-621.log"
+  },
+  {
+    "name": "scan",
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "scripts/verify_pdf_pages.py",
+      "--pdf",
+      "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/3M_2022_10K.pdf",
+      "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/ADOBE_2022_10K.pdf",
+      "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/AES_2022_10K.pdf",
+      "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/AMAZON_2022_10K.pdf",
+      "/tmp/pc-pdf-r4-NoM7Wc/competition/challenges/source-03-pdf-retrieval/workload/public/pdfs/PEPSICO_2022_10K.pdf",
+      "--output",
+      "/tmp/pc-pdf-r4-NoM7Wc/outputs/scan-621.json",
+      "--timeout",
+      "180"
+    ],
+    "cwd": "/tmp/pc-pdf-r4-NoM7Wc",
+    "environment": {
+      "PYTHONPATH": "/tmp/pc-pdf-r4-NoM7Wc/v621:/tmp/pc-pdf-r4-NoM7Wc/src:/tmp/pc-pdf-r4-NoM7Wc/competition",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "exit_code": 0,
+    "timeout_seconds": 600,
+    "log": "scan-621.log"
+  },
+  {
+    "name": "focus-frozen",
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-s",
+      "--basetemp=/tmp/pc-pdf-r4-NoM7Wc/focus-frozen-621",
+      "tests/test_pdf_structure.py",
+      "tests/test_pdf_pages.py",
+      "tests/e2e/test_pdf_roundtrip.py",
+      "tests/e2e/test_pdf_pages_evidence.py"
+    ],
+    "cwd": "/tmp/pc-pdf-r4-NoM7Wc",
+    "environment": {
+      "PYTHONPATH": "/tmp/pc-pdf-r4-NoM7Wc/v621:/tmp/pc-pdf-r4-NoM7Wc/src:/tmp/pc-pdf-r4-NoM7Wc/competition",
+      "PYTHONHASHSEED": "0"
+    },
+    "exit_code": 0,
+    "timeout_seconds": 180,
+    "log": "focus-frozen-621.log"
+  }
+]

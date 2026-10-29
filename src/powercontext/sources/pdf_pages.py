@@ -40,7 +40,7 @@ from urllib.parse import quote
 from pydantic import BaseModel
 from pypdf import PageObject, PdfReader
 from pypdf.errors import PdfReadError
-from pypdf.generic import ArrayObject, IndirectObject, NullObject, PdfObject, StreamObject
+from pypdf.generic import ArrayObject, IndirectObject, NameObject, NullObject, NumberObject, PdfObject, StreamObject
 from typing_extensions import override
 
 from powercontext.limits import MAX_SOURCE_ID_LENGTH
@@ -258,6 +258,8 @@ _MAX_ALIAS_LOOKUPS = 6
 _MAX_VARIANT_LOOKUPS = 6
 _MAX_CONCEPT_LOOKUPS = 10
 _MAX_LOOKUPS = 40
+# Reject over-budget input atomically, rather than silently truncating words.
+_MAX_SEARCH_CALLS = 256
 _CANDIDATES_PER_TERM = 40
 
 # An ordering lookup only has to separate the pages that the evidence leaves
@@ -563,6 +565,11 @@ async def search_pdf_pages(
     abbreviation is a guess about a wording. Every returned citation is
     resolved back to the Memory entry that owns it, and one physical page is
     returned at most once.
+
+    A question requiring more than 256 lookups raises ValueError before any
+    Memory search. Within that budget no original content term is discarded.
+    Searches are sequential; caller cancellation propagates without returning
+    partial citations. This function adds no wall-clock timeout of its own.
     """
 
     from powercontext.artifacts import MemoryCitation
@@ -571,6 +578,8 @@ async def search_pdf_pages(
     if limit < 1:
         return ()
     lookups = _query_lookups(question)
+    if len(lookups) > _MAX_SEARCH_CALLS:
+        raise ValueError(f"PDF query requires {len(lookups)} searches; limit is {_MAX_SEARCH_CALLS}")  # noqa: TRY003
     if not lookups:
         return ()
 
@@ -914,41 +923,79 @@ def _read_pages(reader: PdfReader) -> list[PageObject]:
 class _PDFReader(PdfReader):
     """Keep newest object states that pypdf 6.19 drops while walking /Prev.
 
-    These two xref hooks are intentionally tied to the locked pypdf parser.
+    The xref hooks are covered against pypdf 6.19.0 and 6.21.3.
     Strict mode also rejects missing objects inside an advertised ObjStm.
     """
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         self._page_object_states: dict[int, tuple[int, int]] = {}
         self._xref_offsets: set[int] = set()
-        self._xref_chain_invalid = False
+        self._xref_chain_error: Exception | None = None
+        self._xref_input: Any = None
+        self._verified_objects: dict[tuple[int, int], tuple[Any, PdfObject]] = {}
         super().__init__(*args, **kwargs)
-        if self._xref_chain_invalid:
-            raise PdfReadError("Circular cross-reference chain")  # noqa: TRY003
+        if self._xref_chain_error is not None:
+            raise PdfReadError(f"Invalid cross-reference chain: {self._xref_chain_error}") from self._xref_chain_error  # noqa: TRY003
 
-    def _check_previous_xref(self, previous: Any) -> None:
-        if previous is not None and int(previous) in self._xref_offsets:
-            self._xref_chain_invalid = True
-            raise PdfReadError("Circular cross-reference chain")  # noqa: TRY003
+    @staticmethod
+    def _canonical_xref_offset(stream: Any, offset: int) -> int:
+        position = stream.tell()
+        try:
+            stream.seek(offset)
+            while True:
+                token = stream.read(1)
+                if not token:
+                    raise PdfReadError("Cross-reference offset reaches end of file")  # noqa: TRY003
+                if token in b"\x00\t\n\x0c\r ":
+                    continue
+                if token == b"%":
+                    while token not in (b"\r", b"\n", b""):
+                        token = stream.read(1)
+                    continue
+                if token != b"x" and not token.isdigit():
+                    raise PdfReadError("Invalid cross-reference target")  # noqa: TRY003
+                return stream.tell() - 1
+        finally:
+            stream.seek(position)
+
+    @override
+    def _find_startxref_pos(self, stream: Any) -> int:
+        self._xref_input = stream
+        return self._canonical_xref_offset(stream, super()._find_startxref_pos(stream))
+
+    def _check_previous_xref(self, previous: Any) -> int | None:
+        if previous is None:
+            return None
+        offset = self._canonical_xref_offset(self._xref_input, int(previous))
+        if offset in self._xref_offsets:
+            error = PdfReadError("Circular cross-reference chain")
+            self._xref_chain_error = error
+            raise error
+        return offset
 
     @override
     def _read_xref(self, stream: Any) -> Any:
-        self._xref_offsets.add(stream.tell() - 1)
+        offset = self._canonical_xref_offset(stream, stream.tell() - 1)
+        self._xref_offsets.add(offset)
+        stream.seek(offset + 1)
         previous = super()._read_xref(stream)
-        self._check_previous_xref(previous)
-        return previous
+        return self._check_previous_xref(previous)
 
     @override
     def _read_pdf15_xref_stream(self, stream: Any) -> StreamObject:
-        self._xref_offsets.add(stream.tell() - 1)
         try:
+            offset = self._canonical_xref_offset(stream, stream.tell() - 1)
+            self._xref_offsets.add(offset)
+            stream.seek(offset + 1)
             result = super()._read_pdf15_xref_stream(stream)
-        except Exception:
+            previous = self._check_previous_xref(result.get("/Prev"))
+            if previous is not None:
+                result[NameObject("/Prev")] = NumberObject(previous)
+        except Exception as error:
             # pypdf can swallow an unreadable older trailer once a newer
             # /Root exists. Remember the failure across that recovery path.
-            self._xref_chain_invalid = True
+            self._xref_chain_error = error
             raise
-        self._check_previous_xref(result.get("/Prev"))
         return result
 
     @override
@@ -988,8 +1035,18 @@ class _PDFReader(PdfReader):
         if isinstance(indirect_reference, int):
             indirect_reference = IndirectObject(indirect_reference, 0, self)
         state = self._page_object_states.get(indirect_reference.idnum)
-        if state is None or state[0] == 0 or state[1] != indirect_reference.generation:
-            raise PdfReadError("Reference targets an absent, freed or superseded object")  # noqa: TRY003
+        if state is None:
+            raise PdfReadError("Reference targets an absent object")  # noqa: TRY003
+        if state[0] == 0:
+            raise PdfReadError("Reference targets a freed object")  # noqa: TRY003
+        if state[1] != indirect_reference.generation:
+            raise PdfReadError("Reference targets a superseded generation")  # noqa: TRY003
+        key = (indirect_reference.generation, indirect_reference.idnum)
+        location = (state, self.xref.get(key[0], {}).get(key[1]), self.xref_objStm.get(key[1]))
+        cached = self.cache_get_indirect_object(*key)
+        verified = self._verified_objects.get(key)
+        if cached is not None and verified is not None and verified[0] == location and verified[1] is cached:
+            return cached
         if state[0] == 1:
             offset = self.xref[indirect_reference.generation][indirect_reference.idnum]
             position = self.stream.tell()
@@ -1007,7 +1064,10 @@ class _PDFReader(PdfReader):
             )
             if not re.match(expected, header):
                 raise PdfReadError("Cross-reference offset does not identify the advertised object")  # noqa: TRY003
-        return super().get_object(indirect_reference)
+        result = super().get_object(indirect_reference)
+        if result is not None:
+            self._verified_objects[key] = (location, result)
+        return result
 
 
 __all__ = [

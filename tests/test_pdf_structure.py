@@ -1,10 +1,13 @@
 """Byte-level xref and object-stream corruption regressions."""
 
+import io
 import re
 
 import pytest
+from pypdf.errors import PdfReadError
+from pypdf.generic import IndirectObject
 
-from powercontext.sources.pdf_pages import PDFDocumentInput, parse_pdf_document
+from powercontext.sources.pdf_pages import PDFDocumentInput, _PDFReader, parse_pdf_document
 
 
 def _stream(data, attributes=b""):
@@ -23,13 +26,15 @@ def _objects():
     }
 
 
-def _pdf(objects=None, entries=None):
+def _pdf(objects=None, entries=None, prefix=b"", cycle=False):
     objects = _objects() if objects is None else objects
     data = bytearray(b"%PDF-1.7\n")
     offsets = {}
     for n, value in objects.items():
         offsets[n] = len(data)
         data += f"{n} 0 obj\n".encode() + value + b"\nendobj\n"
+    pointer = len(data)
+    data += prefix
     xref_offset = len(data)
     records = {n: (1, offset, 0) for n, offset in offsets.items()}
     records[0] = (0, 0, 65535)
@@ -39,9 +44,23 @@ def _pdf(objects=None, entries=None):
         bytes([kind]) + a.to_bytes(4, "big") + b.to_bytes(2, "big")
         for kind, a, b in (records.get(n, (0, 0, 0)) for n in range(10))
     )
-    data += b"9 0 obj\n" + _stream(payload, b"/Type /XRef /Size 10 /W [1 4 2] /Root 1 0 R") + b"\nendobj\n"
-    data += f"startxref\n{xref_offset}\n%%EOF\n".encode()
+    attributes = b"/Type /XRef /Size 10 /W [1 4 2] /Root 1 0 R"
+    if cycle:
+        attributes += f" /Prev {pointer}".encode()
+    data += b"9 0 obj\n" + _stream(payload, attributes) + b"\nendobj\n"
+    data += f"startxref\n{pointer}\n%%EOF\n".encode()
     return bytes(data)
+
+
+def _assert_reason(raw, reason):
+    with pytest.raises(ValueError) as caught:
+        _parse(raw)
+    error = caught.value
+    messages = []
+    while error is not None:
+        messages.append(str(error))
+        error = error.__cause__
+    assert re.search(reason, " | ".join(messages)), messages
 
 
 def _parse(raw):
@@ -59,16 +78,14 @@ def test_xref_stream_free_contents_rejects_whole_document(array):
     objects = _objects()
     if array:
         objects[4] = objects[4].replace(b"/Contents 7 0 R", b"/Contents [7 0 R]")
-    with pytest.raises(ValueError):
-        _parse(_pdf(objects, {7: (0, 0, 1)}))
+    _assert_reason(_pdf(objects, {7: (0, 0, 1)}), "freed object")
 
 
 def test_missing_object_in_declared_object_stream_is_rejected():
     objects = _objects()
     del objects[7]
     objects[8] = _stream(b"8 0 null", b"/Type /ObjStm /N 1 /First 4")
-    with pytest.raises(ValueError):
-        _parse(_pdf(objects, {7: (2, 8, 0)}))
+    _assert_reason(_pdf(objects, {7: (2, 8, 0)}), "fatal error in strict mode")
 
 
 def test_live_null_in_object_stream_is_a_valid_blank_page():
@@ -94,28 +111,24 @@ def test_latest_incremental_xref_state_is_authoritative(free):
         offset += len(b"7 0 obj\nnull\nendobj\n")
     raw += update + f"trailer\n<< /Size 10 /Root 1 0 R /Prev {previous} >>\nstartxref\n{offset}\n%%EOF\n".encode()
     if free:
-        with pytest.raises(ValueError):
-            _parse(raw)
+        _assert_reason(raw, "freed object")
     else:
         assert _parse(raw)[1].text == ""
 
 
 def test_broken_startxref_is_not_silently_repaired():
     raw = re.sub(rb"startxref\n\d+", b"startxref\n1", _pdf())
-    with pytest.raises(ValueError):
-        _parse(raw)
+    _assert_reason(raw, "Invalid cross-reference target")
 
 
 def test_inconsistent_page_tree_count_is_rejected():
     objects = _objects()
     objects[2] = objects[2].replace(b"/Count 2", b"/Count 3")
-    with pytest.raises(ValueError):
-        _parse(_pdf(objects))
+    _assert_reason(_pdf(objects), "Page tree count")
 
 
 def test_xref_object_offset_must_not_be_repaired_by_scanning_old_bytes():
-    with pytest.raises(ValueError):
-        _parse(_pdf(entries={7: (1, 1, 0)}))
+    _assert_reason(_pdf(entries={7: (1, 1, 0)}), "offset does not identify")
 
 
 def test_circular_xref_stream_prev_is_rejected():
@@ -123,8 +136,7 @@ def test_circular_xref_stream_prev_is_rejected():
     match = re.search(rb"startxref\n(\d+)", raw)
     assert match is not None
     raw = raw.replace(b"/Type /XRef /Size 10", b"/Type /XRef /Prev " + match[1] + b" /Size 10")
-    with pytest.raises(ValueError):
-        _parse(raw)
+    _assert_reason(raw, "Circular cross-reference chain")
 
 
 def test_incremental_xref_stream_free_overrides_old_live_stream():
@@ -135,8 +147,7 @@ def test_incremental_xref_stream_free_overrides_old_live_stream():
     payload = bytes([0]) + bytes(4) + (1).to_bytes(2, "big") + bytes([1]) + offset.to_bytes(4, "big") + bytes(2)
     attributes = b"/Type /XRef /Size 11 /Index [7 1 10 1] /W [1 4 2] /Root 1 0 R /Prev " + match[1]
     raw += b"10 0 obj\n" + _stream(payload, attributes) + b"\nendobj\n" + f"startxref\n{offset}\n%%EOF\n".encode()
-    with pytest.raises(ValueError):
-        _parse(raw)
+    _assert_reason(raw, "freed object")
 
 
 def test_malformed_incremental_xref_entry_is_not_recovered_from_old_object():
@@ -148,5 +159,77 @@ def test_malformed_incremental_xref_entry_is_not_recovered_from_old_object():
         b"xref\n7 1\nxxxxxxxxxx 00000 n \n"
         + f"trailer\n<< /Size 10 /Root 1 0 R /Prev {int(match[1])} >>\nstartxref\n{offset}\n%%EOF\n".encode()
     )
-    with pytest.raises(ValueError):
-        _parse(raw)
+    _assert_reason(raw, "Malformed xref entries")
+
+
+def _classic(prefix=b"", cycle=False, hybrid=False):
+    data = bytearray(b"%PDF-1.7\n")
+    offsets = {}
+    for number, body in _objects().items():
+        offsets[number] = len(data)
+        data += f"{number} 0 obj\n".encode() + body + b"\nendobj\n"
+    companion = None
+    if hybrid:
+        companion = len(data)
+        attributes = b"/Type /XRef /Size 11 /Index [0 0] /W [1 4 2] /Root 1 0 R"
+        if cycle:
+            attributes += b" /Prev 0000000000"
+        data += b"10 0 obj\n" + _stream(b"", attributes) + b"\nendobj\n"
+    pointer = len(data)
+    data += prefix
+    if hybrid and cycle:
+        data = data.replace(b"/Prev 0000000000", f"/Prev {pointer:010d}".encode())
+    data += b"xref\n0 8\n0000000000 65535 f \n"
+    for number in range(1, 8):
+        data += f"{offsets[number]:010d} 00000 n \n".encode()
+    attrs = b"/Size 11 /Root 1 0 R"
+    if companion is not None:
+        attrs += f" /XRefStm {companion}".encode()
+    if cycle and not hybrid:
+        attrs += f" /Prev {pointer}".encode()
+    return bytes(data) + b"trailer\n<< " + attrs + b" >>\n" + f"startxref\n{pointer}\n%%EOF\n".encode()
+
+
+@pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+@pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+    build = (
+        (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+        if kind == "stream"
+        else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+    )
+    pages = _parse(build(False))
+    assert len(pages) == 2 and "Second page" in pages[1].text
+    _assert_reason(build(True), "Circular cross-reference chain")
+
+
+def test_verified_cached_object_avoids_header_io_but_still_checks_authority():
+    class MeteredStream(io.BytesIO):
+        operations = 0
+
+        def read(self, *args):
+            self.operations += 1
+            return super().read(*args)
+
+        def seek(self, *args):
+            self.operations += 1
+            return super().seek(*args)
+
+    stream = MeteredStream(_pdf())
+    reader = _PDFReader(stream, strict=True)
+    ref = IndirectObject(7, 0, reader)
+    first = reader.get_object(ref)
+    before = stream.operations
+    assert reader.get_object(ref) is first
+    assert stream.operations == before
+    reader._page_object_states[7] = (0, 1)
+    with pytest.raises(PdfReadError, match="freed object"):
+        reader.get_object(ref)
+    reader._page_object_states[7] = (1, 1)
+    with pytest.raises(PdfReadError, match="superseded generation"):
+        reader.get_object(ref)
+
+
+def test_unreadable_nested_xref_stream_preserves_the_actual_failure_reason():
+    raw = _classic(hybrid=True).replace(b"/Type /XRef", b"/Type /Nope")
+    _assert_reason(raw, "Unexpected type")

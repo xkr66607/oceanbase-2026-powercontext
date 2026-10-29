@@ -1,0 +1,17 @@
+{
+  "instruction_sha256": "7afe45f109b044ae267e3aa48234ae3ae946c533c5387a086830dc21a8452687",
+  "cases_sha256": "30fac90d789ad40d08211452c1ef09037a3117547a0033a5d64de810772e49cf",
+  "published_document_ids": [
+    "PEPSICO_2022_10K"
+  ],
+  "published_pages": 503,
+  "formal_stated_pages": 1151,
+  "local_sample_pages": 1192,
+  "missing": [
+    "formal five filenames and SHA256",
+    "document_id mapping",
+    "database/group assignment",
+    "official quality metrics"
+  ],
+  "conclusion": "Formal set remains unconfirmed; no page-count reconciliation inferred from samples."
+}

@@ -166,3 +166,84 @@ def test_failed_extraction_can_be_retried_after_restart_without_losing_pages(tmp
             assert "12345" in record.entry.text and "67890" in record.entry.text
 
     asyncio.run(scenario())
+
+
+def test_separate_groups_preserve_duplicate_import_and_restart_evidence(tmp_path):
+    import json
+    import sqlite3
+
+    async def scenario():
+        for group, document_ids in [("single", ["red"]), ("collection", ["blue", "green"])]:
+            db = tmp_path / f"{group}.db"
+            config = BuiltinConfig(database=SQLiteConfig(url=f"sqlite+aiosqlite:///{db}"))
+            registry = SourceDefinitionRegistry((PDF_PAGE_SOURCE_DEFINITION,))
+            observations = []
+            for document_id in document_ids:
+                pages = parse_pdf_document(PDFDocumentInput(document_id=document_id, content=_document(document_id)))
+                observations.extend([project_source_for_transport(registry, await registry.resolve(p)) for p in pages])
+            before = None
+            for round_number in (1, 2):
+                async with open_builtin_runtime(config, candidate_pipeline=_Pipeline()) as runtime:
+                    assert runtime.scopes is not None
+                    scope = await runtime.scopes.create(
+                        ScopeDraft(title=group, summary="Separate test collection", idempotency_key=group)
+                    )
+                    await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                    for observation in observations:
+                        await runtime.ingestion.submit(
+                            SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
+                        )
+                    memory = runtime.memory.for_scope(scope.scope_id)
+                    processed = 0
+                    for _ in range(len(observations) + 1):
+                        batch = await memory.flush()
+                        if not batch.processed:
+                            break
+                        processed += batch.source_count
+                    assert processed == (len(observations) if round_number == 1 else 0)
+                async with open_builtin_contexts(config) as contexts:
+                    journal = await (await contexts.get(scope.scope_id)).sources.journal.entries()
+                    assert len(journal) == len(observations)
+                with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as connection:
+                    counts = {
+                        "pc_memory_entry_heads": connection.execute(
+                            "SELECT count(*) FROM pc_memory_entry_heads"
+                        ).fetchone()[0],
+                        "pc_memory_entry_versions": connection.execute(
+                            "SELECT count(*) FROM pc_memory_entry_versions"
+                        ).fetchone()[0],
+                    }
+                assert set(counts.values()) == {len(observations)}
+                # A fresh runtime and scoped Memory must resolve both old and new citations.
+                async with open_builtin_runtime(config) as runtime:
+                    memory = runtime.memory.for_scope(scope.scope_id)
+                    citations = await search_pdf_pages(memory, "Revenue Assets", limit=20)
+                    assert len(citations) == len(document_ids)
+                    if before is not None:
+                        assert citations == before
+                    details = []
+                    for citation in citations:
+                        record = await memory.get(GetMemoryEntryRequest(citation=citation))
+                        source_id = record.entry.sources[0].source_id
+                        observation = next(o for o in observations if o.name == source_id)
+                        text = TextEvidence.model_validate(observation.projection(TEXT_EVIDENCE_PROJECTION_KEY))
+                        assert text.metadata["document_id"] in document_ids
+                        assert record.entry.text == text.content.strip()
+                        details.append({"citation": citation.model_dump(mode="json"), "metadata": text.metadata})
+                    before = citations
+                print(
+                    json.dumps(
+                        {
+                            "group": group,
+                            "round": round_number,
+                            "processed_sources": processed,
+                            "journal_count": len(journal),
+                            "counts": counts,
+                            "after_restart_citations": details,
+                        },
+                        ensure_ascii=False,
+                    ),
+                    flush=True,
+                )
+
+    asyncio.run(scenario())

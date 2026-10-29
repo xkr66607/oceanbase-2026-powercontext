@@ -1,0 +1,43 @@
+[
+  {
+    "command": ".\\.venv\\Scripts\\ruff.exe",
+    "exit_code": 0,
+    "name": "ruff-check",
+    "arguments": [
+      "check",
+      "--no-fix",
+      "src/powercontext/sources/pdf_pages.py",
+      "scripts/verify_pdf_pages.py",
+      "tests/test_pdf_pages.py",
+      "tests/test_pdf_structure.py",
+      "tests/e2e/test_pdf_roundtrip.py"
+    ]
+  },
+  {
+    "command": ".\\.venv\\Scripts\\ruff.exe",
+    "exit_code": 0,
+    "name": "ruff-format",
+    "arguments": [
+      "format",
+      "--check",
+      "src/powercontext/sources/pdf_pages.py",
+      "scripts/verify_pdf_pages.py",
+      "tests/test_pdf_pages.py",
+      "tests/test_pdf_structure.py",
+      "tests/e2e/test_pdf_roundtrip.py"
+    ]
+  },
+  {
+    "command": ".\\.venv\\Scripts\\ty.exe",
+    "exit_code": 0,
+    "name": "ty",
+    "arguments": [
+      "check",
+      "src/powercontext/sources/pdf_pages.py",
+      "scripts/verify_pdf_pages.py",
+      "tests/test_pdf_pages.py",
+      "tests/test_pdf_structure.py",
+      "tests/e2e/test_pdf_roundtrip.py"
+    ]
+  }
+]

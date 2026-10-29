@@ -176,6 +176,28 @@ normalization。更换 profile 后，应先重建 projection，再恢复 vector 
 调用 `MemoryService.rebuild_projections()` 可以从权威 Memory revision 重建派生检索数据。revision 和 entry 表
 始终是事实来源。
 
+## 合并并发 Embedding 请求
+
+`CoalescingEmbeddingModel` 包装任意 embedding model，在多个 Memory 写入或检索同时嵌入相同文本时，
+消除重复的底层请求：
+
+```python
+from powercontext.builtin.inference.coalescing import CoalescingEmbeddingModel
+
+model = CoalescingEmbeddingModel(
+    embedding_model,
+    max_batch_size=64,
+    coalesce_ms=5.0,
+    cache_size=1024,
+)
+```
+
+包装器保留底层 `profile`，返回原有的 `EmbeddingResult`，并按每次调用自己的输入顺序和重复位置还原向量。
+它会合并时间上重叠的调用文本，让晚到的调用复用已经发出的请求，并且每次底层请求最多只携带
+`max_batch_size` 种不同文本。成功向量保存在有容量上限的 LRU 缓存中；`cache_size=0` 会关闭该缓存，
+但仍然共享进行中的请求。每次调用只汇总自己等待过的不同底层请求，因此纯缓存命中的调用报告
+`requests=0`。
+
 ## 使用 OceanBase 持久化
 
 使用 `OceanBaseConfig` 即可选择 OceanBase，不需要修改 Server 或 Runtime 代码：

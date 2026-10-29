@@ -34,12 +34,14 @@ import io
 import json
 import re
 from collections.abc import Sequence
-from typing import TYPE_CHECKING, NamedTuple, Protocol
+from typing import TYPE_CHECKING, Any, NamedTuple, Protocol
 from urllib.parse import quote
 
 from pydantic import BaseModel
 from pypdf import PageObject, PdfReader
+from pypdf.errors import PdfReadError
 from pypdf.generic import ArrayObject, IndirectObject, NullObject, PdfObject, StreamObject
+from typing_extensions import override
 
 from powercontext.limits import MAX_SOURCE_ID_LENGTH
 from powercontext.sources.definitions import AdapterSourceDefinition, SourceDefinition
@@ -329,6 +331,8 @@ _ABBREVIATION_PATTERN = re.compile(r"(?<![a-z0-9])(d\s*&\s*a|p\s*&\s*l)(?![a-z0-
 def _singular(term: str) -> str:
     """Reduce one term to its singular form for concept lookup."""
 
+    if len(term) > 4 and term.endswith("xes"):
+        return term[:-2]
     if len(term) > 4 and term.endswith("ies"):
         return term[:-3] + "y"
     if len(term) > 4 and term.endswith("sses"):
@@ -781,6 +785,7 @@ def _query_terms(question: str) -> tuple[str, ...]:
     """
 
     terms: list[str] = []
+    seen: set[str] = set()
     for token in _tokens(question.lower()):
         if token in _QUERY_STOP_WORDS:
             continue
@@ -788,7 +793,8 @@ def _query_terms(question: str) -> tuple[str, ...]:
             continue
         if token.isdigit() and len(token) < 4:
             continue
-        if token not in terms:
+        if token not in seen:
+            seen.add(token)
             terms.append(token)
     return tuple(terms)
 
@@ -817,12 +823,9 @@ def _variants(term: str) -> tuple[str, ...]:
     sense, or a fragment that no page of the report contains at all.
     """
 
-    if len(term) > 4 and term.endswith("ies"):
-        return (term[:-3] + "y",)
-    if len(term) > 4 and term.endswith("sses"):
-        return (term[:-2],)
-    if len(term) > 3 and term.endswith("s") and not term.endswith(("ss", "us", "is")):
-        return (term[:-1],)
+    singular = _singular(term)
+    if singular != term:
+        return (singular,)
     if len(term) > 6 and term.endswith("ally"):
         return (term[:-4] + "al",)
     if len(term) > 5 and term.endswith("ed"):
@@ -868,30 +871,20 @@ def _validate_page_contents(page: PageObject) -> None:
 
     if "/Contents" not in page:
         return
-    contents = _resolve_content_reference(page.raw_get("/Contents"))
+    contents = page.raw_get("/Contents").get_object()
     if isinstance(contents, NullObject):
         return
     streams = contents if isinstance(contents, ArrayObject) else (contents,)
     for stream in streams:
-        if not isinstance(_resolve_content_reference(stream) if stream is not None else None, StreamObject):
+        if not isinstance(stream.get_object() if stream is not None else None, StreamObject):
             raise TypeError("PDF page content reference does not resolve to a stream")  # noqa: TRY003
-
-
-def _resolve_content_reference(value: PdfObject) -> PdfObject | None:
-    """Do not confuse pypdf's free-xref sentinel with a genuine null object."""
-
-    if isinstance(value, IndirectObject) and isinstance(value.pdf, PdfReader):
-        free = value.pdf.xref_free_entry
-        if free.get(value.generation, {}).get(value.idnum, free.get(65535, {}).get(value.idnum, False)):
-            raise ValueError("PDF page references a freed content object")  # noqa: TRY003
-    return value.get_object()
 
 
 def _open_reader(content: bytes) -> PdfReader:
     """Open one PDF document, unlocking it when it only needs an empty password."""
 
     try:
-        reader = PdfReader(io.BytesIO(content))
+        reader = _PDFReader(io.BytesIO(content), strict=True)
     except Exception as error:
         raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
     if not reader.is_encrypted:
@@ -909,9 +902,112 @@ def _read_pages(reader: PdfReader) -> list[PageObject]:
     """Read the physical pages of one opened PDF document."""
 
     try:
-        return list(reader.pages)
+        pages = list(reader.pages)
+        root: Any = reader.trailer["/Root"]
+        if len(pages) != int(root["/Pages"]["/Count"]):
+            raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003, TRY301
     except Exception as error:
         raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+    return pages
+
+
+class _PDFReader(PdfReader):
+    """Keep newest object states that pypdf 6.19 drops while walking /Prev.
+
+    These two xref hooks are intentionally tied to the locked pypdf parser.
+    Strict mode also rejects missing objects inside an advertised ObjStm.
+    """
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        self._page_object_states: dict[int, tuple[int, int]] = {}
+        self._xref_offsets: set[int] = set()
+        self._xref_chain_invalid = False
+        super().__init__(*args, **kwargs)
+        if self._xref_chain_invalid:
+            raise PdfReadError("Circular cross-reference chain")  # noqa: TRY003
+
+    def _check_previous_xref(self, previous: Any) -> None:
+        if previous is not None and int(previous) in self._xref_offsets:
+            self._xref_chain_invalid = True
+            raise PdfReadError("Circular cross-reference chain")  # noqa: TRY003
+
+    @override
+    def _read_xref(self, stream: Any) -> Any:
+        self._xref_offsets.add(stream.tell() - 1)
+        previous = super()._read_xref(stream)
+        self._check_previous_xref(previous)
+        return previous
+
+    @override
+    def _read_pdf15_xref_stream(self, stream: Any) -> StreamObject:
+        self._xref_offsets.add(stream.tell() - 1)
+        try:
+            result = super()._read_pdf15_xref_stream(stream)
+        except Exception:
+            # pypdf can swallow an unreadable older trailer once a newer
+            # /Root exists. Remember the failure across that recovery path.
+            self._xref_chain_invalid = True
+            raise
+        self._check_previous_xref(result.get("/Prev"))
+        return result
+
+    @override
+    def _read_standard_xref_table(self, stream: Any) -> None:
+        super()._read_standard_xref_table(stream)
+        for generation, entries in self.xref_free_entry.items():
+            if generation == 65535:
+                continue
+            for number, free in entries.items():
+                self._page_object_states.setdefault(number, (0 if free else 1, generation))
+
+    @override
+    def _load_recovery_cache(self, data: bytes) -> dict[int, tuple[int, int]]:
+        raise PdfReadError("Malformed xref entries must not be recovered by scanning")  # noqa: TRY003
+
+    @override
+    def _rebuild_xref_table(self, stream: Any) -> None:
+        raise PdfReadError("Broken cross-reference tables must not be rebuilt")  # noqa: TRY003
+
+    @override
+    def _read_xref_subsections(self, idx_pairs: Any, get_entry: Any, used_before: Any) -> None:
+        for start, size in self._pairs(idx_pairs):
+            for number in range(start, start + size):
+                kind, first, second = (get_entry(i) for i in range(3))
+                if kind not in (0, 1, 2):
+                    raise PdfReadError("Unknown cross-reference entry type")  # noqa: TRY003
+                if number in self._page_object_states:
+                    continue
+                self._page_object_states[number] = (kind, second if kind != 2 else 0)
+                if kind == 1:
+                    self.xref.setdefault(second, {})[number] = first
+                elif kind == 2:
+                    self.xref_objStm[number] = (first, second)
+
+    @override
+    def get_object(self, indirect_reference: int | IndirectObject) -> PdfObject | None:
+        if isinstance(indirect_reference, int):
+            indirect_reference = IndirectObject(indirect_reference, 0, self)
+        state = self._page_object_states.get(indirect_reference.idnum)
+        if state is None or state[0] == 0 or state[1] != indirect_reference.generation:
+            raise PdfReadError("Reference targets an absent, freed or superseded object")  # noqa: TRY003
+        if state[0] == 1:
+            offset = self.xref[indirect_reference.generation][indirect_reference.idnum]
+            position = self.stream.tell()
+            try:
+                self.stream.seek(offset)
+                header = self.stream.read(80)
+            finally:
+                self.stream.seek(position)
+            expected = (
+                rb"\s*"
+                + str(indirect_reference.idnum).encode()
+                + rb"\s+"
+                + str(indirect_reference.generation).encode()
+                + rb"\s+obj\b"
+            )
+            if not re.match(expected, header):
+                raise PdfReadError("Cross-reference offset does not identify the advertised object")  # noqa: TRY003
+        return super().get_object(indirect_reference)
 
 
 __all__ = [

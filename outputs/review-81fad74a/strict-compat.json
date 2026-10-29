@@ -1,0 +1,27 @@
+[
+  {
+    "file": "3M_2022_10K.pdf",
+    "pages": 252,
+    "strict_true": "PASS"
+  },
+  {
+    "file": "ADOBE_2022_10K.pdf",
+    "pages": 99,
+    "strict_true": "PASS"
+  },
+  {
+    "file": "AES_2022_10K.pdf",
+    "pages": 257,
+    "strict_true": "PASS"
+  },
+  {
+    "file": "AMAZON_2022_10K.pdf",
+    "pages": 81,
+    "strict_true": "PASS"
+  },
+  {
+    "file": "PEPSICO_2022_10K.pdf",
+    "pages": 503,
+    "strict_true": "PASS"
+  }
+]

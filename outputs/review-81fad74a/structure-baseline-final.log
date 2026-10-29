@@ -1,0 +1,161 @@
+.FFF..FFFFFFF                                                            [100%]
+=================================== FAILURES ===================================
+_________ test_xref_stream_free_contents_rejects_whole_document[False] _________
+
+array = False
+
+    @pytest.mark.parametrize("array", [False, True])
+    def test_xref_stream_free_contents_rejects_whole_document(array):
+        objects = _objects()
+        if array:
+            objects[4] = objects[4].replace(b"/Contents 7 0 R", b"/Contents [7 0 R]")
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:62: Failed
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:504 Object 7 0 found
+_________ test_xref_stream_free_contents_rejects_whole_document[True] __________
+
+array = True
+
+    @pytest.mark.parametrize("array", [False, True])
+    def test_xref_stream_free_contents_rejects_whole_document(array):
+        objects = _objects()
+        if array:
+            objects[4] = objects[4].replace(b"/Contents 7 0 R", b"/Contents [7 0 R]")
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:62: Failed
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:504 Object 7 0 found
+__________ test_missing_object_in_declared_object_stream_is_rejected ___________
+
+    def test_missing_object_in_declared_object_stream_is_rejected():
+        objects = _objects()
+        del objects[7]
+        objects[8] = _stream(b"8 0 null", b"/Type /ObjStm /N 1 /First 4")
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:70: Failed
+__________ test_latest_incremental_xref_state_is_authoritative[True] ___________
+
+free = True
+
+    @pytest.mark.parametrize("free", [False, True])
+    def test_latest_incremental_xref_state_is_authoritative(free):
+        raw = _pdf()
+        match = re.search(rb"startxref\n(\d+)", raw)
+        assert match is not None
+        previous = int(match[1])
+        offset = len(raw)
+        if free:
+            update = b"xref\n7 1\n0000000000 00001 f \n"
+        else:
+            update = b"7 0 obj\nnull\nendobj\n"
+            update += f"xref\n7 1\n{offset:010d} 00000 n \n".encode()
+            offset += len(b"7 0 obj\nnull\nendobj\n")
+        raw += update + f"trailer\n<< /Size 10 /Root 1 0 R /Prev {previous} >>\nstartxref\n{offset}\n%%EOF\n".encode()
+        if free:
+>           with pytest.raises(ValueError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:97: Failed
+________________ test_broken_startxref_is_not_silently_repaired ________________
+
+    def test_broken_startxref_is_not_silently_repaired():
+        raw = re.sub(rb"startxref\n\d+", b"startxref\n1", _pdf())
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:105: Failed
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:504 incorrect startxref pointer(1)
+WARNING  pypdf._reader:_utils.py:509 parsing for Object Streams
+________________ test_inconsistent_page_tree_count_is_rejected _________________
+
+    def test_inconsistent_page_tree_count_is_rejected():
+        objects = _objects()
+        objects[2] = objects[2].replace(b"/Count 2", b"/Count 3")
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:112: Failed
+______ test_xref_object_offset_must_not_be_repaired_by_scanning_old_bytes ______
+
+    def test_xref_object_offset_must_not_be_repaired_by_scanning_old_bytes():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:117: Failed
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:504 Ignoring wrong pointing object 7 0 (offset 1)
+WARNING  pypdf._reader:_utils.py:504 Object 7 0 found
+__________________ test_circular_xref_stream_prev_is_rejected __________________
+
+    def test_circular_xref_stream_prev_is_rejected():
+        raw = _pdf()
+        match = re.search(rb"startxref\n(\d+)", raw)
+        assert match is not None
+        raw = raw.replace(b"/Type /XRef /Size 10", b"/Type /XRef /Prev " + match[1] + b" /Size 10")
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:126: Failed
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:504 Circular xref chain detected at offset 628, stopping
+_________ test_incremental_xref_stream_free_overrides_old_live_stream __________
+
+    def test_incremental_xref_stream_free_overrides_old_live_stream():
+        raw = _pdf()
+        match = re.search(rb"startxref\n(\d+)", raw)
+        assert match is not None
+        offset = len(raw)
+        payload = bytes([0]) + bytes(4) + (1).to_bytes(2, "big") + bytes([1]) + offset.to_bytes(4, "big") + bytes(2)
+        attributes = b"/Type /XRef /Size 11 /Index [7 1 10 1] /W [1 4 2] /Root 1 0 R /Prev " + match[1]
+        raw += b"10 0 obj\n" + _stream(payload, attributes) + b"\nendobj\n" + f"startxref\n{offset}\n%%EOF\n".encode()
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:138: Failed
+____ test_malformed_incremental_xref_entry_is_not_recovered_from_old_object ____
+
+    def test_malformed_incremental_xref_entry_is_not_recovered_from_old_object():
+        raw = _pdf()
+        match = re.search(rb"startxref\n(\d+)", raw)
+        assert match is not None
+        offset = len(raw)
+        raw += (
+            b"xref\n7 1\nxxxxxxxxxx 00000 n \n"
+            + f"trailer\n<< /Size 10 /Root 1 0 R /Prev {int(match[1])} >>\nstartxref\n{offset}\n%%EOF\n".encode()
+        )
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:151: Failed
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:504 entry 7 in Xref table invalid but object found
+=========================== short test summary info ============================
+FAILED tests/test_pdf_structure.py::test_xref_stream_free_contents_rejects_whole_document[False]
+FAILED tests/test_pdf_structure.py::test_xref_stream_free_contents_rejects_whole_document[True]
+FAILED tests/test_pdf_structure.py::test_missing_object_in_declared_object_stream_is_rejected
+FAILED tests/test_pdf_structure.py::test_latest_incremental_xref_state_is_authoritative[True]
+FAILED tests/test_pdf_structure.py::test_broken_startxref_is_not_silently_repaired
+FAILED tests/test_pdf_structure.py::test_inconsistent_page_tree_count_is_rejected
+FAILED tests/test_pdf_structure.py::test_xref_object_offset_must_not_be_repaired_by_scanning_old_bytes
+FAILED tests/test_pdf_structure.py::test_circular_xref_stream_prev_is_rejected
+FAILED tests/test_pdf_structure.py::test_incremental_xref_stream_free_overrides_old_live_stream
+FAILED tests/test_pdf_structure.py::test_malformed_incremental_xref_entry_is_not_recovered_from_old_object
+10 failed, 3 passed in 0.53s

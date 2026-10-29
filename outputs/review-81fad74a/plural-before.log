@@ -1,0 +1,29 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______ test_es_plural_lookup_does_not_generate_a_nonword[taxes-tax-taxe] _______
+
+word = 'taxes', wanted = 'tax', unwanted = 'taxe'
+
+    @pytest.mark.parametrize(("word", "wanted", "unwanted"), [("taxes", "tax", "taxe"), ("boxes", "box", "boxe")])
+    def test_es_plural_lookup_does_not_generate_a_nonword(word, wanted, unwanted):
+        queries = _lookups_of(word)
+        assert wanted in queries
+>       assert unwanted not in queries
+E       AssertionError: assert 'taxe' not in ['taxes', 'taxe', 'tax']
+
+tests/test_pdf_pages.py:475: AssertionError
+______ test_es_plural_lookup_does_not_generate_a_nonword[boxes-box-boxe] _______
+
+word = 'boxes', wanted = 'box', unwanted = 'boxe'
+
+    @pytest.mark.parametrize(("word", "wanted", "unwanted"), [("taxes", "tax", "taxe"), ("boxes", "box", "boxe")])
+    def test_es_plural_lookup_does_not_generate_a_nonword(word, wanted, unwanted):
+        queries = _lookups_of(word)
+>       assert wanted in queries
+E       AssertionError: assert 'box' in ['boxes', 'boxe']
+
+tests/test_pdf_pages.py:474: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pdf_pages.py::test_es_plural_lookup_does_not_generate_a_nonword[taxes-tax-taxe]
+FAILED tests/test_pdf_pages.py::test_es_plural_lookup_does_not_generate_a_nonword[boxes-box-boxe]
+2 failed, 45 deselected in 2.09s

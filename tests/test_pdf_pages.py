@@ -466,3 +466,10 @@ def test_a_page_that_carries_only_whitespace_has_no_text() -> None:
 
     assert pages[0].text == ""
     assert "Real content" in pages[1].text
+
+
+@pytest.mark.parametrize(("word", "wanted", "unwanted"), [("taxes", "tax", "taxe"), ("boxes", "box", "boxe")])
+def test_es_plural_lookup_does_not_generate_a_nonword(word, wanted, unwanted):
+    queries = _lookups_of(word)
+    assert wanted in queries
+    assert unwanted not in queries

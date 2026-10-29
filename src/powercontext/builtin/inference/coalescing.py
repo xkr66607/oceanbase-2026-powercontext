@@ -217,28 +217,26 @@ class CoalescingEmbeddingModel:
         texts = tuple(item.text for item in batch.pending)
         try:
             result = await self._call_provider(batch.kind, texts)
+            # Validate the complete response before publishing vectors or caching them.
+            validated = EmbeddingResult(vectors=tuple(result.vectors), usage=result.usage)
+            vectors = validated.vectors
+            if len(vectors) != len(texts):
+                raise ValueError(  # noqa: TRY003, TRY301
+                    f"embedding provider returned {len(vectors)} vectors for {len(texts)} texts"
+                )
+            batch.usage = validated.usage
+            self._store(batch.kind, texts, vectors)
+            for item, vector in zip(batch.pending, vectors, strict=True):
+                if not item.future.done():
+                    item.future.set_result(vector)
         except asyncio.CancelledError:
             for item in batch.pending:
                 item.future.cancel()
-            self._release(batch)
             raise
         except Exception as error:
             self._fail(batch, error)
-            return
-
-        vectors = tuple(result.vectors)
-        if len(vectors) != len(texts):
-            self._fail(
-                batch,
-                ValueError(f"embedding provider returned {len(vectors)} vectors for {len(texts)} texts"),
-            )
-            return
-
-        batch.usage = result.usage
-        self._store(batch.kind, texts, vectors)
-        for item, vector in zip(batch.pending, vectors, strict=True):
-            item.future.set_result(vector)
-        self._release(batch)
+        finally:
+            self._release(batch)
 
     async def _call_provider(self, kind: str, texts: tuple[str, ...]) -> EmbeddingResult:
         if kind == _QUERY_KIND:
@@ -249,8 +247,9 @@ class CoalescingEmbeddingModel:
         """Fail only the callers that depend on this batch and keep nothing cached."""
 
         for item in batch.pending:
-            item.future.set_exception(error)
-        self._release(batch)
+            self._cache[batch.kind].pop(item.text, None)
+            if not item.future.done():
+                item.future.set_exception(error)
 
     def _release(self, batch: _Batch) -> None:
         """Drop finished texts so a later call may retry them."""
@@ -306,12 +305,12 @@ class CoalescingEmbeddingModel:
 
 
 def _sum_tokens(values: Iterable[int | None]) -> int | None:
-    """Sum reported token counts, keeping an unreported total unreported."""
+    """Return a total only when every batch reported its token count."""
 
     reported = tuple(values)
-    if all(value is None for value in reported):
+    if not reported or any(value is None for value in reported):
         return None
-    return sum(value or 0 for value in reported)
+    return sum(value for value in reported if value is not None)
 
 
 def _settle_outcome(future: asyncio.Future[EmbeddingVector]) -> None:

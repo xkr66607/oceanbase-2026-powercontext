@@ -67,6 +67,7 @@ from powercontext.builtin.runtime.processing_contracts import (
     ArtifactProcessingWorkerOutcome,
     WorkerEntrypoint,
 )
+from powercontext.builtin.runtime.processing_count import SourceCountAdmission
 from powercontext.builtin.runtime.protocols import RuntimeTracing
 
 logger = logging.getLogger(__name__)
@@ -80,6 +81,7 @@ _RETRY_STATE_LIMIT = 1000
 _CHANNEL_QUEUE_LIMIT = _DISCOVERY_PAGE_SIZE // 2
 _DISCOVERY_PAGE_DELAY_SECONDS = 0.01
 _DISCOVERY_TIMEOUT_SECONDS = 2.0
+_COUNT_TRIGGER_POLL_SECONDS = 1.0
 _SPAWN_SIGTERM_GRACE_SECONDS = 1.0
 _WORKER_SHUTDOWN_TIMEOUT_SECONDS = 5.0
 ProcessingKey = tuple[str, str]
@@ -114,6 +116,9 @@ class ArtifactProcessingBinding:
     timezone: str = "Asia/Shanghai"
     config_prefix: str | None = None
     pending_provider: ArtifactProcessingPendingProvider | None = None
+    # Pending Source identities that start one processing call without waiting
+    # for the time condition. None keeps the original time-only admission.
+    count_threshold: int | None = None
     # Only automatic admission is filtered; already accepted requests retain
     # their own Worker authorization and domain completion semantics.
     automatic_scope_filter: Callable[[AsyncConnection, tuple[str, ...]], Awaitable[frozenset[str]]] | None = None
@@ -131,6 +136,7 @@ class ArtifactProcessingBinding:
             raise ValueError("max_workers must be a positive integer")  # noqa: TRY003
         if self.worker_timeout_seconds <= 0:
             raise ValueError("worker_timeout_seconds must be positive")  # noqa: TRY003
+        _validate_count_threshold(self.count_threshold)
         if self.automatic_processing_interval is not None:
             if self.automatic_processing_interval.total_seconds() <= 0:
                 raise ValueError("automatic interval must be positive")  # noqa: TRY003
@@ -138,6 +144,15 @@ class ArtifactProcessingBinding:
                 raise ValueError("interval and cron cannot both be enabled")  # noqa: TRY003
         if self.cron is not None:
             CronTrigger.from_crontab(self.cron, timezone=ZoneInfo(self.timezone))
+
+
+def _validate_count_threshold(value: int | None) -> None:
+    """Accept only a real positive integer count of pending Source identities."""
+
+    if value is None:
+        return
+    if type(value) is not int or value < 1:
+        raise ValueError("count_threshold must be a positive integer")  # noqa: TRY003
 
 
 class _WorkerResultSender(Protocol):
@@ -402,6 +417,8 @@ class _FamilyState:
     next_schedule_at: float | None = None
     next_discovery_at: float = 0.0
     automatic_next: bool = False
+    count_after: int = 0
+    count_scopes: set[str] = field(default_factory=set)
     overflow_not_before: float = 0.0
     degraded: bool = False
     completed: int = 0
@@ -431,6 +448,7 @@ class ArtifactProcessingSupervisor:
         retry_base_seconds: float = _RETRY_BASE_SECONDS,
         retry_cap_seconds: float = _RETRY_CAP_SECONDS,
         retry_jitter: Callable[[], float] | None = None,
+        counts: SourceCountAdmission | None = None,
         tracing: RuntimeTracing | None = None,
     ) -> None:
         for attribute in ("binding_name", "artifact_family", "config_prefix"):
@@ -448,6 +466,7 @@ class ArtifactProcessingSupervisor:
         self._intents = intents or ArtifactProcessingIntentRepository()
         self._leases = leases or ArtifactProcessingLeaseRepository()
         self._binding_states = binding_states or ArtifactProcessingBindingStateRepository()
+        self._counts = counts if counts is not None else SourceCountAdmission()
         self.holder_id = holder_id or str(uuid4())
         self._tick = oceanbase_tick_seconds
         self._lease_seconds = oceanbase_lease_seconds
@@ -509,12 +528,26 @@ class ArtifactProcessingSupervisor:
             self._task = asyncio.create_task(self._run(), name=f"artifact-supervisor-{self._supervisor_group}")
             await self._started.wait()
 
-    def wake(self, binding_name: str | None = None) -> None:
+    def wake(self, binding_name: str | None = None, scope_id: str | None = None) -> None:
         self._notifications += 1
         for name, state in self._families.items():
             if binding_name is None or binding_name == name:
                 state.discovery_pending = True
+                if scope_id is not None and state.binding.count_threshold is not None:
+                    state.count_scopes.add(scope_id)
         self._wake.set()
+
+    def notify_scope(self, scope_id: str) -> None:
+        """Re-evaluate one Scope's pending Source count after its journal grew."""
+
+        notified = False
+        for state in self._families.values():
+            if state.binding.count_threshold is None:
+                continue
+            state.count_scopes.add(scope_id)
+            notified = True
+        if notified:
+            self._wake.set()
 
     async def close(self) -> None:
         self._stop.set()
@@ -650,6 +683,7 @@ class ArtifactProcessingSupervisor:
             state.reconcile_complete = True
         # Alternate discovery channels so explicit traffic cannot monopolize admission.
         state.automatic_next = not state.automatic_next
+        await self._discover_counted(state)
         if state.automatic_next:
             await self._discover_automatic(state)
             await self._discover_requested(state)
@@ -697,6 +731,68 @@ class ArtifactProcessingSupervisor:
         else:
             state.discovery_pending = True
             state.next_discovery_at = asyncio.get_running_loop().time() + _DISCOVERY_PAGE_DELAY_SECONDS
+
+    async def _discover_counted(self, state: _FamilyState) -> None:
+        """Admit Scopes whose pending Source identities reached the threshold.
+
+        The count is read from the persisted journal against the family's last
+        successful cursor, so a repeated capture or a receipt that only
+        upgrades an existing Source never adds a pending identity. A Scope that
+        already owns an accepted request is left alone, which keeps accepted
+        work on its native retry path.
+        """
+
+        threshold = state.binding.count_threshold
+        if threshold is None:
+            return
+        capacity = self._fresh_capacity(state)
+        if capacity <= 0:
+            return
+        priority = tuple(sorted(state.count_scopes))
+        admitted: list[str] = []
+        scan_after = state.count_after
+        page = min(capacity, _DISCOVERY_PAGE_SIZE)
+        async with self._database.transaction() as connection:
+            await self._leases.require_fence(connection, self._require_current_fence())
+            for scope in priority:
+                if scope in state.queued or scope in state.running:
+                    # A Scope that still owns a Worker is judged again once its
+                    # window committed its cursor.
+                    continue
+                state.count_scopes.discard(scope)
+                if await self._counts.admit_if_reached(connection, scope, state.binding.binding_name, threshold):
+                    admitted.append(scope)
+            rows = await self._intents.scan(
+                connection,
+                state.binding.binding_name,
+                after_sequence=scan_after,
+                limit=page,
+                dirty_only=True,
+            )
+            for row in rows:
+                scan_after = row.pending_sequence
+                if row.scope_id in priority:
+                    continue
+                if await self._admit_by_count(state, connection, row.scope_id, threshold):
+                    admitted.append(row.scope_id)
+            # A completed page restarts the sweep so every pending Scope is
+            # re-evaluated against the cursor its predecessor advanced.
+            state.count_after = 0 if len(rows) < page else scan_after
+        for scope in admitted:
+            self._enqueue(state, scope)
+
+    async def _admit_by_count(
+        self,
+        state: _FamilyState,
+        connection: AsyncConnection,
+        scope_id: str,
+        threshold: int,
+    ) -> bool:
+        """Accept one invocation for one Scope when its pending count qualifies."""
+
+        if scope_id in state.queued or scope_id in state.running or scope_id in state.retries:
+            return False
+        return await self._counts.admit_if_reached(connection, scope_id, state.binding.binding_name, threshold)
 
     async def _discover_automatic(self, state: _FamilyState) -> None:  # noqa: C901 - bounded admission state
         binding = state.binding
@@ -995,7 +1091,7 @@ class ArtifactProcessingSupervisor:
                 state.retries.pop(scope, None)
                 state.completed += 1
                 if row.requested_generation > row.handled_generation:
-                    self.wake(state.binding.binding_name)
+                    self.wake(state.binding.binding_name, scope)
             except (ArtifactProcessingLeadershipLostError, _WorkerTerminationError):
                 # Retain the slot until the old term is revoked and all children are reaped.
                 retain_slot = True
@@ -1014,7 +1110,7 @@ class ArtifactProcessingSupervisor:
             finally:
                 if not retain_slot:
                     state.running.pop(scope, None)
-                    self.wake(state.binding.binding_name)
+                    self.wake(state.binding.binding_name, scope)
 
     async def _lose_leadership(self) -> None:
         fence, self._fence = self._fence, None
@@ -1059,6 +1155,8 @@ class ArtifactProcessingSupervisor:
             state.retries.clear()
             state.requested_after = state.scan_after = state.scan_generation = 0
             state.scan_in_progress = False
+            state.count_after = 0
+            state.count_scopes.clear()
             state.discovery_pending = True
 
     async def _reap_unconfirmed_exits(self) -> None:
@@ -1093,6 +1191,10 @@ class ArtifactProcessingSupervisor:
                 continue
             if state.next_schedule_at is not None:
                 deadlines.append(state.next_schedule_at)
+            if state.binding.count_threshold is not None:
+                # A count threshold starts processing on its own, so the
+                # Supervisor keeps re-reading the pending identity count.
+                deadlines.append(now + _COUNT_TRIGGER_POLL_SECONDS)
             if state.discovery_pending or state.scan_in_progress or not state.reconcile_complete or state.degraded:
                 deadlines.append(max(now, state.next_discovery_at))
         return None if not deadlines else max(0.001, min(deadlines) - now)
@@ -1188,9 +1290,15 @@ class ArtifactProcessingSupervisors:
     def family_status(self) -> dict[str, dict[str, int | float | str]]:
         return {family: status for item in self.supervisors for family, status in item.family_status.items()}
 
-    def wake(self, binding_name: str | None = None) -> None:
+    def wake(self, binding_name: str | None = None, scope_id: str | None = None) -> None:
         for supervisor in self.supervisors:
-            supervisor.wake(binding_name)
+            supervisor.wake(binding_name, scope_id)
+
+    def notify_scope(self, scope_id: str) -> None:
+        """Re-evaluate one Scope's pending Source count in every Supervisor."""
+
+        for supervisor in self.supervisors:
+            supervisor.notify_scope(scope_id)
 
     async def close(self) -> None:
         await asyncio.gather(*(item.close() for item in self.supervisors))

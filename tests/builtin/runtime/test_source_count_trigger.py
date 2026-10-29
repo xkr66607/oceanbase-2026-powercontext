@@ -25,6 +25,7 @@ from powercontext.builtin.artifacts.topic_memory import TOPIC_MEMORY_SOURCE_WIND
 from powercontext.builtin.persistence.cursors import SourceCursorRepository
 from powercontext.builtin.persistence.sqlite import SQLiteConfig, SQLiteProfile
 from powercontext.builtin.persistence.tables import BUILTIN_TABLES
+from powercontext.builtin.runtime import artifact_processing as processing
 from powercontext.builtin.runtime.artifact_processing import ArtifactProcessingBinding, ArtifactProcessingSupervisor
 from powercontext.builtin.runtime.config import RuntimeConfig
 from powercontext.builtin.runtime.processing_count import SourceCountAdmission
@@ -32,7 +33,7 @@ from powercontext.builtin.runtime.relational import RelationalContexts
 from powercontext.builtin.scope import ScopeDraft
 from powercontext.builtin.sources import SourceCursor
 from powercontext.builtin.triggers import SOURCE_WINDOW_TRIGGER_NAME
-from tests.builtin.runtime.test_processing_scheduler import _intent, _Launcher
+from tests.builtin.runtime.test_processing_scheduler import _intent, _Launcher, _request
 
 MEMORY_BINDING = SOURCE_WINDOW_TRIGGER_NAME
 TOPIC_BINDING = TOPIC_MEMORY_SOURCE_WINDOW_BINDING
@@ -99,6 +100,81 @@ def test_pending_count_follows_journal_identities_and_each_family_cursor(tmp_pat
                 )
             assert await _pending_count(profile, scope, MEMORY_BINDING) == 1
             assert await _pending_count(profile, scope, TOPIC_BINDING) == 2
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("notified", [0, 1, 12])
+@pytest.mark.parametrize("retry_count", [0, 2])
+def test_count_discovery_bounds_queue_and_recovers_remaining_scopes(tmp_path, monkeypatch, notified, retry_count):
+    monkeypatch.setattr(processing, "_DISCOVERY_PAGE_SIZE", 4)
+    monkeypatch.setattr(processing, "_CHANNEL_QUEUE_LIMIT", 2)
+
+    async def scenario():
+        async with _profile(tmp_path, "bounded-count") as profile:
+            contexts = RelationalContexts(database=profile.database)
+            scopes = [await _scope(contexts, f"count-{index}") for index in range(12)]
+            for scope in scopes:
+                await contexts.records.capture_source(scope, "content", "first", "text", {})
+                await contexts.records.capture_source(scope, "content", "second", "text", {})
+
+            async def commit_cursor(work):
+                if work.scope_id in scopes:
+                    async with profile.database.transaction() as connection:
+                        await SourceCursorRepository().save(
+                            connection,
+                            work.scope_id,
+                            work.binding_name,
+                            SourceCursor(sequence=2),
+                            expected_generation=None,
+                        )
+
+            launcher = _Launcher(profile.database, on_work=commit_cursor)
+            supervisor = ArtifactProcessingSupervisor(
+                database=profile.database,
+                bindings=(ArtifactProcessingBinding(MEMORY_BINDING, "memory", launcher, count_threshold=2),),
+                lease_mode="single-process",
+            )
+            await supervisor._acquire()
+            state = supervisor._families[MEMORY_BINDING]
+            try:
+                for index in range(retry_count):
+                    scope = f"retry-{index}"
+                    await _request(profile.database, MEMORY_BINDING, scope)
+                    supervisor._defer(state, scope, failures=1, deadline=0)
+                await supervisor._activate_retries(state)
+                for scope in scopes[:notified]:
+                    supervisor.notify_scope(scope)
+
+                await supervisor._discover_counted(state)
+                assert len(state.ready) - len(state.retry_queued) == 2
+                assert len(state.ready) == 2 + retry_count
+                # A full queue must leave all remaining durable work discoverable.
+                await supervisor._discover_counted(state)
+                assert len(state.ready) == 2 + retry_count
+                assert set(scopes[:notified]) - state.queued <= state.count_scopes
+                for scope in set(scopes) - state.queued:
+                    intent = await _intent(profile.database, MEMORY_BINDING, scope)
+                    assert intent is not None and intent.dirty_generation > intent.clean_generation
+                    assert intent.requested_generation == intent.handled_generation == 0
+
+                # Drop volatile notifications and queues before any Worker runs.
+                await supervisor._lose_leadership()
+                await supervisor._acquire()
+                for _ in range(40):
+                    await supervisor._discover(state)
+                    assert len(state.ready) <= 4
+                    assert len(state.ready) - len(state.retry_queued) <= 2
+                    await _dispatch(supervisor, state)
+                assert {work.scope_id for work in launcher.assignments} == set(scopes) | {
+                    f"retry-{index}" for index in range(retry_count)
+                }
+                assert len(launcher.assignments) == len(scopes) + retry_count
+                for scope in scopes:
+                    intent = await _intent(profile.database, MEMORY_BINDING, scope)
+                    assert intent is not None and intent.requested_generation == intent.handled_generation == 1
+            finally:
+                await supervisor._lose_leadership()
 
     asyncio.run(scenario())
 

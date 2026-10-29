@@ -732,7 +732,7 @@ class ArtifactProcessingSupervisor:
             state.discovery_pending = True
             state.next_discovery_at = asyncio.get_running_loop().time() + _DISCOVERY_PAGE_DELAY_SECONDS
 
-    async def _discover_counted(self, state: _FamilyState) -> None:
+    async def _discover_counted(self, state: _FamilyState) -> None:  # noqa: C901 - bounded notification and scan admission
         """Admit Scopes whose pending Source identities reached the threshold.
 
         The count is read from the persisted journal against the family's last
@@ -755,6 +755,8 @@ class ArtifactProcessingSupervisor:
         async with self._database.transaction() as connection:
             await self._leases.require_fence(connection, self._require_current_fence())
             for scope in priority:
+                if len(admitted) >= capacity:
+                    break
                 if scope in state.queued or scope in state.running:
                     # A Scope that still owns a Worker is judged again once its
                     # window committed its cursor.
@@ -770,6 +772,9 @@ class ArtifactProcessingSupervisor:
                 dirty_only=True,
             )
             for row in rows:
+                # Notifications and the persisted sweep share one admission budget.
+                if len(admitted) >= capacity:
+                    break
                 scan_after = row.pending_sequence
                 if row.scope_id in priority:
                     continue

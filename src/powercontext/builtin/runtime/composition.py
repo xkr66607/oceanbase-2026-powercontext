@@ -654,6 +654,7 @@ async def open_builtin_runtime(
                 remote_ingestion=contexts,
             )
         )
+        await runtime.lifecycle.recover()
         runtime.artifact_processing_supervisor = await resources.enter_async_context(
             _open_artifact_processing_supervisor(config, contexts, processing_bindings, tracing=tracing)
         )

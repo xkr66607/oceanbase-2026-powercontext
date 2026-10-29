@@ -449,6 +449,7 @@ class TopicMemoryRepository:
         embedding_profile: EmbeddingProfile | None = None,
         admission: AdmissionFloor | None = None,
         excluded_artifact_ids: Sequence[str] = (),
+        excluded_revisions: Sequence[tuple[str, int]] = (),
     ) -> TopicMemorySearchResult:
         """Search current complete projections and fuse two or four logical channels.
 
@@ -493,7 +494,7 @@ class TopicMemoryRepository:
             admission=admission,
         )
         channels = await self.index.search(connection, scope_id, request)
-        channels = _without_artifacts(channels, excluded_artifact_ids)
+        channels = _without_artifacts(channels, excluded_artifact_ids, excluded_revisions)
         await self._check_retrieval_shape(connection)
         outcome = _fuse_topic_memory_rankings(query, channels, limit, mode=used_mode, admission=admission)
         return TopicMemorySearchResult(
@@ -787,6 +788,7 @@ def _aware_utc(value: object) -> datetime:
 def _without_artifacts(
     channels: TopicMemorySearchChannels,
     excluded_artifact_ids: Sequence[str],
+    excluded_revisions: Sequence[tuple[str, int]] = (),
 ) -> TopicMemorySearchChannels:
     """Drop the named Topics from every channel before the rankings are fused.
 
@@ -796,11 +798,17 @@ def _without_artifacts(
     """
 
     excluded = frozenset(excluded_artifact_ids)
-    if not excluded:
+    revisions = frozenset(excluded_revisions)
+    if not excluded and not revisions:
         return channels
 
     def keep(hits: tuple[TopicMemoryChannelHit, ...]) -> tuple[TopicMemoryChannelHit, ...]:
-        return tuple(hit for hit in hits if hit.artifact_ref.artifact_id not in excluded)
+        return tuple(
+            hit
+            for hit in hits
+            if hit.artifact_ref.artifact_id not in excluded
+            and (hit.artifact_ref.artifact_id, hit.artifact_ref.revision) not in revisions
+        )
 
     def recount(count: int | None, hits: tuple[TopicMemoryChannelHit, ...]) -> int | None:
         if count is None:

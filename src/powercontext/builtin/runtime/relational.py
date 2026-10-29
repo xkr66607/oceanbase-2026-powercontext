@@ -33,7 +33,7 @@ from jsonschema.exceptions import ValidationError as JsonSchemaValidationError
 from jsonschema.protocols import Validator
 from referencing import Registry
 from referencing.exceptions import Unresolvable
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from powercontext.artifacts import Artifact, ArtifactRef, MemoryCitation
@@ -519,6 +519,41 @@ class RelationalSourceLifecycleStore:
     def __init__(self, database: AsyncDatabase, repository: SourceLifecycleRepository) -> None:
         self._database = database
         self._repository = repository
+
+    async def pending_scopes(self) -> tuple[str, ...]:
+        from powercontext.builtin.persistence.tables import SOURCE_LIFECYCLE_INTENTS_TABLE as table
+
+        async with self._database.transaction() as connection:
+            return tuple((await connection.execute(select(table.c.scope_id))).scalars())
+
+    async def prepare(self, scope_id: str, nodes: Sequence[SourceLifecycleNode], /) -> None:
+        from dataclasses import asdict
+
+        from powercontext.builtin.persistence.tables import SOURCE_LIFECYCLE_INTENTS_TABLE as table
+
+        async with self._database.transaction() as connection:
+            await connection.execute(delete(table).where(table.c.scope_id == scope_id))
+            await connection.execute(
+                table.insert().values(
+                    scope_id=scope_id, payload=json.dumps([asdict(node) for node in nodes], ensure_ascii=False)
+                )
+            )
+
+    async def pending(self, scope_id: str, /) -> tuple[SourceLifecycleNode, ...]:
+        from powercontext.builtin.persistence.tables import SOURCE_LIFECYCLE_INTENTS_TABLE as table
+
+        async with self._database.transaction() as connection:
+            payload = await connection.scalar(select(table.c.payload).where(table.c.scope_id == scope_id))
+        return tuple(
+            SourceLifecycleNode(**cast(dict[str, Any], {**row, "parents": tuple(row["parents"])}))
+            for row in json.loads(payload or "[]")
+        )
+
+    async def complete(self, scope_id: str, /) -> None:
+        from powercontext.builtin.persistence.tables import SOURCE_LIFECYCLE_INTENTS_TABLE as table
+
+        async with self._database.transaction() as connection:
+            await connection.execute(delete(table).where(table.c.scope_id == scope_id))
 
     async def load(self, scope_id: str, /) -> tuple[SourceLifecycleNode, ...]:
         """Read every lifecycle node registered in one Scope."""
@@ -1020,7 +1055,7 @@ class RelationalContexts:
             embedding_profile = query_embedding.embedding_profile
         scope = validate_scope_id(scope_id)
         async with self.database.transaction() as connection:
-            excluded = await self.repositories.source_lifecycle.unavailable_topic_ids(connection, scope)
+            excluded = await self.repositories.source_lifecycle.unavailable_topic_revisions(connection, scope)
             return await self.repositories.topic_memories.search(
                 connection,
                 scope,
@@ -1030,7 +1065,7 @@ class RelationalContexts:
                 query_vector=query_vector,
                 embedding_profile=embedding_profile,
                 admission=admission,
-                excluded_artifact_ids=excluded,
+                excluded_revisions=excluded,
             )
 
     async def search_skills(

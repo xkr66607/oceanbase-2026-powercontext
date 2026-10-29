@@ -121,29 +121,20 @@ class SourceLifecycleRepository:
         for node in nodes:
             await self.upsert(connection, node)
 
-    async def unavailable_topic_ids(
+    async def unavailable_topic_revisions(
         self,
         connection: AsyncConnection,
         scope_id: str,
         /,
-    ) -> tuple[str, ...]:
-        """Return the Topic artifacts whose evidence no longer supports them.
-
-        Topic Memory search and Context read this set to keep withdrawn Topics
-        out of generation while their exact published revision stays readable.
-        """
-
-        _require_scope_id(scope_id)
-        rows = (
-            await connection.execute(
-                select(SOURCE_LIFECYCLE_NODES_TABLE.c.artifact_id).where(
-                    SOURCE_LIFECYCLE_NODES_TABLE.c.scope_id == scope_id,
-                    SOURCE_LIFECYCLE_NODES_TABLE.c.kind == "topic",
-                    SOURCE_LIFECYCLE_NODES_TABLE.c.available == False,  # noqa: E712 - SQL boolean comparison
-                )
-            )
-        ).all()
-        return tuple(str(row[0]) for row in rows)
+    ) -> tuple[tuple[str, int], ...]:
+        """A revision remains usable while any of its bindings has support."""
+        support: dict[tuple[str, int], bool] = {}
+        for node in await self.nodes(connection, scope_id):
+            if node.kind != "topic":
+                continue
+            key = (node.artifact_id, int(node.reference["revision"]))
+            support[key] = support.get(key, False) or node.available
+        return tuple(key for key, available in support.items() if not available)
 
 
 def _decode_row(row: Mapping[Any, Any]) -> SourceLifecycleNode:

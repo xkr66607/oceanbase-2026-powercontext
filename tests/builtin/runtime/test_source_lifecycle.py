@@ -519,8 +519,9 @@ def test_interrupted_native_write_is_completed_by_replaying_the_same_event(tmp_p
                 await lifecycle.apply(_event("root-a", 1, False))
             assert attempts == [1]
 
-            # The interrupted event was not recorded, so the Source still holds support.
-            assert await lifecycle.resolve("root-a", purpose="generation") is not None
+            # A lifecycle read completes the durable intent before returning state.
+            with pytest.raises(SourceLifecycleError, match="support"):
+                await lifecycle.resolve("root-a", purpose="generation")
 
             active = await lifecycle.apply(_event("root-a", 1, False))
             assert attempts == [1, 1]
@@ -560,5 +561,275 @@ def test_scopes_do_not_influence_each_other(tmp_path):
                 for record in (await runtime.memory.for_scope(second).list(include_inactive=True)).entries
             }
             assert states["needs-all"] == "active"
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("restore", [False, True])
+def test_native_commit_then_lifecycle_save_failure_recovers_on_restart(tmp_path, monkeypatch, restore):
+    from powercontext.builtin.runtime.relational import RelationalSourceLifecycleStore
+
+    async def scenario():
+        config = _config(tmp_path)
+        original = RelationalSourceLifecycleStore.save
+        async with open_builtin_runtime(config) as runtime:
+            scope = await _scope(runtime, "persist-failure")
+            graph = await _register(runtime, scope, _mixed_graph())
+            lifecycle = runtime.lifecycle.for_scope(scope)
+            if restore:
+                await lifecycle.apply(_event("root-a", 1, False))
+            event = _event("root-a", 2 if restore else 1, restore)
+
+            async def fail(self, scope_id, nodes):
+                raise RuntimeError("lifecycle persistence unavailable")  # noqa: TRY003
+
+            monkeypatch.setattr(RelationalSourceLifecycleStore, "save", fail)
+            with pytest.raises(RuntimeError, match="persistence unavailable"):
+                await lifecycle.apply(event)
+            # Prove native commit succeeded before the lifecycle save failed.
+            records = (await runtime.memory.for_scope(scope).list(include_inactive=True)).entries
+            record = next(r for r in records if r.entry.text == "needs-all evidence")
+            assert record.state == ("active" if restore else "inactive")
+            committed = (await runtime.memory.for_scope(scope).list()).memory_ref
+            monkeypatch.setattr(RelationalSourceLifecycleStore, "save", original)
+
+        async with open_builtin_runtime(config) as runtime:
+            # Read native APIs first: recovery cannot depend on a lifecycle call.
+            memory = runtime.memory.for_scope(scope)
+            hits = (await memory.search(SearchMemoryRequest(query="needs-all", mode="fts", limit=10))).hits
+            assert any(hit.text == "needs-all evidence" for hit in hits) == restore
+            assert (await memory.list()).memory_ref == committed
+            lifecycle = runtime.lifecycle.for_scope(scope)
+            active = await lifecycle.apply(event)
+            assert ("needs-all" in active) == restore
+            assert (await memory.list()).memory_ref == committed
+            exact = await memory.get(GetMemoryEntryRequest(citation=graph.references["needs-all"]))
+            assert exact.entry.entry_version_id == graph.references["needs-all"].entry_version_id
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("family", ["memory", "experience", "skill"])
+def test_register_topic_rejects_wrong_family(tmp_path, family):
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path)) as runtime:
+            scope = await _scope(runtime, "family")
+            graph = await _register(runtime, scope, (_Spec("root", "source"), _Spec("memo", "memory", ("root",))))
+            ref = graph.references["memo"].memory_ref.model_copy(update={"family": family})
+            with pytest.raises(SourceLifecycleError) as caught:
+                await runtime.lifecycle.for_scope(scope).register_topic("wrong", ref, parents=("root",), policy="all")
+            assert caught.value.code == "topic-family"
+
+    asyncio.run(scenario())
+
+
+def test_topic_missing_revision_rejected(tmp_path):
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path)) as runtime:
+            scope = await _scope(runtime, "missing-topic")
+            await _register(runtime, scope, (_Spec("root", "source"),))
+            with pytest.raises(SourceLifecycleError) as caught:
+                await runtime.lifecycle.for_scope(scope).register_topic(
+                    "missing",
+                    ArtifactRef(family="topic-memory", artifact_id="missing", revision=1),
+                    parents=("root",),
+                    policy="all",
+                )
+            assert caught.value.code == "topic-unreadable"
+
+    asyncio.run(scenario())
+
+
+async def _topic_visible(runtime, scope, ref):
+    page = await runtime.topic_memory.for_scope(scope).search(SearchTopicMemoryRequest(query="topic-of-all", limit=20))
+    prepared = await runtime.context.for_scope(scope).prepare(
+        PrepareContextRequest(
+            query="topic-of-all",
+            max_bytes=4096,
+            assembly=ContextAssembly(sections=(ContextAssemblySection(family="topic-memory", limit=5),)),
+        )
+    )
+    visible = any(hit.artifact_ref == ref for hit in page.hits)
+    assert ("topic-of-all" in (prepared.content or "")) == visible
+    exact = await runtime.topic_memory.for_scope(scope).get(GetTopicMemoryRequest(artifact=ref))
+    assert exact.topic.content.title == "topic-of-all"
+    return visible
+
+
+def test_topic_bindings_use_any_support_for_same_revision(tmp_path):
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path)) as runtime:
+            scope = await _scope(runtime, "multi-binding")
+            graph = await _register(runtime, scope, _mixed_graph())
+            ref = graph.references["topic-of-all"]
+            lifecycle = runtime.lifecycle.for_scope(scope)
+            await lifecycle.register_topic("alternate", ref, parents=("root-c",), policy="all")
+            await lifecycle.apply(_event("root-a", 1, False))
+            assert await _topic_visible(runtime, scope, ref)
+            with pytest.raises(SourceLifecycleError):
+                await lifecycle.resolve("topic-of-all", purpose="generation")
+            assert await lifecycle.resolve("alternate", purpose="generation") == ref
+            await lifecycle.apply(_event("root-c", 1, False))
+            assert not await _topic_visible(runtime, scope, ref)
+            await lifecycle.apply(_event("root-a", 2, True))
+            assert await _topic_visible(runtime, scope, ref)
+
+    asyncio.run(scenario())
+
+
+def test_old_topic_revision_withdrawal_does_not_hide_new_revision(tmp_path):
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path)) as runtime:
+            scope = await _scope(runtime, "revisions")
+            graph = await _register(runtime, scope, _mixed_graph())
+            old = graph.references["topic-of-all"]
+            records = runtime.records.for_scope(scope)
+            head = await records.get_artifact(old.family, old.artifact_id)
+            newer = await records.replace_artifact(
+                old.family, old.artifact_id, f'"revision:{head.revision}"', ArtifactWrite(content=head.content)
+            )
+            ref = ArtifactRef(family=old.family, artifact_id=old.artifact_id, revision=newer.revision)
+            lifecycle = runtime.lifecycle.for_scope(scope)
+            await lifecycle.register_topic("new-topic", ref, parents=("root-c",), policy="all")
+            await lifecycle.apply(_event("root-a", 1, False))
+            assert await _topic_visible(runtime, scope, ref)
+            assert await lifecycle.resolve("new-topic", purpose="generation") == ref
+            assert await lifecycle.resolve("topic-of-all", purpose="audit") == old
+            exact = await runtime.topic_memory.for_scope(scope).get(GetTopicMemoryRequest(artifact=old))
+            assert exact.topic.as_ref() == old
+
+    asyncio.run(scenario())
+
+
+def test_different_sources_withdraw_concurrently_without_lost_updates(tmp_path, monkeypatch):
+    from powercontext.builtin.runtime.relational import RelationalSourceLifecycleStore
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path)) as runtime:
+            scope = await _scope(runtime, "concurrent")
+            await _register(runtime, scope, _mixed_graph())
+            original = RelationalSourceLifecycleStore.load
+            entered, release = asyncio.Event(), asyncio.Event()
+            first = True
+
+            async def pause(self, scope_id):
+                nonlocal first
+                rows = await original(self, scope_id)
+                if first:
+                    first = False
+                    entered.set()
+                    await release.wait()
+                return rows
+
+            monkeypatch.setattr(RelationalSourceLifecycleStore, "load", pause)
+            a = asyncio.create_task(runtime.lifecycle.for_scope(scope).apply(_event("root-a", 1, False)))
+            await entered.wait()
+            b = asyncio.create_task(runtime.lifecycle.for_scope(scope).apply(_event("root-b", 1, False)))
+            await asyncio.sleep(0)
+            release.set()
+            await asyncio.gather(a, b)
+            for node in ("root-a", "root-b", "needs-all", "needs-any"):
+                with pytest.raises(SourceLifecycleError):
+                    await runtime.lifecycle.for_scope(scope).resolve(node, purpose="generation")
+            records = (await runtime.memory.for_scope(scope).list(include_inactive=True)).entries
+            assert all(r.state == "inactive" for r in records)
+
+    asyncio.run(scenario())
+
+
+def test_withdraw_compact_restart_restore_preserves_exact_body(tmp_path):
+    async def scenario():
+        config = _config(tmp_path)
+        config = config.model_copy(
+            update={
+                "runtime": config.runtime.model_copy(
+                    update={
+                        "memory_compaction_enabled": True,
+                        "memory_compaction_min_tombstone_revisions": 0,
+                    }
+                )
+            }
+        )
+        async with open_builtin_runtime(config) as runtime:
+            scope = await _scope(runtime, "compaction")
+            graph = await _register(runtime, scope, _mixed_graph())
+            lifecycle = runtime.lifecycle.for_scope(scope)
+            await lifecycle.apply(_event("root-a", 1, False))
+            result = await runtime.memory.for_scope(scope).compact()
+            assert graph.references["needs-all"].entry_id in result.entry_ids
+
+        async with open_builtin_runtime(config) as runtime:
+            active = await runtime.lifecycle.for_scope(scope).apply(_event("root-a", 2, True))
+            assert "needs-all" in active
+            memory = runtime.memory.for_scope(scope)
+            hits = (await memory.search(SearchMemoryRequest(query="needs-all", mode="fts", limit=10))).hits
+            assert any(hit.text == "needs-all evidence" for hit in hits)
+            citation = graph.references["needs-all"]
+            record = await memory.get(GetMemoryEntryRequest(citation=citation))
+            assert record.entry.entry_version_id == citation.entry_version_id
+            current = next(r for r in (await memory.list()).entries if r.entry.entry_id == citation.entry_id)
+            assert current.entry.entry_version_id == citation.entry_version_id
+            before = (await memory.list()).memory_ref
+            await runtime.lifecycle.for_scope(scope).apply(_event("root-a", 2, True))
+            assert (await memory.list()).memory_ref == before
+
+    asyncio.run(scenario())
+
+
+def test_intent_write_failure_does_not_commit_native_state(tmp_path, monkeypatch):
+    from powercontext.builtin.runtime.relational import RelationalSourceLifecycleStore
+
+    async def scenario():
+        config = _config(tmp_path)
+        async with open_builtin_runtime(config) as runtime:
+            scope = await _scope(runtime, "intent-failure")
+            await _register(runtime, scope, _mixed_graph())
+            before = (await runtime.memory.for_scope(scope).list()).memory_ref
+
+            async def fail(self, scope_id, nodes):
+                raise RuntimeError("intent unavailable")  # noqa: TRY003
+
+            with monkeypatch.context() as patch:
+                patch.setattr(RelationalSourceLifecycleStore, "prepare", fail)
+                with pytest.raises(RuntimeError, match="intent unavailable"):
+                    await runtime.lifecycle.for_scope(scope).apply(_event("root-a", 1, False))
+            assert (await runtime.memory.for_scope(scope).list()).memory_ref == before
+        async with open_builtin_runtime(config) as runtime:
+            assert await runtime.lifecycle.for_scope(scope).resolve("needs-all", purpose="generation")
+            assert (await runtime.memory.for_scope(scope).list()).memory_ref == before
+
+    asyncio.run(scenario())
+
+
+def test_recovery_failure_keeps_intent_for_next_startup(tmp_path, monkeypatch):
+    from powercontext.builtin.runtime.relational import RelationalSourceLifecycleStore
+
+    async def scenario():
+        config = _config(tmp_path)
+        async with open_builtin_runtime(config) as runtime:
+            scope = await _scope(runtime, "recovery-failure")
+            await _register(runtime, scope, _mixed_graph())
+
+            async def fail(self, scope_id, nodes):
+                raise RuntimeError("save unavailable")  # noqa: TRY003
+
+            with monkeypatch.context() as patch:
+                patch.setattr(RelationalSourceLifecycleStore, "save", fail)
+                with pytest.raises(RuntimeError, match="save unavailable"):
+                    await runtime.lifecycle.for_scope(scope).apply(_event("root-a", 1, False))
+                committed = (await runtime.memory.for_scope(scope).list()).memory_ref
+
+        # Failed recovery must fail opening the Runtime, retaining the intent.
+        with monkeypatch.context() as patch:
+            patch.setattr(RelationalSourceLifecycleStore, "save", fail)
+            with pytest.raises(RuntimeError, match="save unavailable"):
+                async with open_builtin_runtime(config):
+                    pytest.fail("Runtime exposed incomplete recovery")
+        async with open_builtin_runtime(config) as runtime:
+            assert (await runtime.memory.for_scope(scope).list()).memory_ref == committed
+            with pytest.raises(SourceLifecycleError):
+                await runtime.lifecycle.for_scope(scope).resolve("needs-all", purpose="generation")
+            await runtime.lifecycle.for_scope(scope).apply(_event("root-a", 1, False))
+            assert (await runtime.memory.for_scope(scope).list()).memory_ref == committed
 
     asyncio.run(scenario())

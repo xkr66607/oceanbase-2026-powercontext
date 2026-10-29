@@ -601,6 +601,51 @@ class MemoryService:
             reason=reason,
         )
 
+    async def restore_compacted(
+        self,
+        memory: Memory,
+        *,
+        citations: Sequence[MemoryCitation],
+        reason: str | None = None,
+    ) -> Memory:
+        """Restore exact historical anchors removed by compaction, retaining body versions.
+
+        Existing manifest entries are never replaced by historical versions.
+        The caller must separately reactivate existing inactive entries.
+        """
+        base = await self._canonical_base(memory)
+        manifest = {item.entry_id: item for item in base.content.manifest.entries}
+        current = {entry.entry_id: entry for entry in await self._validated_entries(base)}
+        changes: list[MemoryChange] = []
+        normalized = normalize_reason(reason)
+        for citation in citations:
+            if citation.memory_ref.artifact_id != base.artifact_id:
+                raise InvalidMemoryCitationError("entry-mismatch")
+            entry = await self.validate_citation(citation)
+            if entry.entry_id in manifest:
+                continue
+            manifest[entry.entry_id] = _manifest_entry(entry, state="active")
+            current[entry.entry_id] = entry
+            changes.append(
+                MemoryChange(
+                    op="reactivate",
+                    entry_id=entry.entry_id,
+                    from_entry_version_id=None,
+                    to_entry_version_id=entry.entry_version_id,
+                    reason=normalized,
+                )
+            )
+        if not changes:
+            return base
+        return await self._commit_existing_transition(
+            base=base,
+            manifest=manifest,
+            changes=changes,
+            current_by_entry=current,
+            entry_versions=(),
+            growth=frozenset({"manifest_bytes", "manifest_entries", "active_entries"}),
+        )
+
     async def organize(
         self,
         memory: Memory,

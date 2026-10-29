@@ -1219,7 +1219,14 @@ SOURCE_LIFECYCLE_NODES_TABLE = Table(
     ),
 )
 
-SOURCE_LIFECYCLE_TABLES = (SOURCE_LIFECYCLE_NODES_TABLE,)
+SOURCE_LIFECYCLE_INTENTS_TABLE = Table(
+    "pc_source_lifecycle_intents",
+    SHARED_METADATA,
+    Column("scope_id", identity_string(MAX_SCOPE_ID_LENGTH), primary_key=True),
+    Column("payload", Text, nullable=False),
+)
+
+SOURCE_LIFECYCLE_TABLES = (SOURCE_LIFECYCLE_NODES_TABLE, SOURCE_LIFECYCLE_INTENTS_TABLE)
 
 BUILTIN_TABLES = (
     SCOPE_TABLES

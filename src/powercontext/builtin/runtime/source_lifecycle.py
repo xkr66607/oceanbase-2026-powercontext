@@ -28,6 +28,7 @@ Context while its published revision remains exactly readable.
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Sequence
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any, Literal, Protocol, cast
@@ -78,6 +79,7 @@ class SourceLifecycleError(ValueError):
             "artifact-ref": "artifact_ref must be an ArtifactRef",
             "source-unreadable": "the registered Source does not exist or is not readable",
             "memory-unreadable": "the registered Memory entry does not exist or is not readable",
+            "topic-family": "artifact_ref must belong to the topic-memory family",
             "topic-unreadable": "the registered Topic Memory revision does not exist or is not readable",
             "conflicting-registration": "the node is already registered with a different binding",
             "policy": "policy must be 'all' or 'any'",
@@ -127,6 +129,14 @@ class SourceLifecycleEvent(BaseModel):
 class SourceLifecycleStore(Protocol):
     """Persist the lifecycle nodes of one Scope."""
 
+    async def pending_scopes(self) -> tuple[str, ...]: ...
+
+    async def prepare(self, scope_id: str, nodes: Sequence[SourceLifecycleNode], /) -> None: ...
+
+    async def pending(self, scope_id: str, /) -> tuple[SourceLifecycleNode, ...]: ...
+
+    async def complete(self, scope_id: str, /) -> None: ...
+
     async def load(self, scope_id: str, /) -> tuple[SourceLifecycleNode, ...]: ...
 
     async def save(self, scope_id: str, nodes: Sequence[SourceLifecycleNode], /) -> None: ...
@@ -137,6 +147,18 @@ class SourceLifecycleApplication:
 
     def __init__(self, runtime: BuiltinRuntime) -> None:
         self._runtime = runtime
+        self._locks: dict[str, asyncio.Lock] = {}
+
+    def lock(self, scope_id: str) -> asyncio.Lock:
+        """Serialize complete transitions within the contracted single Scope writer."""
+        return self._locks.setdefault(scope_id, asyncio.Lock())
+
+    async def recover(self) -> None:
+        """Finish durable intents before the Runtime becomes readable."""
+        for scope_id in await self._runtime._source_lifecycle_store().pending_scopes():
+            scope = self.for_scope(scope_id)
+            async with self.lock(scope_id):
+                await scope._recover()
 
     def for_scope(self, scope_id: str, /) -> SourceLifecycleScope:
         return SourceLifecycleScope(self._runtime, scope_id)
@@ -214,6 +236,8 @@ class SourceLifecycleScope:
         identity = _require_node_id(node_id)
         if not isinstance(artifact_ref, ArtifactRef):
             raise SourceLifecycleError("artifact-ref")
+        if artifact_ref.family != "topic-memory":
+            raise SourceLifecycleError("topic-family", artifact_ref.family)
         await self._require_readable_topic(artifact_ref)
         reference = artifact_ref.model_dump(mode="json")
         await self._register(
@@ -227,6 +251,10 @@ class SourceLifecycleScope:
         )
 
     async def apply(self, event: SourceLifecycleEvent) -> list[str]:
+        async with self._runtime.lifecycle.lock(self.scope_id):
+            return await self._apply(event)
+
+    async def _apply(self, event: SourceLifecycleEvent) -> list[str]:
         """Apply one Source event and return every available node, sorted."""
 
         if not isinstance(event, SourceLifecycleEvent):
@@ -252,11 +280,16 @@ class SourceLifecycleScope:
                 last_reason=event.reason,
             )
         target = self._availability(pending)
-        await self._apply_native(pending, target, reason=event.reason)
-        await self._persist(stored, pending, target)
+        await self._transition(stored, pending, target, reason=event.reason)
         return sorted(node_id for node_id, available in target.items() if available)
 
     async def resolve(
+        self, node_id: str, *, purpose: Literal["generation", "audit"]
+    ) -> SourceRef | MemoryCitation | ArtifactRef:
+        async with self._runtime.lifecycle.lock(self.scope_id):
+            return await self._resolve(node_id, purpose=purpose)
+
+    async def _resolve(
         self,
         node_id: str,
         *,
@@ -293,6 +326,28 @@ class SourceLifecycleScope:
     ) -> None:
         """Register one node, rejecting a conflicting binding for the same identity."""
 
+        async with self._runtime.lifecycle.lock(self.scope_id):
+            await self._register_locked(
+                node_id,
+                kind=kind,
+                reference=reference,
+                artifact_id=artifact_id,
+                parents=parents,
+                policy=policy,
+                lifecycle_revision=lifecycle_revision,
+            )
+
+    async def _register_locked(
+        self,
+        node_id: str,
+        *,
+        kind: str,
+        reference: dict[str, Any],
+        artifact_id: str,
+        parents: tuple[str, ...],
+        policy: str,
+        lifecycle_revision: int | None,
+    ) -> None:
         loaded = await self._load()
         existing = loaded.get(node_id)
         if existing is not None:
@@ -328,8 +383,7 @@ class SourceLifecycleScope:
                 ),
             }
         target = self._availability(pending)
-        await self._apply_native(pending, target, reason=_SOURCE_LIFECYCLE_REASON)
-        await self._persist(loaded, pending, target)
+        await self._transition(loaded, pending, target, reason=_SOURCE_LIFECYCLE_REASON)
 
     def _availability(self, nodes: dict[str, SourceLifecycleNode]) -> dict[str, bool]:
         """Compute the availability every node holds under the current policy."""
@@ -339,8 +393,36 @@ class SourceLifecycleScope:
         return compute_availability(bindings, states)
 
     async def _load(self) -> dict[str, SourceLifecycleNode]:
+        await self._recover()
         rows = await self._runtime._source_lifecycle_store().load(self.scope_id)
         return {row.node_id: row for row in rows}
+
+    async def _recover(self) -> None:
+        store = self._runtime._source_lifecycle_store()
+        rows = await store.pending(self.scope_id)
+        if not rows:
+            return
+        pending = {row.node_id: row for row in rows}
+        target = self._availability(pending)
+        await self._apply_native(pending, target, reason=_SOURCE_LIFECYCLE_REASON)
+        await self._persist({}, pending, target)
+        await store.complete(self.scope_id)
+
+    async def _transition(
+        self,
+        stored: dict[str, SourceLifecycleNode],
+        pending: dict[str, SourceLifecycleNode],
+        target: dict[str, bool],
+        *,
+        reason: str,
+    ) -> None:
+        # The intent is committed before any native write. Until completion it is
+        # authoritative for recovery, including a crash after native commit.
+        store = self._runtime._source_lifecycle_store()
+        await store.prepare(self.scope_id, tuple(pending.values()))
+        await self._apply_native(pending, target, reason=reason)
+        await self._persist(stored, pending, target)
+        await store.complete(self.scope_id)
 
     async def _persist(
         self,
@@ -404,6 +486,13 @@ class SourceLifecycleScope:
                     continue
                 (activate if supported else deactivate).append(entry)
             normalized = _native_reason(reason)
+            missing = [
+                MemoryCitation.model_validate(memory_nodes[node_ids[0]].reference)
+                for entry_id, node_ids in owners.items()
+                if entry_id not in states and any(target.get(node_id, True) for node_id in node_ids)
+            ]
+            if missing:
+                current = await service.restore_compacted(current, citations=tuple(missing), reason=normalized)
             if deactivate:
                 current = await service.forget(current, entries=tuple(deactivate), reason=normalized)
             if activate:

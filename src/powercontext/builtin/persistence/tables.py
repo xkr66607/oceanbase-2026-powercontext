@@ -1180,6 +1180,47 @@ RECURRENCE_OBSERVATION_TABLE = Table(
 
 RECURRENCE_TABLES = (RECURRENCE_MATCH_TABLE, RECURRENCE_OBSERVATION_TABLE)
 
+MAX_SOURCE_LIFECYCLE_NODE_ID_LENGTH = 128
+MAX_SOURCE_LIFECYCLE_REASON_LENGTH = 512
+
+# One row per lifecycle node in one scope. The row holds the registered binding
+# and the node's current availability, so a restarted Runtime can rebuild the
+# same dependency graph and the same eligibility state without re-reading
+# native Memory revisions.
+SOURCE_LIFECYCLE_NODES_TABLE = Table(
+    "pc_source_lifecycle_nodes",
+    SHARED_METADATA,
+    Column("scope_id", identity_string(MAX_SCOPE_ID_LENGTH), primary_key=True),
+    Column("node_id", identity_string(MAX_SOURCE_LIFECYCLE_NODE_ID_LENGTH), primary_key=True),
+    Column("kind", identity_string(16), nullable=False),
+    Column("artifact_id", identity_string(MAX_ARTIFACT_ID_LENGTH), nullable=False, server_default=""),
+    Column("reference", Text, nullable=False),
+    Column("parents", Text, nullable=False),
+    Column("policy", identity_string(8), nullable=False),
+    Column("available", Boolean, nullable=False),
+    Column("last_sequence", Integer, nullable=False, server_default="0"),
+    Column("last_reason", Text, nullable=True),
+    Column("lifecycle_revision", Integer, nullable=True),
+    CheckConstraint(
+        "kind IN ('source', 'memory', 'topic')",
+        name="ck_pc_source_lifecycle_nodes_kind",
+    ),
+    CheckConstraint(
+        "policy IN ('all', 'any')",
+        name="ck_pc_source_lifecycle_nodes_policy",
+    ),
+    CheckConstraint(
+        "last_sequence >= 0",
+        name="ck_pc_source_lifecycle_nodes_last_sequence_nonnegative",
+    ),
+    CheckConstraint(
+        "lifecycle_revision IS NULL OR lifecycle_revision > 0",
+        name="ck_pc_source_lifecycle_nodes_lifecycle_revision_positive",
+    ),
+)
+
+SOURCE_LIFECYCLE_TABLES = (SOURCE_LIFECYCLE_NODES_TABLE,)
+
 BUILTIN_TABLES = (
     SCOPE_TABLES
     + SHARED_TABLES
@@ -1187,5 +1228,6 @@ BUILTIN_TABLES = (
     + MEMORY_TABLES
     + STATISTICS_TABLES
     + RECURRENCE_TABLES
+    + SOURCE_LIFECYCLE_TABLES
     + (ARTIFACT_TAGS_TABLE, DREAM_RUNS_TABLE, RECEIPT_MIGRATION_REVIEW_TABLE)
 )

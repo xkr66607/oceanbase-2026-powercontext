@@ -45,6 +45,10 @@ from powercontext.builtin.persistence.skill_publications import (
     SkillPublicationRepository,
 )
 from powercontext.builtin.persistence.source_definitions import SourceDefinitionManifestRepository
+from powercontext.builtin.persistence.source_lifecycle import (
+    SourceLifecycleNode,
+    SourceLifecycleRepository,
+)
 from powercontext.builtin.persistence.statistics import (
     StatisticsRepository,
     StoredInventoryCounts,
@@ -97,6 +101,8 @@ __all__ = (
     "SkillPublicationDesiredState",
     "SkillPublicationRepository",
     "SourceDefinitionManifestRepository",
+    "SourceLifecycleNode",
+    "SourceLifecycleRepository",
     "StatisticsRepository",
     "StoredArtifactProcessingBindingState",
     "StoredArtifactProcessingLease",

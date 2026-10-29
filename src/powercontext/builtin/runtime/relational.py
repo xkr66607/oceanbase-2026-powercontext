@@ -20,7 +20,7 @@ import asyncio
 import json
 import logging
 import secrets
-from collections.abc import Awaitable, Callable, Mapping
+from collections.abc import Awaitable, Callable, Mapping, Sequence
 from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
@@ -152,6 +152,10 @@ from powercontext.builtin.persistence.recurrence import RecurrenceRepository
 from powercontext.builtin.persistence.skill_packages import SkillPackageRepository
 from powercontext.builtin.persistence.skill_publications import SkillPublicationRepository
 from powercontext.builtin.persistence.source_definitions import SourceDefinitionManifestRepository
+from powercontext.builtin.persistence.source_lifecycle import (
+    SourceLifecycleNode,
+    SourceLifecycleRepository,
+)
 from powercontext.builtin.persistence.sources import SourceRepository, StoredSource
 from powercontext.builtin.persistence.statistics import StatisticsRepository
 from powercontext.builtin.persistence.supervision import (
@@ -284,6 +288,7 @@ class _Repositories:
     processing_leases: ArtifactProcessingLeaseRepository
     processing_binding_states: ArtifactProcessingBindingStateRepository
     topic_memories: TopicMemoryRepository
+    source_lifecycle: SourceLifecycleRepository
 
 
 @dataclass(frozen=True, slots=True)
@@ -508,6 +513,28 @@ class _ScopedServices:
         )
 
 
+class RelationalSourceLifecycleStore:
+    """Persist the Source lifecycle nodes of every Scope in one deployment."""
+
+    def __init__(self, database: AsyncDatabase, repository: SourceLifecycleRepository) -> None:
+        self._database = database
+        self._repository = repository
+
+    async def load(self, scope_id: str, /) -> tuple[SourceLifecycleNode, ...]:
+        """Read every lifecycle node registered in one Scope."""
+
+        scope = validate_scope_id(scope_id)
+        async with self._database.transaction() as connection:
+            return await self._repository.nodes(connection, scope)
+
+    async def save(self, scope_id: str, nodes: Sequence[SourceLifecycleNode], /) -> None:
+        """Write the changed lifecycle nodes of one Scope in one transaction."""
+
+        validate_scope_id(scope_id)
+        async with self._database.transaction() as connection:
+            await self._repository.save_all(connection, nodes)
+
+
 class RelationalContexts:
     """Compose typed, scope-bound contexts without owning the database lifecycle."""
 
@@ -582,7 +609,9 @@ class RelationalContexts:
             processing_leases=ArtifactProcessingLeaseRepository(),
             processing_binding_states=ArtifactProcessingBindingStateRepository(),
             topic_memories=topic_memory_repository,
+            source_lifecycle=SourceLifecycleRepository(),
         )
+        self.source_lifecycle = RelationalSourceLifecycleStore(database, self.repositories.source_lifecycle)
         self._model_usage = _ModelUsageRecorder(
             database,
             self.repositories.statistics,
@@ -991,6 +1020,7 @@ class RelationalContexts:
             embedding_profile = query_embedding.embedding_profile
         scope = validate_scope_id(scope_id)
         async with self.database.transaction() as connection:
+            excluded = await self.repositories.source_lifecycle.unavailable_topic_ids(connection, scope)
             return await self.repositories.topic_memories.search(
                 connection,
                 scope,
@@ -1000,6 +1030,7 @@ class RelationalContexts:
                 query_vector=query_vector,
                 embedding_profile=embedding_profile,
                 admission=admission,
+                excluded_artifact_ids=excluded,
             )
 
     async def search_skills(
@@ -1542,6 +1573,15 @@ class _RelationalSources:
                 return (await self._repository.get(connection, self._scope_id, ref)).value
         except RepositoryNotFoundError:
             raise SourceNotFoundError(source) from None
+
+    async def get_ref(self, ref: SourceRef, /) -> Source:
+        """Read one stored Source by its exact reference."""
+
+        try:
+            async with self._database.connection(self._bound_connection) as connection:
+                return (await self._repository.get(connection, self._scope_id, ref)).value
+        except RepositoryNotFoundError:
+            raise SourceNotFoundError(ref) from None
 
     async def list(self) -> tuple[Source, ...]:
         async with self._database.connection(self._bound_connection) as connection:

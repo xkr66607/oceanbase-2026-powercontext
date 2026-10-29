@@ -22,6 +22,7 @@ import io
 
 import pytest
 from pypdf import PdfWriter
+from pypdf.generic import ArrayObject, DecodedStreamObject, DictionaryObject, NameObject, NullObject
 
 from powercontext.builtin.runtime import MemoryEntryRecord, MemorySearchPage
 from powercontext.sources import SourceDefinitionRegistry, TextEvidence, project_source_for_transport
@@ -71,7 +72,7 @@ def _pdf_with_text(page_texts: list[str]) -> bytes:
     kids = " ".join(f"{page_id} 0 R" for page_id in page_ids)
     objects[1] = b"<< /Type /Catalog /Pages 2 0 R >>"
     objects[2] = f"<< /Type /Pages /Kids [{kids}] /Count {count} >>".encode()
-    objects[3] = b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
+    objects[3] = b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"
     for index, text in enumerate(page_texts):
         objects[page_ids[index]] = (
             f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
@@ -150,6 +151,62 @@ def test_a_blank_page_keeps_its_physical_position_between_text_pages() -> None:
 def test_unusable_documents_fail_atomically(raw: bytes) -> None:
     with pytest.raises(ValueError):
         _parse(raw)
+
+
+def test_a_missing_later_page_stream_fails_atomically_and_valid_retry_succeeds() -> None:
+    original = _pdf_with_text(["First page revenue 123", "Second page assets 456"])
+    assert b"/Contents 7 0 R" in original
+    damaged = original.replace(b"/Contents 7 0 R", b"/Contents 9 0 R")
+
+    with pytest.raises(ValueError, match="PDF page 2 could not be parsed"):
+        _parse(damaged)
+
+    retried = _parse(original)
+    assert len(retried) == 2
+    assert "assets 456" in retried[1].text
+
+
+@pytest.mark.parametrize("contents", [NullObject(), ArrayObject(), ArrayObject([DecodedStreamObject()])])
+def test_legal_empty_content_stream_forms_remain_readable(contents) -> None:
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=100, height=200)
+    page[NameObject("/Contents")] = contents
+    buffer = io.BytesIO()
+    writer.write(buffer)
+
+    assert _parse(buffer.getvalue())[0].text == ""
+
+
+def test_a_content_dictionary_without_a_stream_is_rejected() -> None:
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=100, height=200)
+    page[NameObject("/Contents")] = DictionaryObject()
+    buffer = io.BytesIO()
+    writer.write(buffer)
+
+    with pytest.raises(ValueError, match="PDF page 1 could not be parsed"):
+        _parse(buffer.getvalue())
+
+
+def test_long_page_text_and_table_numbers_are_not_truncated_or_moved() -> None:
+    body = "Revenue 12345 Assets 67890 Cafe " * 350
+    pages = _parse(_pdf_with_text([body, "Separate page 98765"]))
+
+    assert len(pages[0].text.encode("utf-8")) > 8192
+    assert pages[0].text.count("12345") == 350
+    assert pages[0].text.count("67890") == 350
+    assert "98765" not in pages[0].text
+    assert "12345" not in pages[1].text
+
+
+def test_extractable_accented_text_and_punctuation_are_preserved() -> None:
+    pages = _parse(_pdf_with_text(["Café résumé (123.45) 6,789", "Next page"]))
+
+    assert "Café" in pages[0].text
+    assert "résumé" in pages[0].text
+    assert "(123.45)" in pages[0].text
+    assert "6,789" in pages[0].text
+    assert "Café" not in pages[1].text
 
 
 @pytest.mark.parametrize("document_id", ["", "   "])

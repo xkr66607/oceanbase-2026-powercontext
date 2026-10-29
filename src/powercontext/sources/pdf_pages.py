@@ -39,6 +39,7 @@ from urllib.parse import quote
 
 from pydantic import BaseModel
 from pypdf import PageObject, PdfReader
+from pypdf.generic import ArrayObject, NullObject, StreamObject
 
 from powercontext.limits import MAX_SOURCE_ID_LENGTH
 from powercontext.sources.definitions import AdapterSourceDefinition, SourceDefinition
@@ -844,6 +845,7 @@ def _extract_pages(content: bytes) -> list[str]:
     texts: list[str] = []
     for number, page in enumerate(pages, start=1):
         try:
+            _validate_page_contents(page)
             text = page.extract_text() or ""
         except Exception as error:
             raise ValueError(f"PDF page {number} could not be parsed: {type(error).__name__}") from error  # noqa: TRY003
@@ -851,6 +853,25 @@ def _extract_pages(content: bytes) -> list[str]:
         # the whitespace around it is not part of the report.
         texts.append(text if text.strip() else "")
     return texts
+
+
+def _validate_page_contents(page: PageObject) -> None:
+    """Reject broken content references that pypdf otherwise treats as blank.
+
+    Missing or explicitly null Contents is legal for a blank page. A present
+    reference must resolve to a stream (or an array of streams), including
+    every member of an array, before any extracted pages can be returned.
+    """
+
+    if "/Contents" not in page:
+        return
+    contents = page.raw_get("/Contents").get_object()
+    if isinstance(contents, NullObject):
+        return
+    streams = contents if isinstance(contents, ArrayObject) else (contents,)
+    for stream in streams:
+        if not isinstance(stream.get_object() if stream is not None else None, StreamObject):
+            raise TypeError("PDF page content reference does not resolve to a stream")  # noqa: TRY003
 
 
 def _open_reader(content: bytes) -> PdfReader:

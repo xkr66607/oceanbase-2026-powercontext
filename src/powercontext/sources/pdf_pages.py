@@ -39,7 +39,7 @@ from urllib.parse import quote
 
 from pydantic import BaseModel
 from pypdf import PageObject, PdfReader
-from pypdf.generic import ArrayObject, NullObject, StreamObject
+from pypdf.generic import ArrayObject, IndirectObject, NullObject, PdfObject, StreamObject
 
 from powercontext.limits import MAX_SOURCE_ID_LENGTH
 from powercontext.sources.definitions import AdapterSourceDefinition, SourceDefinition
@@ -252,7 +252,6 @@ _QUERY_STOP_WORDS = frozenset({
     "want",
 })
 
-_MAX_QUERY_TERMS = 20
 _MAX_ALIAS_LOOKUPS = 6
 _MAX_VARIANT_LOOKUPS = 6
 _MAX_CONCEPT_LOOKUPS = 10
@@ -345,7 +344,7 @@ def _finance_concepts() -> dict[str, tuple[str, ...]]:
     index: dict[str, tuple[str, ...]] = {}
     for group in _FINANCE_CONCEPT_GROUPS:
         for member in group:
-            index[_singular(member)] = tuple(form for form in group if form != member)
+            index[_singular(member)] = group
     return index
 
 
@@ -358,7 +357,7 @@ def _finance_related(term: str) -> tuple[str, ...]:
     for key in (_singular(term), term):
         related = _FINANCE_CONCEPTS.get(key)
         if related:
-            return related
+            return tuple(form for form in related if form != term)
     return ()
 
 
@@ -654,8 +653,8 @@ def _query_lookups(question: str) -> tuple[_Lookup, ...]:
     follow it. The steps that follow add the wordings a report may use
     instead: one morphological variant per term, the other surface forms of the
     financial concepts the question names, and the abbreviations an analyst
-    writes. Each step has its own budget and the total is bounded, so no step
-    can crowd out the terms of the question itself.
+    writes. Expansion has a fixed budget; if the question itself exceeds that
+    budget, every original term is retained and no expansions are added.
 
     The words of the question, their morphological variants and the other
     wordings of the financial concepts they name decide the evidence. A year
@@ -670,11 +669,15 @@ def _query_lookups(question: str) -> tuple[_Lookup, ...]:
     ordering: list[_Lookup] = []
 
     _collect_terms(terms, seen, decisive, ordering)
+    originals = decisive + ordering
+    decisive = []
+    ordering = []
     _collect_variants(terms, seen, decisive)
     _collect_concepts(terms, seen, decisive)
     _collect_aliases(question, seen, ordering)
 
-    return tuple((decisive + ordering)[:_MAX_LOOKUPS])
+    expansion_budget = max(0, _MAX_LOOKUPS - len(originals))
+    return tuple(originals + (decisive + ordering)[:expansion_budget])
 
 
 def _collect_terms(terms: Sequence[str], seen: set[str], decisive: list[_Lookup], ordering: list[_Lookup]) -> None:
@@ -787,7 +790,7 @@ def _query_terms(question: str) -> tuple[str, ...]:
             continue
         if token not in terms:
             terms.append(token)
-    return tuple(terms[:_MAX_QUERY_TERMS])
+    return tuple(terms)
 
 
 def _tokens(text: str) -> list[str]:
@@ -865,13 +868,23 @@ def _validate_page_contents(page: PageObject) -> None:
 
     if "/Contents" not in page:
         return
-    contents = page.raw_get("/Contents").get_object()
+    contents = _resolve_content_reference(page.raw_get("/Contents"))
     if isinstance(contents, NullObject):
         return
     streams = contents if isinstance(contents, ArrayObject) else (contents,)
     for stream in streams:
-        if not isinstance(stream.get_object() if stream is not None else None, StreamObject):
+        if not isinstance(_resolve_content_reference(stream) if stream is not None else None, StreamObject):
             raise TypeError("PDF page content reference does not resolve to a stream")  # noqa: TRY003
+
+
+def _resolve_content_reference(value: PdfObject) -> PdfObject | None:
+    """Do not confuse pypdf's free-xref sentinel with a genuine null object."""
+
+    if isinstance(value, IndirectObject) and isinstance(value.pdf, PdfReader):
+        free = value.pdf.xref_free_entry
+        if free.get(value.generation, {}).get(value.idnum, free.get(65535, {}).get(value.idnum, False)):
+            raise ValueError("PDF page references a freed content object")  # noqa: TRY003
+    return value.get_object()
 
 
 def _open_reader(content: bytes) -> PdfReader:

@@ -1,0 +1,26 @@
+SUBMITTED 3M_2022_10K.pdf: pages=252
+SUBMITTED ADOBE_2022_10K.pdf: pages=99
+SUBMITTED AES_2022_10K.pdf: pages=257
+SUBMITTED AMAZON_2022_10K.pdf: pages=81
+INDEXED 3M_2022_10K.pdf: processed_source_count=252
+INDEXED ADOBE_2022_10K.pdf: processed_source_count=99
+INDEXED AES_2022_10K.pdf: processed_source_count=257
+INDEXED AMAZON_2022_10K.pdf: processed_source_count=81
+QUERY 3M_2022_10K.pdf target=p48 rank=4 top5=[24, 51, 20, 48, 74] n=20 seconds=1.72 | What was 3M's consolidated income for the year ended December 31, 2022?
+QUERY 3M_2022_10K.pdf target=p50 rank=3 top5=[64, 35, 50, 63, 83] n=20 seconds=1.46 | What were 3M's total assets as of December 31, 2022?
+QUERY 3M_2022_10K.pdf target=p52 rank=3 top5=[41, 39, 52, 117, 38] n=20 seconds=1.19 | How much cash did 3M generate from operating activities in 2022?
+QUERY 3M_2022_10K.pdf target=p25 rank=4 top5=[62, 19, 121, 25, 33] n=20 seconds=2.08 | How did 3M's sales and operating results vary across its business segments in 2022?
+QUERY ADOBE_2022_10K.pdf target=p53 rank=5 top5=[74, 71, 69, 66, 53] n=20 seconds=1.53 | What were Adobe's total assets as of December 2, 2022?
+QUERY ADOBE_2022_10K.pdf target=p54 rank=1 top5=[54, 39, 53, 83, 73] n=20 seconds=1.69 | What were Adobe's revenue and net income in fiscal 2022?
+QUERY ADOBE_2022_10K.pdf target=p57 rank=4 top5=[47, 88, 48, 57, 45] n=20 seconds=1.88 | How much net cash did Adobe generate from operating activities in fiscal 2022?
+QUERY ADOBE_2022_10K.pdf target=p41 rank=4 top5=[39, 38, 65, 41, 58] n=20 seconds=2.31 | How much subscription revenue did Adobe report for Digital Media in fiscal 2022?
+QUERY AES_2022_10K.pdf target=p130 rank=3 top5=[162, 174, 130, 156, 154] n=20 seconds=2.28 | What were AES's total assets at December 31, 2022?
+QUERY AES_2022_10K.pdf target=p132 rank=2 top5=[9, 132, 63, 109, 86] n=20 seconds=2.15 | What was AES's revenue from regulated operations in 2022?
+QUERY AES_2022_10K.pdf target=p135 rank=2 top5=[111, 135, 217, 110, 115] n=20 seconds=2.50 | How much net cash was provided by AES's operating activities in 2022?
+QUERY AES_2022_10K.pdf target=p183 rank=7 top5=[181, 18, 11, 63, 110] n=20 seconds=2.84 | How did AES report total revenue and capital expenditures by geographic area in 2022?
+QUERY AMAZON_2022_10K.pdf target=p37 rank=9 top5=[23, 19, 49, 67, 25] n=20 seconds=1.67 | What were Amazon's net product sales in 2022?
+QUERY AMAZON_2022_10K.pdf target=p39 rank=10 top5=[49, 48, 51, 45, 74] n=20 seconds=1.35 | What were Amazon's total assets at December 31, 2022?
+QUERY AMAZON_2022_10K.pdf target=p36 rank=1 top5=[36, 22, 42, 28, 44] n=20 seconds=1.59 | How much net cash did Amazon generate from operating activities in 2022?
+QUERY AMAZON_2022_10K.pdf target=p32 rank=11 top5=[41, 42, 23, 66, 39] n=20 seconds=2.24 | What share of Amazon's consolidated revenue came from its International segment in 2022?
+SUMMARY {"test_kind": "self-authored, source-text-verified target-page probe; not official FinanceBench annotations", "source_commit": "e03cda63cabf34668eb778ac8a100470a470f281", "documents": ["3M_2022_10K.pdf", "ADOBE_2022_10K.pdf", "AES_2022_10K.pdf", "AMAZON_2022_10K.pdf"], "pdf_pages_total": 689, "query_count": 16, "hit_at_5_count": 12, "hit_at_5_rate": 0.75, "hit_at_10_count": 15, "hit_at_10_rate": 0.9375, "hit_at_20_count": 16, "hit_at_20_rate": 1.0, "mean_rank_on_hits": 4.562, "misses": []}
+RESULTS_PATH /tmp/pc-pdf-review-NmrWIb/outputs/probe-after.json

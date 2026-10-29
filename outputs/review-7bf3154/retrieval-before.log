@@ -1,0 +1,32 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______ test_plural_concept_wording_is_reachable_from_a_singular_question _______
+
+    def test_plural_concept_wording_is_reachable_from_a_singular_question() -> None:
+>       assert "dividends" in _lookups_of("dividend")
+E       AssertionError: assert 'dividends' in ['dividend']
+E        +  where ['dividend'] = _lookups_of('dividend')
+
+tests/test_pdf_pages.py:401: AssertionError
+____ test_question_keywords_after_the_twentieth_and_fortieth_word_are_kept _____
+
+    def test_question_keywords_after_the_twentieth_and_fortieth_word_are_kept() -> None:
+        keywords = [f"keyword{chr(97 + i // 26)}{chr(97 + i % 26)}" for i in range(45)]
+        queries = _lookups_of(" ".join(keywords))
+>       assert set(keywords) <= set(queries)
+E       AssertionError: assert {'keywordaa',...ywordaf', ...} <= {'keyworda', ...ywordae', ...}
+E         
+E         Extra items in the left set:
+E         'keywordbd'
+E         'keywordbc'
+E         'keyworday'
+E         'keywordbm'
+E         'keywordbl'...
+E         
+E         ...Full output truncated (20 lines hidden), use '-vv' to show
+
+tests/test_pdf_pages.py:408: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pdf_pages.py::test_plural_concept_wording_is_reachable_from_a_singular_question
+FAILED tests/test_pdf_pages.py::test_question_keywords_after_the_twentieth_and_fortieth_word_are_kept
+2 failed, 42 deselected in 1.80s

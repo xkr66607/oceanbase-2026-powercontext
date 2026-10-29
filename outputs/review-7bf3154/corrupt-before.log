@@ -1,0 +1,62 @@
+F.F..                                                                    [100%]
+=================================== FAILURES ===================================
+_________ test_a_freed_later_page_stream_is_not_a_blank_page[False-0] __________
+
+generation = 0, in_array = False
+
+    @pytest.mark.parametrize("generation", [0, 1])
+    @pytest.mark.parametrize("in_array", [False, True])
+    def test_a_freed_later_page_stream_is_not_a_blank_page(generation, in_array) -> None:
+        raw = _pdf_with_text(["First page", "Second page must not disappear"])
+        head, tail = raw.split(b"xref\n", 1)
+        lines = tail.splitlines(keepends=True)
+        reference = f"7 {generation} R".encode()
+        replacement = b"/Contents " + (b"[" + reference + b"]" if in_array else reference)
+        head = head.replace(b"/Contents 7 0 R", replacement)
+        for number in range(1, 8):
+            offset = head.index(f"{number} 0 obj\n".encode())
+            lines[number + 1] = f"{offset:010d} 00000 n \n".encode()
+        lines[8] = f"0000000000 {generation:05d} f \n".encode()
+        # Changing the page dictionary length requires updating the xref offset.
+        raw = head + b"xref\n" + b"".join(lines)
+        raw = re.sub(rb"startxref\n\d+", b"startxref\n" + str(len(head)).encode(), raw)
+    
+>       with pytest.raises(ValueError, match="PDF page 2 could not be parsed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_pages.py:187: Failed
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:504 Object 7 0 found
+__________ test_a_freed_later_page_stream_is_not_a_blank_page[True-0] __________
+
+generation = 0, in_array = True
+
+    @pytest.mark.parametrize("generation", [0, 1])
+    @pytest.mark.parametrize("in_array", [False, True])
+    def test_a_freed_later_page_stream_is_not_a_blank_page(generation, in_array) -> None:
+        raw = _pdf_with_text(["First page", "Second page must not disappear"])
+        head, tail = raw.split(b"xref\n", 1)
+        lines = tail.splitlines(keepends=True)
+        reference = f"7 {generation} R".encode()
+        replacement = b"/Contents " + (b"[" + reference + b"]" if in_array else reference)
+        head = head.replace(b"/Contents 7 0 R", replacement)
+        for number in range(1, 8):
+            offset = head.index(f"{number} 0 obj\n".encode())
+            lines[number + 1] = f"{offset:010d} 00000 n \n".encode()
+        lines[8] = f"0000000000 {generation:05d} f \n".encode()
+        # Changing the page dictionary length requires updating the xref offset.
+        raw = head + b"xref\n" + b"".join(lines)
+        raw = re.sub(rb"startxref\n\d+", b"startxref\n" + str(len(head)).encode(), raw)
+    
+>       with pytest.raises(ValueError, match="PDF page 2 could not be parsed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_pages.py:187: Failed
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:504 Object 7 0 found
+=========================== short test summary info ============================
+FAILED tests/test_pdf_pages.py::test_a_freed_later_page_stream_is_not_a_blank_page[False-0]
+FAILED tests/test_pdf_pages.py::test_a_freed_later_page_stream_is_not_a_blank_page[True-0]
+2 failed, 3 passed, 33 deselected in 2.28s

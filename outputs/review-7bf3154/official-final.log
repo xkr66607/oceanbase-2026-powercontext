@@ -1,0 +1,30 @@
+.......................F..............                                   [100%]
+=================================== FAILURES ===================================
+_____________________________ test_public_sessions _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-193/test_public_sessions0')
+
+    async def test_public_sessions(tmp_path: Path) -> None:
+>       await checks.check_sessions(Path(__file__).parents[1] / "workload/public", tmp_path)
+
+challenges/source-02-pi-history/acceptance/test_pi.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+workload = PosixPath('/tmp/pc-pdf-review-NmrWIb/competition/challenges/source-02-pi-history/workload/public')
+output = PosixPath('/tmp/pytest-of-dev/pytest-193/test_public_sessions0')
+
+    async def check_sessions(workload: Path, output: Path) -> None:
+        cases = json.loads((workload / "cases.json").read_text())["cases"]
+        registry = SourceDefinitionRegistry((PI_EVENT_SOURCE_DEFINITION,))
+        observations, queries = ([], [])
+        identities = set()
+        for case in cases:
+            raw = (workload / case["file"]).read_bytes()
+>           assert hashlib.sha256(raw).hexdigest() == case["sha256"]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+challenges/source-02-pi-history/acceptance/checks.py:23: AssertionError
+=========================== short test summary info ============================
+FAILED challenges/source-02-pi-history/acceptance/test_pi.py::test_public_sessions
+1 failed, 37 passed in 67.09s (0:01:07)

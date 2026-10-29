@@ -19,6 +19,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import io
+import re
 
 import pytest
 from pypdf import PdfWriter
@@ -166,6 +167,35 @@ def test_a_missing_later_page_stream_fails_atomically_and_valid_retry_succeeds()
     assert "assets 456" in retried[1].text
 
 
+@pytest.mark.parametrize("generation", [0, 1])
+@pytest.mark.parametrize("in_array", [False, True])
+@pytest.mark.parametrize("stale_generation", [False, True])
+def test_a_freed_later_page_stream_is_not_a_blank_page(generation, in_array, stale_generation) -> None:
+    raw = _pdf_with_text(["First page", "Second page must not disappear"])
+    head, tail = raw.split(b"xref\n", 1)
+    lines = tail.splitlines(keepends=True)
+    reference = f"7 {0 if stale_generation else generation} R".encode()
+    replacement = b"/Contents " + (b"[" + reference + b"]" if in_array else reference)
+    head = head.replace(b"/Contents 7 0 R", replacement)
+    for number in range(1, 8):
+        offset = head.index(f"{number} 0 obj\n".encode())
+        lines[number + 1] = f"{offset:010d} 00000 n \n".encode()
+    lines[8] = f"0000000000 {generation:05d} f \n".encode()
+    # Changing the page dictionary length requires updating the xref offset.
+    raw = head + b"xref\n" + b"".join(lines)
+    raw = re.sub(rb"startxref\n\d+", b"startxref\n" + str(len(head)).encode(), raw)
+
+    with pytest.raises(ValueError, match="PDF page 2 could not be parsed"):
+        _parse(raw)
+
+
+def test_a_missing_reference_in_a_contents_array_is_rejected() -> None:
+    raw = _pdf_with_text(["Must not disappear"])
+    raw = raw.replace(b"/Contents 5 0 R", b"/Contents [5 0 R 9 0 R]")
+    with pytest.raises(ValueError):
+        _parse(raw)
+
+
 @pytest.mark.parametrize("contents", [NullObject(), ArrayObject(), ArrayObject([DecodedStreamObject()])])
 def test_legal_empty_content_stream_forms_remain_readable(contents) -> None:
     writer = PdfWriter()
@@ -186,6 +216,15 @@ def test_a_content_dictionary_without_a_stream_is_rejected() -> None:
 
     with pytest.raises(ValueError, match="PDF page 1 could not be parsed"):
         _parse(buffer.getvalue())
+
+
+def test_a_live_indirect_null_contents_is_still_a_legal_blank_page() -> None:
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=100, height=200)
+    page[NameObject("/Contents")] = writer._add_object(NullObject())
+    buffer = io.BytesIO()
+    writer.write(buffer)
+    assert _parse(buffer.getvalue())[0].text == ""
 
 
 def test_long_page_text_and_table_numbers_are_not_truncated_or_moved() -> None:
@@ -365,6 +404,17 @@ def test_every_original_keyword_of_a_long_question_is_looked_up() -> None:
     for keyword in keywords:
         assert keyword in queries, f"the keyword {keyword} must reach the Memory"
     assert len(queries) <= 40, "the number of lookups must stay bounded"
+
+
+def test_plural_concept_wording_is_reachable_from_a_singular_question() -> None:
+    assert "dividends" in _lookups_of("dividend")
+    assert "revenues" in _lookups_of("revenue")
+
+
+def test_question_keywords_after_the_twentieth_and_fortieth_word_are_kept() -> None:
+    keywords = [f"keyword{chr(97 + i // 26)}{chr(97 + i % 26)}" for i in range(45)]
+    queries = _lookups_of(" ".join(keywords))
+    assert set(keywords) <= set(queries)
 
 
 def test_a_fiscal_year_is_looked_up_as_the_year_the_document_states() -> None:

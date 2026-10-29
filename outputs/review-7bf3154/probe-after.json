@@ -1,0 +1,312 @@
+{
+  "summary": {
+    "test_kind": "self-authored, source-text-verified target-page probe; not official FinanceBench annotations",
+    "source_commit": "e03cda63cabf34668eb778ac8a100470a470f281",
+    "documents": [
+      "3M_2022_10K.pdf",
+      "ADOBE_2022_10K.pdf",
+      "AES_2022_10K.pdf",
+      "AMAZON_2022_10K.pdf"
+    ],
+    "pdf_pages_total": 689,
+    "query_count": 16,
+    "hit_at_5_count": 12,
+    "hit_at_5_rate": 0.75,
+    "hit_at_10_count": 15,
+    "hit_at_10_rate": 0.9375,
+    "hit_at_20_count": 16,
+    "hit_at_20_rate": 1.0,
+    "mean_rank_on_hits": 4.562,
+    "misses": []
+  },
+  "queries": [
+    {
+      "document": "3M_2022_10K.pdf",
+      "question": "What was 3M's consolidated income for the year ended December 31, 2022?",
+      "target_physical_page": 48,
+      "rank": 4,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        24,
+        51,
+        20,
+        48,
+        74
+      ],
+      "seconds": 1.718
+    },
+    {
+      "document": "3M_2022_10K.pdf",
+      "question": "What were 3M's total assets as of December 31, 2022?",
+      "target_physical_page": 50,
+      "rank": 3,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        64,
+        35,
+        50,
+        63,
+        83
+      ],
+      "seconds": 1.464
+    },
+    {
+      "document": "3M_2022_10K.pdf",
+      "question": "How much cash did 3M generate from operating activities in 2022?",
+      "target_physical_page": 52,
+      "rank": 3,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        41,
+        39,
+        52,
+        117,
+        38
+      ],
+      "seconds": 1.189
+    },
+    {
+      "document": "3M_2022_10K.pdf",
+      "question": "How did 3M's sales and operating results vary across its business segments in 2022?",
+      "target_physical_page": 25,
+      "rank": 4,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        62,
+        19,
+        121,
+        25,
+        33
+      ],
+      "seconds": 2.08
+    },
+    {
+      "document": "ADOBE_2022_10K.pdf",
+      "question": "What were Adobe's total assets as of December 2, 2022?",
+      "target_physical_page": 53,
+      "rank": 5,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        74,
+        71,
+        69,
+        66,
+        53
+      ],
+      "seconds": 1.533
+    },
+    {
+      "document": "ADOBE_2022_10K.pdf",
+      "question": "What were Adobe's revenue and net income in fiscal 2022?",
+      "target_physical_page": 54,
+      "rank": 1,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        54,
+        39,
+        53,
+        83,
+        73
+      ],
+      "seconds": 1.688
+    },
+    {
+      "document": "ADOBE_2022_10K.pdf",
+      "question": "How much net cash did Adobe generate from operating activities in fiscal 2022?",
+      "target_physical_page": 57,
+      "rank": 4,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        47,
+        88,
+        48,
+        57,
+        45
+      ],
+      "seconds": 1.882
+    },
+    {
+      "document": "ADOBE_2022_10K.pdf",
+      "question": "How much subscription revenue did Adobe report for Digital Media in fiscal 2022?",
+      "target_physical_page": 41,
+      "rank": 4,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        39,
+        38,
+        65,
+        41,
+        58
+      ],
+      "seconds": 2.314
+    },
+    {
+      "document": "AES_2022_10K.pdf",
+      "question": "What were AES's total assets at December 31, 2022?",
+      "target_physical_page": 130,
+      "rank": 3,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        162,
+        174,
+        130,
+        156,
+        154
+      ],
+      "seconds": 2.276
+    },
+    {
+      "document": "AES_2022_10K.pdf",
+      "question": "What was AES's revenue from regulated operations in 2022?",
+      "target_physical_page": 132,
+      "rank": 2,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        9,
+        132,
+        63,
+        109,
+        86
+      ],
+      "seconds": 2.146
+    },
+    {
+      "document": "AES_2022_10K.pdf",
+      "question": "How much net cash was provided by AES's operating activities in 2022?",
+      "target_physical_page": 135,
+      "rank": 2,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        111,
+        135,
+        217,
+        110,
+        115
+      ],
+      "seconds": 2.501
+    },
+    {
+      "document": "AES_2022_10K.pdf",
+      "question": "How did AES report total revenue and capital expenditures by geographic area in 2022?",
+      "target_physical_page": 183,
+      "rank": 7,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        181,
+        18,
+        11,
+        63,
+        110
+      ],
+      "seconds": 2.844
+    },
+    {
+      "document": "AMAZON_2022_10K.pdf",
+      "question": "What were Amazon's net product sales in 2022?",
+      "target_physical_page": 37,
+      "rank": 9,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        23,
+        19,
+        49,
+        67,
+        25
+      ],
+      "seconds": 1.674
+    },
+    {
+      "document": "AMAZON_2022_10K.pdf",
+      "question": "What were Amazon's total assets at December 31, 2022?",
+      "target_physical_page": 39,
+      "rank": 10,
+      "hit_at_5": false,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        49,
+        48,
+        51,
+        45,
+        74
+      ],
+      "seconds": 1.35
+    },
+    {
+      "document": "AMAZON_2022_10K.pdf",
+      "question": "How much net cash did Amazon generate from operating activities in 2022?",
+      "target_physical_page": 36,
+      "rank": 1,
+      "hit_at_5": true,
+      "hit_at_10": true,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        36,
+        22,
+        42,
+        28,
+        44
+      ],
+      "seconds": 1.589
+    },
+    {
+      "document": "AMAZON_2022_10K.pdf",
+      "question": "What share of Amazon's consolidated revenue came from its International segment in 2022?",
+      "target_physical_page": 32,
+      "rank": 11,
+      "hit_at_5": false,
+      "hit_at_10": false,
+      "hit_at_20": true,
+      "returned": 20,
+      "top5": [
+        41,
+        42,
+        23,
+        66,
+        39
+      ],
+      "seconds": 2.244
+    }
+  ]
+}

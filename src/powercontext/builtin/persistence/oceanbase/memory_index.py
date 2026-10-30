@@ -373,26 +373,35 @@ class OceanBaseMemoryVectorIndex:
     ) -> MemorySearchChannels:
         if request.mode not in {"vector", "hybrid"}:
             return MemorySearchChannels()
-        if request.embedding_profile != self.profile or request.query_vector is None:
-            raise CapabilityNotSupportedError("embedding-profile")
-        if not await self.vector_complete(connection, scope_id, request.memories, self.profile):
-            raise CapabilityNotSupportedError("vector")
+        query_vector = await self.require_query_vector(connection, scope_id, request)
         rows = (
             await connection.execute(
                 self._search_sql if request.tag_filter is None else self._tagged_search_sql,
                 {
                     "scope_id": scope_id,
                     "memory_artifact_ids": tuple(memory.artifact_id for memory in request.memories),
-                    "query_vector": validate_embedding(
-                        request.query_vector,
-                        dimension=self.profile.dimension,
-                    ),
+                    "query_vector": query_vector,
                     "candidate_limit": request.candidate_limit,
                     **memory_tag_parameters(request.tag_filter),
                 },
             )
         ).mappings()
         return MemorySearchChannels(vector=memory_channel_hits(rows, request.memories))
+
+    async def require_query_vector(
+        self,
+        connection: AsyncConnection,
+        scope_id: str,
+        request: MemorySearchRequest,
+        /,
+    ) -> tuple[float, ...]:
+        """Validate a vector request and return its validated query vector."""
+
+        if request.embedding_profile != self.profile or request.query_vector is None:
+            raise CapabilityNotSupportedError("embedding-profile")
+        if not await self.vector_complete(connection, scope_id, request.memories, self.profile):
+            raise CapabilityNotSupportedError("vector")
+        return validate_embedding(request.query_vector, dimension=self.profile.dimension)
 
     async def vector_complete(
         self,

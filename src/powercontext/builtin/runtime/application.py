@@ -489,6 +489,7 @@ class ScopedSourceApplication:
                             span.set_attributes({_MEMORY_CAPTURE_SOURCE_COUNT: 1})
             except BaseValueConflictError as error:
                 raise SourceConflictError("identity", error.identity) from None
+            self._runtime._notify_source_published(self.scope_id)
             return SourceReceipt(
                 source_ref=SourceRef(source_type=record.source_type, source_id=record.source_id),
                 sequence=record.position,
@@ -505,7 +506,9 @@ class ScopedSourceApplication:
                 )
                 if span is not None:
                     span.set_attributes({_MEMORY_CAPTURE_SOURCE_COUNT: 1})
-            return SourceReceipt(source_ref=context.sources.catalog.as_ref(source), sequence=sequence)
+            receipt = SourceReceipt(source_ref=context.sources.catalog.as_ref(source), sequence=sequence)
+        self._runtime._notify_source_published(self.scope_id)
+        return receipt
 
 
 class SourceApplication:
@@ -532,11 +535,13 @@ class ScopedRecordApplication:
         /,
     ) -> SourceRecord:
         async with self._runtime._scope_operation(self.scope_id), self._runtime._locked(self.scope_id):
-            return await self._runtime._records().create_source(
+            record = await self._runtime._records().create_source(
                 self.scope_id,
                 source_type,
                 content,
             )
+        self._runtime._notify_source_published(self.scope_id)
+        return record
 
     async def get_source(self, source_type: str, source_id: str, /) -> SourceRecord:
         async with self._runtime._scope_operation(self.scope_id):
@@ -564,7 +569,11 @@ class ScopedRecordApplication:
         /,
     ) -> ArtifactCreated:
         async with self._runtime._scope_operation(self.scope_id), self._runtime._locked(self.scope_id):
-            return await self._runtime._records().create_artifact(self.scope_id, family, write)
+            created = await self._runtime._records().create_artifact(self.scope_id, family, write)
+        # A published Artifact keeps one lineage-only Source identity in the
+        # journal, so the pending count must be re-evaluated as well.
+        self._runtime._notify_source_published(self.scope_id)
+        return created
 
     async def get_artifact(self, family: str, artifact_id: str, /) -> ArtifactRecord:
         async with self._runtime._scope_operation(self.scope_id):
@@ -3456,6 +3465,32 @@ class BuiltinRuntime:
         if self._record_service is None:
             raise _RuntimeStateError("records")
         return self._record_service
+
+    def _notify_source_published(self, scope_id: str) -> None:
+        """Re-evaluate the pending Source count after one journal identity.
+
+        The count condition starts processing on its own, so a published
+        Source must wake the Supervisor instead of waiting for its next
+        scheduled sweep. A failed notification never fails the publication.
+        """
+
+        supervisor = self.artifact_processing_supervisor
+        if supervisor is None:
+            return
+        try:
+            supervisor.notify_scope(scope_id)
+        except Exception as error:
+            log_safely(
+                logger,
+                logging.WARNING,
+                "Source count notification failed after publishing a Source",
+                exc_info=error,
+                extra={
+                    "event": "processing.source_count.notify_failed",
+                    "outcome": "published",
+                    "scope": scope_id,
+                },
+            )
 
     def _generation(self, scope_id: str) -> ReviewedGenerationService:
         if self._generation_service is None:

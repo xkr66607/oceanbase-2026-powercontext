@@ -141,6 +141,26 @@ class ArtifactProcessingIntentRepository:
             StoredArtifactProcessingIntent, await self.load(connection, scope_id, binding_name, for_update=True)
         )
 
+    async def request_pending(self, connection: AsyncConnection, scope_id: str, binding_name: str, /) -> bool:
+        """Accept one invocation for a scope that still owns unprocessed work.
+
+        An outstanding request already covers the scope, so accepted work is
+        never duplicated and never dropped by a later admission check.
+        """
+
+        current = await self.load(connection, scope_id, binding_name, for_update=True)
+        if current is None:
+            raise InvalidRepositoryArgumentError("scope_id", "is not registered")
+        if current.requested_generation > current.handled_generation:
+            return False
+        table = ARTIFACT_PROCESSING_INTENTS_TABLE
+        await connection.execute(
+            update(table)
+            .where(table.c.scope_id == scope_id, table.c.binding_name == binding_name)
+            .values(requested_generation=current.requested_generation + 1)
+        )
+        return True
+
     async def acknowledge(
         self,
         connection: AsyncConnection,

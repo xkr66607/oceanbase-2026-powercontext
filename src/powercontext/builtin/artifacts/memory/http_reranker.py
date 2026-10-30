@@ -59,33 +59,50 @@ class HTTPMemoryReranker:
         if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= candidate_count:
             raise ValueError("limit must be between one and the candidate count")  # noqa: TRY003
         if not isinstance(query, str):
-            raise TypeError("query must be a string")  # noqa: TRY003
+            # The rerank contract reports every invalid parameter as a ValueError.
+            raise ValueError("query must be a string")  # noqa: TRY003, TRY004
 
+        batches = _split_batches(candidate_count, self.batch_size)
         scores_by_rank: dict[int, int | float] = {}
-        request_count = 0
-        for start in range(0, candidate_count, self.batch_size):
-            stop = min(start + self.batch_size, candidate_count)
-            expected_ranks = set(range(start + 1, stop + 1))
-            payload = {
-                "query": query,
-                "candidates": [
-                    {"rank": rank, "text": candidates[rank - 1].text} for rank in range(start + 1, stop + 1)
-                ],
-            }
-            response = await self._client.post(self.endpoint, json=payload)
-            request_count += 1
-            response.raise_for_status()
-            try:
-                body = response.json()
-            except ValueError as error:
-                raise ValueError("reranker response must be valid JSON") from error  # noqa: TRY003
-            scores_by_rank.update(_parse_batch_scores(body, expected_ranks))
+        for ranks in batches:
+            scores_by_rank.update(await self._score_batch(query, candidates, ranks))
 
         selected_ranks = tuple(sorted(scores_by_rank, key=lambda rank: (-scores_by_rank[rank], rank))[:limit])
         return MemoryRerankDecision(
             selected_ranks=selected_ranks,
-            usage=InferenceUsage(requests=request_count),
+            usage=InferenceUsage(requests=len(batches)),
         )
+
+    async def _score_batch(
+        self,
+        query: str,
+        candidates: tuple[MemoryHit, ...],
+        ranks: tuple[int, ...],
+    ) -> dict[int, int | float]:
+        """Score one batch and return its validated scores keyed by global rank."""
+        payload = {
+            "query": query,
+            "candidates": [{"rank": rank, "text": candidates[rank - 1].text} for rank in ranks],
+        }
+        response = await self._client.post(self.endpoint, json=payload)
+        response.raise_for_status()
+        try:
+            body = response.json()
+        except ValueError as error:
+            raise ValueError("reranker response must be valid JSON") from error  # noqa: TRY003
+        return _parse_batch_scores(body, set(ranks))
+
+
+def _split_batches(candidate_count: int, batch_size: int) -> tuple[tuple[int, ...], ...]:
+    """Split the global one-based ranks into consecutive batches of at most ``batch_size`` ranks.
+
+    Batches keep the original pool numbering: the first batch owns ranks ``1..batch_size`` and
+    every later batch continues where the previous one stopped, so a rank is never renumbered.
+    """
+    return tuple(
+        tuple(range(start + 1, min(start + batch_size, candidate_count) + 1))
+        for start in range(0, candidate_count, batch_size)
+    )
 
 
 def _parse_batch_scores(body: Any, expected_ranks: set[int]) -> dict[int, int | float]:

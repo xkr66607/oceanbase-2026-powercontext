@@ -17,16 +17,23 @@
 from __future__ import annotations
 
 import asyncio
+import json
+
+import httpx
 
 from powercontext.artifacts import ArtifactRef
 from powercontext.builtin.artifacts.memory import (
     LLMMemoryReranker,
+    MemoryEntryInput,
     MemoryHit,
     MemoryRerankCandidate,
     MemoryRerankInput,
     MemoryRerankOutput,
 )
+from powercontext.builtin.artifacts.memory.http_reranker import HTTPMemoryReranker
 from powercontext.builtin.inference import GenerationResult, InferenceUsage
+from powercontext.builtin.runtime import BuiltinConfig, open_builtin_contexts
+from powercontext.builtin.runtime.config import RuntimeConfig
 
 
 class _RecordingGenerator:
@@ -85,5 +92,64 @@ def test_llm_reranker_falls_back_to_coarse_order_when_no_rank_is_valid() -> None
         assert decision.selected_ranks == (1, 2)
         assert decision.discarded_rank_count == 3
         assert decision.used_fallback is True
+
+    asyncio.run(scenario())
+
+
+def test_http_reranker_keeps_entry_identity_and_leaves_the_memory_artifact_untouched() -> None:
+    sent: list[dict[str, object]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        sent.append(body)
+        return httpx.Response(
+            200,
+            json={"scores": [{"rank": item["rank"], "score": float(item["rank"])} for item in body["candidates"]]},
+        )
+
+    async def scenario() -> None:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            reranker = HTTPMemoryReranker("https://reranker.invalid/score", client=client, batch_size=2)
+            config = BuiltinConfig(runtime=RuntimeConfig(memory_rerank_candidate_limit=4))
+            async with open_builtin_contexts(config, memory_reranker=reranker) as contexts:
+                service = (await contexts.get("http-rerank-native")).artifacts.memory
+                memory = await service.remember(
+                    memory=None,
+                    entries=(
+                        MemoryEntryInput(kind="fact", text="Project alpha fact."),
+                        MemoryEntryInput(kind="fact", text="Project beta fact."),
+                        MemoryEntryInput(kind="fact", text="Project gamma fact."),
+                    ),
+                    mode="append",
+                )
+                assert memory is not None
+                revision_before = memory.revision
+                manifest_before = memory.content.manifest.entries
+                versions = {version.entry_version_id: version for version in await service.entries(memory)}
+
+                result = await service.search("project", memories=(memory,), limit=2, mode="fts")
+
+                assert result.rerank is not None
+                assert result.rerank.policy_id == "http-cross-encoder-v1"
+                assert result.rerank.usage.requests == len(sent)
+                assert result.rerank.usage.requests == 2
+                assert result.rerank.used_fallback is False
+                assert result.rerank.discarded_rank_count == 0
+
+                # The selected hits are the original candidates, only reordered.
+                assert tuple(result.hits) == tuple(
+                    result.rerank.candidate_hits[rank - 1] for rank in result.rerank.selected_ranks
+                )
+                assert result.rerank.selected_ranks == (3, 2)
+                for hit in result.hits:
+                    assert hit.entry_id
+                    assert hit.entry_version_id in versions
+                    assert hit.text == versions[hit.entry_version_id].text
+
+                # The Memory artifact itself is untouched by the reranked search.
+                reloaded = await service.head(memory.artifact_id)
+                assert reloaded.revision == revision_before
+                assert reloaded.content.manifest.entries == manifest_before
+                assert reloaded.content == memory.content
 
     asyncio.run(scenario())

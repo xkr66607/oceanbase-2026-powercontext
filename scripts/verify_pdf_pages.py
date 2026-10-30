@@ -22,6 +22,17 @@ from powercontext.sources.pdf_pages import PDF_PAGE_SOURCE_DEFINITION, PDFDocume
 from powercontext.sources.projections import TEXT_EVIDENCE_PROJECTION_KEY
 
 
+def _structure_errors(result: dict[str, Any]) -> list[str]:
+    errors = []
+    if result["root_count"] != result["native_pages"]:
+        errors.append("Root Count differs from native page count")
+    if result["duplicate_page_references"] != 0:
+        errors.append("Duplicate page references")
+    if result["product_pages"] != result["native_pages"]:
+        errors.append("Product/native page count mismatch")
+    return errors
+
+
 async def scan(path: Path) -> dict[str, Any]:
     raw = await asyncio.to_thread(path.read_bytes)
     result: dict[str, Any] = {
@@ -75,11 +86,13 @@ async def scan(path: Path) -> dict[str, Any]:
                 })
                 continue
             maximum = max(maximum, (size, page.page_number))
+        structural_errors = _structure_errors(result)
         result.update(
+            structural_errors=structural_errors,
             max_normalized_bytes=maximum[0],
             max_physical_page=maximum[1],
             over_limit=over_limit,
-            status="PASS" if not over_limit else "FAIL",
+            status="PASS" if not over_limit and not structural_errors else "FAIL",
         )
     except Exception as error:
         causes = []
@@ -97,6 +110,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path)
     parser.add_argument("--worker", type=Path)
     parser.add_argument("--timeout", type=float, default=180)
+    parser.add_argument("--expected-total-pages", type=int, help="Explicit caller expectation, not official provenance")
     args = parser.parse_args()
     if args.worker is not None:
         result = asyncio.run(scan(args.worker.resolve()))
@@ -127,10 +141,16 @@ def main() -> int:
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "documents": rows,
         "sample_total_pages": sum(r.get("product_pages", 0) for r in rows),
-        "official_total_pages": 1151,
+        "official_total_pages": "UNKNOWN",
+        "official_data_validation": "UNKNOWN",
+        "sample_status": "PASS" if all(r["status"] == "PASS" and r.get("exit_code") == 0 for r in rows) else "FAIL",
+        "expected_total_pages": args.expected_total_pages,
     }
+    if args.expected_total_pages is not None and summary["sample_total_pages"] != args.expected_total_pages:
+        summary["sample_status"] = "FAIL"
+        summary["total_pages_error"] = "Sample total differs from caller expectation"
     args.output.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
-    return 0 if all(r["status"] == "PASS" for r in rows) else 1
+    return 0 if summary["sample_status"] == "PASS" else 1
 
 
 if __name__ == "__main__":

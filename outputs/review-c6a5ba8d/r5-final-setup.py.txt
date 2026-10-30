@@ -1,0 +1,8 @@
+from pathlib import Path
+import shutil
+src=Path('/mnt/d/OceanBase-2026/powercontext-pdf');root=Path((src/'work/r5-root.txt').read_text().strip())
+for name in ['src/powercontext/sources/pdf_pages.py','scripts/verify_pdf_pages.py','tests/test_pdf_pages.py','tests/test_pdf_structure.py','tests/test_verify_pdf_pages.py']:
+    shutil.copy2(src/name,root/name)
+for name in ['test_pdf_pages.py','test_pdf_structure.py','test_verify_pdf_pages.py']:
+    shutil.copy2(src/'tests'/name,root/'base/tests'/name)
+print('Final source/test snapshot copied',root)

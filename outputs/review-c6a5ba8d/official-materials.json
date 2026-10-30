@@ -1,0 +1,20 @@
+{
+  "competition/challenges/source-03-pdf-retrieval/instruction.md": "7afe45f109b044ae267e3aa48234ae3ae946c533c5387a086830dc21a8452687",
+  "competition/challenges/source-03-pdf-retrieval/workload/public/cases.json": "30fac90d789ad40d08211452c1ef09037a3117547a0033a5d64de810772e49cf",
+  "official_stated_pages": 1151,
+  "local_sample_pages": 1192,
+  "delta": 41,
+  "official_data_validation": "UNKNOWN",
+  "formal_confirmed_ids": [
+    "PEPSICO_2022_10K"
+  ],
+  "missing": [
+    "formal filenames and SHA256",
+    "document_id mapping",
+    "database/group mapping",
+    "frozen page-term counts and evidence labels",
+    "official query-length/budget policy"
+  ],
+  "network_requests_this_run": 0,
+  "provenance_reference": "../review-81fad74a/upstream.json"
+}

@@ -1,0 +1,61 @@
+{
+  "baseline": "c6a5ba8d7af00fae8b38a2e539fa3c333d248ea4",
+  "branch": "competition/source-03-pdf",
+  "state": "LOCAL_FIX_COMPLETE",
+  "official_submission": "BLOCKED",
+  "python": "3.12.16",
+  "pypdf": [
+    "6.19.0",
+    "6.21.3"
+  ],
+  "source_sha256": {
+    "src/powercontext/sources/pdf_pages.py": "081ab7f4dfaa29411ddd5cb6e734df7c6b953ad07a0e09e2c87e94416769ca45",
+    "scripts/verify_pdf_pages.py": "8a5f91592c271f61e58d05d09710f4312d7bdd0c43905ef11e88825a5beed6a5",
+    "tests/test_pdf_pages.py": "a31b72db7393d9a21938779a551291e45c734e50e2c77fd4fa6305e575404d61",
+    "tests/test_pdf_structure.py": "8c1ed0dc3ced4eae2d0e19536efe0e1827a40a177e528efa9818cde3c639ee71",
+    "tests/test_verify_pdf_pages.py": "a3ae70b81940550f460d49b049ce4e5933e8581d836f711e30179b35a8458b74"
+  },
+  "worktree_source_files": [
+    "src/powercontext/sources/pdf_pages.py",
+    "scripts/verify_pdf_pages.py",
+    "tests/test_pdf_pages.py",
+    "tests/test_pdf_structure.py",
+    "tests/test_verify_pdf_pages.py"
+  ],
+  "network_requests": 0,
+  "search_budget": {
+    "search_calls": 256,
+    "hit_occurrences": 10240,
+    "memory_gets": 10240,
+    "sources_per_record": 256
+  },
+  "official_budget_approval": "UNKNOWN",
+  "sample_pages": 1192,
+  "official_stated_pages": 1151,
+  "official_confirmed_total": "UNKNOWN",
+  "test_counts": {
+    "pypdf_6.19.0": {
+      "pdf": 119,
+      "acceptance": 38,
+      "regression": 95
+    },
+    "pypdf_6.21.3": {
+      "pdf": 119,
+      "acceptance": 38,
+      "regression": 95
+    }
+  },
+  "baseline_new_suite": {
+    "exit_code": 1,
+    "failed": 29,
+    "passed": 77
+  },
+  "source_sha256_lf": {
+    "src/powercontext/sources/pdf_pages.py": "babfccd41c3d60768822f77ebdc55629666a61e3df9c25a522107af6f8993e41",
+    "scripts/verify_pdf_pages.py": "358a6c7ffe639c569f515cfa77af9f552504cbf7bb42eefef5f68c8e60e03e4b",
+    "tests/test_pdf_pages.py": "7676f7cfdb33937ced562332e1920c9f58b228557a1cffc355266641285ac38b",
+    "tests/test_pdf_structure.py": "1b41812095886b5b61e66e84d7cf6446be35160851b4c0ec149615b693e72937",
+    "tests/test_verify_pdf_pages.py": "008419aa10d42b2187169ee82b2ce48d3d92fa4deba69bed75b6842325d0da4b"
+  },
+  "hash_note": "sha256/bytes use original working-copy bytes; sha256_lf/bytes_lf normalize CRLF to LF for Git checkout verification."
+}

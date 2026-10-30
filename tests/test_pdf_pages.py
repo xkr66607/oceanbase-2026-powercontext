@@ -20,11 +20,14 @@ import asyncio
 import hashlib
 import io
 import re
+from types import SimpleNamespace
 
 import pytest
 from pypdf import PdfWriter
 from pypdf.generic import ArrayObject, DecodedStreamObject, DictionaryObject, NameObject, NullObject
 
+from powercontext.artifacts import ArtifactRef
+from powercontext.builtin.artifacts.memory import MemoryHit
 from powercontext.builtin.runtime import MemoryEntryRecord, MemorySearchPage
 from powercontext.sources import SourceDefinitionRegistry, TextEvidence, project_source_for_transport
 from powercontext.sources.pdf_pages import (
@@ -505,5 +508,99 @@ def test_search_cancellation_is_propagated_without_returning_partial_results():
         with pytest.raises(asyncio.CancelledError):
             await task
         assert len(memory.queries) == 1
+
+    asyncio.run(scenario())
+
+
+class _BudgetMemory:
+    def __init__(self, *, duplicates=False, width=40, sources=(), wait_get=False):
+        self.searches = 0
+        self.gets = 0
+        self.duplicates = duplicates
+        self.width = width
+        self.sources = sources
+        self.wait_get = wait_get
+        self.get_started = asyncio.Event()
+
+    async def search(self, request, /):
+        offset = 0 if self.duplicates else self.searches * self.width
+        self.searches += 1
+        return MemorySearchPage(
+            memory_ref=None,
+            mode=None,
+            hits=tuple(
+                MemoryHit(
+                    memory_ref=ArtifactRef(family="memory", artifact_id="budget", revision=1),
+                    entry_id=f"entry-{offset + i}",
+                    entry_version_id=f"version-{offset + i}",
+                    text="candidate",
+                    score=1.0,
+                    matched_by=(),
+                )
+                for i in range(self.width)
+            ),
+        )
+
+    async def get(self, request, /):
+        self.gets += 1
+        self.get_started.set()
+        if self.wait_get:
+            await asyncio.Event().wait()
+        return SimpleNamespace(entry=SimpleNamespace(sources=self.sources))
+
+
+def _budget_question():
+    return " ".join(f"word{chr(97 + i // 26)}{chr(97 + i % 26)}" for i in range(256))
+
+
+@pytest.mark.parametrize("duplicates", [False, True])
+def test_full_search_budget_with_hits_bounds_duplicates_and_nonpage_gets(duplicates):
+    memory = _BudgetMemory(duplicates=duplicates)
+    assert asyncio.run(search_pdf_pages(memory, _budget_question())) == ()
+    assert memory.searches == 256
+    assert memory.gets == (40 if duplicates else 10240)
+
+
+def test_oversized_search_response_fails_before_get():
+    memory = _BudgetMemory(width=41)
+    with pytest.raises(ValueError, match="candidate hit budget"):
+        asyncio.run(search_pdf_pages(memory, "unique"))
+    assert memory.searches == 1 and memory.gets == 0
+
+
+def test_candidate_total_overflow_is_explicit(monkeypatch):
+    monkeypatch.setattr("powercontext.sources.pdf_pages._MAX_CANDIDATE_HITS", 40)
+    memory = _BudgetMemory()
+    with pytest.raises(ValueError, match="candidate hit budget"):
+        asyncio.run(search_pdf_pages(memory, "unique another"))
+    assert memory.searches == 2 and memory.gets == 0
+
+
+def test_get_overflow_returns_no_partial_citations(monkeypatch):
+    monkeypatch.setattr("powercontext.sources.pdf_pages._MAX_MEMORY_GETS", 2)
+    source = SimpleNamespace(source_type="pdf-page", source_id="page")
+    memory = _BudgetMemory(sources=(source,))
+    with pytest.raises(ValueError, match="Memory get budget"):
+        asyncio.run(search_pdf_pages(memory, "unique", limit=20))
+    assert memory.gets == 2
+
+
+def test_source_fanout_overflow_is_explicit():
+    source = SimpleNamespace(source_type="non-page", source_id="unrelated")
+    memory = _BudgetMemory(sources=(source,) * 257)
+    with pytest.raises(ValueError, match="source fan-out budget"):
+        asyncio.run(search_pdf_pages(memory, "unique"))
+    assert memory.gets == 1
+
+
+def test_get_cancellation_propagates_without_partial_citations():
+    async def scenario():
+        memory = _BudgetMemory(wait_get=True)
+        task = asyncio.create_task(search_pdf_pages(memory, "unique"))
+        await memory.get_started.wait()
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+        assert memory.gets == 1
 
     asyncio.run(scenario())

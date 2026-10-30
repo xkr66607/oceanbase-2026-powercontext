@@ -260,6 +260,10 @@ _MAX_CONCEPT_LOOKUPS = 10
 _MAX_LOOKUPS = 40
 # Reject over-budget input atomically, rather than silently truncating words.
 _MAX_SEARCH_CALLS = 256
+# Count occurrences before deduplication; 256 searches at up to 40 hits each.
+_MAX_CANDIDATE_HITS = 10240
+_MAX_MEMORY_GETS = 10240
+_MAX_SOURCES_PER_RECORD = 256
 _CANDIDATES_PER_TERM = 40
 
 # An ordering lookup only has to separate the pages that the evidence leaves
@@ -569,7 +573,10 @@ async def search_pdf_pages(
     A question requiring more than 256 lookups raises ValueError before any
     Memory search. Within that budget no original content term is discarded.
     Searches are sequential; caller cancellation propagates without returning
-    partial citations. This function adds no wall-clock timeout of its own.
+    partial citations. At most 10240 hit occurrences (including duplicates)
+    and 10240 Memory gets are allowed, with at most 256 sources per record;
+    oversized responses fail explicitly.
+    This function adds no wall-clock timeout of its own.
     """
 
     from powercontext.artifacts import MemoryCitation
@@ -589,7 +596,9 @@ async def search_pdf_pages(
 
     citations: list[MemoryCitation] = []
     seen_sources: set[str] = set()
-    for hit in _rank(candidates):
+    for index, hit in enumerate(_rank(candidates)):
+        if index >= _MAX_MEMORY_GETS:
+            raise ValueError("PDF query exceeds Memory get budget")  # noqa: TRY003
         citation = MemoryCitation(
             memory_ref=hit.memory_ref,
             entry_id=hit.entry_id,
@@ -616,10 +625,15 @@ def _single_page_source(sources: Sequence[SourceRef]) -> SourceRef | None:
     never becomes one.
     """
 
-    pages = [source for source in sources if source.source_type == PDF_PAGE_SOURCE_NAME]
-    if len(pages) != 1:
-        return None
-    return pages[0]
+    if len(sources) > _MAX_SOURCES_PER_RECORD:
+        raise ValueError("PDF query exceeds source fan-out budget")  # noqa: TRY003
+    page = None
+    for source in sources:
+        if source.source_type == PDF_PAGE_SOURCE_NAME:
+            if page is not None:
+                return None
+            page = source
+    return page
 
 
 async def _collect_candidates(
@@ -638,9 +652,13 @@ async def _collect_candidates(
     from powercontext.builtin.runtime import SearchMemoryRequest
 
     collected: dict[tuple[str, str], tuple[float, float, MemoryHit]] = {}
+    total_hits = 0
     for lookup in lookups:
         limit = _CANDIDATES_PER_TERM if lookup.decisive else _CANDIDATES_PER_ORDERING
         page = await memory.search(SearchMemoryRequest(query=lookup.query, mode="fts", limit=limit))
+        total_hits += len(page.hits)
+        if len(page.hits) > limit or total_hits > _MAX_CANDIDATE_HITS:
+            raise ValueError("PDF query exceeds candidate hit budget")  # noqa: TRY003
         for hit in page.hits:
             key = (hit.entry_id, hit.entry_version_id)
             evidence, order, existing = collected.get(key, (0.0, 0.0, hit))
@@ -912,6 +930,13 @@ def _read_pages(reader: PdfReader) -> list[PageObject]:
 
     try:
         pages = list(reader.pages)
+        references = [
+            (p.indirect_reference.idnum, p.indirect_reference.generation)
+            for p in pages
+            if p.indirect_reference is not None
+        ]
+        if len(set(references)) != len(references):
+            raise PdfReadError("Duplicate page object reference")  # noqa: TRY003, TRY301
         root: Any = reader.trailer["/Root"]
         if len(pages) != int(root["/Pages"]["/Count"]):
             raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003, TRY301
@@ -932,6 +957,8 @@ class _PDFReader(PdfReader):
         self._xref_offsets: set[int] = set()
         self._xref_chain_error: Exception | None = None
         self._xref_input: Any = None
+        self._companion_overrides: set[int] = set()
+        self._xref_depth = 0
         self._verified_objects: dict[tuple[int, int], tuple[Any, PdfObject]] = {}
         super().__init__(*args, **kwargs)
         if self._xref_chain_error is not None:
@@ -942,19 +969,16 @@ class _PDFReader(PdfReader):
         position = stream.tell()
         try:
             stream.seek(offset)
-            while True:
-                token = stream.read(1)
-                if not token:
-                    raise PdfReadError("Cross-reference offset reaches end of file")  # noqa: TRY003
-                if token in b"\x00\t\n\x0c\r ":
-                    continue
-                if token == b"%":
-                    while token not in (b"\r", b"\n", b""):
-                        token = stream.read(1)
-                    continue
-                if token != b"x" and not token.isdigit():
-                    raise PdfReadError("Invalid cross-reference target")  # noqa: TRY003
-                return stream.tell() - 1
+            token = stream.read(1)
+            if not token:
+                raise PdfReadError("Cross-reference offset reaches end of file")  # noqa: TRY003
+            if token != b"x" and not token.isdigit():
+                raise PdfReadError("Invalid cross-reference target: exact offset required")  # noqa: TRY003
+            if offset > 0:
+                stream.seek(offset - 1)
+                if stream.read(1) not in b"\x00\t\n\x0c\r ()<>[]{}/%":
+                    raise PdfReadError("Invalid cross-reference target: exact token boundary required")  # noqa: TRY003
+            return offset
         finally:
             stream.seek(position)
 
@@ -976,18 +1000,31 @@ class _PDFReader(PdfReader):
     @override
     def _read_xref(self, stream: Any) -> Any:
         offset = self._canonical_xref_offset(stream, stream.tell() - 1)
-        self._xref_offsets.add(offset)
-        stream.seek(offset + 1)
-        previous = super()._read_xref(stream)
-        return self._check_previous_xref(previous)
+        self._enter_xref(offset)
+        try:
+            stream.seek(offset + 1)
+            previous = super()._read_xref(stream)
+            return self._check_previous_xref(previous)
+        finally:
+            self._companion_overrides = set()
+            self._xref_depth -= 1
 
     @override
     def _read_pdf15_xref_stream(self, stream: Any) -> StreamObject:
+        entered = False
         try:
             offset = self._canonical_xref_offset(stream, stream.tell() - 1)
-            self._xref_offsets.add(offset)
+            self._enter_xref(offset)
+            entered = True
             stream.seek(offset + 1)
             result = super()._read_pdf15_xref_stream(stream)
+            # A companion stream supplements this revision. Stream entries
+            # override its classic placeholders, never a newer revision.
+            companion = result.get("/XRefStm")
+            if companion is not None:
+                target = self._canonical_xref_offset(stream, int(companion))
+                stream.seek(target + 1)
+                self._read_pdf15_xref_stream(stream)
             previous = self._check_previous_xref(result.get("/Prev"))
             if previous is not None:
                 result[NameObject("/Prev")] = NumberObject(previous)
@@ -996,16 +1033,29 @@ class _PDFReader(PdfReader):
             # /Root exists. Remember the failure across that recovery path.
             self._xref_chain_error = error
             raise
+        finally:
+            if entered:
+                self._xref_depth -= 1
         return result
+
+    def _enter_xref(self, offset: int) -> None:
+        if offset in self._xref_offsets:
+            raise PdfReadError("Circular cross-reference chain")  # noqa: TRY003
+        if self._xref_depth >= 64:
+            raise PdfReadError("Cross-reference nesting exceeds 64")  # noqa: TRY003
+        self._xref_offsets.add(offset)
+        self._xref_depth += 1
 
     @override
     def _read_standard_xref_table(self, stream: Any) -> None:
+        previous_states = set(self._page_object_states)
         super()._read_standard_xref_table(stream)
         for generation, entries in self.xref_free_entry.items():
             if generation == 65535:
                 continue
             for number, free in entries.items():
                 self._page_object_states.setdefault(number, (0 if free else 1, generation))
+        self._companion_overrides = set(self._page_object_states) - previous_states
 
     @override
     def _load_recovery_cache(self, data: bytes) -> dict[int, tuple[int, int]]:
@@ -1022,8 +1072,9 @@ class _PDFReader(PdfReader):
                 kind, first, second = (get_entry(i) for i in range(3))
                 if kind not in (0, 1, 2):
                     raise PdfReadError("Unknown cross-reference entry type")  # noqa: TRY003
-                if number in self._page_object_states:
+                if number in self._page_object_states and number not in self._companion_overrides:
                     continue
+                self._companion_overrides.discard(number)
                 self._page_object_states[number] = (kind, second if kind != 2 else 0)
                 if kind == 1:
                     self.xref.setdefault(second, {})[number] = first

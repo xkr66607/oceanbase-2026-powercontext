@@ -198,6 +198,10 @@ def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, 
         if kind == "stream"
         else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
     )
+    if prefix:
+        _assert_reason(build(False), "exact offset required")
+        _assert_reason(build(True), "exact offset required")
+        return
     pages = _parse(build(False))
     assert len(pages) == 2 and "Second page" in pages[1].text
     _assert_reason(build(True), "Circular cross-reference chain")
@@ -233,3 +237,125 @@ def test_verified_cached_object_avoids_header_io_but_still_checks_authority():
 def test_unreadable_nested_xref_stream_preserves_the_actual_failure_reason():
     raw = _classic(hybrid=True).replace(b"/Type /XRef", b"/Type /Nope")
     _assert_reason(raw, "Unexpected type")
+
+
+def _hybrid_compressed_page(*, generation=0, freed=False, newer_free=False):
+    objects = _objects()
+    page = objects.pop(3)
+    objects[8] = _stream(b"3 0 " + page, b"/Type /ObjStm /N 1 /First 4")
+    data = bytearray(b"%PDF-1.7\n")
+    offsets = {}
+    for number, body in objects.items():
+        offsets[number] = len(data)
+        data += f"{number} 0 obj\n".encode() + body + b"\nendobj\n"
+    companion = len(data)
+    offsets[10] = companion
+    payload = bytes([0 if freed else 2]) + (0 if freed else 8).to_bytes(4, "big") + bytes(2)
+    data += b"10 0 obj\n" + _stream(payload, b"/Type /XRef /Size 11 /Index [3 1] /W [1 4 2]") + b"\nendobj\n"
+    pointer = len(data)
+    data += b"xref\n0 11\n0000000000 65535 f \n"
+    for number in range(1, 11):
+        if number in offsets:
+            data += f"{offsets[number]:010d} 00000 n \n".encode()
+        else:
+            data += b"0000000000 00000 f \n"
+    data += f"trailer\n<< /Size 11 /Root 1 0 R /XRefStm {companion} >>\nstartxref\n{pointer}\n%%EOF\n".encode()
+    if generation:
+        data = data.replace(b"[3 0 R 4 0 R]", b"[3 1 R 4 0 R]")
+    if newer_free:
+        update = len(data)
+        data += f"xref\n3 1\n0000000000 00001 f \ntrailer\n<< /Size 11 /Root 1 0 R /Prev {pointer} >>\nstartxref\n{update}\n%%EOF\n".encode()
+    return bytes(data)
+
+
+def test_hybrid_companion_compressed_page_overrides_classic_free_placeholder():
+    pages = _parse(_hybrid_compressed_page())
+    assert [p.page_number for p in pages] == [1, 2]
+    assert "First page" in pages[0].text and "Second page" in pages[1].text
+
+
+@pytest.mark.parametrize(
+    ("options", "reason"),
+    [
+        ({"freed": True}, "freed object"),
+        ({"generation": 1}, "superseded generation"),
+        ({"newer_free": True}, "freed object"),
+    ],
+)
+def test_hybrid_preserves_free_generation_and_newer_revision_authority(options, reason):
+    _assert_reason(_hybrid_compressed_page(**options), reason)
+
+
+@pytest.mark.parametrize("nodes", [1, 2, 3, 65])
+def test_xrefstm_cycles_fail_with_explicit_reason(nodes):
+    raw = _classic(hybrid=True)
+    match = re.search(rb"/XRefStm (\d+)", raw)
+    assert match is not None
+    companion = int(match[1])
+    # Fixed-width placeholders preserve every object/xref offset.
+    raw = raw.replace(b"/Index [0 0]", b"/XRefStm 0000000000 /Index [0 0]")
+    main = raw.index(b"xref\n")
+    raw = re.sub(rb"startxref\n\d+", f"startxref\n{main}".encode(), raw)
+    first_target = companion if nodes == 1 else len(raw)
+    raw = raw.replace(b"/XRefStm 0000000000", f"/XRefStm {first_target:010d}".encode())
+    for i in range(nodes - 1):
+        number = 11 + i
+        attrs = b"/Type /XRef /Size 100 /Index [0 0] /W [1 4 2] /XRefStm 0000000000"
+        block = f"{number} 0 obj\n".encode() + _stream(b"", attrs) + b"\nendobj\n"
+        target = companion if i == nodes - 2 else len(raw) + len(block)
+        raw += block.replace(b"0000000000", f"{target:010d}".encode())
+    _assert_reason(raw, "Cross-reference nesting exceeds 64" if nodes == 65 else "Circular cross-reference chain")
+
+
+@pytest.mark.parametrize("prefix", [b"\n", b"%wrong\n"])
+def test_prev_exact_offset_does_not_recover_an_old_revision(prefix):
+    raw = _pdf(prefix=prefix)
+    match = re.search(rb"startxref\n(\d+)", raw)
+    assert match is not None
+    old = int(match[1])
+    update = len(raw)
+    raw += f"xref\n7 1\n0000000000 00001 f \ntrailer\n<< /Size 10 /Root 1 0 R /Prev {old} >>\nstartxref\n{update}\n%%EOF\n".encode()
+    _assert_reason(raw, "exact offset required")
+
+
+def test_duplicate_kids_is_rejected_even_when_count_matches():
+    objects = _objects()
+    objects[2] = objects[2].replace(b"4 0 R", b"3 0 R")
+    _assert_reason(_pdf(objects), "Duplicate page object reference")
+
+
+def test_same_page_number_with_nonlive_generation_is_rejected():
+    objects = _objects()
+    objects[2] = objects[2].replace(b"4 0 R", b"3 1 R")
+    _assert_reason(_pdf(objects), "superseded generation")
+
+
+def test_distinct_blank_pages_in_multilevel_tree_keep_order():
+    objects = _objects()
+    objects[2] = b"<< /Type /Pages /Kids [8 0 R] /Count 2 >>"
+    objects[8] = b"<< /Type /Pages /Parent 2 0 R /Kids [3 0 R 4 0 R] /Count 2 >>"
+    for number in (3, 4):
+        objects[number] = objects[number].replace(b"/Parent 2 0 R", b"/Parent 8 0 R")
+    objects[7] = b"null"
+    pages = _parse(_pdf(objects))
+    assert [p.page_number for p in pages] == [1, 2]
+    assert "First page" in pages[0].text and pages[1].text == ""
+
+
+def test_hybrid_companion_offset_must_be_exact():
+    raw = _classic(hybrid=True)
+    match = re.search(rb"/XRefStm (\d+)", raw)
+    assert match is not None
+    raw = raw[: match.start(1)] + str(int(match[1]) - 1).encode() + raw[match.end(1) :]
+    _assert_reason(raw, "exact offset required")
+
+
+def test_startxref_inside_an_object_number_is_not_an_exact_target():
+    raw = _pdf()
+    match = re.search(rb"startxref\n(\d+)", raw)
+    assert match is not None
+    offset = int(match[1])
+    # Change the stream header to 19, then point into its second digit.
+    raw = raw[:offset] + b"1" + raw[offset:]
+    raw = re.sub(rb"startxref\n\d+", f"startxref\n{offset + 1}".encode(), raw)
+    _assert_reason(raw, "exact token boundary required")

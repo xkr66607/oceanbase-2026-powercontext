@@ -1,0 +1,141 @@
+[
+  {
+    "name": "version",
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-c",
+      "import sys,pypdf,importlib.metadata as m;print(sys.version);print(pypdf.__version__,m.version(\"pypdf\"),pypdf.__file__)"
+    ],
+    "cwd": "/tmp/pc-pdf-r5-kwkkama4",
+    "environment": {
+      "PYTHONPATH": "/tmp/pc-pdf-r5-kwkkama4/v621:/tmp/pc-pdf-r5-kwkkama4/src:/tmp/pc-pdf-r5-kwkkama4/competition",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "timeout_seconds": 300,
+    "seconds": 0.589,
+    "log": "version-621.log"
+  },
+  {
+    "name": "pdf",
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-s",
+      "--basetemp=/tmp/pc-pdf-r5-kwkkama4/pdf-621",
+      "tests/test_pdf_structure.py",
+      "tests/test_pdf_pages.py",
+      "tests/test_verify_pdf_pages.py",
+      "tests/e2e/test_pdf_roundtrip.py",
+      "tests/e2e/test_pdf_pages_evidence.py"
+    ],
+    "cwd": "/tmp/pc-pdf-r5-kwkkama4",
+    "environment": {
+      "PYTHONPATH": "/tmp/pc-pdf-r5-kwkkama4/v621:/tmp/pc-pdf-r5-kwkkama4/src:/tmp/pc-pdf-r5-kwkkama4/competition",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "timeout_seconds": 300,
+    "seconds": 19.581,
+    "log": "pdf-621.log"
+  },
+  {
+    "name": "acceptance",
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-c",
+      "pytest.ini",
+      "--confcutdir=.",
+      "--basetemp=/tmp/pc-pdf-r5-kwkkama4/acceptance-621",
+      "challenges/source-03-pdf-retrieval/acceptance",
+      "challenges/source-01-table-evidence/acceptance",
+      "challenges/source-02-pi-history/acceptance"
+    ],
+    "cwd": "/tmp/pc-pdf-r5-kwkkama4/competition",
+    "environment": {
+      "PYTHONPATH": "/tmp/pc-pdf-r5-kwkkama4/v621:/tmp/pc-pdf-r5-kwkkama4/src:/tmp/pc-pdf-r5-kwkkama4/competition",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "timeout_seconds": 300,
+    "seconds": 50.361,
+    "log": "acceptance-621.log"
+  },
+  {
+    "name": "regression",
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--basetemp=/tmp/pc-pdf-r5-kwkkama4/regression-621",
+      "tests/test_csv_rows.py",
+      "tests/test_pi_session.py",
+      "tests/e2e/test_csv_row_persistence.py",
+      "tests/e2e/test_pi_session_capture.py",
+      "--doctest-modules",
+      "src/powercontext/sources/pdf_pages.py"
+    ],
+    "cwd": "/tmp/pc-pdf-r5-kwkkama4",
+    "environment": {
+      "PYTHONPATH": "/tmp/pc-pdf-r5-kwkkama4/v621:/tmp/pc-pdf-r5-kwkkama4/src:/tmp/pc-pdf-r5-kwkkama4/competition",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "timeout_seconds": 300,
+    "seconds": 20.308,
+    "log": "regression-621.log"
+  },
+  {
+    "name": "scan",
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "scripts/verify_pdf_pages.py",
+      "--pdf",
+      "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/3M_2022_10K.pdf",
+      "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/ADOBE_2022_10K.pdf",
+      "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/AES_2022_10K.pdf",
+      "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/AMAZON_2022_10K.pdf",
+      "/tmp/pc-pdf-r5-kwkkama4/competition/challenges/source-03-pdf-retrieval/workload/public/pdfs/PEPSICO_2022_10K.pdf",
+      "--output",
+      "/tmp/pc-pdf-r5-kwkkama4/outputs/scan-621.json",
+      "--timeout",
+      "180"
+    ],
+    "cwd": "/tmp/pc-pdf-r5-kwkkama4",
+    "environment": {
+      "PYTHONPATH": "/tmp/pc-pdf-r5-kwkkama4/v621:/tmp/pc-pdf-r5-kwkkama4/src:/tmp/pc-pdf-r5-kwkkama4/competition",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "timeout_seconds": 600,
+    "seconds": 141.065,
+    "log": "scan-621.log"
+  }
+]

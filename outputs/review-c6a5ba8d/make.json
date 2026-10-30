@@ -1,0 +1,4 @@
+{
+  "command": "wsl --cd /tmp/pc-pdf-r5-kwkkama4 -e sh -c 'make -C competition test-pdf'",
+  "exit_code": 127
+}

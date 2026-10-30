@@ -172,6 +172,11 @@ from powercontext.builtin.runtime.models import (
     SubmitSourceObservation,
     TopicMemoryFlushResult,
 )
+from powercontext.builtin.runtime.prepared_context import (
+    MemoryEntryAddress,
+    PreparedContextBuild,
+    PreparedContextFragment,
+)
 from powercontext.builtin.runtime.protocols import PowerContextProvider, RemoteIngestion
 from powercontext.builtin.runtime.readiness import (
     CachedReadinessProbe,
@@ -291,6 +296,7 @@ __all__ = [
     "MemoryChangesPage",
     "MemoryCitation",
     "MemoryEntriesPage",
+    "MemoryEntryAddress",
     "MemoryEntryInput",
     "MemoryEntryInventoryStatistics",
     "MemoryEntryRecord",
@@ -318,6 +324,8 @@ __all__ = [
     "PrepareContextRequest",
     "PrepareHandoff",
     "PreparedContext",
+    "PreparedContextBuild",
+    "PreparedContextFragment",
     "PreparedHandoff",
     "ProposeExperienceRequest",
     "ProposeSkillRequest",

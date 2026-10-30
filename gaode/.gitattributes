@@ -1,0 +1,4 @@
+# Keep the Skill package byte-stable across Windows/macOS/Linux checkouts.
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf

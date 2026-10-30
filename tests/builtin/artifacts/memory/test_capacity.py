@@ -479,3 +479,28 @@ def test_deduplication_remains_available_over_budget(database_config):
             assert capacity.exceeded == ("manifest_entries",)
 
     asyncio.run(scenario())
+
+
+def test_restore_compacted_obeys_manifest_capacity(database_config):
+    async def scenario():
+        async with memory_context(
+            database_config,
+            memory_max_active_entries=2,
+            memory_max_manifest_entries=2,
+            memory_compaction_enabled=True,
+            memory_compaction_min_tombstone_revisions=0,
+        ) as (_, _, service, _):
+            initial = await service.remember(memory=None, entries=(fact(1), fact(2)), mode="append")
+            entry = (await service.entries(initial))[0]
+            citation = MemoryCitation(
+                memory_ref=initial.as_ref(), entry_id=entry.entry_id, entry_version_id=entry.entry_version_id
+            )
+            retired = await service.forget(initial, entries=(entry,))
+            compacted = (await service.compact(retired)).memory
+            full = await service.remember(memory=compacted, entries=(fact(3),), mode="append")
+            with pytest.raises(MemoryCapacityExceededError, match="manifest_entries"):
+                await service.restore_compacted(full, citations=(citation,))
+            assert await service.head(full.artifact_id) == full
+            assert await service.validate_citation(citation) == entry
+
+    asyncio.run(scenario())

@@ -16,6 +16,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from datetime import UTC, datetime
 
 from sqlalchemy import and_, delete, func, insert, or_, select, update
@@ -36,10 +37,12 @@ from powercontext.builtin.artifacts.topic_memory import (
     TopicMemory,
     TopicMemoryBrowseCursor,
     TopicMemoryCapabilityError,
+    TopicMemoryChannelHit,
     TopicMemoryCurrentItem,
     TopicMemoryDraft,
     TopicMemoryProjection,
     TopicMemoryProjectionError,
+    TopicMemorySearchChannels,
     TopicMemorySearchMode,
     TopicMemorySearchRequest,
     TopicMemorySearchResult,
@@ -445,10 +448,14 @@ class TopicMemoryRepository:
         query_vector: tuple[float, ...] | None = None,
         embedding_profile: EmbeddingProfile | None = None,
         admission: AdmissionFloor | None = None,
+        excluded_artifact_ids: Sequence[str] = (),
+        excluded_revisions: Sequence[tuple[str, int]] = (),
     ) -> TopicMemorySearchResult:
         """Search current complete projections and fuse two or four logical channels.
 
         ``admission=None`` applies the historical fusion-time thresholds bit for bit.
+        ``excluded_artifact_ids`` names Topics whose evidence no longer supports
+        them. They stay exactly readable but never enter a search result.
         """
 
         if not 1 <= limit <= MAX_TOPIC_MEMORY_SEARCH_LIMIT:
@@ -487,6 +494,7 @@ class TopicMemoryRepository:
             admission=admission,
         )
         channels = await self.index.search(connection, scope_id, request)
+        channels = _without_artifacts(channels, excluded_artifact_ids, excluded_revisions)
         await self._check_retrieval_shape(connection)
         outcome = _fuse_topic_memory_rankings(query, channels, limit, mode=used_mode, admission=admission)
         return TopicMemorySearchResult(
@@ -775,6 +783,52 @@ def _aware_utc(value: object) -> datetime:
     if value.tzinfo is None:
         return value.replace(tzinfo=UTC)
     return value.astimezone(UTC)
+
+
+def _without_artifacts(
+    channels: TopicMemorySearchChannels,
+    excluded_artifact_ids: Sequence[str],
+    excluded_revisions: Sequence[tuple[str, int]] = (),
+) -> TopicMemorySearchChannels:
+    """Drop the named Topics from every channel before the rankings are fused.
+
+    A withdrawn Topic keeps its published revision and stays exactly readable.
+    It only loses its place in the search channels, so a caller that asks for
+    generation never receives content that lost its evidence.
+    """
+
+    excluded = frozenset(excluded_artifact_ids)
+    revisions = frozenset(excluded_revisions)
+    if not excluded and not revisions:
+        return channels
+
+    def keep(hits: tuple[TopicMemoryChannelHit, ...]) -> tuple[TopicMemoryChannelHit, ...]:
+        return tuple(
+            hit
+            for hit in hits
+            if hit.artifact_ref.artifact_id not in excluded
+            and (hit.artifact_ref.artifact_id, hit.artifact_ref.revision) not in revisions
+        )
+
+    def recount(count: int | None, hits: tuple[TopicMemoryChannelHit, ...]) -> int | None:
+        if count is None:
+            return None
+        return max(0, count - (len(hits) - len(keep(hits))))
+
+    return TopicMemorySearchChannels(
+        topic_fts=keep(channels.topic_fts),
+        topic_vector=keep(channels.topic_vector),
+        detail_fts=keep(channels.detail_fts),
+        detail_vector=keep(channels.detail_vector),
+        topic_fts_retrieved=recount(channels.topic_fts_retrieved, channels.topic_fts),
+        topic_vector_retrieved=recount(channels.topic_vector_retrieved, channels.topic_vector),
+        detail_fts_retrieved=recount(channels.detail_fts_retrieved, channels.detail_fts),
+        detail_vector_retrieved=recount(channels.detail_vector_retrieved, channels.detail_vector),
+        topic_fts_eligible=recount(channels.topic_fts_eligible, channels.topic_fts),
+        topic_vector_eligible=recount(channels.topic_vector_eligible, channels.topic_vector),
+        detail_fts_eligible=recount(channels.detail_fts_eligible, channels.detail_fts),
+        detail_vector_eligible=recount(channels.detail_vector_eligible, channels.detail_vector),
+    )
 
 
 def _stored_utc(value: datetime) -> datetime:

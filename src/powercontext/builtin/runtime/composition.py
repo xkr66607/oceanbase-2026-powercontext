@@ -634,6 +634,7 @@ async def open_builtin_runtime(
                 topic_memory_embedding_model=configured_embedding,
                 topic_memory_processing_available=topic_memory_processing_available,
                 topic_memory_search_observer=topic_memory_search_observer,
+                source_lifecycle=contexts.source_lifecycle,
                 external_skill_registry=contexts.external_skills if contexts.external_skill_registry else None,
                 external_skill_importer=contexts.import_external_skill if contexts.external_skill_registry else None,
                 skill_publication_service=contexts.skill_publications,
@@ -653,6 +654,7 @@ async def open_builtin_runtime(
                 remote_ingestion=contexts,
             )
         )
+        await runtime.lifecycle.recover()
         runtime.artifact_processing_supervisor = await resources.enter_async_context(
             _open_artifact_processing_supervisor(config, contexts, processing_bindings, tracing=tracing)
         )

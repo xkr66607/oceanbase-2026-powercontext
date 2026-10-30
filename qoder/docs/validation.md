@@ -49,7 +49,7 @@ python scripts/query_seekdb.py "SELECT id, heading, LEFT(content, 40) AS head FR
 
 ```text
 检索 24 向量 + 16 全文 → 融合 8；检索耗时 31–429 ms（首次冷启动偏高）
-端到端 0.5–1.0 s；证据 [1][2] 均可在 chunks 表按 id 回查
+端到端 0.5–2.0 s（PowerContext prepare 0.3–1.7 s）；证据 [1][2] 均可在 chunks 表按 id 回查
 ```
 
 ---

@@ -205,10 +205,10 @@ sequenceDiagram
 | --- | --- |
 | 8 篇资料入库 + 42 块重建索引 | ~10 s |
 | 向量通道 24 候选 | 10–40 ms（冷启动可达 400 ms） |
-| 全文通道 24 候选 | 5–10 ms |
+| 全文通道 24 候选 | 5–15 ms |
 | RRF + 重排 | <1 ms |
-| PowerContext prepare | 0.3–0.8 s（预热后） |
-| 端到端问答 | 0.5–1.0 s |
+| PowerContext prepare | 0.3–1.7 s（波动较大） |
+| 端到端问答 | 0.5–2.0 s |
 
 容量边界：单机嵌入式适合 ≤ 10 万块；更大规模建议 `SEEKDB_MODE=server` 并调大 HNSW 参数。当前 `VECTOR(1024)` 与 `FULLTEXT` 均随块数线性增长。
 

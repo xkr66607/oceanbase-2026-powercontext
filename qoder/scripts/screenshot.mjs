@@ -28,6 +28,13 @@ async function shot(page, selector, file) {
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 980 }, deviceScaleFactor: 1.5 });
 
+// Warm up the embedded seekdb + PowerContext so the visible trace shows
+// steady-state latency instead of the first-query cold start.
+await page.request.post(BASE + "/api/ask", {
+  data: { question: "混合检索和向量检索有什么区别？" },
+});
+await page.waitForTimeout(700);
+
 await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
 await shot(page, ".hero", "overview.png");
 

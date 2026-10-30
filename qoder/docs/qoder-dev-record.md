@@ -220,7 +220,7 @@ python scripts/query_seekdb.py "SHOW INDEX FROM chunks"
 seekdb：5.7.25-OceanBase seekdb-v1.4.0.0，embedded，documents=8，chunks=42
 索引：ft_chunks_content(FULLTEXT) + vidx_chunks_embedding(VECTOR/HNSW)
 PowerContext：1.4.1，scope=scp_...，活跃记忆 7 条
-检索：向量 24 / 全文 16 / 融合 8；检索 10–429 ms；端到端 0.5–1.0 s
+检索：向量 24 / 全文 16 / 融合 8；检索 10–429 ms；端到端 0.5–2.0 s（记忆准备波动）
 ```
 
 ---

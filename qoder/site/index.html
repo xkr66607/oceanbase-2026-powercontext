@@ -301,7 +301,7 @@
           <li>过滤条件在 SQL 里下推，不是融合后再筛</li>
         </ul>
       </div>
-      <div class="shot"><img src="assets/trace.png" alt="检索轨迹：向量、全文与 RRF"><div class="shot-cap">向量 24 / 全文 16 / 融合 8 · 检索 31 ms</div></div>
+      <div class="shot"><img src="assets/trace.png" alt="检索轨迹：向量、全文与 RRF"><div class="shot-cap">向量 24 / 全文 16 / 融合 8 · 检索约 100 ms</div></div>
     </div>
 
     <div class="feature">
@@ -415,8 +415,8 @@ python scripts/query_seekdb.py <span class="g">"SHOW INDEX FROM chunks"</span>
     </div>
     <div class="stats">
       <div class="stat"><span>资料 / 证据块</span><b>8 / 42</b><em>8 篇原创示例，含 1 篇 PDF</em></div>
-      <div class="stat"><span>检索耗时</span><b>10–40 ms</b><em>两路各 24 候选 + RRF</em></div>
-      <div class="stat"><span>端到端问答</span><b>0.5–1.0 s</b><em>PowerContext 预热后</em></div>
+      <div class="stat"><span>检索耗时</span><b>10–110 ms</b><em>两路各 24 候选 + RRF</em></div>
+      <div class="stat"><span>端到端问答</span><b>0.5–2.0 s</b><em>含 PowerContext 记忆准备</em></div>
       <div class="stat"><span>记忆复用</span><b>7 条</b><em>重启后仍可召回</em></div>
     </div>
     <p class="muted" style="font-size:11.5px;margin-top:14px;max-width:760px">

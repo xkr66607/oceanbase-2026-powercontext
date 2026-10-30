@@ -601,6 +601,71 @@ class MemoryService:
             reason=reason,
         )
 
+    async def validate_restore_capacity(
+        self,
+        memory: Memory,
+        *,
+        citations: Sequence[MemoryCitation],
+        entries: Sequence[MemoryEntryVersion],
+        deactivate: Sequence[MemoryEntryVersion] = (),
+        reason: str | None = None,
+    ) -> None:
+        """Preflight lifecycle restoration while the caller holds the Scope write lock.
+
+        Check both intermediate restore and final reactivation capacity before a
+        durable intent is accepted. This does not reserve capacity across writers.
+        """
+        base = await self._canonical_base(memory)
+        manifest = {item.entry_id: item for item in base.content.manifest.entries}
+        changes: list[MemoryChange] = []
+        normalized = normalize_reason(reason)
+        for citation in citations:
+            if citation.memory_ref.artifact_id != base.artifact_id:
+                raise InvalidMemoryCitationError("entry-mismatch")
+            entry = await self.validate_citation(citation)
+            if entry.entry_id in manifest:
+                continue
+            manifest[entry.entry_id] = _manifest_entry(entry, state="active")
+            changes.append(
+                MemoryChange(
+                    op="reactivate",
+                    entry_id=entry.entry_id,
+                    from_entry_version_id=None,
+                    to_entry_version_id=entry.entry_version_id,
+                    reason=normalized,
+                )
+            )
+        if changes:
+            content = MemoryContent(
+                manifest=MemoryManifest(
+                    entries=tuple(sorted(manifest.values(), key=lambda item: item.entry_id.encode("utf-8")))
+                ),
+                changes=tuple(sorted(changes, key=lambda change: change.entry_id.encode("utf-8"))),
+            )
+            self._require_capacity(
+                base,
+                content,
+                growth=frozenset({"manifest_bytes", "manifest_entries", "active_entries"}),
+                content_bytes=memory_content_bytes(content),
+            )
+        for entry in deactivate:
+            item = manifest[entry.entry_id]
+            manifest[entry.entry_id] = item.model_copy(update={"state": "inactive"})
+        activation_base = base.model_copy(
+            update={"content": MemoryContent(manifest=MemoryManifest(entries=tuple(manifest.values())), changes=())}
+        )
+        for entry in entries:
+            item = manifest[entry.entry_id]
+            manifest[entry.entry_id] = item.model_copy(update={"state": "active"})
+        if entries:
+            content = MemoryContent(manifest=MemoryManifest(entries=tuple(manifest.values())), changes=())
+            self._require_capacity(
+                activation_base,
+                content,
+                growth=frozenset({"active_entries"}),
+                content_bytes=memory_content_bytes(content),
+            )
+
     async def restore_compacted(
         self,
         memory: Memory,

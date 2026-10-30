@@ -55,6 +55,7 @@ if TYPE_CHECKING:
     from powercontext.builtin.runtime.application import BuiltinRuntime
 
 MAX_LIFECYCLE_REASON_LENGTH = 512
+MAX_LIFECYCLE_NODE_ID_LENGTH = 128
 _SOURCE_LIFECYCLE_REASON = "source lifecycle"
 _LIFECYCLE_PURPOSES = ("generation", "audit")
 
@@ -72,7 +73,7 @@ class SourceLifecycleError(ValueError):
         self.code = code
         self.detail = detail
         messages = {
-            "node-id": "node_id must be a non-empty string",
+            "node-id": "node_id must be a non-empty string of at most 128 characters",
             "source-ref": "source_ref must be a SourceRef",
             "revision": "revision must be a positive integer",
             "citation": "citation must be a MemoryCitation",
@@ -117,6 +118,11 @@ class SourceLifecycleEvent(BaseModel):
     sequence: StrictInt = Field(ge=1)
     available: StrictBool
     reason: StrictStr
+
+    @field_validator("node_id")
+    @classmethod
+    def require_node_id(cls, value: str) -> str:
+        return _require_node_id(value)
 
     @field_validator("node_id", "reason")
     @classmethod
@@ -404,9 +410,10 @@ class SourceLifecycleScope:
             return
         pending = {row.node_id: row for row in rows}
         target = self._availability(pending)
-        await self._apply_native(pending, target, reason=_SOURCE_LIFECYCLE_REASON)
-        await self._persist({}, pending, target)
-        await store.complete(self.scope_id)
+        async with self._runtime._context(self.scope_id), self._runtime._locked(self.scope_id):
+            await self._apply_native(pending, target, reason=_SOURCE_LIFECYCLE_REASON)
+            await self._persist({}, pending, target)
+            await store.complete(self.scope_id)
 
     async def _transition(
         self,
@@ -419,10 +426,14 @@ class SourceLifecycleScope:
         # The intent is committed before any native write. Until completion it is
         # authoritative for recovery, including a crash after native commit.
         store = self._runtime._source_lifecycle_store()
-        await store.prepare(self.scope_id, tuple(pending.values()))
-        await self._apply_native(pending, target, reason=reason)
-        await self._persist(stored, pending, target)
-        await store.complete(self.scope_id)
+        async with self._runtime._context(self.scope_id), self._runtime._locked(self.scope_id):
+            # Capacity rejection must precede the durable intent, and the same
+            # writer lock prevents a remember/compaction between check and write.
+            await self._apply_native(pending, target, reason=reason, preflight=True)
+            await store.prepare(self.scope_id, tuple(pending.values()))
+            await self._apply_native(pending, target, reason=reason)
+            await self._persist(stored, pending, target)
+            await store.complete(self.scope_id)
 
     async def _persist(
         self,
@@ -447,6 +458,7 @@ class SourceLifecycleScope:
         target: dict[str, bool],
         *,
         reason: str,
+        preflight: bool = False,
     ) -> None:
         """Bring the native Memory entries in line with the computed availability.
 
@@ -462,35 +474,28 @@ class SourceLifecycleScope:
         owners: dict[str, list[str]] = {}
         for node_id, node in memory_nodes.items():
             owners.setdefault(str(node.reference.get("entry_id")), []).append(node_id)
-        async with (
-            self._runtime._context(self.scope_id) as context,
-            self._runtime._locked(self.scope_id),
-        ):
+        async with self._runtime._context(self.scope_id) as context:
             service = context.artifacts.memory
             current = await _head_or_none(service, context.artifacts.memory_artifact_id)
             if current is None:
                 return
             states = {item.entry_id: item.state for item in current.content.manifest.entries}
-            deactivate: list[Any] = []
-            activate: list[Any] = []
-            for entry in await service.entries(current):
-                node_ids = owners.get(entry.entry_id)
-                if node_ids is None:
-                    continue
-                # One entry may carry several bindings. It stays usable while any
-                # of them still holds support, so a single withdrawn path does
-                # not remove content that another binding still supports.
-                supported = any(target.get(node_id, True) for node_id in node_ids)
-                active = states.get(entry.entry_id) == "active"
-                if supported == active:
-                    continue
-                (activate if supported else deactivate).append(entry)
+            deactivate, activate = _native_entry_changes(await service.entries(current), owners, target, states)
             normalized = _native_reason(reason)
             missing = [
                 MemoryCitation.model_validate(memory_nodes[node_ids[0]].reference)
                 for entry_id, node_ids in owners.items()
                 if entry_id not in states and any(target.get(node_id, True) for node_id in node_ids)
             ]
+            if preflight:
+                await service.validate_restore_capacity(
+                    current,
+                    citations=tuple(missing),
+                    entries=tuple(activate),
+                    deactivate=tuple(deactivate),
+                    reason=normalized,
+                )
+                return
             if missing:
                 current = await service.restore_compacted(current, citations=tuple(missing), reason=normalized)
             if deactivate:
@@ -529,6 +534,26 @@ class SourceLifecycleScope:
             raise SourceLifecycleError("topic-unreadable", artifact_ref.artifact_id) from error
 
 
+def _native_entry_changes(
+    entries: Sequence[Any],
+    owners: dict[str, list[str]],
+    target: dict[str, bool],
+    states: dict[str, str],
+) -> tuple[list[Any], list[Any]]:
+    """Keep an entry usable while any of its registered bindings holds support."""
+    deactivate: list[Any] = []
+    activate: list[Any] = []
+    for entry in entries:
+        node_ids = owners.get(entry.entry_id)
+        if node_ids is None:
+            continue
+        supported = any(target.get(node_id, True) for node_id in node_ids)
+        active = states.get(entry.entry_id) == "active"
+        if supported != active:
+            (activate if supported else deactivate).append(entry)
+    return deactivate, activate
+
+
 def _bindings(nodes: dict[str, SourceLifecycleNode]) -> dict[str, LifecycleBinding]:
     return {
         node_id: LifecycleBinding(node_id=node_id, parents=node.parents, policy=node.policy)
@@ -547,14 +572,14 @@ def _decode_reference(node: SourceLifecycleNode) -> SourceRef | MemoryCitation |
 
 
 def _require_node_id(node_id: str) -> str:
-    if not isinstance(node_id, str) or not node_id.strip():
+    if not isinstance(node_id, str) or not node_id.strip() or len(node_id) > MAX_LIFECYCLE_NODE_ID_LENGTH:
         raise SourceLifecycleError("node-id", node_id)
     return node_id
 
 
 def _require_parents(node_id: str, parents: Sequence[str]) -> tuple[str, ...]:
     try:
-        return validate_parents(node_id, tuple(parents))
+        return validate_parents(node_id, parents)
     except SourceLifecycleGraphError as error:
         raise SourceLifecycleError(error.code, error.detail) from error
 

@@ -100,6 +100,18 @@ class CoalescingEmbeddingModel:
         self._scheduler: asyncio.Task[None] | None = None
         self._signal: asyncio.Future[None] | None = None
         self._batches: set[asyncio.Task[None]] = set()
+        self._closed = False
+
+    async def aclose(self) -> None:
+        """Drain accepted provider work and stop the loop-local scheduler."""
+        self._closed = True
+        scheduler = self._scheduler
+        if scheduler is not None and not scheduler.done():
+            scheduler.cancel()
+            await asyncio.gather(scheduler, return_exceptions=True)
+        self._dispatch_queued()
+        while self._batches:
+            await asyncio.gather(*tuple(self._batches), return_exceptions=True)
 
     @property
     def profile(self) -> EmbeddingProfile:
@@ -119,6 +131,8 @@ class CoalescingEmbeddingModel:
         return await self._embed(texts, kind=kind)
 
     async def _embed(self, texts: tuple[str, ...], *, kind: str) -> EmbeddingResult:
+        if self._closed:
+            raise RuntimeError("embedding model is closed")  # noqa: TRY003
         ordered = tuple(texts)
         if not ordered:
             return EmbeddingResult(vectors=(), usage=InferenceUsage(requests=0))

@@ -472,6 +472,7 @@ async def open_builtin_runtime(
             from powercontext.builtin.inference.pydantic_ai import PydanticAIEmbeddingModel
 
             configured_embedding_source = embedding_model
+            resources.push_async_callback(_drain_coalescing_embedding, embedding_model)
             readiness_embedding = (
                 embedding_model._without_instrumentation()
                 if isinstance(embedding_model, PydanticAIEmbeddingModel)
@@ -1822,6 +1823,14 @@ def _minimax_embedding_models(
     # MiniMax has no OpenTelemetry instrumentation hook; readiness uses the same
     # instance kind as the operational adapter.
     return adapter(instrumentation), adapter(False)
+
+
+async def _drain_coalescing_embedding(model: EmbeddingModel) -> None:
+    """Settle wrapper-owned tasks after Runtime workers and operations stop."""
+    from powercontext.builtin.inference.coalescing import CoalescingEmbeddingModel
+
+    if isinstance(model, CoalescingEmbeddingModel):
+        await model.aclose()
 
 
 def _embedding_readiness_probe(model: EmbeddingModel) -> ReadinessProbe:

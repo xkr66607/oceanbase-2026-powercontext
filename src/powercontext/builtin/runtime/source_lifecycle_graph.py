@@ -70,10 +70,10 @@ def validate_policy(policy: str) -> str:
 def validate_parents(node_id: str, parents: Sequence[str]) -> tuple[str, ...]:
     """Accept a non-empty, duplicate-free parent list that excludes the node itself."""
 
+    if isinstance(parents, (str, bytes)):
+        raise SourceLifecycleGraphError("invalid-parent")
     if not parents:
         raise SourceLifecycleGraphError("no-parents")
-    if isinstance(parents, str):
-        raise SourceLifecycleGraphError("invalid-parent")
     seen: set[str] = set()
     for parent in parents:
         if not isinstance(parent, str) or not parent.strip():

@@ -96,6 +96,31 @@ def memory_tag_sql(alias: Literal["f", "m"]) -> str:
     """.replace("m.", alias + ".")
 
 
+def memory_tag_join_sql(alias: Literal["f", "m"]) -> str:
+    """A parameterized join for native FTS/vector SQL (aliases are internal).
+
+    The join form lets seekdb keep its native vector index: the tag match is a
+    semi-join the planner can push into the index pre-filter, where the
+    correlated predicate form cannot.
+    """
+
+    return """
+JOIN (
+    SELECT artifact_id, target_id
+    FROM pc_artifact_tags
+    WHERE scope_id = :scope_id
+      AND family = 'memory'
+      AND target_type = 'memory_entry'
+      AND tag_key_hash IN :tag_hashes
+      AND tag_key IN :tag_keys
+    GROUP BY artifact_id, target_id
+    HAVING COUNT(*) >= :tag_minimum
+) AS pc_memory_tag_matches
+  ON pc_memory_tag_matches.artifact_id = {alias}.memory_artifact_id
+ AND pc_memory_tag_matches.target_id = {alias}.entry_id
+""".replace("{alias}", alias)
+
+
 def memory_tag_parameters(tag_filter: TagFilter | None) -> dict[str, Any]:
     if tag_filter is None:
         return {}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>课程作业：向量数据库选型对比</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; color: #23201c; font-size: 10.5pt; line-height: 1.7; }
+  h1 { font-family: "SimSun", "Songti SC", serif; font-size: 20pt; margin: 0 0 6pt; letter-spacing: 1pt; }
+  .sub { color: #7a6f63; font-size: 9.5pt; margin-bottom: 18pt; }
+  h2 { font-size: 12.5pt; margin: 16pt 0 6pt; border-left: 3pt solid #b4552d; padding-left: 7pt; }
+  p { margin: 0 0 8pt; text-align: justify; }
+  table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 9pt; }
+  th, td { border: 0.6pt solid #cfc3b2; padding: 5pt 6pt; vertical-align: top; }
+  th { background: #f1e8db; text-align: left; }
+  .note { background: #f7f3ea; border: 0.6pt solid #e0d4c2; padding: 8pt 10pt; font-size: 9.5pt; }
+  ul { margin: 0 0 8pt 16pt; padding: 0; }
+  li { margin-bottom: 3pt; }
+  .footer { margin-top: 16pt; color: #8a7f72; font-size: 8.5pt; border-top: 0.6pt solid #ddd2c1; padding-top: 6pt; }
+</style>
+</head>
+<body>
+
+<h1>向量数据库选型对比</h1>
+<div class="sub">课程作业 · 个人知识库检索方向 · 2026 年 10 月</div>
+
+<h2>一、选型需求</h2>
+<p>本项目是一个个人科研与复习知识库，规模在十万个文本块以内，部署在单机或单容器中，需要同时支持三件事：向量检索（语义召回）、中文全文检索（专有名词与公式符号），以及按课程、年份、标签做结构化过滤。此外，检索结果必须能回到原文段落，因此需要稳定的主键和元数据查询能力。</p>
+
+<h2>二、候选方案</h2>
+<table>
+  <tr><th style="width:15%">方案</th><th style="width:21%">部署形态</th><th style="width:20%">向量能力</th><th style="width:22%">全文与混合检索</th><th>适配度</th></tr>
+  <tr>
+    <td><b>seekdb</b></td>
+    <td>嵌入式 / 服务端 / Docker；兼容 MySQL 协议</td>
+    <td>VECTOR 列 + HNSW 索引，支持余弦、L2 距离</td>
+    <td>ngram 全文索引，可与向量条件写在同一条 SQL 中</td>
+    <td>高：一个组件同时覆盖向量、全文、结构化过滤，运维简单</td>
+  </tr>
+  <tr>
+    <td><b>Milvus</b></td>
+    <td>分布式集群或 Lite 版；依赖 etcd / MinIO</td>
+    <td>丰富，索引类型多，适合亿级向量</td>
+    <td>支持稀疏向量与混合检索，全文能力需额外组合</td>
+    <td>中：能力强但组件多，个人知识库场景偏重</td>
+  </tr>
+  <tr>
+    <td><b>Qdrant</b></td>
+    <td>单二进制 / Docker</td>
+    <td>HNSW，payload 过滤成熟</td>
+    <td>支持全文索引与混合查询，中文需要自行处理分词</td>
+    <td>中高：单机体验好，但与现有 MySQL 生态割裂</td>
+  </tr>
+  <tr>
+    <td><b>pgvector</b></td>
+    <td>PostgreSQL 扩展</td>
+    <td>IVFFlat / HNSW，生态成熟</td>
+    <td>依赖 PostgreSQL 全文检索，中文需 zhparser 等扩展</td>
+    <td>中：SQL 体验好，但中文全文配置成本高</td>
+  </tr>
+</table>
+
+<h2>三、对比分析</h2>
+<p><b>1. 组件数量与运维成本。</b>个人项目的最大约束不是峰值性能，而是"能不能在一台机器上稳定跑起来"。Milvus 的完整形态需要对象存储与协调组件，适合团队或云上；seekdb 与 Qdrant 都可以单容器启动，pgvector 则依附于 PostgreSQL。</p>
+<p><b>2. 混合检索的表达方式。</b>本项目希望在一次查询里同时表达向量相似度、全文命中和结构化过滤，并且能拿到每一路的排名用于 RRF 融合。seekdb 兼容 MySQL 协议，可以直接写 SQL 并读取中间结果；Qdrant 的混合查询需要组合 prefetch 与 fusion，表达能力够，但调试时要多看一层抽象；pgvector 需要自己拼 SQL 与全文条件。</p>
+<p><b>3. 中文全文能力。</b>ngram 全文索引不需要额外分词服务，开箱即用，代价是索引体积偏大；PostgreSQL 方案通常要安装中文分词扩展，部署门槛更高。</p>
+<p><b>4. 可复现性。</b>评审需要按说明复现，组件越少越好。seekdb 的 MySQL 协议意味着可以用任何 MySQL 客户端核对数据，排查问题的路径最短。</p>
+
+<h2>四、结论</h2>
+<div class="note">
+  <b>选择 seekdb 作为主存储。</b>理由有三：一是同一个引擎覆盖向量、全文与结构化过滤，减少组件数量；二是兼容 MySQL 协议，便于用 SQL 直接核对索引和引用；三是支持嵌入式、服务端和 Docker 多种部署方式，本地开发与评审环境可以用同一套代码。
+  <br><br>
+  保留 Qdrant 作为备选：如果后续向量规模超过百万级、或需要更细的 payload 过滤，再评估迁移。Milvus 暂不考虑，当前规模用不上其分布式能力。
+</div>
+
+<h2>五、后续验证计划</h2>
+<ul>
+  <li>在 5 万块规模上测 Recall@10 与 P99 延迟，确认 HNSW 参数。</li>
+  <li>对比"向量 + 全文 + RRF"与单路召回的效果差异。</li>
+  <li>记录 ngram 索引的实际体积，评估是否需要调整 token size。</li>
+  <li>用 MySQL 客户端核对块级引用是否完整、可回查。</li>
+</ul>
+
+<div class="footer">说明：本文为课程作业，参数与结论基于公开文档和个人实验环境；具体能力以各项目官方文档与实测为准。</div>
+
+</body>
+</html>

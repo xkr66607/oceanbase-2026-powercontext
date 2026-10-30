@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>溯源 SourceTrail · 让每个结论都回得到原句</title>
+<meta name="description" content="溯源 SourceTrail：面向课程复习与科研阅读的证据工作台。seekdb 混合检索 + PowerContext 长期记忆，每个结论都能回到原句。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4552d'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fff8ee' font-family='serif'%3E溯%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f4efe4; --paper2:#ede5d5; --panel:#fffdf8; --panel2:#fbf7ee;
+    --ink:#26211b; --ink2:#4d443a; --muted:#877b6c; --line:#e2d7c5; --line2:#d2c4ad;
+    --accent:#b4552d; --accent-ink:#8d3e1e; --accent-soft:#f6e4d8;
+    --green:#2f6b4f; --green-soft:#e5efe8; --blue:#34586f; --blue-soft:#e4ebf0;
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+    --shadow:0 30px 60px -46px rgba(70,45,20,.6);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.75;
+    background:
+      radial-gradient(1000px 560px at 92% -10%, rgba(180,85,45,.08), transparent 62%),
+      radial-gradient(820px 520px at -8% 38%, rgba(47,107,79,.06), transparent 60%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent-soft);color:var(--accent-ink)}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono)}
+  .muted{color:var(--muted)}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+    background:rgba(244,239,228,.82);border-bottom:1px solid rgba(226,215,197,.8)}
+  .nav-inner{display:flex;align-items:center;gap:26px;height:66px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .seal{width:38px;height:38px;border-radius:10px;background:var(--accent);color:#fff8ee;
+    display:grid;place-items:center;font-family:var(--serif);font-size:23px;
+    box-shadow:inset 0 0 0 1px rgba(255,248,238,.25),0 8px 18px -12px rgba(141,62,30,.9)}
+  .brand b{font-family:var(--serif);font-size:18px;letter-spacing:.16em}
+  .brand span{display:block;font-size:9.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:-2px}
+  .nav-links{display:flex;gap:22px;margin-left:auto;font-size:13px;color:var(--ink2)}
+  .nav-links a{text-decoration:none;border-bottom:1px solid transparent;padding:4px 0}
+  .nav-links a:hover{color:var(--accent-ink);border-color:var(--accent)}
+  .nav-cta{text-decoration:none;background:var(--ink);color:var(--panel);padding:8px 15px;border-radius:9px;font-size:12.5px}
+  .nav-cta:hover{background:var(--accent-ink)}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:74px 0 60px}
+  .hero::after{content:"溯";position:absolute;right:-30px;top:40px;font-family:var(--serif);
+    font-size:330px;line-height:1;color:rgba(180,85,45,.055);pointer-events:none;z-index:0}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .kicker{font-size:10.5px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+  h1{font-family:var(--serif);font-size:clamp(36px,5vw,62px);line-height:1.18;font-weight:600;margin:0;letter-spacing:.01em}
+  .hero p.lead{margin:22px 0 0;max-width:560px;color:var(--ink2);font-size:15px;line-height:1.95}
+  .cta{display:flex;gap:11px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:11px;
+    padding:12px 20px;font-size:13.5px;border:1px solid transparent;transition:all .18s ease}
+  .btn-primary{background:var(--accent);color:#fff9f0;box-shadow:0 14px 26px -18px rgba(141,62,30,.9)}
+  .btn-primary:hover{background:var(--accent-ink);transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line2);color:var(--ink2);background:rgba(255,253,248,.6)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--panel)}
+  .hero-meta{display:flex;gap:22px;margin-top:30px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+  .hero-meta b{display:block;font-family:var(--serif);font-size:20px;color:var(--ink);font-weight:600}
+  .browser{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 40px 80px -60px rgba(60,38,16,.85);transform:rotate(.4deg)}
+  .browser-bar{display:flex;align-items:center;gap:6px;padding:10px 13px;border-bottom:1px solid var(--line);background:var(--panel2)}
+  .browser-bar i{width:8px;height:8px;border-radius:50%;background:#d8cbb6;display:block}
+  .browser-bar span{margin-left:8px;font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+  .browser img{display:block;width:100%;height:auto}
+
+  /* sections */
+  section{padding:64px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
+  .sec-kicker{font-size:10px;letter-spacing:.28em;color:var(--accent);text-transform:uppercase;margin-bottom:9px}
+  h2{font-family:var(--serif);font-size:clamp(25px,3vw,36px);font-weight:600;margin:0;line-height:1.3}
+  .sec-head p{margin:8px 0 0;color:var(--muted);font-size:13px;max-width:520px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pain{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:24px;box-shadow:var(--shadow)}
+  .pain .num{font-family:var(--serif);font-size:15px;color:var(--accent);letter-spacing:.1em}
+  .pain h3{font-family:var(--serif);font-size:18px;margin:8px 0 8px}
+  .pain p{margin:0;font-size:12.8px;color:var(--ink2);line-height:1.85}
+  .pain .tag{display:inline-block;margin-top:14px;font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px 16px;position:relative}
+  .step span{font-family:var(--mono);font-size:10px;color:var(--accent)}
+  .step h4{font-family:var(--serif);font-size:15px;margin:7px 0 5px}
+  .step p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.65}
+  .step::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--line2);font-size:13px}
+  .step:last-child::after{display:none}
+
+  /* features */
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;padding:34px 0}
+  .feature.flip .shot{order:2}
+  .feature h3{font-family:var(--serif);font-size:clamp(21px,2.4vw,28px);margin:0 0 12px;line-height:1.35}
+  .feature p{font-size:13.5px;color:var(--ink2);line-height:1.95;margin:0 0 14px}
+  .feature ul{margin:0;padding-left:19px;font-size:12.8px;color:var(--ink2);line-height:1.95}
+  .feature li::marker{color:var(--accent)}
+  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot-cap{padding:8px 12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;color:var(--muted);background:var(--panel2)}
+
+  /* tech */
+  .tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .tech-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+  .tech-card .badge{display:inline-block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:12px}
+  .badge.orange{background:var(--accent-soft);color:var(--accent-ink)}
+  .badge.green{background:var(--green-soft);color:var(--green)}
+  .tech-card h3{font-family:var(--serif);font-size:19px;margin:0 0 10px}
+  .tech-card ul{margin:0;padding-left:18px;font-size:12.6px;line-height:1.9;color:var(--ink2)}
+  .tech-card code{font-family:var(--mono);font-size:11px;background:var(--panel2);padding:1px 5px;border-radius:4px}
+  .arch{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+  .arch div{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px;font-size:11.5px;color:var(--ink2)}
+  .arch b{display:block;font-family:var(--serif);font-size:13px;color:var(--ink);margin-bottom:3px}
+
+  /* validation */
+  .table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:12.5px}
+  .table th{text-align:left;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    background:var(--panel2);padding:11px 14px;border-bottom:1px solid var(--line)}
+  .table td{padding:13px 14px;border-bottom:1px solid #efe7d9;vertical-align:top;color:var(--ink2)}
+  .table tr:last-child td{border-bottom:0}
+  .table b{color:var(--ink)}
+  .code{margin-top:18px;background:#2c2621;color:#f3e9da;border-radius:13px;padding:18px 20px;overflow-x:auto;
+    font-family:var(--mono);font-size:11.5px;line-height:1.85}
+  .code .c{color:#b9a98f}
+  .code .g{color:#9ec9ae}
+  .code .o{color:#e3a27d}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}
+  .stat span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .stat b{display:block;font-family:var(--serif);font-size:27px;font-weight:600;margin-top:6px}
+  .stat em{font-style:normal;font-size:10.5px;color:var(--muted)}
+
+  /* run */
+  .run{background:linear-gradient(135deg,#fffdf8,#f7efe1);border:1px solid var(--line);border-radius:18px;
+    padding:32px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;box-shadow:var(--shadow)}
+  .run h2{margin-bottom:10px}
+  .run p{font-size:13px;color:var(--ink2);margin:0 0 10px}
+  .run .code{margin-top:0;background:#2c2621}
+  .run-meta{font-size:11.5px;color:var(--muted);margin-top:14px}
+
+  footer{padding:42px 0 56px;border-top:1px solid var(--line);margin-top:30px;color:var(--muted);font-size:11.5px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .foot a{color:var(--ink2);text-decoration:none;border-bottom:1px dashed var(--line2)}
+  .foot a:hover{color:var(--accent-ink)}
+
+  @media (max-width:980px){
+    .hero-grid,.feature,.run{grid-template-columns:1fr;gap:30px}
+    .feature.flip .shot{order:0}
+    .grid3,.tech-grid{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr 1fr}
+    .step::after{display:none}
+    .stats{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .hero{padding:50px 0 40px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 17px}
+    .flow,.stats,.arch{grid-template-columns:1fr}
+    h1{font-size:34px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <div class="seal">溯</div>
+      <div><b>溯源</b><span>SourceTrail</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#problem">问题</a>
+      <a href="#features">功能</a>
+      <a href="#tech">技术</a>
+      <a href="#validation">验证</a>
+      <a href="#run">运行</a>
+    </div>
+    <a class="nav-cta" href="https://github.com/xkr66607/oceanbase-2026-powercontext/tree/2026-competition-ecosystem/qoder" target="_blank" rel="noopener">代码仓库 ↗</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Qoder × OceanBase · 2026 生态赛题</div>
+      <h1>让每个结论，<br>都回得到原句。</h1>
+      <p class="lead">
+        课程笔记、论文、实验记录散落在十几个文件夹里，复习时找不到那句话；
+        用通用 AI 问，答案又没有出处；每次新开对话，都要重新讲一遍研究方向。
+        溯源把「资料」放进 seekdb，把「你」放进 PowerContext——
+        提问只给有原文支撑的句子，下次打开直接接着做。
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#run">本地跑起来 ↓</a>
+        <a class="btn btn-ghost" href="#features">看核心功能</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>8</b>篇示例资料</div>
+        <div><b>42</b>个证据块</div>
+        <div><b>2</b>路检索 + RRF</div>
+        <div><b>6</b>类长期记忆</div>
+      </div>
+    </div>
+    <div class="browser">
+      <div class="browser-bar"><i></i><i></i><i></i><span>localhost:8080 · 概览</span></div>
+      <img src="assets/overview.png" alt="溯源概览页：继续上次、最近问答与技术状态">
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">The friction</div>
+        <h2>不是没有资料，是找不到那一句</h2>
+        <p>三个每天都在发生的场景，构成了这个项目的起点。</p>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="pain">
+        <div class="num">01</div>
+        <h3>检索停在文件名</h3>
+        <p>文件夹搜索只能找到标题；语义搜索又经常把「专有名词」切碎。真正需要的是「这段话在哪一页、哪一节」。</p>
+        <span class="tag">块级引用</span>
+      </div>
+      <div class="pain">
+        <div class="num">02</div>
+        <h3>回答无法核对</h3>
+        <p>通用问答给一段流畅的话，却说不清依据。复习和写论文时，不能核对的结论等于没有结论。</p>
+        <span class="tag">证据优先</span>
+      </div>
+      <div class="pain">
+        <div class="num">03</div>
+        <h3>每次从零开始</h3>
+        <p>研究方向、回答偏好、薄弱点、上次停在哪里——这些信息不该每次重新输入，更不该只活在一次会话里。</p>
+        <span class="tag">跨会话记忆</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">How it works</div>
+        <h2>从一篇 PDF，到一条能点回去的证据</h2>
+        <p>seekdb 负责「资料里写了什么」，PowerContext 负责「你是谁、学到哪」。</p>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="step"><span>01</span><h4>导入</h4><p>PDF / Markdown / TXT，按页解析、720 字切块。</p></div>
+      <div class="step"><span>02</span><h4>入库</h4><p>seekdb 建向量、ngram 全文与结构化索引。</p></div>
+      <div class="step"><span>03</span><h4>混合检索</h4><p>两路各 24 候选，过滤条件下推，RRF 融合。</p></div>
+      <div class="step"><span>04</span><h4>证据回答</h4><p>只抽原文句子，每句带块级引用，可展开上下文。</p></div>
+      <div class="step"><span>05</span><h4>记住你</h4><p>偏好、薄弱点、进度写入 PowerContext，下次接着用。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Core features</div>
+        <h2>四个功能，一条闭环</h2>
+        <p>没有「演示用的假按钮」：每个功能都能在运行说明与验证样例里复现。</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h3>01 · 问一个问题，拿回五条原文</h3>
+        <p>回答不是一段生成文本，而是按相关度排序的原文句子；每条都带 <span class="mono">[n]</span>，对应下方证据卡片。
+          展开卡片能看到同一文档的上下文，确认这句话有没有被断章取义。</p>
+        <ul>
+          <li>同块最多引用 2 句，避免一段话刷满回答</li>
+          <li>过滤表格行、标题行、「目标/时间/参会」等元信息</li>
+          <li>可选 LLM 改写；没有 <span class="mono">[n]</span> 引用则自动回退</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/ask.png" alt="提问页：证据摘要与引用"><div class="shot-cap">/api/ask · 5 条原文 · 8 条证据可展开</div></div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <h3>02 · 把检索过程摊开给你看</h3>
+        <p>右侧轨迹同时展示向量通道、ngram 全文通道、RRF 融合分数、两路排名与各阶段耗时。
+          评审不需要相信「用了 seekdb」——可以直接看到两路各召回了什么。</p>
+        <ul>
+          <li>向量：<span class="mono">VECTOR(1024)</span> + HNSW，余弦距离</li>
+          <li>全文：<span class="mono">FULLTEXT ... WITH PARSER ngram</span></li>
+          <li>过滤条件在 SQL 里下推，不是融合后再筛</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/trace.png" alt="检索轨迹：向量、全文与 RRF"><div class="shot-cap">向量 24 / 全文 16 / 融合 8 · 检索 31 ms</div></div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h3>03 · 记住你的方向、偏好与薄弱点</h3>
+        <p>记忆不是聊天摘要：它有类型、有 revision、有 artifact 引用。每次提问前，PowerContext 按当前问题准备一段有字节上限的上下文；
+          回答末尾会引用你标记过的薄弱点，而不是把无关进度硬塞进来。</p>
+        <ul>
+          <li>topic / preference / weakness / progress / open_question / note</li>
+          <li>写入后可看到 <span class="mono">atomic-memory/art_xxx@1</span></li>
+          <li>重启应用、甚至重建业务库，记忆仍在</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/memory.png" alt="记忆页：按类型分组与 artifact 引用"><div class="shot-cap">PowerContext 1.4.1 · scope 隔离 · 显式写入</div></div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <h3>04 · 从本周证据，拼出组会初稿</h3>
+        <p>周报把 seekdb 里的资料与问答、PowerContext 里的薄弱点与待解决合成 Markdown：
+          读过的资料、已解决的问题（带出处）、仍待解决、下周建议。下载后直接粘进组会文档。</p>
+        <ul>
+          <li>不调用外部模型，模板化汇总，可核对</li>
+          <li>每一条「已解决」都保留当时的引用</li>
+          <li>记忆不可用时降级，不阻断周报生成</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="assets/digest.png" alt="周报页：Markdown 预览"><div class="shot-cap">/api/digest · 资料 + 问答 + 记忆</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tech" style="background:linear-gradient(180deg,rgba(237,229,213,.45),transparent)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Architecture</div>
+        <h2>两个组件，各做各的事</h2>
+        <p>不是一个数据库外挂一个聊天框：两条数据链路在「回答」与「周报」处汇合。</p>
+      </div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <span class="badge orange">seekdb 1.4 · 业务与检索</span>
+        <h3>资料里写了什么</h3>
+        <ul>
+          <li><code>documents</code> / <code>chunks</code>：块级正文、标题、集合、标签</li>
+          <li><code>VECTOR(1024)</code> + HNSW：余弦距离语义召回</li>
+          <li><code>FULLTEXT ... ngram</code>：中文专有名词与公式符号</li>
+          <li>B-tree + WHERE 下推：集合 / 标签 / 文档过滤</li>
+          <li><code>queries</code> / <code>term_df</code>：问答历史与 TF-IDF 统计</li>
+        </ul>
+      </div>
+      <div class="tech-card">
+        <span class="badge green">PowerContext 1.4.1 · 记忆</span>
+        <h3>你是谁、学到哪</h3>
+        <ul>
+          <li>Scope：一个人的独立学习空间</li>
+          <li>Atomic Memory：带 revision 与 state 的长期记忆</li>
+          <li><code>/v1/context/prepare</code>：按问题准备有界上下文</li>
+          <li><code>/v1/atomic-memory/search</code>：记忆检索</li>
+          <li>SQLite 持久化；重启后 scope 与记忆保持不变</li>
+        </ul>
+      </div>
+    </div>
+    <div class="arch">
+      <div><b>浏览器</b>原生 JS 单页，无构建步骤</div>
+      <div><b>FastAPI</b>/api/ask · /api/docs · /api/memories · /api/digest</div>
+      <div><b>seekdb</b>嵌入式或 server 模式，MySQL 协议</div>
+      <div><b>PowerContext</b>HTTP API，scope + memory + prepare</div>
+    </div>
+  </div>
+</section>
+
+<section id="validation">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Reproducible</div>
+        <h2>四组样例，按步骤可复现</h2>
+        <p>每组都写清楚初始数据、输入、预期结果，以及「指定技术如何核对」。</p>
+      </div>
+    </div>
+    <table class="table">
+      <thead><tr><th style="width:16%">样例</th><th style="width:30%">输入</th><th>预期</th><th style="width:22%">技术核对</th></tr></thead>
+      <tbody>
+        <tr><td><b>V1 混合检索</b></td><td>「注意力机制里为什么要除以 sqrt(d_k)？」</td><td>首条为原文解释，引用 [2]；轨迹向量 24 / 全文 16 / 融合 8</td><td><code>SHOW INDEX</code> 看到 FULLTEXT + VECTOR</td></tr>
+        <tr><td><b>V2 PDF + 过滤</b></td><td>集合「课程作业」，问「选型结论是什么？」</td><td>「选择 seekdb 作为主存储」+ 理由；引用第 2 页</td><td><code>documents/chunks</code> 中可回查 PDF 两页</td></tr>
+        <tr><td><b>V3 记忆复用</b></td><td>写入薄弱点 → 重启 → 再问相关问题</td><td>「继续上次」仍有记忆；回答出现「记忆提示」</td><td>PowerContext <code>/v1/atomic-memory/list</code></td></tr>
+        <tr><td><b>V4 周报</b></td><td>选择最近 7 天，生成</td><td>资料表 + 带出处的问答 + 待办 + 建议</td><td>seekdb queries + PowerContext weakness</td></tr>
+      </tbody>
+    </table>
+    <div class="code"><span class="c"># 证明数据真的在 seekdb：向应用要嵌入式端口，再用 MySQL 客户端直连</span>
+python scripts/query_seekdb.py
+<span class="o"># documents=8 · chunks=42 · queries=3</span>
+
+python scripts/query_seekdb.py <span class="g">"SHOW INDEX FROM chunks"</span>
+<span class="o"># ft_chunks_content  FULLTEXT</span>
+<span class="o"># vidx_chunks_embedding  VECTOR</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Measured, not claimed</div>
+        <h2>我们实际测到的数字</h2>
+        <p>示例数据规模下的开发者自测；不把它包装成真实用户数据。</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>资料 / 证据块</span><b>8 / 42</b><em>8 篇原创示例，含 1 篇 PDF</em></div>
+      <div class="stat"><span>检索耗时</span><b>10–40 ms</b><em>两路各 24 候选 + RRF</em></div>
+      <div class="stat"><span>端到端问答</span><b>0.5–1.0 s</b><em>PowerContext 预热后</em></div>
+      <div class="stat"><span>记忆复用</span><b>7 条</b><em>重启后仍可召回</em></div>
+    </div>
+    <p class="muted" style="font-size:11.5px;margin-top:14px;max-width:760px">
+      当前版本为开发者自测与示例数据验证，尚未公开招募真实用户，因此不宣称使用人数或提效百分比。
+      局限：默认向量为本地字面级 TF-IDF，同义改写弱；抽取式回答不替用户下结论；扫描件需先 OCR。
+    </p>
+  </div>
+</section>
+
+<section id="run">
+  <div class="wrap">
+    <div class="run">
+      <div>
+        <div class="sec-kicker">Run locally</div>
+        <h2>两条命令，跑起来</h2>
+        <p>Docker 方式只需两个容器：应用（内置 seekdb）+ PowerContext。首次启动自动建库、建索引、载入示例资料。</p>
+        <p class="run-meta">默认不需要任何模型 Key；seekdb 嵌入式启动，数据持久化在卷里。</p>
+      </div>
+      <div>
+        <div class="code"><span class="c"># 方式 A：Docker</span>
+cd qoder/deploy
+docker compose up --build -d
+<span class="o"># http://localhost:8080</span>
+
+<span class="c"># 方式 B：本地 Python</span>
+pip install -r requirements.txt
+powercontext server run --env-file powercontext.env.example
+python -m uvicorn app.main:app --port 8080</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div style="font-family:var(--serif);font-size:15px;color:var(--ink);margin-bottom:4px">溯源 SourceTrail</div>
+      Qoder × OceanBase 2026 生态赛题 · seekdb 1.4 + PowerContext 1.4.1<br>
+      示例资料为原创，仅用于演示；页面截图来自真实运行。
+    </div>
+    <div style="text-align:right">
+      <a href="https://github.com/xkr66607/oceanbase-2026-powercontext/tree/2026-competition-ecosystem/qoder" target="_blank" rel="noopener">代码仓库 ↗</a><br>
+      <a href="https://github.com/oceanbase/seekdb" target="_blank" rel="noopener">seekdb ↗</a> ·
+      <a href="https://github.com/oceanbase/powercontext" target="_blank" rel="noopener">PowerContext ↗</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

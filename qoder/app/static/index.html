@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="溯源 SourceTrail：每个结论都能回到原句的个人学习与科研知识工作台。seekdb 混合检索 + PowerContext 长期记忆。">
+  <title>溯源 SourceTrail · 证据式学习与科研工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4552d'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fff8ee' font-family='serif'%3E溯%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand" data-nav="overview">
+        <div class="brand-seal">溯</div>
+        <div class="brand-text">
+          <strong>溯源</strong>
+          <span>SourceTrail</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item" data-nav="overview">
+          <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/></svg>
+          <span>概览</span>
+        </button>
+        <button class="nav-item" data-nav="library">
+          <svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5V3Zm10 1.5V7h2.5L15 4.5ZM7 10h9v1.6H7V10Zm0 4h9v1.6H7V14Z"/></svg>
+          <span>资料库</span>
+        </button>
+        <button class="nav-item" data-nav="ask">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4Zm3 4v2h10V8H7Zm0 4v2h7v-2H7Z"/></svg>
+          <span>提问</span>
+        </button>
+        <button class="nav-item" data-nav="memory">
+          <svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 0-4 4v.4A3.6 3.6 0 0 0 6 11a3.6 3.6 0 0 0 1.6 3A3.6 3.6 0 0 0 8 17a4 4 0 0 0 4 4V3Z"/><path d="M12 3a4 4 0 0 1 4 4v.4a3.6 3.6 0 0 1 2 3.6 3.6 3.6 0 0 1-1.6 3A3.6 3.6 0 0 1 16 17a4 4 0 0 1-4 4V3Z"/></svg>
+          <span>记忆</span>
+        </button>
+        <button class="nav-item" data-nav="digest">
+          <svg viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6V2Zm8 1.6V7h3.4L14 3.6ZM9 11h7v1.6H9V11Zm0 4h7v1.6H9V15Z"/></svg>
+          <span>周报</span>
+        </button>
+        <button class="nav-item" data-nav="about">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/></svg>
+          <span>关于</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="status-line"><span class="dot" id="dot-seekdb"></span><span>seekdb</span><em id="seekdb-version">连接中</em></div>
+        <div class="status-line"><span class="dot" id="dot-pc"></span><span>PowerContext</span><em id="pc-version">连接中</em></div>
+        <p class="sidebar-note">证据优先 · 记忆可复用</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">概览</h2>
+          <p id="page-subtitle">先看上次停在哪里，再继续。</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill" id="pill-docs">0 篇资料</span>
+          <span class="pill" id="pill-chunks">0 个证据块</span>
+          <button class="btn btn-ghost" data-nav="ask">开始提问</button>
+        </div>
+      </header>
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

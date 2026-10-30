@@ -1,0 +1,50 @@
+[
+  {
+    "file": "01-混合检索与RRF.md",
+    "title": "信息检索课程笔记：混合检索与 RRF",
+    "collection": "信息检索",
+    "tags": "混合检索,RRF,向量检索,BM25"
+  },
+  {
+    "file": "02-ColBERT迟交互精读.md",
+    "title": "论文精读：ColBERT 的迟交互检索",
+    "collection": "信息检索",
+    "tags": "ColBERT,迟交互,重排序"
+  },
+  {
+    "file": "03-HNSW参数实验记录.md",
+    "title": "实验记录：HNSW 的 M 与 ef 参数",
+    "collection": "实验记录",
+    "tags": "HNSW,ANN,召回率,延迟"
+  },
+  {
+    "file": "04-注意力机制复习.md",
+    "title": "深度学习复习：注意力机制与 Transformer",
+    "collection": "深度学习",
+    "tags": "注意力,Transformer,复习"
+  },
+  {
+    "file": "05-组会纪要-2026-10-24.md",
+    "title": "组会纪要：混合检索方案评审（2026-10-24）",
+    "collection": "科研流程",
+    "tags": "组会,纪要,方案"
+  },
+  {
+    "file": "06-毕业论文提纲.md",
+    "title": "毕业论文提纲：证据可追溯的科研问答系统",
+    "collection": "科研流程",
+    "tags": "毕业论文,提纲,证据追溯"
+  },
+  {
+    "file": "07-Lost-in-the-Middle笔记.txt",
+    "title": "文献笔记：Lost in the Middle",
+    "collection": "信息检索",
+    "tags": "长上下文,位置偏差,阅读笔记"
+  },
+  {
+    "file": "08-向量数据库选型报告.pdf",
+    "title": "课程作业：向量数据库选型对比（PDF）",
+    "collection": "课程作业",
+    "tags": "向量数据库,选型,PDF"
+  }
+]

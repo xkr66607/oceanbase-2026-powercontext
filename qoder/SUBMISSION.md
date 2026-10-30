@@ -11,7 +11,7 @@
 | 项目网站 | `https://<your-site>.qoder.site`（发布后替换；可见范围「任何人可访问」） |
 | 代码仓库 | `https://github.com/xkr66607/oceanbase-2026-powercontext`（私有，评审可按平台方式申请读取权限） |
 | 分支 | `2026-competition-ecosystem` |
-| Commit | `<push 后填写 git rev-parse HEAD>` |
+| Commit | `31c54099f91edbbd80f673306d5797c52938ac8f`（qoder 资产提交；分支 HEAD 以仓库为准） |
 | Qoder 账号 UID | `<填写>` |
 
 > 仓库内项目路径：`qoder/`。运行说明、验证样例、开发记录均在该目录下。

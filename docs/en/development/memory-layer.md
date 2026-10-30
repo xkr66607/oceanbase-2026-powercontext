@@ -188,6 +188,29 @@ and normalization. Changing that profile requires rebuilding projections before 
 Call `MemoryService.rebuild_projections()` to reconstruct derived search data from authoritative Memory revisions.
 Revision and entry tables remain the source of truth.
 
+## Share embedding work across concurrent calls
+
+`CoalescingEmbeddingModel` wraps any embedding model and removes duplicate provider work when
+several Memory writes or searches embed the same texts at the same time:
+
+```python
+from powercontext.builtin.inference.coalescing import CoalescingEmbeddingModel
+
+model = CoalescingEmbeddingModel(
+    embedding_model,
+    max_batch_size=64,
+    coalesce_ms=5.0,
+    cache_size=1024,
+)
+```
+
+The wrapper keeps the underlying `profile`, returns the usual `EmbeddingResult`, and restores every
+call's own input order and duplicate positions. It merges the texts of overlapping calls, lets a late
+call join a request that is already running, and sends no more than `max_batch_size` distinct texts
+in one provider request. Successful vectors are reused from a bounded LRU cache, and `cache_size=0`
+turns that cache off while still sharing running requests. Each call reports the usage of the
+distinct provider requests it waited for, so a pure cache hit reports `requests=0`.
+
 ## Use OceanBase persistence
 
 Select OceanBase with `OceanBaseConfig`. No Server or Runtime code changes:

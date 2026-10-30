@@ -15,10 +15,11 @@ from typing import Any
 
 import pypdf
 from pypdf import PdfReader
+from pypdf.generic import IndirectObject
 
 from powercontext.builtin.artifacts.memory.canonical import normalize_text
 from powercontext.sources import SourceDefinitionRegistry, TextEvidence, project_source_for_transport
-from powercontext.sources.pdf_pages import PDF_PAGE_SOURCE_DEFINITION, PDFDocumentInput, parse_pdf_document
+from powercontext.sources.pdf_pages import PDF_PAGE_SOURCE_DEFINITION, PDFDocumentInput, _PDFReader, parse_pdf_document
 from powercontext.sources.projections import TEXT_EVIDENCE_PROJECTION_KEY
 
 
@@ -43,6 +44,11 @@ async def scan(path: Path) -> dict[str, Any]:
         "python": sys.version,
         "pypdf": pypdf.__version__,
         "native_strict": True,
+        "integrity_scope": [
+            "authoritative live direct-object xref offsets: token boundary, object number, generation",
+            "strict product page parsing, root count, unique page references, physical order",
+            "standard projection and Memory normalize_text byte limit",
+        ],
     }
     try:
         start = time.perf_counter()
@@ -61,6 +67,13 @@ async def scan(path: Path) -> dict[str, Any]:
             duplicate_page_references=len(references) - len(set(references)),
             native_seconds=round(time.perf_counter() - start, 4),
         )
+        integrity_reader = _PDFReader(io.BytesIO(raw), strict=True)
+        checked_offsets = 0
+        for number, (kind, generation) in integrity_reader._page_object_states.items():
+            if kind == 1:
+                integrity_reader._validate_object_offset(IndirectObject(number, generation, integrity_reader))
+                checked_offsets += 1
+        result["direct_object_offsets_checked"] = checked_offsets
         start = time.perf_counter()
         pages = parse_pdf_document(PDFDocumentInput(document_id=path.stem, content=raw))
         result.update(product_pages=len(pages), product_seconds=round(time.perf_counter() - start, 4))
@@ -141,6 +154,7 @@ def main() -> int:
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "documents": rows,
         "sample_total_pages": sum(r.get("product_pages", 0) for r in rows),
+        "integrity_scope": "sample checks listed per document; not full PDF semantic validation or official quality validation",
         "official_total_pages": "UNKNOWN",
         "official_data_validation": "UNKNOWN",
         "sample_status": "PASS" if all(r["status"] == "PASS" and r.get("exit_code") == 0 for r in rows) else "FAIL",

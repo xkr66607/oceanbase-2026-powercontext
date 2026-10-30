@@ -39,8 +39,18 @@ from urllib.parse import quote
 
 from pydantic import BaseModel
 from pypdf import PageObject, PdfReader
+from pypdf._utils import read_non_whitespace, skip_over_comment
 from pypdf.errors import PdfReadError
-from pypdf.generic import ArrayObject, IndirectObject, NameObject, NullObject, NumberObject, PdfObject, StreamObject
+from pypdf.generic import (
+    ArrayObject,
+    IndirectObject,
+    NameObject,
+    NullObject,
+    NumberObject,
+    PdfObject,
+    StreamObject,
+    read_object,
+)
 from typing_extensions import override
 
 from powercontext.limits import MAX_SOURCE_ID_LENGTH
@@ -959,10 +969,16 @@ class _PDFReader(PdfReader):
         self._xref_input: Any = None
         self._companion_overrides: set[int] = set()
         self._xref_depth = 0
+        self._xref_length_target: IndirectObject | None = None
+        self._bootstrap_lengths: dict[tuple[int, int], tuple[int, NumberObject]] = {}
         self._verified_objects: dict[tuple[int, int], tuple[Any, PdfObject]] = {}
         super().__init__(*args, **kwargs)
         if self._xref_chain_error is not None:
             raise PdfReadError(f"Invalid cross-reference chain: {self._xref_chain_error}") from self._xref_chain_error  # noqa: TRY003
+        for (generation, number), (offset, expected) in self._bootstrap_lengths.items():
+            actual = self.get_object(IndirectObject(number, generation, self))
+            if self.xref.get(generation, {}).get(number) != offset or actual != expected:
+                raise PdfReadError("Xref stream Length disagrees with authoritative object")  # noqa: TRY003
 
     @staticmethod
     def _canonical_xref_offset(stream: Any, offset: int) -> int:
@@ -1012,12 +1028,15 @@ class _PDFReader(PdfReader):
     @override
     def _read_pdf15_xref_stream(self, stream: Any) -> StreamObject:
         entered = False
+        previous_length_target = self._xref_length_target
         try:
             offset = self._canonical_xref_offset(stream, stream.tell() - 1)
             self._enter_xref(offset)
             entered = True
             stream.seek(offset + 1)
+            self._xref_length_target = self._xref_stream_length_target(stream)
             result = super()._read_pdf15_xref_stream(stream)
+            self._xref_length_target = previous_length_target
             # A companion stream supplements this revision. Stream entries
             # override its classic placeholders, never a newer revision.
             companion = result.get("/XRefStm")
@@ -1034,9 +1053,76 @@ class _PDFReader(PdfReader):
             self._xref_chain_error = error
             raise
         finally:
+            self._xref_length_target = previous_length_target
             if entered:
                 self._xref_depth -= 1
         return result
+
+    def _xref_stream_length_target(self, stream: Any) -> IndirectObject | None:
+        """Read only the xref dictionary, without triggering its stream data read."""
+        position = stream.tell()
+        try:
+            stream.seek(position - 1)
+            self.read_object_header(stream)
+            if read_non_whitespace(stream) != b"<" or stream.read(1) != b"<":
+                raise PdfReadError("Xref stream dictionary is missing")  # noqa: TRY003
+            target = None
+            while True:
+                token = read_non_whitespace(stream)
+                if token == b"%":
+                    stream.seek(-1, 1)
+                    skip_over_comment(stream)
+                    continue
+                if token == b">" and stream.read(1) == b">":
+                    return target
+                if not token:
+                    raise PdfReadError("Unterminated xref stream dictionary")  # noqa: TRY003
+                stream.seek(-1, 1)
+                key = read_object(stream, self)
+                if not isinstance(key, NameObject):
+                    raise PdfReadError("Invalid xref stream dictionary key")  # noqa: TRY003
+                read_non_whitespace(stream)
+                stream.seek(-1, 1)
+                value = read_object(stream, self)
+                if key == "/Length" and isinstance(value, IndirectObject):
+                    target = value
+        finally:
+            stream.seek(position)
+
+    def _bootstrap_xref_length(self, reference: IndirectObject) -> NumberObject:
+        """Provisionally read one unique, uncompressed integer; verify after xref load.
+
+        No other unknown reference can use this path, and no provisional value
+        is installed in pypdf's ordinary object cache or authoritative states.
+        """
+        key = (reference.generation, reference.idnum)
+        if key in self._bootstrap_lengths:
+            return self._bootstrap_lengths[key][1]
+        raw = self._xref_input.getvalue()
+        whitespace = rb"[\x00\t\n\x0c\r ]"
+        comments = rb"(?:[\x00\t\n\x0c\r ]|%[^\r\n]*(?:\r|\n))+"
+        pattern = re.compile(
+            rb"(?<![^\x00\t\n\x0c\r ()<>\[\]{}/%])"
+            + str(reference.idnum).encode()
+            + whitespace
+            + rb"+"
+            + str(reference.generation).encode()
+            + whitespace
+            + rb"+obj\b"
+            + comments
+            + rb"([+]?[0-9]+)"
+            + comments
+            + rb"endobj\b"
+        )
+        matches = pattern.finditer(raw)
+        match = next(matches, None)
+        if match is None or next(matches, None) is not None:
+            raise PdfReadError("Xref stream Length requires one unambiguous integer object")  # noqa: TRY003
+        value = NumberObject(int(match[1]))
+        if value > len(raw):
+            raise PdfReadError("Xref stream Length exceeds document size")  # noqa: TRY003
+        self._bootstrap_lengths[key] = (match.start(), value)
+        return value
 
     def _enter_xref(self, offset: int) -> None:
         if offset in self._xref_offsets:
@@ -1081,12 +1167,36 @@ class _PDFReader(PdfReader):
                 elif kind == 2:
                     self.xref_objStm[number] = (first, second)
 
+    def _validate_object_offset(self, indirect_reference: IndirectObject) -> None:
+        offset = self.xref[indirect_reference.generation][indirect_reference.idnum]
+        position = self.stream.tell()
+        try:
+            if offset > 0:
+                self.stream.seek(offset - 1)
+                if self.stream.read(1) not in b"\x00\t\n\x0c\r ()<>[]{}/%":
+                    raise PdfReadError("Object xref offset is not at a token boundary")  # noqa: TRY003
+            self.stream.seek(offset)
+            header = self.stream.read(80)
+        finally:
+            self.stream.seek(position)
+        expected = (
+            rb"\s*"
+            + str(indirect_reference.idnum).encode()
+            + rb"\s+"
+            + str(indirect_reference.generation).encode()
+            + rb"\s+obj\b"
+        )
+        if not re.match(expected, header):
+            raise PdfReadError("Cross-reference offset does not identify the advertised object")  # noqa: TRY003
+
     @override
     def get_object(self, indirect_reference: int | IndirectObject) -> PdfObject | None:
         if isinstance(indirect_reference, int):
             indirect_reference = IndirectObject(indirect_reference, 0, self)
         state = self._page_object_states.get(indirect_reference.idnum)
         if state is None:
+            if indirect_reference == self._xref_length_target:
+                return self._bootstrap_xref_length(indirect_reference)
             raise PdfReadError("Reference targets an absent object")  # noqa: TRY003
         if state[0] == 0:
             raise PdfReadError("Reference targets a freed object")  # noqa: TRY003
@@ -1099,22 +1209,7 @@ class _PDFReader(PdfReader):
         if cached is not None and verified is not None and verified[0] == location and verified[1] is cached:
             return cached
         if state[0] == 1:
-            offset = self.xref[indirect_reference.generation][indirect_reference.idnum]
-            position = self.stream.tell()
-            try:
-                self.stream.seek(offset)
-                header = self.stream.read(80)
-            finally:
-                self.stream.seek(position)
-            expected = (
-                rb"\s*"
-                + str(indirect_reference.idnum).encode()
-                + rb"\s+"
-                + str(indirect_reference.generation).encode()
-                + rb"\s+obj\b"
-            )
-            if not re.match(expected, header):
-                raise PdfReadError("Cross-reference offset does not identify the advertised object")  # noqa: TRY003
+            self._validate_object_offset(indirect_reference)
         result = super().get_object(indirect_reference)
         if result is not None:
             self._verified_objects[key] = (location, result)

@@ -1,0 +1,561 @@
+..........................................FFFFFFFFFFF......FFF           [100%]
+=================================== FAILURES ===================================
+____________ test_object_xref_offset_inside_17_cannot_impersonate_7 ____________
+
+    def test_object_xref_offset_inside_17_cannot_impersonate_7():
+>       _assert_reason(_object_offset_pdf(), "Object xref offset is not at a token boundary")
+
+tests/test_pdf_structure.py:385: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00000 00000 f \n0000000000 00000 f \n0000000535 00000 n \ntrailer\n<< /Size 18 /Root 1 0 R >>\nstartxref\n629\n%%EOF\n'
+reason = 'Object xref offset is not at a token boundary'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+____________ test_xref_stream_indirect_length_reads_a_valid_integer ____________
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7f3ad9df5850>
+stream = <_io.BytesIO object at 0x7f3ad9c8f830>, startxref = 646
+xref_issue_nr = 0
+
+    def _read_xref_tables_and_trailers(
+        self, stream: StreamType, startxref: Optional[int], xref_issue_nr: int
+    ) -> None:
+        """Read the cross-reference tables and trailers in the PDF stream."""
+        self.xref = {}
+        self.xref_free_entry = {}
+        self.xref_objStm = {}
+        self.trailer = DictionaryObject()
+        visited_xref_offsets: set[int] = set()
+        while startxref is not None:
+            # Detect circular /Prev references in the xref chain
+            if startxref in visited_xref_offsets:
+                logger_warning(
+                    "Circular xref chain detected at offset %(startxref)d, stopping",
+                    source=__name__,
+                    startxref=startxref,
+                )
+                break
+            visited_xref_offsets.add(startxref)
+            # load the xref table
+            stream.seek(startxref, 0)
+            x = stream.read(1)
+            if x in b"\r\n":
+                x = stream.read(1)
+            if x == b"x":
+                startxref = self._read_xref(stream)
+            elif xref_issue_nr:
+                try:
+                    self._rebuild_xref_table(stream)
+                    break
+                except Exception:
+                    xref_issue_nr = 0
+            elif x.isdigit():
+                try:
+>                   xrefstream = self._read_pdf15_xref_stream(stream)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:1081: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:1020: in _read_pdf15_xref_stream
+    result = super()._read_pdf15_xref_stream(stream)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:1231: in _read_pdf15_xref_stream
+    xref_stream = cast(StreamObject, read_object(stream, self))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/generic/_data_structures.py:1565: in read_object
+    return DictionaryObject.read_from_stream(stream, pdf, forced_encoding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/generic/_data_structures.py:672: in read_from_stream
+    length = pdf.get_object(length)
+             ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7f3ad9df5850>
+indirect_reference = IndirectObject(8, 0, 139890740123728)
+
+    @override
+    def get_object(self, indirect_reference: int | IndirectObject) -> PdfObject | None:
+        if isinstance(indirect_reference, int):
+            indirect_reference = IndirectObject(indirect_reference, 0, self)
+        state = self._page_object_states.get(indirect_reference.idnum)
+        if state is None:
+>           raise PdfReadError("Reference targets an absent object")  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pypdf.errors.PdfReadError: Reference targets an absent object
+
+src/powercontext/sources/pdf_pages.py:1090: PdfReadError
+
+During handling of the above exception, another exception occurred:
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x01\x00\x00\x02t\x00\x00\x01\x00\x00\x02\x86\x00\x00\nendstream\nendobj\nstartxref\n646\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+>           reader = _PDFReader(io.BytesIO(content), strict=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/powercontext/sources/pdf_pages.py:914: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:963: in __init__
+    super().__init__(*args, **kwargs)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:151: in __init__
+    self._initialize_stream(stream)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:175: in _initialize_stream
+    self.read(stream)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:705: in read
+    self._read_xref_tables_and_trailers(stream, startxref, xref_issue_nr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7f3ad9df5850>
+stream = <_io.BytesIO object at 0x7f3ad9c8f830>, startxref = 646
+xref_issue_nr = 0
+
+    def _read_xref_tables_and_trailers(
+        self, stream: StreamType, startxref: Optional[int], xref_issue_nr: int
+    ) -> None:
+        """Read the cross-reference tables and trailers in the PDF stream."""
+        self.xref = {}
+        self.xref_free_entry = {}
+        self.xref_objStm = {}
+        self.trailer = DictionaryObject()
+        visited_xref_offsets: set[int] = set()
+        while startxref is not None:
+            # Detect circular /Prev references in the xref chain
+            if startxref in visited_xref_offsets:
+                logger_warning(
+                    "Circular xref chain detected at offset %(startxref)d, stopping",
+                    source=__name__,
+                    startxref=startxref,
+                )
+                break
+            visited_xref_offsets.add(startxref)
+            # load the xref table
+            stream.seek(startxref, 0)
+            x = stream.read(1)
+            if x in b"\r\n":
+                x = stream.read(1)
+            if x == b"x":
+                startxref = self._read_xref(stream)
+            elif xref_issue_nr:
+                try:
+                    self._rebuild_xref_table(stream)
+                    break
+                except Exception:
+                    xref_issue_nr = 0
+            elif x.isdigit():
+                try:
+                    xrefstream = self._read_pdf15_xref_stream(stream)
+                except Exception as e:
+                    if TK.ROOT in self.trailer:
+                        logger_warning(
+                            "Previous trailer cannot be read: %(args)s",
+                            source=__name__,
+                            args=e.args,
+                        )
+                        break
+>                   raise PdfReadError(f"Trailer cannot be read: {e!s}")
+E                   pypdf.errors.PdfReadError: Trailer cannot be read: Reference targets an absent object
+
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:1090: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+    def test_xref_stream_indirect_length_reads_a_valid_integer():
+>       pages = _parse(_indirect_length_pdf())
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_structure.py:401: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pdf_structure.py:67: in _parse
+    return parse_pdf_document(PDFDocumentInput(document_id="structure", content=raw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:474: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:873: in _extract_pages
+    reader = _open_reader(content)
+             ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x01\x00\x00\x02t\x00\x00\x01\x00\x00\x02\x86\x00\x00\nendstream\nendobj\nstartxref\n646\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+            reader = _PDFReader(io.BytesIO(content), strict=True)
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+src/powercontext/sources/pdf_pages.py:916: ValueError
+___ test_xref_stream_indirect_length_missing_or_noninteger_is_rejected[None] ___
+
+body = None
+
+    @pytest.mark.parametrize("body", [None, b"null", b"(70)", b"8 0 R", b"-1"])
+    def test_xref_stream_indirect_length_missing_or_noninteger_is_rejected(body):
+>       _assert_reason(_indirect_length_pdf(body=body), "Length requires one unambiguous integer object")
+
+tests/test_pdf_structure.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x02t\x00\x00\nendstream\nendobj\nstartxref\n628\n%%EOF\n'
+reason = 'Length requires one unambiguous integer object'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object']
+E       assert None
+E        +  where None = <function search at 0x7f3add053600>('Length requires one unambiguous integer object', 'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object')
+E        +    where <function search at 0x7f3add053600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object' = <built-in method join of str object at 0x7f3adc156a00>(['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object'])
+E        +      where <built-in method join of str object at 0x7f3adc156a00> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+___ test_xref_stream_indirect_length_missing_or_noninteger_is_rejected[null] ___
+
+body = b'null'
+
+    @pytest.mark.parametrize("body", [None, b"null", b"(70)", b"8 0 R", b"-1"])
+    def test_xref_stream_indirect_length_missing_or_noninteger_is_rejected(body):
+>       _assert_reason(_indirect_length_pdf(body=body), "Length requires one unambiguous integer object")
+
+tests/test_pdf_structure.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x01\x00\x00\x02t\x00\x00\x01\x00\x00\x02\x88\x00\x00\nendstream\nendobj\nstartxref\n648\n%%EOF\n'
+reason = 'Length requires one unambiguous integer object'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object']
+E       assert None
+E        +  where None = <function search at 0x7f3add053600>('Length requires one unambiguous integer object', 'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object')
+E        +    where <function search at 0x7f3add053600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object' = <built-in method join of str object at 0x7f3adc156a00>(['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object'])
+E        +      where <built-in method join of str object at 0x7f3adc156a00> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+___ test_xref_stream_indirect_length_missing_or_noninteger_is_rejected[(70)] ___
+
+body = b'(70)'
+
+    @pytest.mark.parametrize("body", [None, b"null", b"(70)", b"8 0 R", b"-1"])
+    def test_xref_stream_indirect_length_missing_or_noninteger_is_rejected(body):
+>       _assert_reason(_indirect_length_pdf(body=body), "Length requires one unambiguous integer object")
+
+tests/test_pdf_structure.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x01\x00\x00\x02t\x00\x00\x01\x00\x00\x02\x88\x00\x00\nendstream\nendobj\nstartxref\n648\n%%EOF\n'
+reason = 'Length requires one unambiguous integer object'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object']
+E       assert None
+E        +  where None = <function search at 0x7f3add053600>('Length requires one unambiguous integer object', 'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object')
+E        +    where <function search at 0x7f3add053600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object' = <built-in method join of str object at 0x7f3adc156a00>(['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object'])
+E        +      where <built-in method join of str object at 0x7f3adc156a00> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+__ test_xref_stream_indirect_length_missing_or_noninteger_is_rejected[8 0 R] ___
+
+body = b'8 0 R'
+
+    @pytest.mark.parametrize("body", [None, b"null", b"(70)", b"8 0 R", b"-1"])
+    def test_xref_stream_indirect_length_missing_or_noninteger_is_rejected(body):
+>       _assert_reason(_indirect_length_pdf(body=body), "Length requires one unambiguous integer object")
+
+tests/test_pdf_structure.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x01\x00\x00\x02t\x00\x00\x01\x00\x00\x02\x89\x00\x00\nendstream\nendobj\nstartxref\n649\n%%EOF\n'
+reason = 'Length requires one unambiguous integer object'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object']
+E       assert None
+E        +  where None = <function search at 0x7f3add053600>('Length requires one unambiguous integer object', 'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object')
+E        +    where <function search at 0x7f3add053600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object' = <built-in method join of str object at 0x7f3adc156a00>(['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object'])
+E        +      where <built-in method join of str object at 0x7f3adc156a00> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+____ test_xref_stream_indirect_length_missing_or_noninteger_is_rejected[-1] ____
+
+body = b'-1'
+
+    @pytest.mark.parametrize("body", [None, b"null", b"(70)", b"8 0 R", b"-1"])
+    def test_xref_stream_indirect_length_missing_or_noninteger_is_rejected(body):
+>       _assert_reason(_indirect_length_pdf(body=body), "Length requires one unambiguous integer object")
+
+tests/test_pdf_structure.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x01\x00\x00\x02t\x00\x00\x01\x00\x00\x02\x86\x00\x00\nendstream\nendobj\nstartxref\n646\n%%EOF\n'
+reason = 'Length requires one unambiguous integer object'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object']
+E       assert None
+E        +  where None = <function search at 0x7f3add053600>('Length requires one unambiguous integer object', 'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object')
+E        +    where <function search at 0x7f3add053600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object' = <built-in method join of str object at 0x7f3adc156a00>(['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object'])
+E        +      where <built-in method join of str object at 0x7f3adc156a00> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_bootstrap_length_is_checked_against_authoritative_xref[entries0-freed object] _
+
+entries = {8: (0, 0, 1)}, reason = 'freed object'
+
+    @pytest.mark.parametrize(
+        ("entries", "reason"),
+        [
+            ({8: (0, 0, 1)}, "freed object"),
+            ({8: (1, 1, 0)}, "offset does not identify"),
+            ({8: (1, 1, 1)}, "superseded generation"),
+        ],
+    )
+    def test_bootstrap_length_is_checked_against_authoritative_xref(entries, reason):
+>       _assert_reason(_indirect_length_pdf(entries=entries), reason)
+
+tests/test_pdf_structure.py:419: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00\x02\x17\x00\x00\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x02\x86\x00\x00\nendstream\nendobj\nstartxref\n646\n%%EOF\n'
+reason = 'freed object'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object']
+E       assert None
+E        +  where None = <function search at 0x7f3add053600>('freed object', 'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object')
+E        +    where <function search at 0x7f3add053600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object' = <built-in method join of str object at 0x7f3adc156a00>(['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object'])
+E        +      where <built-in method join of str object at 0x7f3adc156a00> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_bootstrap_length_is_checked_against_authoritative_xref[entries1-offset does not identify] _
+
+entries = {8: (1, 1, 0)}, reason = 'offset does not identify'
+
+    @pytest.mark.parametrize(
+        ("entries", "reason"),
+        [
+            ({8: (0, 0, 1)}, "freed object"),
+            ({8: (1, 1, 0)}, "offset does not identify"),
+            ({8: (1, 1, 1)}, "superseded generation"),
+        ],
+    )
+    def test_bootstrap_length_is_checked_against_authoritative_xref(entries, reason):
+>       _assert_reason(_indirect_length_pdf(entries=entries), reason)
+
+tests/test_pdf_structure.py:419: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00\x02\x17\x00\x00\x01\x00\x00\x00\x01\x00\x00\x01\x00\x00\x02\x86\x00\x00\nendstream\nendobj\nstartxref\n646\n%%EOF\n'
+reason = 'offset does not identify'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object']
+E       assert None
+E        +  where None = <function search at 0x7f3add053600>('offset does not identify', 'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object')
+E        +    where <function search at 0x7f3add053600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object' = <built-in method join of str object at 0x7f3adc156a00>(['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object'])
+E        +      where <built-in method join of str object at 0x7f3adc156a00> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_bootstrap_length_is_checked_against_authoritative_xref[entries2-superseded generation] _
+
+entries = {8: (1, 1, 1)}, reason = 'superseded generation'
+
+    @pytest.mark.parametrize(
+        ("entries", "reason"),
+        [
+            ({8: (0, 0, 1)}, "freed object"),
+            ({8: (1, 1, 0)}, "offset does not identify"),
+            ({8: (1, 1, 1)}, "superseded generation"),
+        ],
+    )
+    def test_bootstrap_length_is_checked_against_authoritative_xref(entries, reason):
+>       _assert_reason(_indirect_length_pdf(entries=entries), reason)
+
+tests/test_pdf_structure.py:419: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00\x02\x17\x00\x00\x01\x00\x00\x00\x01\x00\x01\x01\x00\x00\x02\x86\x00\x00\nendstream\nendobj\nstartxref\n646\n%%EOF\n'
+reason = 'superseded generation'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object']
+E       assert None
+E        +  where None = <function search at 0x7f3add053600>('superseded generation', 'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object')
+E        +    where <function search at 0x7f3add053600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object' = <built-in method join of str object at 0x7f3adc156a00>(['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object'])
+E        +      where <built-in method join of str object at 0x7f3adc156a00> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+________ test_xref_stream_indirect_length_with_wrong_value_is_rejected _________
+
+    def test_xref_stream_indirect_length_with_wrong_value_is_rejected():
+>       _assert_reason(_indirect_length_pdf(body=b"80"), "Unable to find 'endstream'")
+
+tests/test_pdf_structure.py:423: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x01\x00\x00\x02t\x00\x00\x01\x00\x00\x02\x86\x00\x00\nendstream\nendobj\nstartxref\n646\n%%EOF\n'
+reason = "Unable to find 'endstream'"
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object']
+E       assert None
+E        +  where None = <function search at 0x7f3add053600>("Unable to find 'endstream'", 'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object')
+E        +    where <function search at 0x7f3add053600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Trailer cannot be read: Reference targets an absent object' = <built-in method join of str object at 0x7f3adc156a00>(['PDF document could not be read: PdfReadError', 'Trailer cannot be read: Reference targets an absent object'])
+E        +      where <built-in method join of str object at 0x7f3adc156a00> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_____________ test_scan_rejects_object_number_tail_offsets[False] ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1021/test_scan_rejects_object_numbe0')
+referenced = False
+
+    @pytest.mark.parametrize("referenced", [False, True])
+    def test_scan_rejects_object_number_tail_offsets(tmp_path, referenced):
+        path = tmp_path / "object-offset.pdf"
+        path.write_bytes(_object_offset_pdf(referenced=referenced))
+        result = asyncio.run(scanner.scan(path))
+>       assert result["status"] == "FAIL"
+E       AssertionError: assert 'PASS' == 'FAIL'
+E         
+E         - FAIL
+E         + PASS
+
+tests/test_verify_pdf_pages.py:78: AssertionError
+______________ test_scan_rejects_object_number_tail_offsets[True] ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1021/test_scan_rejects_object_numbe1')
+referenced = True
+
+    @pytest.mark.parametrize("referenced", [False, True])
+    def test_scan_rejects_object_number_tail_offsets(tmp_path, referenced):
+        path = tmp_path / "object-offset.pdf"
+        path.write_bytes(_object_offset_pdf(referenced=referenced))
+        result = asyncio.run(scanner.scan(path))
+>       assert result["status"] == "FAIL"
+E       AssertionError: assert 'PASS' == 'FAIL'
+E         
+E         - FAIL
+E         + PASS
+
+tests/test_verify_pdf_pages.py:78: AssertionError
+_________ test_scan_accepts_normal_object_offsets_with_explicit_scope __________
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1021/test_scan_accepts_normal_objec0')
+
+    def test_scan_accepts_normal_object_offsets_with_explicit_scope(tmp_path):
+        path = tmp_path / "valid-offset.pdf"
+        path.write_bytes(_object_offset_pdf(corrupt=False))
+        result = asyncio.run(scanner.scan(path))
+        assert result["status"] == "PASS"
+>       assert result["direct_object_offsets_checked"] == 7
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'direct_object_offsets_checked'
+
+tests/test_verify_pdf_pages.py:88: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_pdf_structure.py::test_object_xref_offset_inside_17_cannot_impersonate_7
+FAILED tests/test_pdf_structure.py::test_xref_stream_indirect_length_reads_a_valid_integer
+FAILED tests/test_pdf_structure.py::test_xref_stream_indirect_length_missing_or_noninteger_is_rejected[None]
+FAILED tests/test_pdf_structure.py::test_xref_stream_indirect_length_missing_or_noninteger_is_rejected[null]
+FAILED tests/test_pdf_structure.py::test_xref_stream_indirect_length_missing_or_noninteger_is_rejected[(70)]
+FAILED tests/test_pdf_structure.py::test_xref_stream_indirect_length_missing_or_noninteger_is_rejected[8 0 R]
+FAILED tests/test_pdf_structure.py::test_xref_stream_indirect_length_missing_or_noninteger_is_rejected[-1]
+FAILED tests/test_pdf_structure.py::test_bootstrap_length_is_checked_against_authoritative_xref[entries0-freed object]
+FAILED tests/test_pdf_structure.py::test_bootstrap_length_is_checked_against_authoritative_xref[entries1-offset does not identify]
+FAILED tests/test_pdf_structure.py::test_bootstrap_length_is_checked_against_authoritative_xref[entries2-superseded generation]
+FAILED tests/test_pdf_structure.py::test_xref_stream_indirect_length_with_wrong_value_is_rejected
+FAILED tests/test_verify_pdf_pages.py::test_scan_rejects_object_number_tail_offsets[False]
+FAILED tests/test_verify_pdf_pages.py::test_scan_rejects_object_number_tail_offsets[True]
+FAILED tests/test_verify_pdf_pages.py::test_scan_accepts_normal_object_offsets_with_explicit_scope
+14 failed, 48 passed in 0.70s

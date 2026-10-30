@@ -1,0 +1,9 @@
+{
+  "copied_from_current_worktree": [
+    "./integrations/claude-code/plugins/powercontext",
+    "./integrations/codex/plugins/powercontext",
+    "./integrations/workbuddy/plugins/powercontext",
+    "./integrations/pydantic-ai/src"
+  ],
+  "config_changed": false
+}

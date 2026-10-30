@@ -1,0 +1,29 @@
+import json,os,subprocess,sys,time
+from pathlib import Path
+root=Path('/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-final-root.txt').read_text().strip();root=Path(root);v=sys.argv[1];P='/home/dev/venvs/pc-csv/bin/python';records=[]
+env=os.environ.copy();prefix=[str(root/'v621')] if v=='621' else []
+env.update(PYTHONPATH=':'.join(prefix+[str(root/'src'),str(root/'competition')]),PYTHONDONTWRITEBYTECODE='1',PYTHONHASHSEED='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',TZ='UTC')
+def run(name,command,cwd=root,timeout=300,official=False,baseline=False):
+ e=env.copy()
+ if official:e['PYTEST_DISABLE_PLUGIN_AUTOLOAD']='1'
+ if baseline:e['PYTHONPATH']=':'.join(prefix+[str(root/'base/src'),str(root/'base/competition')])
+ start=time.monotonic()
+ try:
+  cp=subprocess.run(command,cwd=cwd,env=e,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=timeout);code=cp.returncode;output=cp.stdout
+ except subprocess.TimeoutExpired as x:code=124;output=x.stdout.decode() if isinstance(x.stdout,bytes) else (x.stdout or '')
+ log=f'{name}-{v}.log';(root/'outputs'/log).write_text(output)
+ records.append(dict(name=name,command=command,cwd=str(cwd),environment={k:e[k] for k in ['PYTHONPATH','PYTHONDONTWRITEBYTECODE','PYTEST_DISABLE_PLUGIN_AUTOLOAD','PYTHONHASHSEED','OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','TZ'] if k in e},exit_code=code,timeout_seconds=timeout,seconds=round(time.monotonic()-start,3),log=log))
+ (root/'outputs'/f'commands-{v}.json').write_text(json.dumps(records,indent=2));print(v,name,'exit',code,output[-250:].strip(),flush=True)
+run('version',[P,'-c','import sys,pypdf,importlib.metadata as m;print(sys.version);print(pypdf.__version__,m.version("pypdf"),pypdf.__file__)'])
+files=['src/powercontext/sources/pdf_pages.py','scripts/verify_pdf_pages.py','tests/test_pdf_structure.py','tests/test_verify_pdf_pages.py']
+ruff='/home/dev/venvs/powercontext-dev/bin/ruff';ty='/home/dev/venvs/powercontext-dev/bin/ty'
+run('ruff-version',[ruff,'--version']);run('ty-version',[ty,'--version'])
+run('ruff-check',[ruff,'check','--no-cache','--no-fix',*files]);run('ruff-format',[ruff,'format','--no-cache','--check',*files])
+run('ty',[ty,'check','--python',P,'--python-version','3.12',*(['--extra-search-path',str(root/'v621')] if v=='621' else []),*files])
+run('baseline',[P,'-m','pytest','-q','tests/test_pdf_structure.py','tests/test_verify_pdf_pages.py'],root/'base',baseline=True)
+run('pdf',[P,'-m','pytest','-q','-s',f'--basetemp={root}/pdf-{v}','tests/test_pdf_structure.py','tests/test_pdf_pages.py','tests/test_verify_pdf_pages.py','tests/e2e/test_pdf_roundtrip.py','tests/e2e/test_pdf_pages_evidence.py'])
+run('acceptance',[P,'-m','pytest','-q','-c','pytest.ini','--confcutdir=.',f'--basetemp={root}/acceptance-{v}','challenges/source-03-pdf-retrieval/acceptance','challenges/source-01-table-evidence/acceptance','challenges/source-02-pi-history/acceptance'],root/'competition',official=True)
+run('regression',[P,'-m','pytest','-q',f'--basetemp={root}/regression-{v}','tests/test_csv_rows.py','tests/test_pi_session.py','tests/e2e/test_csv_row_persistence.py','tests/e2e/test_pi_session_capture.py','--doctest-modules','src/powercontext/sources/pdf_pages.py'])
+run('make',['/bin/sh','-c','make -C competition test-pdf'])
+pdfs=sorted(Path('/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs').glob('*.pdf'))+[root/'competition/challenges/source-03-pdf-retrieval/workload/public/pdfs/PEPSICO_2022_10K.pdf']
+run('scan',[P,'scripts/verify_pdf_pages.py','--pdf',*[str(p) for p in pdfs],'--output',str(root/'outputs'/f'scan-{v}.json'),'--timeout','180'],timeout=600)

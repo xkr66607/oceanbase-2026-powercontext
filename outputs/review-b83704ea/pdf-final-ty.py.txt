@@ -1,0 +1,15 @@
+from pathlib import Path
+import shutil,json,subprocess,os,tomllib
+src=Path('/mnt/d/OceanBase-2026/powercontext-pdf');root=Path((src/'work/pdf-final-root.txt').read_text().strip())
+config=tomllib.loads((src/'pyproject.toml').read_text());copied=[]
+for item in config['tool']['ty']['environment']['extra-paths']:
+ target=root/item
+ if not target.exists():
+  shutil.copytree(src/item,target,ignore=shutil.ignore_patterns('__pycache__','node_modules','.venv','.ruff_cache'));copied.append(item)
+(root/'outputs/ty-environment-repair.json').write_text(json.dumps({'copied_from_current_worktree':copied,'config_changed':False},indent=2))
+files=['src/powercontext/sources/pdf_pages.py','scripts/verify_pdf_pages.py','tests/test_pdf_structure.py','tests/test_verify_pdf_pages.py'];records=[]
+for v in ['619','621']:
+ command=['/home/dev/venvs/powercontext-dev/bin/ty','check','--python','/home/dev/venvs/pc-csv/bin/python','--python-version','3.12',*(['--extra-search-path',str(root/'v621')] if v=='621' else []),*files]
+ cp=subprocess.run(command,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=120)
+ log=f'ty-final-{v}.log';(root/'outputs'/log).write_text(cp.stdout);records.append(dict(version=v,command=command,cwd=str(root),exit_code=cp.returncode,timeout_seconds=120,log=log));print(v,'ty-final',cp.returncode,cp.stdout.strip())
+(root/'outputs/ty-final-commands.json').write_text(json.dumps(records,indent=2))

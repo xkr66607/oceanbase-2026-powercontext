@@ -359,3 +359,69 @@ def test_startxref_inside_an_object_number_is_not_an_exact_target():
     raw = raw[:offset] + b"1" + raw[offset:]
     raw = re.sub(rb"startxref\n\d+", f"startxref\n{offset + 1}".encode(), raw)
     _assert_reason(raw, "exact token boundary required")
+
+
+def _object_offset_pdf(*, corrupt=True, referenced=True):
+    objects = _objects()
+    objects[17] = objects.pop(7)
+    if not corrupt or not referenced:
+        objects[4] = objects[4].replace(b"/Contents 7 0 R", b"/Contents 17 0 R")
+    data = bytearray(b"%PDF-1.7\n")
+    offsets = {}
+    for number, body in objects.items():
+        offsets[number] = len(data)
+        data += f"{number} 0 obj\n".encode() + body + b"\nendobj\n"
+    pointer = len(data)
+    data += b"xref\n0 18\n0000000000 65535 f \n"
+    for number in range(1, 18):
+        offset = offsets.get(number)
+        if number == 7 and corrupt:
+            offset = offsets[17] + 1
+        data += f"{offset:010d} 00000 n \n".encode() if offset is not None else b"0000000000 00000 f \n"
+    return bytes(data) + f"trailer\n<< /Size 18 /Root 1 0 R >>\nstartxref\n{pointer}\n%%EOF\n".encode()
+
+
+def test_object_xref_offset_inside_17_cannot_impersonate_7():
+    _assert_reason(_object_offset_pdf(), "Object xref offset is not at a token boundary")
+    pages = _parse(_object_offset_pdf(corrupt=False))
+    assert len(pages) == 2 and "Second page" in pages[1].text
+
+
+def _indirect_length_pdf(*, body=b"70", entries=None, ordinary_absent=False):
+    objects = _objects()
+    if body is not None:
+        objects[8] = body
+    if ordinary_absent:
+        objects[11] = b"null"
+        objects[4] = objects[4].replace(b"/Contents 7 0 R", b"/Contents 11 0 R")
+    return _pdf(objects, entries).replace(b"/Length 70 /Type /XRef", b"/Length 8 0 R /Type /XRef")
+
+
+def test_xref_stream_indirect_length_reads_a_valid_integer():
+    pages = _parse(_indirect_length_pdf())
+    assert len(pages) == 2 and "First page" in pages[0].text and "Second page" in pages[1].text
+
+
+@pytest.mark.parametrize("body", [None, b"null", b"(70)", b"8 0 R", b"-1"])
+def test_xref_stream_indirect_length_missing_or_noninteger_is_rejected(body):
+    _assert_reason(_indirect_length_pdf(body=body), "Length requires one unambiguous integer object")
+
+
+@pytest.mark.parametrize(
+    ("entries", "reason"),
+    [
+        ({8: (0, 0, 1)}, "freed object"),
+        ({8: (1, 1, 0)}, "offset does not identify"),
+        ({8: (1, 1, 1)}, "superseded generation"),
+    ],
+)
+def test_bootstrap_length_is_checked_against_authoritative_xref(entries, reason):
+    _assert_reason(_indirect_length_pdf(entries=entries), reason)
+
+
+def test_xref_stream_indirect_length_with_wrong_value_is_rejected():
+    _assert_reason(_indirect_length_pdf(body=b"80"), "Unable to find 'endstream'")
+
+
+def test_length_bootstrap_does_not_allow_other_absent_objects():
+    _assert_reason(_indirect_length_pdf(ordinary_absent=True), "absent object")

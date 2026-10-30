@@ -7,7 +7,7 @@
 - 目录：`D:\OceanBase-2026\powercontext-pdf`。
 - 分支：`competition/source-03-pdf`。
 - 修复前：`c6a5ba8d7af00fae8b38a2e539fa3c333d248ea4`；开始时工作区干净，远端跟踪引用落后 4 个提交。没有 fetch，故这只是本地保存的远端状态。
-- 修复后 SHA 见此报告所在的本地提交：`git log -1 --format=%H -- outputs/review-c6a5ba8d/REPORT.md`。完整交付 SHA 另在聊天交付，避免在提交内容中自引用。
+- 本报告记录的修复提交为 `b83704ea60299d40cba14140aa088281487877d1`；后续仅修正文档说明不会改变此处历史测试所对应的代码版本。
 - 产品/测试修改只有：`src/powercontext/sources/pdf_pages.py`、`scripts/verify_pdf_pages.py`、`tests/test_pdf_pages.py`、`tests/test_pdf_structure.py`、新增 `tests/test_verify_pdf_pages.py`。
 - 附带本目录验证报告、原始日志、命令、扫描 JSON、复现脚本及 manifest。保留历史证据，没有修改官方 acceptance、冻结数据、依赖或其他 worktree；没有 push、merge、tag、PR 或官方提测。
 
@@ -57,7 +57,7 @@
 
 - **6.19.0**：最终 PDF 专项 **119 passed**（退出 0，`pdf-619.log`）；PDF/CSV/Pi acceptance **38 passed**（0，`acceptance-619.log`）；相关 CSV/Pi 回归和 PDF doctest **95 passed**（0，`regression-619.log`）；五份扫描退出 **0**（`scan-619.json` / `.log`）。上述 pytest 未失败、未跳过。
 - **6.21.3**：最终 PDF 专项 **119 passed**（退出 0，`pdf-621.log`）；acceptance **38 passed**（0，`acceptance-621.log`）；回归和 doctest **95 passed**（0，`regression-621.log`）；扫描退出 **0**（`scan-621.json` / `.log`）。上述 pytest 未失败、未跳过。
-- 新测试回放修复前源码及旧扫描器：**29 failed / 77 passed**，退出 **1**（预期基线失败，`baseline-619.log`）。没有把这些失败归为环境问题。该 106 项集合不含 E2E；最终专项增加 13 项 E2E，共 119 项。此前完整 PDF 基准为 92 项，本次保留并扩展到 119 项。
+- 新测试回放修复前源码及旧扫描器：**29 failed / 77 passed**，退出 **1**（预期基线失败，`baseline-619.log`，命令见 `commands-619.json` 的 baseline 条目）。另一个日志 `baseline-final-619.log` 对应补充最后一个对象号边界测试之前的 **28 failed / 77 passed**，退出 **1**，命令见 `final-commands-619.json`；两者不能互换引用。没有把这些失败归为环境问题。该 106 项集合不含 E2E；最终专项增加 13 项 E2E，共 119 项。此前完整 PDF 基准为 92 项，本次保留并扩展到 119 项。
 - Ruff check、Ruff format --check、ty check：分别退出 **0**，覆盖全部 5 个修改的 Python 文件；Windows 初查及工具环境版本另存 `windows-environment.log`；命令和日志在 `quality.json`、`ruff-check.log`、`ruff-format.log`、`ty.log`。
 - **Make 未通过**：真实 `make -C competition test-pdf` 退出 **127**，`make: not found`（`make.json` / `.log`）。后续运行的是等价官方 pytest，不冒充 Make PASS。
 - 未运行：无关全库、外部模型或服务集成，以及缺少正式输入的隐藏评测。

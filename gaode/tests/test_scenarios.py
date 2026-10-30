@@ -121,13 +121,54 @@ class TestHardConstraints(ScenarioTest):
         around = [ok({"pois": [stub("P-A", "测试咖啡A"), stub("P-B", "测试咖啡B")]})]
         detail = {
             "P-A": [ok(detail_body("P-A", "测试咖啡A", "A"))],
-            "P-B": [ok(detail_body("P-B", "测试咖啡B", "B", city="廊坊市", province="河北省"))],
+            "P-B": [ok(detail_body("P-B", "测试咖啡B", "B", city="廊坊市"))],
         }
         result, _ = self.run_pipeline(
             scenario(around=around, details=detail, walking=walking(("A", "300", "180"))),
             city="北京", keywords="咖啡馆", origin_coord=ORIGIN_COORD)
         self.assertEqual([item.poi.id for item in result.items], ["P-A"])
         self.assertTrue(any("跨城市" in note for note in result.notes))
+
+    def test_gas_station_is_rejected_for_coffee_query(self):
+        around = [ok({"pois": [
+            stub("P-A", "测试咖啡A", typecode="050500"),
+            stub("P-B", "中国石化加油站", typecode="010100"),
+        ]})]
+        detail = {
+            "P-A": [ok(detail_body("P-A", "测试咖啡A", "A",
+                                   type_="餐饮服务;咖啡厅"))],
+            "P-B": [ok(detail_body("P-B", "中国石化加油站", "B",
+                                   type_="汽车服务;加油站;加油站"))],
+        }
+        result, calls = self.run_pipeline(
+            scenario(around=around, details=detail, walking=walking(("A", "300", "180"))),
+            city="北京", keywords="咖啡馆", origin_coord=ORIGIN_COORD)
+        self.assertEqual([item.poi.id for item in result.items], ["P-A"])
+        self.assertEqual(sum(1 for c in calls if c["tool"] == "maps_direction_walking"), 1)
+        self.assertTrue(any("类型" in note for note in result.notes))
+
+    def test_detail_without_province_and_empty_city_uses_address(self):
+        # Real 0.0.8 detail has no province; city may be [] for municipalities.
+        around = [ok({"pois": [stub("P-A", "测试咖啡A")]})]
+        detail = {"P-A": [ok(detail_body("P-A", "测试咖啡A", "A", city=[],
+                                         address="北京市朝阳区测试路 1 号"))]}
+        result, _ = self.run_pipeline(
+            scenario(around=around, details=detail, walking=walking(("A", "300", "180"))),
+            city="北京", keywords="咖啡馆", origin_coord=ORIGIN_COORD)
+        self.assertEqual([item.poi.id for item in result.items], ["P-A"])
+        self.assertFalse(any("城市未核实" in note for note in result.notes))
+
+    def test_detail_without_id_is_rejected(self):
+        around = [ok({"pois": [stub("P-A", "测试咖啡A")]})]
+        body = detail_body("P-A", "测试咖啡A", "A")
+        del body["id"]
+        result, calls = self.run_pipeline(
+            scenario(around=around, details={"P-A": [ok(body)]},
+                     walking=walking(("A", "300", "180"))),
+            city="北京", keywords="咖啡馆", origin_coord=ORIGIN_COORD)
+        self.assertEqual(result.items, [])
+        self.assertEqual(sum(1 for c in calls if c["tool"] == "maps_direction_walking"), 0)
+        self.assertTrue(any("POI id" in failure for failure in result.failures))
 
 
 class TestDedupeAndErrors(ScenarioTest):
@@ -148,6 +189,35 @@ class TestDedupeAndErrors(ScenarioTest):
         self.assertEqual([c["arguments"]["id"] for c in calls if c["tool"] == "maps_search_detail"],
                          ["P-A", "P-F"])
         self.assertEqual(sum(1 for c in calls if c["tool"] == "maps_direction_walking"), 1)
+
+    def test_unknown_keyword_is_kept_and_marked_unverified(self):
+        around = [ok({"pois": [stub("P-A", "测试咖啡A")]})]
+        detail = {"P-A": [ok(detail_body("P-A", "测试咖啡A", "A"))]}
+        result, calls = self.run_pipeline(
+            scenario(around=around, details=detail,
+                     walking=walking(("A", "300", "180"))),
+            city="北京", keywords="适合自习的地方", origin_coord=ORIGIN_COORD)
+        self.assertEqual([item.poi.id for item in result.items], ["P-A"])
+        self.assertEqual(sum(1 for c in calls if c["tool"] == "maps_direction_walking"), 1)
+        self.assertTrue(any("类型未核实" in note for note in result.notes))
+
+    def test_cross_radius_different_ids_same_name_near_are_deduped(self):
+        # Radius 1 finds P-A; radius 2 finds a *different* id for the same place.
+        # `seen` ids cannot catch this, so accepted records need global dedupe.
+        around = [ok({"pois": [stub("P-A", "同名咖啡")]}),
+                  ok({"pois": [stub("P-B", "同名咖啡")]}),
+                  ok({"pois": []})]
+        detail = {
+            "P-A": [ok(detail_body("P-A", "同名咖啡", "A"))],
+            "P-B": [ok(detail_body("P-B", "同名咖啡", "F"))],  # ~13 m from A
+        }
+        result, calls = self.run_pipeline(
+            scenario(around=around, details=detail,
+                     walking=walking(("A", "300", "180"), ("F", "330", "200"))),
+            city="北京", keywords="咖啡馆", origin_coord=ORIGIN_COORD)
+        self.assertEqual([item.poi.id for item in result.items], ["P-A"])
+        self.assertEqual(sum(1 for c in calls if c["tool"] == "maps_search_detail"), 2)
+        self.assertEqual(sum(1 for c in calls if c["tool"] == "maps_direction_walking"), 2)
 
     def test_transient_walking_error_is_retried_once(self):
         destination = coord_of("A")
@@ -223,7 +293,7 @@ class TestDedupeAndErrors(ScenarioTest):
 
 
 class TestOriginAndPreferences(ScenarioTest):
-    def test_geocodes_origin_and_uses_province_for_municipality(self):
+    def test_geocodes_origin_and_matches_municipality_by_geocode_province(self):
         geo = {"北京市朝阳区望京街道": [ok({"return": [
             {"province": "上海市", "city": "上海市", "district": "浦东新区",
              "location": "121.500000,31.200000", "level": "道路"},

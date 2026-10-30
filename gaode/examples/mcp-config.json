@@ -2,7 +2,7 @@
   "mcpServers": {
     "amap-maps": {
       "command": "npx",
-      "args": ["-y", "@amap/amap-maps-mcp-server"],
+      "args": ["-y", "@amap/amap-maps-mcp-server@0.0.8"],
       "env": {
         "AMAP_MAPS_API_KEY": "<YOUR_AMAP_MAPS_API_KEY>"
       }

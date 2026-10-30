@@ -217,6 +217,52 @@ class TestReadme(unittest.TestCase):
                 self.assertIn(token, self.text)
 
 
+class TestSecondRoundRegression(unittest.TestCase):
+    """Pins the second-round audit fixes into the docs (not only the code)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.skill = read_text(SKILL_PATH)
+        cls.contract = read_text(CONTRACT_PATH)
+        cls.policy = read_text(POLICY_PATH)
+        cls.readme = read_text(README_PATH)
+
+    def test_full_tool_list_and_used_subset_are_distinguished(self):
+        self.assertIn("12 个", self.skill)
+        self.assertIn("只使用", self.skill)
+        self.assertIn("full_tools_list", self.contract)
+        self.assertIn("used_subset", self.contract)
+        self.assertIn("完整 12", self.readme)
+
+    def test_h6_type_constraint_and_no_overkill(self):
+        for token in ("H6", "typecode", "明显不符", "误杀", "加油站", "广场", "公寓"):
+            with self.subTest(token=token):
+                self.assertIn(token, self.skill)
+
+    def test_default_multilevel_ordering(self):
+        self.assertRegex(self.skill,
+                         r"距离/耗时.*类型精确度.*评分.*人均价格")
+        self.assertIn("DEFAULT_PREFS", self.policy)
+
+    def test_detail_realism(self):
+        for token in ("没有 `province`", "没有 `typecode`", "没有 `id`"):
+            with self.subTest(token=token):
+                self.assertIn(token, self.skill)
+        self.assertIn("详情没有 `province`", self.contract)
+
+    def test_cross_radius_dedupe_is_documented(self):
+        for token in ("跨半径", "`typecode` 不同", "不得只依赖"):
+            with self.subTest(token=token):
+                self.assertIn(token, self.skill)
+
+    def test_low_items_are_documented(self):
+        for token in ("负值", "较小者", "不自动重试", "photos", "5001"):
+            with self.subTest(token=token):
+                self.assertIn(token, self.skill)
+        self.assertIn("0.0.8", self.readme)
+        self.assertIn("@0.0.8", self.readme)
+
+
 class TestNoSecrets(unittest.TestCase):
     def test_no_api_keys_in_package(self):
         for path in (SKILL_PATH, README_PATH, CONTRACT_PATH, POLICY_PATH,

@@ -84,7 +84,17 @@ def handle_call(params: dict) -> dict:
         _log(name, arguments, result)
         return result
 
-    stage_key = SCENARIO_KEYS[name]
+    stage_key = SCENARIO_KEYS.get(name)
+    if stage_key is None:
+        # tools/list advertises all 12 real tools; this harness only implements
+        # the five used by the Skill, so the rest fail explicitly instead of
+        # silently returning a fabricated payload.
+        result = {"content": [{"type": "text",
+                               "text": f"Mock does not implement tool: {name}"}],
+                  "isError": True}
+        _log(name, arguments, result)
+        return result
+
     if name == "maps_search_detail":
         step = _next(stage_key, str(arguments.get("id", "")))
     elif name == "maps_direction_walking":

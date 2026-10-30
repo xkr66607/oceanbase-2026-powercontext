@@ -16,8 +16,9 @@ from mcp_client import MockMCPClient
 
 HERE = Path(__file__).resolve().parent
 CONTRACT = json.loads((HERE / "official_contract.json").read_text(encoding="utf-8"))
-TOOL_NAMES = ["maps_geo", "maps_around_search", "maps_text_search",
-              "maps_search_detail", "maps_direction_walking"]
+ALL_TOOL_NAMES = [tool["name"] for tool in CONTRACT["tools"]]
+USED_TOOL_NAMES = ["maps_geo", "maps_around_search", "maps_text_search",
+                   "maps_search_detail", "maps_direction_walking"]
 
 
 class TestMockProtocol(unittest.TestCase):
@@ -32,13 +33,21 @@ class TestMockProtocol(unittest.TestCase):
         with MockMCPClient(scenario()) as client:
             client.initialize()
             tools = client.tools_list()
-        self.assertEqual([tool["name"] for tool in tools], TOOL_NAMES)
+        self.assertEqual([tool["name"] for tool in tools], ALL_TOOL_NAMES)
         for actual, expected in zip(tools, CONTRACT["tools"]):
             with self.subTest(tool=expected["name"]):
                 self.assertEqual(actual, expected)
                 self.assertEqual(actual["inputSchema"]["type"], "object")
                 for prop in actual["inputSchema"]["properties"].values():
                     self.assertEqual(prop["type"], "string")
+
+    def test_tools_list_is_the_full_12_tool_capture(self):
+        self.assertEqual(CONTRACT["scope"], "full_tools_list")
+        self.assertEqual(CONTRACT["tool_count"], 12)
+        self.assertEqual(len(ALL_TOOL_NAMES), 12)
+        self.assertEqual(CONTRACT["used_subset"], USED_TOOL_NAMES)
+        for tool in USED_TOOL_NAMES:
+            self.assertIn(tool, ALL_TOOL_NAMES)
 
     def test_success_envelope_is_json_text_without_coordinates(self):
         data = scenario(around=[ok({"pois": [stub("P1", "测试POI", "测试地址")]})])
@@ -51,6 +60,8 @@ class TestMockProtocol(unittest.TestCase):
         body = json.loads(response["content"][0]["text"])
         self.assertEqual(body["pois"][0]["id"], "P1")
         self.assertNotIn("location", body["pois"][0])
+        # 0.0.8 maps photos[0], i.e. a single object (never an array).
+        self.assertIsInstance(body["pois"][0]["photos"], dict)
 
     def test_error_envelope_is_non_json_text_with_iserror(self):
         data = scenario(around=[err("Around Search failed: INVALID_USER_KEY")])
@@ -71,13 +82,21 @@ class TestMockProtocol(unittest.TestCase):
         self.assertIs(response["isError"], True)
         self.assertIn("Unknown tool", response["content"][0]["text"])
 
+    def test_declared_but_unimplemented_tool_fails_explicitly(self):
+        # All 12 tools are declared; only the five used by the Skill have fixtures.
+        with MockMCPClient(scenario()) as client:
+            client.initialize()
+            response = client.call("maps_weather", {"city": "北京"})
+        self.assertIs(response["isError"], True)
+        self.assertIn("does not implement", response["content"][0]["text"])
+
     def test_contract_fixture_is_traceable(self):
         self.assertIn("@amap/amap-maps-mcp-server", CONTRACT["source"])
         self.assertIn("0.0.8", CONTRACT["source"])
         self.assertEqual(CONTRACT["captured_at"], "2026-10-30")
         self.assertEqual(CONTRACT["protocolVersion"], "2024-11-05")
-        self.assertEqual(len(CONTRACT["tools"]), 5)
-        self.assertEqual([tool["name"] for tool in CONTRACT["tools"]], TOOL_NAMES)
+        self.assertEqual(len(CONTRACT["tools"]), 12)
+        self.assertEqual([tool["name"] for tool in CONTRACT["tools"]], ALL_TOOL_NAMES)
 
 
 class TestClientFidelity(unittest.TestCase):

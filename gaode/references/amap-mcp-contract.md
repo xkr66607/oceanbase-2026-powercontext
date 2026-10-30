@@ -7,16 +7,17 @@
 | 项目 | 值 |
 | --- | --- |
 | 包 | `@amap/amap-maps-mcp-server` |
-| 版本 | `0.0.8`（npm `latest`） |
+| 版本 | `0.0.8`（抓取时为 npm `latest`；示例与测试均固定此版本） |
 | MCP 协议 | `2024-11-05` |
 | 服务端标识 | `mcp-server/amap-maps` / `0.1.0` |
-| 启动方式 | `npx -y @amap/amap-maps-mcp-server`，环境变量 `AMAP_MAPS_API_KEY` |
+| 启动方式 | `npx -y @amap/amap-maps-mcp-server@0.0.8`，环境变量 `AMAP_MAPS_API_KEY` |
 | 传输 | stdio，换行分隔 JSON-RPC 2.0 |
 
 验证记录（2026-10-30，本机）：
 
 - 用上述命令启动**真实服务端进程**，完成 `initialize`、`tools/list`、三次 `tools/call`。
 - `tools/list` 返回 12 个工具：`maps_regeocode`、`maps_geo`、`maps_ip_location`、`maps_weather`、`maps_search_detail`、`maps_bicycling`、`maps_direction_walking`、`maps_direction_driving`、`maps_direction_transit_integrated`、`maps_distance`、`maps_text_search`、`maps_around_search`。
+- 完整 12 工具原始契约保存在 `tests/official_contract.json`（`scope: full_tools_list`、`tool_count: 12`），本 Skill 实际只使用 `used_subset` 中的 5 个；本文件第 2 节只展开这 5 个。
 - 使用**无效占位 key** 调用 `maps_geo` / `maps_around_search` / `maps_direction_walking`，三者均返回
   `{"content":[{"type":"text","text":"… failed: INVALID_USER_KEY"}],"isError":true}`。
   这说明错误路径的真实形态是 **`isError: true` + 非 JSON 文本**。
@@ -26,6 +27,8 @@
 > 若运行环境的服务端版本不同，以宿主实际 `tools/list` 返回为准；发现工具名、必填参数或字段与本文不一致时，按实际返回执行并在回答中说明差异，不得硬套本文。
 
 ## 2. 五个工具的参数契约（`inputSchema` 原文）
+
+完整 12 个工具的逐字 schema 见 `tests/official_contract.json`；下面只展开本 Skill 使用的 5 个。
 
 ```json
 {
@@ -162,17 +165,17 @@
 ### 4.2 `maps_around_search`
 
 ```json
-{"pois": [{"id": "<POI ID>", "name": "<名称>", "address": "<地址>", "typecode": "<类型编码>", "photos": []}]}
+{"pois": [{"id": "<POI ID>", "name": "<名称>", "address": "<地址>", "typecode": "<类型编码>", "photos": {"title": "<标题>", "url": "<图片 URL>"}}]}
 ```
 
-**没有 `location` 字段**。搜索接口不能提供坐标，这是"每个 POI 必须查详情"的直接原因。
+**没有 `location` 字段**。搜索接口不能提供坐标，这是"每个 POI 必须查详情"的直接原因。`photos` 是服务端取 `photos[0]` 后的**单个对象**，可能缺席，不是数组。
 
 ### 4.3 `maps_text_search`
 
 ```json
 {
   "suggestion": {"keywords": "<关键词>", "ciytes": [{"name": "<城市>"}]},
-  "pois": [{"id": "<POI ID>", "name": "<名称>", "address": "<地址>", "typecode": "<类型编码>", "photos": []}]
+  "pois": [{"id": "<POI ID>", "name": "<名称>", "address": "<地址>", "typecode": "<类型编码>", "photos": {"title": "<标题>", "url": "<图片 URL>"}}]
 }
 ```
 
@@ -189,10 +192,10 @@
   "location": "<lng>,<lat>",
   "address": "<地址>",
   "business_area": "<商圈或 []>",
-  "city": "<cityname>",
+  "city": "<cityname，可能为 []>",
   "type": "<类型>",
   "alias": "<别名或 []>",
-  "photos": [],
+  "photos": {"title": "<标题>", "url": "<图片 URL>"},
   "rating": "<或缺失>",
   "cost": "<或缺失>",
   "open_time": "<或缺失>"
@@ -200,10 +203,12 @@
 ```
 
 - `location` 是**唯一可信坐标来源**。
-- `city` 来自高德的 `cityname` 字段（不是 `city`）；为空时用 `province` 判断城市。
-- 详情里没有 `typecode`，只有 `type`。
+- `city` 来自高德的 `cityname` 字段（不是 `city`）；**详情没有 `province`**，`city` 为空时只能用地址前缀判断城市。
+- 详情里**没有 `typecode`**，只有 `type`；去重需要的 `typecode` 必须沿用搜索候选。
+- `photos` 是服务端取 `photos[0]` 后的单个对象，可能缺席，不是数组。
 - `biz_ext` 是对象展开、会**平铺到顶层**；但官方 0.0.8 的 `handleSearchDetail` **不发送 `extensions=all`**，而 `biz_ext` 只在 `extensions=all` 时返回 → 因此**不要假设**有 `rating`/`cost`/`open_time`。字段真的出现时才使用。
 - 空字段常以 `[]`、`""` 或缺席出现，必须当作"未核实"，不能原样输出 `[]`。
+- 详情缺 `id`（无法对应到请求 id）时视为不可信结果，必须拒绝，不能补一个 id。
 - 无效 `id` 可能触发未捕获异常（`data.pois[0]` 为 undefined），返回 `isError: true` 且文本为 `Error: …`；按失败处理，别当成空结果。
 
 ### 4.5 `maps_direction_walking`
@@ -247,9 +252,11 @@
 | `ABROAD_DAILY_QUERY_OVER_LIMIT` | 官方描述为 QPS 超限（名称含 DAILY，勿按日配额处理） | 退避后可成功 |
 | `UNKNOWN_ERROR` | 未知错误 | 无官方依据；可尝试 1 次但不保证 |
 
-`SKILL.md` §8 只对超时/网络/5xx/`UNKNOWN_ERROR` 做一次立即重试；限流类要求等待，确定性错误不重试。
+`SKILL.md` §8 只对超时/网络/5xx/`UNKNOWN_ERROR` 做一次立即重试；限流类**不自动重试**（需 ≥60 秒冷却，交互中不等待），确定性错误不重试。分类必须按独立 `info` token 与独立 HTTP 状态码匹配，禁止 `500` 子串匹配。
 
 ## 5. 明确不能替代的工具
+
+完整 12 个工具中，本 Skill 不使用下面这些，也不得用它们替代第 2 节的 5 个：
 
 | 工具 | 为什么不能替代 |
 | --- | --- |

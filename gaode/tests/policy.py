@@ -19,26 +19,58 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Any, Iterable, Mapping, Sequence
 
-NUMBER_RE = re.compile(r"^\d+(?:\.\d+)?$")
+NUMBER_RE = re.compile(r"^-?\d+(?:\.\d+)?$")
 COORD_SPLIT_RE = re.compile(r"^[^,]+,[^,]+$")
 
-TRANSIENT_PATTERNS = (
-    "超时", "timeout", "网络", "network", "socket", "econnreset", "etimedout",
-    "internal", "unknown_error", "500", "502", "503",
-)
-RATE_LIMIT_PATTERNS = (
-    "access_too_frequent", "cuqps_has_exceeded_the_limit",
-    "abroad_daily_query_over_limit", "访问过于频繁", "限流",
-)
-DETERMINISTIC_PATTERNS = (
-    "invalid_user_key", "daily_query_over_limit", "service_not_available",
-    "insufficient_abroad_privileges", "out_of_service", "illegal_content",
-    "invalid_params", "userkey", "无效", "参数", "超出范围", "不支持", "unknown tool",
+RATE_LIMIT_INFO = frozenset({
+    "ACCESS_TOO_FREQUENT", "CUQPS_HAS_EXCEEDED_THE_LIMIT",
+    "ABROAD_DAILY_QUERY_OVER_LIMIT",
+})
+DETERMINISTIC_INFO = frozenset({
+    "INVALID_USER_KEY", "DAILY_QUERY_OVER_LIMIT", "SERVICE_NOT_AVAILABLE",
+    "INSUFFICIENT_ABROAD_PRIVILEGES", "OUT_OF_SERVICE", "ILLEGAL_CONTENT",
+    "INVALID_PARAMS",
+})
+TRANSIENT_INFO = frozenset({"UNKNOWN_ERROR"})
+TRANSIENT_WORDS = (
+    "timeout", "timed out", "etimedout", "econnreset", "econnrefused",
+    "socket", "network", "internal error", "internal_error", "超时", "网络",
 )
 
 MAX_RESULTS = 3
 DEDUPE_RADIUS_M = 50.0
 ECHO_TOLERANCE_DEG = 0.001
+
+# Default ordering when the user gives no preference (SKILL.md 6.2):
+# walking time -> type accuracy -> rating -> per-capita cost.
+DEFAULT_PREFS = ("distance", "type", "rating", "cost")
+
+# Small, explicitly heuristic synonym table.  It is not an official Amap
+# taxonomy: it only keeps the documented H6 type constraint from killing
+# legitimate matches such as "星巴克咖啡" for a "咖啡馆" query.
+TYPE_SYNONYMS = {
+    "咖啡": ("咖啡", "咖啡厅", "咖啡馆", "coffee"),
+    "餐厅": ("餐厅", "饭店", "小吃", "快餐", "火锅", "烧烤", "料理", "面馆", "食堂"),
+    "吃饭": ("餐厅", "饭店", "小吃", "快餐", "火锅", "烧烤", "料理", "面馆", "食堂"),
+    "美食": ("餐厅", "饭店", "小吃", "快餐", "火锅", "烧烤", "料理", "面馆", "食堂"),
+    "公园": ("公园", "绿地", "景区"),
+    "便利店": ("便利店", "超市", "小卖部"),
+    "药店": ("药店", "药房", "医药"),
+    "酒店": ("酒店", "宾馆", "旅馆", "民宿"),
+    "银行": ("银行", "atm", "信用社"),
+    "加油站": ("加油站", "充电站", "加气站"),
+    "地铁": ("地铁", "轨道交通", "轻轨"),
+    "商场": ("商场", "购物中心", "百货"),
+    "医院": ("医院", "诊所", "卫生服务"),
+    "书店": ("书店", "书城", "图书"),
+}
+
+# Positive-only typecode hints (project heuristic, not an official enum).
+TYPECODE_HINTS = {
+    "咖啡": ("0505",),
+    "餐厅": ("0501", "0502", "0503", "0504", "0506", "0507", "0508", "0509"),
+    "公园": ("1101",),
+}
 
 
 class CoordError(ValueError):
@@ -91,8 +123,8 @@ class Poi:
     coord: Coord
     address: str = ""
     type: str = ""
+    typecode: str = ""  # comes from the search stub; detail has no typecode
     city: str = ""
-    province: str = ""
     rating: float | None = None
     cost: float | None = None
     open_time: str | None = None
@@ -204,6 +236,57 @@ def normalize_name(value: str) -> str:
     return re.sub(r"[\s\-·•()（）\[\]【】,，.。]", "", text)
 
 
+def keyword_type_tokens(keywords: str) -> tuple[str, ...]:
+    """Return synonym tokens for a known place type; empty means "cannot judge".
+
+    Keeping the fallback empty is deliberate: an unknown phrase such as
+    "适合自习的地方" must not reject every POI by literal substring matching.
+    """
+    text = normalize_name(keywords)
+    if not text:
+        return ()
+    tokens: list[str] = []
+    for key, synonyms in TYPE_SYNONYMS.items():
+        if key in text or any(synonym in text for synonym in synonyms):
+            for token in synonyms:
+                if token not in tokens:
+                    tokens.append(token)
+    return tuple(tokens)
+
+
+def _type_rank_tokens(poi: Poi, keywords: str, tokens: Sequence[str]) -> int | None:
+    text = normalize_name(keywords)
+    name = normalize_name(poi.name)
+    poi_type = normalize_name(poi.type)
+    if text and text in name:
+        return 0
+    if any(token in name for token in tokens):
+        return 1
+    if (text and text in poi_type) or any(token in poi_type for token in tokens):
+        return 2
+    for key, prefixes in TYPECODE_HINTS.items():
+        if key in text and poi.typecode and poi.typecode.startswith(tuple(prefixes)):
+            return 3
+    return None
+
+
+def type_rank(poi: Poi, keywords: str) -> int:
+    """0..3 = increasingly loose match, 5 = unknown keyword, 6 = mismatch."""
+    tokens = keyword_type_tokens(keywords)
+    if not tokens:
+        return 5
+    rank = _type_rank_tokens(poi, keywords, tokens)
+    return 6 if rank is None else rank
+
+
+def is_type_relevant(poi: Poi, keywords: str) -> bool:
+    """H6: obvious type mismatches are excluded; unknown keywords are not judged."""
+    tokens = keyword_type_tokens(keywords)
+    if not tokens:
+        return True
+    return _type_rank_tokens(poi, keywords, tokens) is not None
+
+
 _CITY_SUFFIXES = ("特别行政区", "自治区", "自治州", "地区", "市", "省", "盟")
 
 
@@ -231,12 +314,15 @@ def cities_match(requested: Any, candidate: Any) -> bool | None:
 
 
 def city_state(poi: Poi, requested_city: str) -> str:
-    for value in (poi.city, poi.province):
-        matched = cities_match(requested_city, value)
-        if matched is True:
-            return "match"
-        if matched is False:
-            return "mismatch"
+    """Use detail `city` (cityname) then the address prefix.
+
+    `maps_search_detail` does not return `province`, so it must not be consulted.
+    """
+    matched = cities_match(requested_city, poi.city)
+    if matched is True:
+        return "match"
+    if matched is False:
+        return "mismatch"
     if normalize_city(requested_city) and normalize_city(requested_city) in normalize_city(poi.address):
         return "match"
     return "unknown"
@@ -248,14 +334,27 @@ def city_state(poi: Poi, requested_city: str) -> str:
 
 
 def classify_error(message: str) -> str:
-    """Classify by Amap `info` text; the MCP layer never exposes numeric infocodes."""
-    lowered = (message or "").lower()
-    if any(token in lowered for token in RATE_LIMIT_PATTERNS):
+    """Classify by Amap `info` text; the MCP layer never exposes numeric infocodes.
+
+    Info names are matched as whole upper-case tokens and 5xx as standalone
+    numbers, so a message like "POI 5001 not found" is not mistaken for a 5xx.
+    """
+    text = message or ""
+    upper = text.upper()
+    info_tokens = set(re.findall(r"[A-Z][A-Z0-9_]+", upper))
+    if info_tokens & RATE_LIMIT_INFO:
         return "rate_limited"
-    if any(token in lowered for token in TRANSIENT_PATTERNS):
-        return "transient"
-    if any(token in lowered for token in DETERMINISTIC_PATTERNS):
+    if "访问过于频繁" in text or "限流" in text:
+        return "rate_limited"
+    if info_tokens & DETERMINISTIC_INFO:
         return "deterministic"
+    if info_tokens & TRANSIENT_INFO or "未知错误" in text:
+        return "transient"
+    if re.search(r"\b(?:500|502|503|504)\b", text):
+        return "transient"
+    lowered = text.lower()
+    if any(word in lowered for word in TRANSIENT_WORDS):
+        return "transient"
     return "deterministic"  # conservative default: do not hammer the service
 
 
@@ -324,9 +423,12 @@ def _biz_value(body: Mapping[str, Any], key: str) -> Any:
     return body.get(key)
 
 
-def parse_detail(body: Mapping[str, Any], requested_id: str = "") -> Poi:
+def parse_detail(body: Mapping[str, Any], requested_id: str = "",
+                 fallback_typecode: str = "") -> Poi:
     poi_id = _text(body.get("id"))
-    if requested_id and poi_id and poi_id != requested_id:
+    if not poi_id:
+        raise DataError("detail payload has no POI id")
+    if requested_id and poi_id != requested_id:
         raise DataError(f"detail id mismatch: requested {requested_id}, got {poi_id}")
     coord_raw = _text(body.get("location"))
     if not coord_raw:
@@ -344,14 +446,17 @@ def parse_detail(body: Mapping[str, Any], requested_id: str = "") -> Poi:
         cost = None
     open_time = _text(_biz_value(body, "open_time")) or None
 
+    # 0.0.8 detail fields: id/name/location/address/business_area/city/type/
+    # alias/photos + flattened biz_ext.  There is no `province` and no
+    # `typecode`; the latter is carried over from the search stub.
     return Poi(
         id=poi_id,
         name=_text(body.get("name")),
         coord=coord,
         address=_text(body.get("address")),
         type=_text(body.get("type")),
+        typecode=_text(body.get("typecode")) or fallback_typecode,
         city=_text(body.get("city")),
-        province=_text(body.get("province")),
         rating=rating,
         cost=cost,
         open_time=open_time,
@@ -420,20 +525,86 @@ def dedupe_stubs(stubs: Iterable[PoiStub]) -> list[PoiStub]:
     return kept
 
 
+def _poi_richness(poi: Poi) -> tuple[int, ...]:
+    """Higher tuple = more optional fields already verified.
+
+    Ordered as documented in SKILL.md 6.5: rating/cost/open_time, then address,
+    then typecode; the caller keeps the earlier record when still tied.
+    """
+    return (
+        int(poi.rating is not None),
+        int(poi.cost is not None),
+        int(poi.open_time is not None),
+        int(bool(poi.address)),
+        int(bool(poi.typecode)),
+    )
+
+
+def _merge_missing(target: Poi, source: Poi) -> None:
+    """Fill gaps only; never overwrite a verified value with a missing one."""
+    for name in ("address", "type", "typecode", "city"):
+        if not getattr(target, name) and getattr(source, name):
+            setattr(target, name, getattr(source, name))
+    for name in ("rating", "cost", "open_time"):
+        if getattr(target, name) is None and getattr(source, name) is not None:
+            setattr(target, name, getattr(source, name))
+
+
+def same_place(a: Poi, b: Poi) -> bool:
+    """Id, or same normalized name within 50 m and no conflicting typecode.
+
+    A differing non-empty `typecode` is treated as different categories and
+    therefore different stores even when the names look identical.
+    """
+    if a.id and b.id and a.id == b.id:
+        return True
+    name_a, name_b = normalize_name(a.name), normalize_name(b.name)
+    if not name_a or name_a != name_b:
+        return False
+    if haversine_m(a.coord, b.coord) > DEDUPE_RADIUS_M:
+        return False
+    if a.typecode and b.typecode and a.typecode != b.typecode:
+        return False
+    # Without a typecode, a clearly different address is the only remaining
+    # signal that these are two shops rather than one duplicated record.
+    if not a.typecode and not b.typecode:
+        address_a, address_b = normalize_name(a.address), normalize_name(b.address)
+        if (address_a and address_b and address_a != address_b
+                and address_a not in address_b and address_b not in address_a):
+            return False
+    return True
+
+
 def dedupe_pois(pois: Sequence[Poi]) -> list[Poi]:
     kept: list[Poi] = []
     for poi in pois:
-        duplicate = False
-        for other in kept:
-            if poi.id == other.id:
-                duplicate = True
+        for index, other in enumerate(kept):
+            if same_place(poi, other):
+                if _poi_richness(poi) > _poi_richness(other):
+                    _merge_missing(poi, other)
+                    kept[index] = poi
+                else:
+                    _merge_missing(other, poi)
                 break
-            if normalize_name(poi.name) and normalize_name(poi.name) == normalize_name(other.name):
-                if haversine_m(poi.coord, other.coord) <= DEDUPE_RADIUS_M:
-                    duplicate = True
-                    break
-        if not duplicate:
+        else:
             kept.append(poi)
+    return kept
+
+
+def dedupe_candidates(candidates: Sequence[Candidate]) -> list[Candidate]:
+    """Global dedupe across radius expansions (not just `seen` ids)."""
+    kept: list[Candidate] = []
+    for candidate in candidates:
+        for index, other in enumerate(kept):
+            if same_place(candidate.poi, other.poi):
+                if _poi_richness(candidate.poi) > _poi_richness(other.poi):
+                    _merge_missing(candidate.poi, other.poi)
+                    kept[index] = candidate
+                else:
+                    _merge_missing(other.poi, candidate.poi)
+                break
+        else:
+            kept.append(candidate)
     return kept
 
 
@@ -442,12 +613,26 @@ def dedupe_pois(pois: Sequence[Poi]) -> list[Poi]:
 # ---------------------------------------------------------------------------
 
 
-def sort_key(candidate: Candidate, prefs: Sequence[str]) -> tuple[Any, ...]:
+def hard_constraints(candidate: Candidate, *, max_minutes: float | None = None,
+                     max_meters: float | None = None, keywords: str = "") -> bool:
+    """H1-H6 after coordinate/route parsing (H1/H2 are already enforced)."""
+    poi = candidate.poi
+    return (
+        poi.city_state != "mismatch"
+        and (max_minutes is None or candidate.duration_s <= max_minutes * 60)
+        and (max_meters is None or candidate.distance_m <= max_meters)
+        and is_type_relevant(poi, keywords)
+    )
+
+
+def sort_key(candidate: Candidate, prefs: Sequence[str], keywords: str = "") -> tuple[Any, ...]:
     parts: list[Any] = []
     for pref in prefs:
         poi = candidate.poi
         if pref == "distance":
             parts.append((candidate.duration_s, candidate.distance_m))
+        elif pref == "type":
+            parts.append((type_rank(poi, keywords),))
         elif pref == "rating":
             parts.append((0, -poi.rating) if poi.rating is not None else (1, 0.0))
         elif pref == "cost":
@@ -458,8 +643,10 @@ def sort_key(candidate: Candidate, prefs: Sequence[str]) -> tuple[Any, ...]:
     return tuple(parts)
 
 
-def rank(candidates: Iterable[Candidate], prefs: Sequence[str] = ()) -> list[Candidate]:
-    return sorted(candidates, key=lambda item: sort_key(item, prefs or ("distance",)))
+def rank(candidates: Iterable[Candidate], prefs: Sequence[str] = (),
+         keywords: str = "") -> list[Candidate]:
+    chosen = tuple(prefs) if prefs else DEFAULT_PREFS
+    return sorted(candidates, key=lambda item: sort_key(item, chosen, keywords))
 
 
 # ---------------------------------------------------------------------------
@@ -497,13 +684,15 @@ class RetryingClient:
 
 
 def pick_radius(max_minutes: float | None, max_meters: float | None) -> int:
-    """Radius in metres.  30000 is this project's own guard, not a documented API cap."""
+    """Radius in metres; with both limits the stricter (smaller) radius wins."""
+    limits: list[int] = []
     if max_minutes is not None:
-        raw = math.ceil(80.0 * max_minutes * 1.5 / 100.0) * 100
-    elif max_meters is not None:
-        raw = int(round(max_meters * 1.5))
-    else:
+        limits.append(math.ceil(80.0 * max_minutes * 1.5 / 100.0) * 100)
+    if max_meters is not None:
+        limits.append(int(round(max_meters * 1.5)))
+    if not limits:
         return 1000
+    raw = min(limits)
     return int(min(30000, max(500, raw)))
 
 
@@ -589,6 +778,8 @@ def run(client: Any, *, city: str, keywords: str, origin_coord: Any = None,
     if wanted == 0:
         result.calls = retrying.calls
         return result
+    if not keyword_type_tokens(keywords):
+        result.notes.append(f"关键词「{keywords}」无法映射到已知 POI 类型，类型未核实")
     radii = [pick_radius(max_minutes, max_meters)]
     if max_minutes is None and max_meters is None:
         radii = [1000, 2000, 4000]
@@ -612,7 +803,8 @@ def run(client: Any, *, city: str, keywords: str, origin_coord: Any = None,
             try:
                 body = parse_envelope("maps_search_detail",
                                       retrying.call("maps_search_detail", {"id": stub.id}))
-                poi = parse_detail(body, requested_id=stub.id)
+                poi = parse_detail(body, requested_id=stub.id,
+                                   fallback_typecode=stub.typecode)
             except (ToolFailure, DataError) as error:
                 result.failures.append(f"{stub.name or stub.id}({stub.id}): {error}")
                 continue
@@ -622,6 +814,9 @@ def run(client: Any, *, city: str, keywords: str, origin_coord: Any = None,
                 continue
             if poi.city_state == "unknown":
                 result.notes.append(f"{poi.name}：城市未核实")
+            if not is_type_relevant(poi, keywords):
+                result.notes.append(f"{poi.name}：类型与「{keywords}」不符，已排除")
+                continue
             pois.append(poi)
 
         candidates: list[Candidate] = []
@@ -641,13 +836,13 @@ def run(client: Any, *, city: str, keywords: str, origin_coord: Any = None,
             except (ToolFailure, DataError) as error:
                 result.failures.append(f"{poi.name}({poi.id}): {error}")
                 continue
-            if max_minutes is not None and route.duration_s > max_minutes * 60:
+            candidate = Candidate(poi=poi, distance_m=route.distance_m, duration_s=route.duration_s)
+            if not hard_constraints(candidate, max_minutes=max_minutes,
+                                    max_meters=max_meters, keywords=keywords):
                 continue
-            if max_meters is not None and route.distance_m > max_meters:
-                continue
-            candidates.append(Candidate(poi=poi, distance_m=route.distance_m, duration_s=route.duration_s))
+            candidates.append(candidate)
 
-        accepted.extend(candidates)
+        accepted = dedupe_candidates(accepted + candidates)
         if any("回退关键词搜索" in note for note in result.notes):
             break
         if detail_calls >= 10:
@@ -655,7 +850,7 @@ def run(client: Any, *, city: str, keywords: str, origin_coord: Any = None,
         if len(accepted) >= wanted:
             break
 
-    result.items = rank(accepted, prefs)[:wanted]
+    result.items = rank(dedupe_candidates(accepted), prefs, keywords=keywords)[:wanted]
     result.calls = retrying.calls
     if retrying.retries:
         result.notes.append(f"发生瞬时错误重试 {retrying.retries} 次")

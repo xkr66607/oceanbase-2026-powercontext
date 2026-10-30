@@ -10,7 +10,7 @@
 - 候选检索：`maps_around_search`（周边）优先；失败或为空时回退 `maps_text_search`（关键词）。
 - 坐标核验：搜索接口**不返回坐标**，每个候选都必须调用 `maps_search_detail` 取 `location`。
 - 步行核验：每个候选都必须调用 `maps_direction_walking`，用返回的**米/秒**判断是否超时或超距。
-- 决策：硬约束过滤 → 去重 → 城市一致性 → 稳定排序（偏好优先，最后按时间/距离/id 字典序）→ 截断到 3 条。
+- 决策：H6 类型过滤 → 硬约束过滤 → 去重（含跨半径全局去重）→ 城市一致性 → 稳定排序（距离/耗时 → 类型精确度 → 评分 → 人均价格）→ 截断到 3 条。
 - 输出：地址、坐标、步行距离与时间、推荐理由，并明确标注所有未核实项。
 
 它**不做**：跨城行程、导航播报、实时营业状态、评分/价格推断、多站路线串联。
@@ -27,7 +27,7 @@ gaode/
 ├── examples/
 │   └── mcp-config.json             # MCP 宿主配置示例（占位 Key）
 └── tests/                          # 全部为离线模拟测试，无第三方依赖
-    ├── official_contract.json      # 真实服务端 tools/list 抓取结果
+    ├── official_contract.json      # 真实服务端 tools/list 完整 12 工具抓取（含 used_subset: 5）
     ├── fixtures.py                 # 合成测试数据（明确标注）
     ├── mock_amap_server.py         # stdio JSON-RPC 模拟服务端
     ├── mcp_client.py               # 测试用 MCP 客户端
@@ -48,14 +48,14 @@ gaode/
 
 ### 3.2 配置 MCP Server
 
-官方包 `@amap/amap-maps-mcp-server`（本 Skill 的契约基线是 `0.0.8`）以 stdio 方式运行：
+官方包 `@amap/amap-maps-mcp-server`（本 Skill 的契约基线固定为 `0.0.8`）以 stdio 方式运行：
 
 ```json
 {
   "mcpServers": {
     "amap-maps": {
       "command": "npx",
-      "args": ["-y", "@amap/amap-maps-mcp-server"],
+      "args": ["-y", "@amap/amap-maps-mcp-server@0.0.8"],
       "env": {
         "AMAP_MAPS_API_KEY": "<YOUR_AMAP_MAPS_API_KEY>"
       }
@@ -64,7 +64,7 @@ gaode/
 }
 ```
 
-把这段合并进宿主的 MCP 配置（`examples/mcp-config.json` 是同一份模板），然后重启宿主。不同宿主的配置文件位置不同，以宿主文档为准；关键是 `command`/`args`/`env` 三项与上面一致。等价的启动命令行是 `npx -y @amap/amap-maps-mcp-server`（需已设置 `AMAP_MAPS_API_KEY`）。
+把这段合并进宿主的 MCP 配置（`examples/mcp-config.json` 是同一份模板），然后重启宿主。不同宿主的配置文件位置不同，以宿主文档为准；关键是 `command`/`args`/`env` 三项与上面一致。等价的启动命令行是 `npx -y @amap/amap-maps-mcp-server@0.0.8`（需已设置 `AMAP_MAPS_API_KEY`）。版本号必须保留：`npx -y` 不加版本会漂移到新的 `latest`，契约可能变化。
 
 首次运行 `npx` 需要联网下载包；内网环境可先 `npm i -g @amap/amap-maps-mcp-server@0.0.8`，再把 `command` 改为 `mcp-amap`。
 
@@ -76,8 +76,8 @@ gaode/
 
 ### 3.4 验证
 
-1. 确认 MCP 连接成功：对服务端执行 `tools/list`，应包含
-   `maps_geo`、`maps_around_search`、`maps_text_search`、`maps_search_detail`、`maps_direction_walking`。
+1. 确认 MCP 连接成功：对服务端执行 `tools/list`，应返回完整 12 个工具；本 Skill 使用
+   `maps_geo`、`maps_around_search`、`maps_text_search`、`maps_search_detail`、`maps_direction_walking` 这 5 个。
    若工具名或参数与 `references/amap-mcp-contract.md` 不一致，以宿主实际返回为准，并在回答中说明差异。
 2. 用一个明确地址试跑（例如“北京 望京 附近的咖啡馆，步行 15 分钟内”），检查输出是否包含坐标与米/秒数据。
 3. 若返回 `INVALID_USER_KEY`，检查 `AMAP_MAPS_API_KEY` 是否为 **Web 服务** 类型的 Key。
@@ -117,10 +117,10 @@ python -m unittest test_scenarios -v
 
 | 文件 | 覆盖 |
 | --- | --- |
-| `test_policy.py` | 坐标解析/越界/拒绝换序；米秒解析与非法值；多路径选择；起点回显校验；`biz_ext` 缺失与空值；城市后缀与直辖市 `[]`；去重；排序与稳定全序；半径；错误分类 |
-| `test_scenarios.py` | 正常路径（每候选都调详情+步行）；3 条上限；时间/距离边界；缺坐标/换序/跨城/重复候选；瞬时重试；限流不重试；周边失败回退；起点地理编码；半径扩张；偏好排序 |
-| `test_mock_protocol.py` | `initialize`/`tools/list` 与真实抓取一致；成功信封；错误信封（非 JSON）；未知工具 |
-| `test_skill_contract.py` | frontmatter、五工具名、无编造工具名、参数、坐标序、单位、3 条上限、硬/软约束、去重、城市、错误重试、禁止事项、引用链接、无占位符/密钥 |
+| `test_policy.py` | 坐标解析/越界/负坐标/拒绝换序；米秒解析与非法值；多路径选择；起点回显校验；`biz_ext` 缺失与空值；详情无 province/缺 id；城市后缀与直辖市 `[]`；H6 类型约束；去重（id/名称/typecode/地址/字段合并）；默认多级排序与稳定全序；半径交集；错误分类 |
+| `test_scenarios.py` | 正常路径（每候选都调详情+步行）；3 条上限；时间/距离边界；缺坐标/换序/跨城/重复候选；跨半径同名不同 ID 去重；咖啡馆查询排除加油站；瞬时重试；限流不重试；周边失败回退；起点地理编码；半径扩张；偏好排序 |
+| `test_mock_protocol.py` | `initialize`/`tools/list` 与真实抓取的完整 12 工具一致；`used_subset` 为 5；成功信封与 photos 形态；错误信封（非 JSON）；未知工具/已声明未实现工具 |
+| `test_skill_contract.py` | frontmatter、五工具名、无编造工具名、参数、坐标序、单位、3 条上限、硬/软约束、去重、城市、错误重试、第二轮整改要点、引用链接、无占位符/密钥 |
 
 ### 5.3 实际运行结果
 
@@ -130,27 +130,29 @@ python -m unittest test_scenarios -v
 
 | 模块 | 用例数 | 结果 |
 | --- | --- | --- |
-| `test_policy.py` | 37 | 全部通过 |
-| `test_scenarios.py` | 22 | 全部通过 |
-| `test_mock_protocol.py` | 7 | 全部通过 |
-| `test_skill_contract.py` | 24 | 全部通过 |
-| **合计** | **90** | **OK（0 失败，0 错误）** |
+| `test_policy.py` | 54 | 全部通过 |
+| `test_scenarios.py` | 27 | 全部通过 |
+| `test_mock_protocol.py` | 9 | 全部通过 |
+| `test_skill_contract.py` | 30 | 全部通过 |
+| **合计** | **120** | **OK（0 失败，0 错误）** |
 
 原始输出末尾：
 
 ```text
-Ran 90 tests in 1.756s
+Ran 120 tests in 1.885s
 
 OK
 ```
 
 （以上为本次真实运行结果；完整日志保留在仓库外的临时目录，未做任何修饰。）
 
+第二轮整改在原有 90 项测试基础上新增 30 项；原有用例没有删除，其中 2 项因真实 `maps_search_detail` 不返回 `province` 而改名并强化（见 §6.1 与整改报告）。
+
 ### 5.4 模拟 vs 真实（必读）
 
 - **本仓库测试全部是模拟测试**：POI、坐标、路线、评分均为 `tests/fixtures.py` 中人工构造的数据，服务端是 `tests/mock_amap_server.py`。
 - 真实高德环境只验证过两件事（2026-10-30，用无效 Key 的 stdio 探针）：
-  1. 真实服务端 `tools/list` 返回的工具名与 `inputSchema`；
+  1. 真实服务端 `tools/list` 返回的完整 12 个工具名与 `inputSchema`；
   2. 真实服务端在错误路径上的信封形态（`isError: true` + 非 JSON 文本，如 `Around Search failed: INVALID_USER_KEY`）。
 - **没有**用真实 Key 跑通过任何搜索、详情或步行请求；**没有**真实 POI/坐标/距离数据——就数据而言，这些测试**不是真实高德**环境的验证；**没有**在真实 LLM 宿主里做端到端行为测试。
 - 因此：模拟测试通过只证明“文档规则与参考实现一致”，**不能**证明真实高德环境下输出一定正确。
@@ -167,12 +169,23 @@ OK
 | P1 | 多偏好排序不清 | `SKILL.md` §6.3（硬约束→软偏好字典序→缺数据最后→稳定全序） |
 | P1 | 硬约束/软偏好/稳定排序未定义 | 同上；`references/decision-policy.md` §4–§6 |
 | MEDIUM | 周边搜索失败无回退 | `SKILL.md` §5.2/§8（回退关键词并记录） |
-| MEDIUM | 未检查 `isError`、无重试 | `SKILL.md` §4.3/§8（信封三查、瞬时重试 1 次、限流等待、确定性不重试） |
+| MEDIUM | 未检查 `isError`、无重试 | `SKILL.md` §4.3/§8（信封三查、瞬时重试 1 次、限流不自动重试、确定性不重试） |
 | MEDIUM | `biz_ext` 处理错误 | `SKILL.md` §6.4（默认可能不返回、缺失即未核实、不推断） |
-| MEDIUM | POI 重复 | `SKILL.md` §6.5（id + 归一化名称 + ≤50 米） |
+| MEDIUM | POI 重复 | `SKILL.md` §6.5（id + 归一化名称 + ≤50 米 + typecode 不冲突 + 跨半径去重） |
 | MEDIUM | 不支持最大步行距离 | `SKILL.md` §2/§5.1/§6.2（`max_walk_meters`，边界含等号） |
-| MEDIUM | 可能跨城推荐 | `SKILL.md` §6.6（城市自校验、`[]` 用 province、未知标注） |
+| MEDIUM | 可能跨城推荐 | `SKILL.md` §6.6（城市自校验、`[]` 用地址前缀、未知标注；详情无 province） |
 | — | 缺 README/安装/测试 | 本文件 §3–§5；`tests/` |
+
+## 6.1 第二轮审核问题对照
+
+| 级别 | 问题 | 处理位置 |
+| --- | --- | --- |
+| HIGH | 跨半径 accepted 去重缺陷 | `SKILL.md` §6.5；`policy.dedupe_candidates`；场景测试 `test_cross_radius_different_ids_same_name_near_are_deduped` |
+| HIGH | H6 类型硬约束未真正生效 | `SKILL.md` §6.1；`policy.is_type_relevant`/`hard_constraints`；咖啡馆 vs 加油站反例测试 |
+| HIGH | 默认多级排序缺失 | `SKILL.md` §6.2；`policy.DEFAULT_PREFS`；距离相同次级排序测试 |
+| HIGH | 契约文件仅 5 工具、未区分完整/子集 | `tests/official_contract.json` 改为 `scope: full_tools_list`（12）+ `used_subset`（5）；README/契约文档/测试同步 |
+| HIGH | 详情 province 依赖、fixtures 不真实、去重误删 | `SKILL.md` §6.6/§6.5；fixtures 去掉 province、photos 改对象；`same_place` 加 typecode 冲突与字段合并测试 |
+| LOW | 负坐标、半径交集、限流规则、缺 id、photos、版本固定、`.gitkeep`、瞬态误判 | `policy.py`/`SKILL.md`/契约文档/fixtures；对应 `TestCoord`、`TestRadius`、`TestDetail`、`TestErrorClassification` |
 
 ## 7. 已知限制与未取证项
 
@@ -181,6 +194,8 @@ OK
 - 步行 `distance`/`duration` 的 JSON 类型**未取证**：解析同时接受字符串与数字。
 - 官方 MCP `0.0.8` 不请求 `extensions=all`，因此 `rating`/`cost`/`open_time` **通常不返回**；“评分高”类偏好多数情况下只能退化为按步行时间排序，并在输出中标注未核实。
 - `maps_geo.city` 与 `maps_text_search.types` 在 `0.0.8` 中不会进入请求；城市与类型过滤由本 Skill 自行校验/写进关键词。
+- H6 使用的类型同义词表（咖啡/餐厅/公园/酒店…）是**项目内的启发式规则**，不是高德官方 POI 分类枚举；未知类型词按"不淘汰"处理，宁可少过滤也不误杀。
+- 默认排序中的"类型精确度"依赖上述启发式；评分/价格缺失时只排最后，不补 0 分/0 元，也不推断。
 - 未在真实高德 Key、真实宿主、真实用户提问上做端到端验证。
 
 ## 8. 版本基线
@@ -189,8 +204,8 @@ OK
 | --- | --- |
 | MCP Server | `@amap/amap-maps-mcp-server@0.0.8` |
 | MCP 协议 | `2024-11-05` |
-| 工具集 | 12 个（本 Skill 使用其中 5 个） |
-| 契约抓取 | 2026-10-30，`tests/official_contract.json` |
+| 工具集 | 完整 12 个（`tests/official_contract.json` 的 `scope: full_tools_list`）；本 Skill 使用 `used_subset` 中的 5 个 |
+| 契约抓取 | 2026-10-30，`tests/official_contract.json`（完整 12 工具原始 schema） |
 | 高德 Web 服务 | v3 文档口径（米/秒、`经度,纬度`、`info` 错误名） |
 
 ## 9. 凭据与安全
@@ -204,7 +219,7 @@ OK
 ```text
 gaode\tests> python -m unittest discover -v
 ...
-Ran 90 tests in 1.756s
+Ran 120 tests in 1.885s
 
 OK
 ```

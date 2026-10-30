@@ -33,14 +33,26 @@ def coord_of(key: str) -> str:
     return c(lng, lat)
 
 
-def stub(poi_id: str, name: str, address: str = "测试地址", typecode: str = "050000") -> dict:
-    return {"id": poi_id, "name": name, "address": address, "typecode": typecode, "photos": []}
+SAMPLE_PHOTO = {"title": "门头照（合成占位）", "url": "https://example.invalid/photo.jpg"}
 
 
-def detail_body(poi_id: str, name: str, coord_key: str, *, city: str = "北京市",
-                province: str = "北京市", address: str = "北京市朝阳区测试路 1 号",
+def stub(poi_id: str, name: str, address: str = "测试地址",
+         typecode: str = "050000", photos: dict | None = None) -> dict:
+    """Search-result shape from 0.0.8: photos is a single object, never an array."""
+    return {
+        "id": poi_id,
+        "name": name,
+        "address": address,
+        "typecode": typecode,
+        "photos": dict(photos) if photos is not None else dict(SAMPLE_PHOTO),
+    }
+
+
+def detail_body(poi_id: str, name: str, coord_key: str, *, city: str | list = "北京市",
+                address: str = "北京市朝阳区测试路 1 号",
                 type_: str = "餐饮服务;咖啡厅", location: str | None = None,
-                biz: dict | None = None) -> dict:
+                biz: dict | None = None, photos: dict | None = None) -> dict:
+    """Detail shape from 0.0.8: no province, no typecode; photos is one object."""
     body = {
         "id": poi_id,
         "name": name,
@@ -48,10 +60,9 @@ def detail_body(poi_id: str, name: str, coord_key: str, *, city: str = "北京�
         "address": address,
         "business_area": "测试商圈",
         "city": city,
-        "province": province,
         "type": type_,
         "alias": [],
-        "photos": [],
+        "photos": dict(photos) if photos is not None else dict(SAMPLE_PHOTO),
     }
     body.update(biz or {})
     return body

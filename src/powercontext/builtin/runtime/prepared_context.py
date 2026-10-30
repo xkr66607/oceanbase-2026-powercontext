@@ -28,6 +28,11 @@ from powercontext.builtin.artifacts.memory.models import MemoryCitation, MemoryH
 from powercontext.builtin.artifacts.profile.models import Profile
 from powercontext.builtin.artifacts.topic_memory import TopicMemory, TopicMemorySearchHit
 from powercontext.builtin.runtime.errors import PreparedContextInvariantError
+from powercontext.builtin.runtime.evidence_selection import (
+    EvidenceSpan,
+    rank_evidence_spans,
+    sentence_ranges,
+)
 from powercontext.builtin.runtime.models import PrepareContextRequest, PreparedContext
 from powercontext.builtin.runtime.prepared_code import (
     CodeEvidenceRef,
@@ -96,16 +101,19 @@ class PreparedContextOmissions:
 class PreparedContextBuild:
     """Final public context and the exact origins selected to produce it.
 
-    ``omissions`` is always filled by the Builder. The RFC 1560 recall trace is deliberately
-    **not** a field here: ``ScopedContextApplication._prepare`` returns ``build.context`` and
-    discards the rest, so such a field would have no production observer. The trace is
-    delivered through the Runtime's optional ``RecallEffortSink`` instead.
+    ``fragments`` is filled only by an evidence-selection build and stays empty on the
+    ordinary path, so a caller that never opts in observes no change. ``omissions`` is
+    always filled by the Builder. The RFC 1560 recall trace is deliberately **not** a field
+    here: ``ScopedContextApplication._prepare`` returns ``build.context`` and discards the
+    rest, so such a field would have no production observer. The trace is delivered through
+    the Runtime's optional ``RecallEffortSink`` instead.
     """
 
     context: PreparedContext
     origins: tuple[PreparedContextOrigin, ...]
     omissions: PreparedContextOmissions = PreparedContextOmissions()
     code_origins: tuple[CodeEvidenceRef, ...] = ()
+    fragments: tuple[PreparedContextFragment, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -117,7 +125,48 @@ class MemoryEntryAddress:
     entry_version_id: str
 
 
+@dataclass(frozen=True)
+class PreparedContextFragment:
+    """One literal range of one exact Memory entry version.
+
+    ``text`` is always ``entry.text[start:end]`` for the addressed entry version: the
+    builder never rewrites, translates, or generates a fragment. The half-open Python
+    character range is validated here so an invalid fragment cannot be constructed at all.
+    """
+
+    address: MemoryEntryAddress
+    start: int
+    end: int
+    text: str
+
+    def __post_init__(self) -> None:
+        if type(self.start) is not int or type(self.end) is not int:
+            raise TypeError("fragment offsets must be integers")  # noqa: TRY003
+        if not 0 <= self.start < self.end:
+            raise ValueError("fragment range must satisfy 0 <= start < end")  # noqa: TRY003
+        if len(self.text) != self.end - self.start:
+            raise ValueError("fragment text must be the literal entry.text[start:end]")  # noqa: TRY003
+
+
 PreparedContextOrigin = MemoryCitation | ArtifactRef | MemoryEntryAddress | ArtifactAddress
+
+
+@dataclass(frozen=True)
+class _EvidenceEntry:
+    """One deduplicated Memory entry version available to evidence selection."""
+
+    origin: PreparedContextOrigin
+    address: MemoryEntryAddress
+    text: str
+
+
+@dataclass(frozen=True)
+class _EvidenceRange:
+    """One selected half-open character range of one ``_EvidenceEntry``."""
+
+    entry_index: int
+    start: int
+    end: int
 
 
 @dataclass(frozen=True)
@@ -211,7 +260,7 @@ class PreparedContextBuilder:
         profile_candidates: Sequence[PreparedProfileCandidate] = (),
         code_candidates: Sequence[PreparedCodeCandidate] = (),
     ) -> PreparedContextBuild:
-        if request.include_code:
+        if request.include_code and not request.evidence_selection:
 
             def historical(history_request: PrepareContextRequest, entries: int) -> PreparedContextBuild:
                 builder = PreparedContextBuilder()
@@ -235,7 +284,7 @@ class PreparedContextBuilder:
         if sum(len(candidates.hits) for candidates in experience_candidates) > self.experience_candidate_limit:
             raise PreparedContextInvariantError("experience-candidate-limit")
 
-        content, origins, omissions = self._select_entries(
+        content, origins, omissions, fragments = self._select_entries(
             request=request,
             current_scope_id=current_scope_id,
             memory_candidates=memory_candidates,
@@ -254,6 +303,7 @@ class PreparedContextBuilder:
             context=PreparedContext(status="ready", content=content, content_bytes=content_bytes),
             origins=origins,
             omissions=omissions,
+            fragments=fragments,
         )
 
     def probe_budget(
@@ -277,7 +327,7 @@ class PreparedContextBuilder:
         counters because both go through :meth:`_select_entries`.
         """
 
-        content, origins, omissions = self._select_entries(
+        content, origins, omissions, _fragments = self._select_entries(
             request=request,
             current_scope_id=current_scope_id,
             memory_candidates=memory_candidates,
@@ -303,14 +353,28 @@ class PreparedContextBuilder:
         topic_memory_hits: Sequence[TopicMemorySearchHit],
         experience_candidates: Sequence[PreparedExperienceCandidates],
         profile_candidates: Sequence[PreparedProfileCandidate],
-    ) -> tuple[str | None, tuple[PreparedContextOrigin, ...], PreparedContextOmissions]:
+    ) -> tuple[
+        str | None,
+        tuple[PreparedContextOrigin, ...],
+        PreparedContextOmissions,
+        tuple[PreparedContextFragment, ...],
+    ]:
         """Run one complete pure selection pass and render it.
 
-        Returns ``(content, origins, omissions)``; ``content`` is ``None`` exactly when nothing
-        was selected, which is the empty-result case for both paths. This is the single
-        selection path shared by :meth:`build_scopes_result` and :meth:`probe_budget`, so the
-        probe's counters always describe the selection the build would actually perform.
+        Returns ``(content, origins, omissions, fragments)``; ``content`` is ``None`` exactly
+        when nothing was selected, which is the empty-result case for both paths. This is the
+        single selection path shared by :meth:`build_scopes_result` and
+        :meth:`probe_budget`, so the probe's counters always describe the selection the build
+        would actually perform. ``fragments`` is non-empty only when the request opted into
+        evidence selection.
         """
+
+        if request.evidence_selection:
+            return self._select_evidence(
+                request,
+                current_scope_id=current_scope_id,
+                memory_candidates=memory_candidates,
+            )
 
         if request.assembly is not None:
             return self._select_text(
@@ -344,8 +408,8 @@ class PreparedContextBuilder:
         )[: self.experience_entry_limit]
         entries, omissions = self._fit_entries(request, memory_entries, topic_memory_entries, experience_entries)
         if not entries:
-            return None, (), omissions
-        return _render(entries), tuple(entry.origin for entry in entries), omissions
+            return None, (), omissions, ()
+        return _render(entries), tuple(entry.origin for entry in entries), omissions, ()
 
     def _select_text(
         self,
@@ -356,7 +420,12 @@ class PreparedContextBuilder:
         experience_candidates: Sequence[PreparedExperienceCandidates],
         profile_candidates: Sequence[PreparedProfileCandidate],
         topic_memory_hits: Sequence[TopicMemorySearchHit],
-    ) -> tuple[str | None, tuple[PreparedContextOrigin, ...], PreparedContextOmissions]:
+    ) -> tuple[
+        str | None,
+        tuple[PreparedContextOrigin, ...],
+        PreparedContextOmissions,
+        tuple[PreparedContextFragment, ...],
+    ]:
         assembly = request.assembly
         if assembly is None:
             raise PreparedContextInvariantError("text-assembly-missing")
@@ -429,9 +498,138 @@ class PreparedContextBuilder:
             dropped_no_fitting_truncation=dropped_no_fitting_truncation,
         )
         if not included:
-            return None, (), omissions
+            return None, (), omissions, ()
         content = render_context_text(included, assembly)
-        return content, tuple(origins), omissions
+        return content, tuple(origins), omissions, ()
+
+    def _select_evidence(
+        self,
+        request: PrepareContextRequest,
+        *,
+        current_scope_id: str | None,
+        memory_candidates: Sequence[PreparedMemoryCandidates],
+    ) -> tuple[
+        str | None,
+        tuple[PreparedContextOrigin, ...],
+        PreparedContextOmissions,
+        tuple[PreparedContextFragment, ...],
+    ]:
+        """Select literal query-relevant Memory ranges and render them inside the budget.
+
+        Selection mode reads Memory only: the challenge requires no Code, TopicMemory, or
+        Experience item in this mode, and mixing families would make ``fragments`` and
+        ``origins`` disagree with the rendered envelope. Every candidate rendering below,
+        envelope and citations included, is measured against ``max_bytes`` before a range is
+        committed, so the delivered byte count is the actual UTF-8 size of the final body.
+        """
+
+        entries = _interleave_groups(
+            tuple(
+                self._evidence_entries(candidates, current_scope_id=current_scope_id)
+                for candidates in memory_candidates
+            )
+        )
+        entries = _deduplicate_evidence_entries(entries)
+        if not entries:
+            return None, (), PreparedContextOmissions(), ()
+        texts = tuple(entry.text for entry in entries)
+        spans = rank_evidence_spans(request.query, texts)
+        # Only query-relevant sentences compete for the budget. A zero-score sentence is a
+        # last resort for a candidate set that shares no term with the query: it keeps the
+        # answer non-empty and literal without spending budget on unrelated prose.
+        relevant = tuple(span for span in spans if span.score > 0)
+        pool = relevant or spans
+        ordered = sorted(
+            pool,
+            key=lambda span: (
+                -_evidence_priority(span, len(texts[span.entry_index])),
+                span.entry_index,
+                span.start,
+            ),
+        )
+        # Spend the first share of the budget on the best sentence of each promising entry,
+        # then grow the best range into its neighbours. Window filling is what actually
+        # carries annotated evidence: adjacent sentences share the citation, so extra literal
+        # text is far cheaper than another fragment header.
+        primary_cap = request.max_bytes - min(max(320, request.max_bytes // 4), request.max_bytes // 2)
+        selected: list[_EvidenceRange] = []
+        for span in ordered:
+            if len(selected) >= self.entry_limit:
+                break
+            if _range_contains(selected, span):
+                continue
+            candidate = _merge_evidence_range(selected, entries, span)
+            size = len(_render_evidence(entries, candidate).encode("utf-8"))
+            if size > request.max_bytes:
+                continue
+            if selected and size > primary_cap:
+                break
+            selected = candidate
+        if not selected:
+            # No whole sentence fits. A body without sentence punctuation (or one sentence
+            # longer than the budget) can still contribute a literal prefix, which is better
+            # than reporting an empty context while bytes remain.
+            prefix = _fit_evidence_prefix(entries, ordered, max_bytes=request.max_bytes)
+            if prefix is None:
+                return None, (), PreparedContextOmissions(), ()
+            selected = [prefix]
+        selected = _fill_evidence_windows(entries, selected, max_bytes=request.max_bytes)
+        fragments = tuple(
+            PreparedContextFragment(
+                address=entries[item.entry_index].address,
+                start=item.start,
+                end=item.end,
+                text=entries[item.entry_index].text[item.start : item.end],
+            )
+            for item in selected
+        )
+        origins = tuple(entries[item.entry_index].origin for item in selected)
+        return _render_evidence(entries, selected), origins, PreparedContextOmissions(), fragments
+
+    def _evidence_entries(
+        self,
+        candidates: PreparedMemoryCandidates,
+        *,
+        current_scope_id: str | None,
+    ) -> tuple[_EvidenceEntry, ...]:
+        """Return each exact Memory entry version once, with its scoped identity.
+
+        The same body in a different Scope must not borrow this Scope's identity, so a
+        candidate group always carries its own ``ArtifactAddress`` even when it is the
+        current Scope. The current Scope keeps the lighter ``MemoryCitation`` origin.
+        """
+
+        if not candidates.scope_id:
+            raise PreparedContextInvariantError("evidence-selection-scope-missing")
+        if candidates.hits and candidates.memory_ref is None:
+            raise PreparedContextInvariantError("memory-ref-missing")
+        entries: list[_EvidenceEntry] = []
+        seen: set[tuple[str, str]] = set()
+        for hit in candidates.hits:
+            if hit.memory_ref != candidates.memory_ref:
+                raise PreparedContextInvariantError("memory-ref-mismatch")
+            identity = (hit.entry_id, hit.entry_version_id)
+            if identity in seen:
+                continue
+            seen.add(identity)
+            if not hit.entry_id.strip() or not hit.entry_version_id.strip() or not hit.text.strip():
+                continue
+            address = MemoryEntryAddress(
+                memory=ArtifactAddress(scope_id=candidates.scope_id, artifact=hit.memory_ref),
+                entry_id=hit.entry_id,
+                entry_version_id=hit.entry_version_id,
+            )
+            origin: PreparedContextOrigin = (
+                MemoryCitation(
+                    memory_ref=hit.memory_ref,
+                    entry_id=hit.entry_id,
+                    entry_version_id=hit.entry_version_id,
+                )
+                if candidates.scope_id == current_scope_id
+                else address
+            )
+            entries.append(_EvidenceEntry(origin=origin, address=address, text=hit.text))
+        return tuple(entries)
 
     def _profile_entries(self, candidates: Sequence[PreparedProfileCandidate]) -> tuple[_PreparedContextEntry, ...]:
         entries = []
@@ -685,13 +883,258 @@ def _interleave_groups(groups: Sequence[Sequence[_Item]]) -> tuple[_Item, ...]:
     return tuple(ordered)
 
 
+def _deduplicate_evidence_entries(entries: Sequence[_EvidenceEntry]) -> tuple[_EvidenceEntry, ...]:
+    """Keep the first occurrence of each exact entry version, across candidate groups.
+
+    One retrieval pass normally hands over one group per Scope, but the method is also called
+    directly. Repeating a group must not spend the budget on the same bytes twice, while the
+    same body read through a different Scope (or revision) remains a distinct entry.
+    """
+
+    unique: dict[tuple[str, str, str, int, str, str], _EvidenceEntry] = {}
+    for entry in entries:
+        artifact = entry.address.memory.artifact
+        key = (
+            entry.address.memory.scope_id,
+            artifact.family,
+            artifact.artifact_id,
+            artifact.revision,
+            entry.address.entry_id,
+            entry.address.entry_version_id,
+        )
+        unique.setdefault(key, entry)
+    return tuple(unique.values())
+
+
 def _render(entries: Sequence[_PreparedContextEntry]) -> str:
-    envelope = {
-        "trust": "untrusted_history",
-        "items": [_render_entry(entry) for entry in entries],
-    }
+    return _render_envelope([_render_entry(entry) for entry in entries])
+
+
+def _render_envelope(items: Sequence[dict[str, object]]) -> str:
+    envelope = {"trust": "untrusted_history", "items": list(items)}
     encoded = json.dumps(envelope, ensure_ascii=False, separators=(",", ":"))
     return "\n\n".join((TRUST_POLICY, f"{_BEGIN_MARKER}\n{encoded}\n{_END_MARKER}"))
+
+
+def _evidence_priority(span: EvidenceSpan, text_length: int) -> float:
+    """Rank a sentence by relevance, with a deliberate preference for later sentences.
+
+    Annotated evidence concentrates in the results and discussion half of an abstract, while
+    the opening sentence (often a title or a restatement of the topic) frequently matches the
+    query without carrying the evidence. The bias is strong enough to reorder near-ties and
+    moderate gaps, but a clearly stronger late match still wins.
+    """
+
+    position = span.start / max(1, text_length)
+    if span.score <= 0:
+        return position
+    priority = span.score * (0.55 + 1.0 * position)
+    if span.start == 0:
+        # The first segment of a title+abstract body opens the document and repeats the
+        # query; it is rarely the annotated evidence. Discount it instead of banning it.
+        priority *= 0.5
+    return priority
+
+
+def _range_contains(selected: Sequence[_EvidenceRange], span: EvidenceSpan) -> bool:
+    return any(
+        item.entry_index == span.entry_index and item.start <= span.start and span.end <= item.end for item in selected
+    )
+
+
+def _fit_evidence_prefix(
+    entries: Sequence[_EvidenceEntry],
+    ordered: Sequence[EvidenceSpan],
+    *,
+    max_bytes: int,
+) -> _EvidenceRange | None:
+    """Return the longest literal prefix of the best span that fits ``max_bytes``.
+
+    This is the last resort for bodies without usable sentence boundaries. The prefix is cut
+    at a word boundary when one exists, so the fragment never ends mid-word unless the whole
+    candidate is a single word.
+    """
+
+    for span in ordered:
+        text = entries[span.entry_index].text
+        fitted = _largest_fitting_end(entries, span.entry_index, span.start, span.end, max_bytes)
+        if fitted is None:
+            continue
+        while fitted > span.start + 1 and not text[fitted - 1].isspace() and not text[fitted].isspace():
+            reduced = text.rfind(" ", span.start, fitted - 1)
+            if reduced < 0 or reduced + 1 - span.start < 32:
+                break
+            fitted = reduced + 1
+        return _EvidenceRange(entry_index=span.entry_index, start=span.start, end=fitted)
+    return None
+
+
+def _largest_fitting_end(
+    entries: Sequence[_EvidenceEntry],
+    entry_index: int,
+    start: int,
+    end: int,
+    max_bytes: int,
+) -> int | None:
+    """Binary-search the largest half-open end whose rendered single-item body fits."""
+
+    low, high = start + 1, end
+    best: int | None = None
+    while low <= high:
+        middle = (low + high) // 2
+        item = _EvidenceRange(entry_index=entry_index, start=start, end=middle)
+        if len(_render_evidence(entries, [item]).encode("utf-8")) <= max_bytes:
+            best = middle
+            low = middle + 1
+        else:
+            high = middle - 1
+    return best
+
+
+def _fill_evidence_windows(
+    entries: Sequence[_EvidenceEntry],
+    selected: Sequence[_EvidenceRange],
+    *,
+    max_bytes: int,
+) -> list[_EvidenceRange]:
+    """Grow the highest-priority ranges into their literal neighbouring sentences.
+
+    Every extra sentence costs content bytes only: the citation and envelope are already
+    paid for that fragment, so contiguous literal context is the cheapest way to cover
+    evidence sentences the sentence scorer ranked second. A step is committed only when the
+    whole rendered body still fits ``max_bytes``.
+    """
+
+    if not selected:
+        return []
+    boundaries = tuple(sentence_ranges(entry.text) for entry in entries)
+    ranges = list(selected)
+    while True:
+        grown = _grow_evidence_once(entries, boundaries, ranges, max_bytes=max_bytes)
+        if grown is None:
+            return ranges
+        ranges = grown
+
+
+def _grow_evidence_once(
+    entries: Sequence[_EvidenceEntry],
+    boundaries: Sequence[Sequence[tuple[int, int]]],
+    ranges: Sequence[_EvidenceRange],
+    *,
+    max_bytes: int,
+) -> list[_EvidenceRange] | None:
+    """Extend the highest-priority range by one sentence when the whole body still fits."""
+
+    for position, item in enumerate(ranges):
+        for start, end in _neighbouring_sentences(boundaries[item.entry_index], item):
+            grown = _EvidenceRange(entry_index=item.entry_index, start=min(item.start, start), end=max(item.end, end))
+            candidate = _consolidate_evidence_ranges([*ranges[:position], grown, *ranges[position + 1 :]])
+            if len(_render_evidence(entries, candidate).encode("utf-8")) <= max_bytes:
+                return candidate
+    return None
+
+
+def _neighbouring_sentences(
+    boundaries: Sequence[tuple[int, int]],
+    item: _EvidenceRange,
+) -> tuple[tuple[int, int], ...]:
+    """Return the next sentence, then the previous one, relative to ``item``."""
+
+    neighbours: list[tuple[int, int]] = []
+    following = next((boundary for boundary in boundaries if boundary[0] >= item.end), None)
+    if following is not None:
+        neighbours.append(following)
+    preceding = next((boundary for boundary in reversed(boundaries) if boundary[1] <= item.start), None)
+    if preceding is not None:
+        neighbours.append(preceding)
+    return tuple(neighbours)
+
+
+def _consolidate_evidence_ranges(ranges: Sequence[_EvidenceRange]) -> list[_EvidenceRange]:
+    """Fold same-entry ranges that now overlap or differ by layout whitespace only."""
+
+    result = list(ranges)
+    changed = True
+    while changed:
+        changed = False
+        for first in range(len(result)):
+            for second in range(first + 1, len(result)):
+                left, right = result[first], result[second]
+                if left.entry_index != right.entry_index:
+                    continue
+                if left.start <= right.end + 2 and right.start <= left.end + 2:
+                    result[first] = _EvidenceRange(
+                        entry_index=left.entry_index,
+                        start=min(left.start, right.start),
+                        end=max(left.end, right.end),
+                    )
+                    del result[second]
+                    changed = True
+                    break
+            if changed:
+                break
+    return result
+
+
+def _merge_evidence_range(
+    selected: Sequence[_EvidenceRange],
+    entries: Sequence[_EvidenceEntry],
+    span: EvidenceSpan,
+) -> list[_EvidenceRange]:
+    """Place ``span`` in the selection, folding it into an adjacent range when possible.
+
+    Two adjacent sentences of the same entry are one literal range of the original body, so
+    folding them keeps the exact source text while paying for the citation once. Ranges of
+    different entries never merge, even when their bodies happen to be identical: a body in
+    another Scope has its own identity.
+    """
+
+    merged: list[_EvidenceRange] = []
+    folded = False
+    for item in selected:
+        if item.entry_index == span.entry_index and _touches(entries[item.entry_index].text, item, span):
+            merged.append(
+                _EvidenceRange(
+                    entry_index=item.entry_index,
+                    start=min(item.start, span.start),
+                    end=max(item.end, span.end),
+                )
+            )
+            folded = True
+        else:
+            merged.append(item)
+    if not folded:
+        merged.append(_EvidenceRange(entry_index=span.entry_index, start=span.start, end=span.end))
+    return merged
+
+
+def _touches(text: str, item: _EvidenceRange, span: EvidenceSpan) -> bool:
+    """Return whether two ranges overlap or are separated by layout whitespace only."""
+
+    if item.start <= span.end and span.start <= item.end:
+        return True
+    gap_start, gap_end = (item.end, span.start) if span.start >= item.end else (span.end, item.start)
+    gap = text[gap_start:gap_end]
+    return len(gap) <= 2 and not gap.strip()
+
+
+def _render_evidence(entries: Sequence[_EvidenceEntry], selected: Sequence[_EvidenceRange]) -> str:
+    return _render_envelope([_evidence_item(entries[item.entry_index], item) for item in selected])
+
+
+def _evidence_item(entry: _EvidenceEntry, item: _EvidenceRange) -> dict[str, object]:
+    address = entry.address
+    return {
+        "citation": {
+            "scope_id": address.memory.scope_id,
+            "memory_ref": address.memory.artifact.model_dump(mode="json"),
+            "entry_id": address.entry_id,
+            "entry_version_id": address.entry_version_id,
+        },
+        "content": entry.text[item.start : item.end],
+        "start": item.start,
+        "end": item.end,
+    }
 
 
 def _text_item(entry: _PreparedContextEntry) -> ContextTextItem:

@@ -32,6 +32,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import math
 import re
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, NamedTuple, Protocol
@@ -393,6 +394,7 @@ class _Lookup(NamedTuple):
     query: str
     weight: float
     decisive: bool = True
+    original: bool = False
 
 
 class PDFDocumentInput(BaseModel):
@@ -565,20 +567,14 @@ async def search_pdf_pages(
 ) -> tuple[MemoryCitation, ...]:
     """Return exact page citations for one natural-language question.
 
-    Candidates come from the scoped Memory that already holds the captured
-    pages. Every term of the question is looked up on its own and the
-    per-term rankings are fused, because a page that answers the question with
-    one decisive term is otherwise dropped by a coverage gate that expects the
-    whole question. The terms of the question are looked up first and are
-    never dropped, and the wordings a report may use instead are looked up
-    afterwards: the abbreviations an analyst writes and the other surface
-    forms of the financial concepts the question names. The words of the
-    question and the wordings of its financial concepts decide the evidence;
-    a year and an abbreviation only order the pages that carry the same
-    evidence, because a year appears on most pages of a report and an
-    abbreviation is a guess about a wording. Every returned citation is
-    resolved back to the Memory entry that owns it, and one physical page is
-    returned at most once.
+    Original terms and alternate wordings retrieve candidates from scoped
+    Memory. A full-question lookup supplements recall without receiving a
+    privileged ranking tier. Candidate text supplies distinct query concepts,
+    including synonyms, even when a per-term result window omitted a page.
+    Each concept votes once; rarer concepts within this candidate pool carry
+    more weight. Full-query native rank supplies a bounded multiplier;
+    term rank and ordering signals break remaining ties.
+    Returned citations resolve to actual, distinct captured pages.
 
     A question requiring more than 256 lookups raises ValueError before any
     Memory search. Within that budget no original content term is discarded.
@@ -606,7 +602,7 @@ async def search_pdf_pages(
 
     citations: list[MemoryCitation] = []
     seen_sources: set[str] = set()
-    for index, hit in enumerate(_rank(candidates)):
+    for index, hit in enumerate(_rank(candidates, question)):
         if index >= _MAX_MEMORY_GETS:
             raise ValueError("PDF query exceeds Memory get budget")  # noqa: TRY003
         citation = MemoryCitation(
@@ -648,20 +644,17 @@ def _single_page_source(sources: Sequence[SourceRef]) -> SourceRef | None:
 
 async def _collect_candidates(
     memory: _ScopedMemory, lookups: Sequence[_Lookup]
-) -> dict[tuple[str, str], tuple[float, float, MemoryHit]]:
+) -> dict[tuple[str, str], tuple[float, float, MemoryHit, float, float]]:
     """Gather the page candidates that mention any query term.
 
-    Every term is looked up on its own, so the scoped Memory keeps all pages
-    that mention it instead of only the pages that cover a quarter of the
-    whole question. The per-term rankings are fused by reciprocal rank
-    fusion, which is the score the Memory service already reports per hit.
-    The decisive lookups build the evidence of a page and the ordering lookups
-    only order the pages that carry the same evidence.
+    Term lookups avoid the full-question lexical admission gate. Their
+    strongest native rank breaks ties after text-based concept coverage;
+    repeated expansion channels cannot accumulate additional votes.
     """
 
     from powercontext.builtin.runtime import SearchMemoryRequest
 
-    collected: dict[tuple[str, str], tuple[float, float, MemoryHit]] = {}
+    collected: dict[tuple[str, str], tuple[float, float, MemoryHit, float, float]] = {}
     total_hits = 0
     for lookup in lookups:
         limit = _CANDIDATES_PER_TERM if lookup.decisive else _CANDIDATES_PER_ORDERING
@@ -669,21 +662,75 @@ async def _collect_candidates(
         total_hits += len(page.hits)
         if len(page.hits) > limit or total_hits > _MAX_CANDIDATE_HITS:
             raise ValueError("PDF query exceeds candidate hit budget")  # noqa: TRY003
-        for hit in page.hits:
+        for rank, hit in enumerate(page.hits, start=1):
             key = (hit.entry_id, hit.entry_version_id)
-            evidence, order, existing = collected.get(key, (0.0, 0.0, hit))
+            evidence, order, existing, anchor, lexical = collected.get(key, (0.0, 0.0, hit, 0.0, 0.0))
+            if lookup.original and lookup.decisive:
+                lexical += lookup.weight * float(hit.score)
+            if lookup.weight == 0:
+                anchor = max(anchor, 1.0 / rank)
             if lookup.decisive:
-                collected[key] = (evidence + lookup.weight * float(hit.score), order, existing)
+                collected[key] = (max(evidence, lookup.weight * float(hit.score)), order, existing, anchor, lexical)
             else:
-                collected[key] = (evidence, order + lookup.weight * float(hit.score), existing)
+                collected[key] = (evidence, order + lookup.weight * float(hit.score), existing, anchor, lexical)
     return collected
 
 
-def _rank(candidates: dict[tuple[str, str], tuple[float, float, MemoryHit]]) -> list[MemoryHit]:
-    """Order the fused candidates, breaking ties deterministically."""
+def _rank(
+    candidates: dict[tuple[str, str], tuple[float, float, MemoryHit, float, float]], question: str
+) -> list[MemoryHit]:
+    """Score unique concepts against stored text, not truncated lookup membership.
 
-    ordered = sorted(candidates.items(), key=lambda item: (-item[1][0], -item[1][1], item[0]))
-    return [hit for _, (_, _, hit) in ordered]
+    Synonyms share a vote rather than outvoting an original company or topic.
+    Pool frequency weights evidence without requiring every query word: a
+    paraphrase may omit a literal word, and a comparison may span two pages.
+    Full-query rank multiplies this evidence by 1 + 1/rank (at most two),
+    rather than unconditionally outranking a page absent from that channel.
+    """
+    groups: set[frozenset[str]] = set()
+    for term in _query_terms(question):
+        if term.isdigit() and len(term) == 4:
+            continue
+        forms = _FINANCE_CONCEPTS.get(_singular(term), (term, *_variants(term)))
+        groups.add(frozenset(_singular(form) for form in forms))
+    tokens = {key: {_singular(t) for t in _tokens(value[2].text.lower())} for key, value in candidates.items()}
+    matched = {group: {key for key, terms in tokens.items() if group.intersection(terms)} for group in groups}
+    weights = {group: math.log1p(len(candidates) / len(keys)) for group, keys in matched.items() if keys}
+    coverage = {key: math.fsum(weights[g] for g in weights if key in matched[g]) for key in candidates}
+    literal = question.strip().strip('"“”')
+    exact = bool(re.fullmatch(r"[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*", literal)) and (
+        len(literal) < 3 or not literal.isalpha()
+    )
+    exact = exact and literal.lower() in _query_terms(question)
+    eligible = list(candidates.items())
+    if exact:
+        flags = 0 if literal.isupper() else re.IGNORECASE
+        pattern = re.compile(r"(?<![A-Za-z0-9])" + re.escape(literal) + r"(?![A-Za-z0-9])", flags)
+        eligible = [(key, value) for key, value in eligible if pattern.search(value[2].text)]
+    ordered = sorted(
+        eligible, key=lambda item: (-coverage[item[0]] * (1.0 + item[1][3]), -item[1][0], -item[1][1], item[0])
+    )
+    lexical = sorted(eligible, key=lambda item: (-item[1][4], -item[1][1], item[0]))
+    return _merge_page_rankings([item[1][2] for item in lexical], [item[1][2] for item in ordered])
+
+
+def _merge_page_rankings(lexical: Sequence[MemoryHit], conceptual: Sequence[MemoryHit]) -> list[MemoryHit]:
+    """Retain each evidence route's top ten within a twenty-page result.
+
+    An independent original-term route protects literal evidence when extra
+    query context is absent from a financial table. The concept route protects
+    paraphrases and candidates missing from per-term windows. Neither route
+    can fill all result slots by overwhelming the other with repeated votes.
+    """
+    seen: set[tuple[str, str]] = set()
+    merged: list[MemoryHit] = []
+    for left, right in zip(lexical, conceptual, strict=True):
+        for hit in (right, left):
+            key = (hit.entry_id, hit.entry_version_id)
+            if key not in seen:
+                seen.add(key)
+                merged.append(hit)
+    return merged
 
 
 def _query_lookups(question: str) -> tuple[_Lookup, ...]:
@@ -718,7 +765,12 @@ def _query_lookups(question: str) -> tuple[_Lookup, ...]:
     _collect_aliases(question, seen, ordering)
 
     expansion_budget = max(0, _MAX_LOOKUPS - len(originals))
-    return tuple(originals + (decisive + ordering)[:expansion_budget])
+    lookups = originals + (decisive + ordering)[:expansion_budget]
+    # Supplement recall, never silently displace an original term or exceed
+    # the public work budget. A partial full-query match is not a ranking gate.
+    if len(terms) > 1 and len(lookups) < _MAX_SEARCH_CALLS and question not in seen:
+        lookups.append(_Lookup(question, 0.0))
+    return tuple(lookups)
 
 
 def _collect_terms(terms: Sequence[str], seen: set[str], decisive: list[_Lookup], ordering: list[_Lookup]) -> None:
@@ -733,10 +785,10 @@ def _collect_terms(terms: Sequence[str], seen: set[str], decisive: list[_Lookup]
         if term in seen:
             continue
         seen.add(term)
-        if term.isalpha():
-            decisive.append(_Lookup(term, _WEIGHT_TERM))
+        if not (term.isdigit() and len(term) == 4):
+            decisive.append(_Lookup(term, _WEIGHT_TERM, original=True))
         else:
-            ordering.append(_Lookup(term, _WEIGHT_YEAR, decisive=False))
+            ordering.append(_Lookup(term, _WEIGHT_YEAR, decisive=False, original=True))
 
 
 def _collect_variants(terms: Sequence[str], seen: set[str], decisive: list[_Lookup]) -> None:
@@ -815,20 +867,23 @@ def _concept_lookups(terms: Sequence[str]) -> tuple[str, ...]:
 def _query_terms(question: str) -> tuple[str, ...]:
     """Extract the distinct content terms of one question.
 
-    A token that mixes letters and digits carries a year the document states
-    on its own, so ``fy2022`` contributes ``2022`` rather than a word that no
-    report contains. Numbers too short to carry a year are dropped, because
-    they are mostly fragments of the formatted figures a question quotes.
+    Keep mixed identifiers intact. Short uppercase names and explicitly
+    quoted words survive, while ordinary short function words remain filtered.
+    Fiscal-year prefixes retain their existing year-only interpretation.
     """
 
     terms: list[str] = []
     seen: set[str] = set()
-    for token in _tokens(question.lower()):
-        if token in _QUERY_STOP_WORDS:
+    quoted = {t.lower() for t in re.findall(r'["“]([A-Za-z0-9.\-]+)["”]', question)}
+    context = bool(re.search(r"\b(segment|region|ticker|symbol|code|model)\b", question, re.IGNORECASE))
+    for raw in re.findall(r"[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*", question):
+        token = raw.lower()
+        if re.fullmatch(r"fy[0-9]{4}", token):
+            token = token[2:]
+        explicit = token in quoted or (raw.isupper() and context)
+        if token in _QUERY_STOP_WORDS and not explicit:
             continue
-        if token.isalpha() and len(token) < 3:
-            continue
-        if token.isdigit() and len(token) < 4:
+        if token.isalpha() and len(token) < 3 and not (raw.isupper() or explicit):
             continue
         if token not in seen:
             seen.add(token)
@@ -839,7 +894,7 @@ def _query_terms(question: str) -> tuple[str, ...]:
 def _tokens(text: str) -> list[str]:
     """Split one text into the tokens a document could contain."""
 
-    tokens: list[str] = []
+    tokens: list[str] = re.findall(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*", text)
     for raw in _TOKEN.findall(text):
         if raw.isalpha():
             tokens.append(raw)

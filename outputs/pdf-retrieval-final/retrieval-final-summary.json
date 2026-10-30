@@ -1,0 +1,49 @@
+{
+  "summary": {
+    "all": {
+      "queries": 81,
+      "targets": 101,
+      "hits": 101,
+      "recall20": 1.0,
+      "mrr20": 1.0,
+      "false_positives": 727,
+      "negative_returns": 0,
+      "max_search_calls": 11,
+      "mean_median_seconds": 0.3453533411483039
+    },
+    "old27": {
+      "queries": 27,
+      "targets": 27,
+      "hits": 27,
+      "recall20": 1.0,
+      "mrr20": 1.0,
+      "false_positives": 387,
+      "negative_returns": 0,
+      "max_search_calls": 11,
+      "mean_median_seconds": 0.6264941838520893
+    },
+    "positions": {
+      "queries": 3,
+      "targets": 3,
+      "hits": 3,
+      "recall20": 1.0,
+      "mrr20": 1.0,
+      "false_positives": 57,
+      "negative_returns": 0,
+      "max_search_calls": 7,
+      "mean_median_seconds": 0.9783627626675298
+    },
+    "holdout": {
+      "queries": 51,
+      "targets": 71,
+      "hits": 71,
+      "recall20": 1.0,
+      "mrr20": 1.0,
+      "false_positives": 283,
+      "negative_returns": 0,
+      "max_search_calls": 11,
+      "mean_median_seconds": 0.15927822315693357
+    }
+  },
+  "regressions": []
+}

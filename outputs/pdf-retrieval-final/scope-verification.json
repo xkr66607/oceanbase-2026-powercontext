@@ -1,0 +1,19 @@
+{
+  "changed_functions_and_types": [
+    "_Lookup",
+    "search_pdf_pages",
+    "_collect_candidates",
+    "_rank",
+    "_query_lookups",
+    "_collect_terms",
+    "_query_terms",
+    "_tokens"
+  ],
+  "added_functions": [
+    "_merge_page_rankings"
+  ],
+  "parser_source_identity_projection_unchanged": true,
+  "protected_files": 174,
+  "modified_protected_files": [],
+  "source_sha256": "d3866b8dc5feb31740806330e2da02092d7531f5216177565b13fd3561fd80a8"
+}

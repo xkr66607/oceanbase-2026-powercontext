@@ -1,0 +1,46 @@
+{
+  "baseline": "0f43da9c2ad18d66e32bf44a69ec5b07e5652e40",
+  "branch": "competition/source-03-pdf",
+  "official_submission": "BLOCKED",
+  "files": {
+    "src/powercontext/sources/pdf_pages.py": {
+      "bytes": 48925,
+      "sha256": "d3866b8dc5feb31740806330e2da02092d7531f5216177565b13fd3561fd80a8"
+    },
+    "tests/e2e/test_pdf_retrieval_quality.py": {
+      "bytes": 3486,
+      "sha256": "11013bc53df9b61227921f4f6b5af8e4cd4f0a8903224269bad46b7b36f2a0fa"
+    },
+    "outputs/pdf-retrieval-final/REPORT.md": {
+      "bytes": 17494,
+      "sha256": "72cc802dd7c636ac82ac737d1600f044a023c964e0366b97bc483ee7638c0f9a"
+    },
+    "outputs/pdf-retrieval-final/validation-evidence.zip": {
+      "bytes": 1355954,
+      "sha256": "8b97f398e6cdc5dec8ad300961a2ed3a1243a51f38595f97bfaa7a6601e443c6"
+    },
+    "outputs/pdf-retrieval-final/retrieval-final-evidence.zip": {
+      "bytes": 396340,
+      "sha256": "f5fcc7ee1ea3faed6543ea61da58265def86e5d49e8f592328fda1c85cefffed"
+    },
+    "outputs/pdf-retrieval-final/comparison-final.csv": {
+      "bytes": 17150,
+      "sha256": "8a13bbe78a6f89f307201855c85c1ad83bfd1fede7312c5506b2275c8312a165"
+    },
+    "outputs/pdf-retrieval-final/retrieval-final-summary.json": {
+      "bytes": 1140,
+      "sha256": "3c39dee8035069d43f6be91005a04fc2abbf258d14b44f5ca26758a878f70069"
+    },
+    "outputs/pdf-retrieval-final/financial-final-summary.json": {
+      "bytes": 3745,
+      "sha256": "349b90b2ea358a8502f0bfcc5ed809113a1ef5adfe20006788ace4e92571b7d4"
+    },
+    "outputs/pdf-retrieval-final/scope-verification.json": {
+      "bytes": 474,
+      "sha256": "8b49d8f864600e0c1e26aa856f0b0b2801658a3e9fea3f1d6e531ec7e5b9caa6"
+    }
+  },
+  "protected_unchanged": 174,
+  "final_results_dir": "accepted",
+  "evidence_archive_entries": 389
+}

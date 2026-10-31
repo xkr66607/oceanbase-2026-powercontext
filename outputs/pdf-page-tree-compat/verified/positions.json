@@ -1,0 +1,5580 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "pypdf": "6.19.0",
+    "source_path": "/mnt/d/OceanBase-2026/powercontext-pdf/src/powercontext/sources/pdf_pages.py",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "protocol_sha256": "0cf137e385276c8be9e0504349cdfcbe5b78b5ac048deeded78ec7b80ac43938",
+    "workspace": "/tmp/pc-directed-verified-8us_agvn"
+  },
+  "rows": [
+    {
+      "query_id": "position-front",
+      "question": "What was AlphaCo operating income in 2022?",
+      "group": "positions",
+      "categories": [
+        "candidate-position",
+        "front",
+        "over40"
+      ],
+      "targets": [
+        [
+          "positiona",
+          1
+        ]
+      ],
+      "returned": [
+        [
+          "positiona",
+          1
+        ],
+        [
+          "positionb",
+          27
+        ],
+        [
+          "positionb",
+          9
+        ],
+        [
+          "positionb",
+          12
+        ],
+        [
+          "positionb",
+          44
+        ],
+        [
+          "positionb",
+          41
+        ],
+        [
+          "positionb",
+          35
+        ],
+        [
+          "positionb",
+          22
+        ],
+        [
+          "positionb",
+          11
+        ],
+        [
+          "positionb",
+          40
+        ],
+        [
+          "positionb",
+          42
+        ],
+        [
+          "positionb",
+          38
+        ],
+        [
+          "positionb",
+          33
+        ],
+        [
+          "positionb",
+          6
+        ],
+        [
+          "positionb",
+          28
+        ],
+        [
+          "positionb",
+          20
+        ],
+        [
+          "positionb",
+          36
+        ],
+        [
+          "positionb",
+          7
+        ],
+        [
+          "positionb",
+          16
+        ],
+        [
+          "positionb",
+          30
+        ]
+      ],
+      "target_ranks": [
+        {
+          "location": [
+            "positiona",
+            1
+          ],
+          "rank": 1
+        }
+      ],
+      "recall20": 1.0,
+      "mrr20": 1.0,
+      "false_positives": 19,
+      "candidate_count": 41,
+      "target_in_pool": [
+        {
+          "location": [
+            "positiona",
+            1
+          ],
+          "present": true
+        }
+      ],
+      "search_calls": 7,
+      "calls": [
+        {
+          "query": "alphaco",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 1,
+          "hits": [
+            {
+              "location": [
+                "positiona",
+                1
+              ],
+              "score": 0.01639344262295082
+            }
+          ]
+        },
+        {
+          "query": "operating",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positiona",
+                1
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                27
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                35
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                38
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                33
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                31
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                24
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                43
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                39
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                32
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.01
+            }
+          ]
+        },
+        {
+          "query": "income",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positiona",
+                1
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                27
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                35
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                38
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                33
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                31
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                24
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                43
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                39
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                32
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.01
+            }
+          ]
+        },
+        {
+          "query": "2022",
+          "mode": "fts",
+          "limit": 10,
+          "returned": 10,
+          "hits": [
+            {
+              "location": [
+                "positiona",
+                1
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                27
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                35
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.014285714285714285
+            }
+          ]
+        },
+        {
+          "query": "profit",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positionb",
+                27
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                35
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                38
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                33
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                31
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                24
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                43
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                39
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                32
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                8
+              ],
+              "score": 0.01
+            }
+          ]
+        },
+        {
+          "query": "earnings",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positionb",
+                27
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                35
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                38
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                33
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                31
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                24
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                43
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                39
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                32
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                8
+              ],
+              "score": 0.01
+            }
+          ]
+        },
+        {
+          "query": "What was AlphaCo operating income in 2022?",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positiona",
+                1
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                27
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                35
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                38
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                33
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                31
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                24
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                43
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                39
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                32
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.01
+            }
+          ]
+        }
+      ],
+      "median_seconds": 0.4559559150000041,
+      "repeat_seconds": [
+        0.4559559150000041,
+        0.4386272730000087,
+        0.5241540419999637
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_b48cc4e7327344469af5d8477a759449",
+          "entry_version_id": "mem_ver_9bdb3485b36f4be7888be54e18d4d10c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_05d302a3039141bcb836a9196b552604",
+          "entry_version_id": "mem_ver_a0641974b2764c5bb49978aa2b15cc72"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_0ea44e68616e44d3848b10708188f5c1",
+          "entry_version_id": "mem_ver_de7670f7240241c9ad54f66a21269815"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_1451f6d4fa634c77845104cd10feabb7",
+          "entry_version_id": "mem_ver_7d0d73bdae724f3298eff1b1a8f486be"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_1d0d47a068364ccba463808a9e572f9d",
+          "entry_version_id": "mem_ver_37655d83960947bcaa6a197be21387d6"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_2945798e84fd477e88f82cde68cb76a0",
+          "entry_version_id": "mem_ver_5e1ab768ed714938898ca2b6c0a0bc5a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_30895bad3b9846cebfbe85729f9f7236",
+          "entry_version_id": "mem_ver_b73325f1498941a38341d69c1a448085"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_3098729b8c0a4e2fb80a5d3aa28c2adc",
+          "entry_version_id": "mem_ver_80e5c6d0688a474bb1f5bf203304975a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_3c9a7b91ea4f4081946fca2607a193ff",
+          "entry_version_id": "mem_ver_c0de7c6a9e4a4a4499edebf41bfd2ca5"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_3dac70f4ca6843b0934ec77548adeb14",
+          "entry_version_id": "mem_ver_7e24dcfafab348d895594096242fa2e4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_3f2eba394f604ce296557e0e43d2978d",
+          "entry_version_id": "mem_ver_25f174632ddc4338a42a5ec6680653f2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_416113b5ad5a49e496e3461e03ae58e4",
+          "entry_version_id": "mem_ver_96c8b9f5203c4524a3443ef3a0a5bca2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_4558a29955ed477081bf182c2245f865",
+          "entry_version_id": "mem_ver_6632a45f25fa4efb9e094123c7d8646d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_5e661d0710a34c7592c9a9be7aea1038",
+          "entry_version_id": "mem_ver_91927885051e4b7f902c7e6001e3e8aa"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_5e703b14b3c54de784a9cc1a3008dd04",
+          "entry_version_id": "mem_ver_dcdc7259633949458f9b7f170927d6f9"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_7723815409454675bcc879038c35b408",
+          "entry_version_id": "mem_ver_2af0cfb01a5e4908a3b670d20c5ac761"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_774e581faac54d6a8f35cb0a3188a261",
+          "entry_version_id": "mem_ver_cf91ea3c14ba4a3ab9aec5e2d701f018"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_7f2b3274e1744e0a9526a6ca03009d59",
+          "entry_version_id": "mem_ver_11b564e0f43745cc89000f68e5a1466c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_813dc30cf0b249acaa176d30e8836cbd",
+          "entry_version_id": "mem_ver_d6c20bc32c1c41179bc561acbfff8cf1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_8195df8384ea4adb9ebf420763bfcad0",
+          "entry_version_id": "mem_ver_94185d99a6ba4c7aa45525aa86ccd435"
+        }
+      ],
+      "documents": [
+        {
+          "document": "positiona",
+          "sha256": "8dea3694acd10fa4a654aa2efe746552c37c241c62b0705f4dedc7e4dcd80b71",
+          "pages": 1
+        },
+        {
+          "document": "positionb",
+          "sha256": "4b29385977745c86be8cdcd14affb06e224c9004f7e272bf27f830fa182f1012",
+          "pages": 45
+        }
+      ]
+    },
+    {
+      "query_id": "position-middle",
+      "question": "What was AlphaCo operating income in 2022?",
+      "group": "positions",
+      "categories": [
+        "candidate-position",
+        "middle",
+        "over40"
+      ],
+      "targets": [
+        [
+          "positiona",
+          1
+        ]
+      ],
+      "returned": [
+        [
+          "positiona",
+          1
+        ],
+        [
+          "positionb",
+          18
+        ],
+        [
+          "positionb",
+          4
+        ],
+        [
+          "positionb",
+          17
+        ],
+        [
+          "positionb",
+          2
+        ],
+        [
+          "positionb",
+          10
+        ],
+        [
+          "positionb",
+          3
+        ],
+        [
+          "positionb",
+          14
+        ],
+        [
+          "positionb",
+          13
+        ],
+        [
+          "positionb",
+          8
+        ],
+        [
+          "positionb",
+          11
+        ],
+        [
+          "positionb",
+          19
+        ],
+        [
+          "positionb",
+          9
+        ],
+        [
+          "positionb",
+          21
+        ],
+        [
+          "positionb",
+          12
+        ],
+        [
+          "positionb",
+          5
+        ],
+        [
+          "positionb",
+          1
+        ],
+        [
+          "positionb",
+          6
+        ],
+        [
+          "positionb",
+          15
+        ],
+        [
+          "positionb",
+          16
+        ]
+      ],
+      "target_ranks": [
+        {
+          "location": [
+            "positiona",
+            1
+          ],
+          "rank": 1
+        }
+      ],
+      "recall20": 1.0,
+      "mrr20": 1.0,
+      "false_positives": 19,
+      "candidate_count": 41,
+      "target_in_pool": [
+        {
+          "location": [
+            "positiona",
+            1
+          ],
+          "present": true
+        }
+      ],
+      "search_calls": 7,
+      "calls": [
+        {
+          "query": "alphaco",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 1,
+          "hits": [
+            {
+              "location": [
+                "positiona",
+                1
+              ],
+              "score": 0.01639344262295082
+            }
+          ]
+        },
+        {
+          "query": "operating",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                4
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                10
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                14
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                8
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                5
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positiona",
+                1
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                32
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                29
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                39
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                24
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.01
+            }
+          ]
+        },
+        {
+          "query": "income",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                4
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                10
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                14
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                8
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                5
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positiona",
+                1
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                32
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                29
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                39
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                24
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.01
+            }
+          ]
+        },
+        {
+          "query": "2022",
+          "mode": "fts",
+          "limit": 10,
+          "returned": 10,
+          "hits": [
+            {
+              "location": [
+                "positiona",
+                1
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                4
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                10
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                14
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                8
+              ],
+              "score": 0.014285714285714285
+            }
+          ]
+        },
+        {
+          "query": "profit",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                4
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                10
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                14
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                8
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                5
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                32
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                29
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                39
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                24
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                35
+              ],
+              "score": 0.01
+            }
+          ]
+        },
+        {
+          "query": "earnings",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                4
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                10
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                14
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                8
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                5
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                32
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                29
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                39
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                24
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                35
+              ],
+              "score": 0.01
+            }
+          ]
+        },
+        {
+          "query": "What was AlphaCo operating income in 2022?",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positiona",
+                1
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                4
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                10
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                14
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                8
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                5
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                32
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                29
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                39
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                24
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.01
+            }
+          ]
+        }
+      ],
+      "median_seconds": 0.44510353500004385,
+      "repeat_seconds": [
+        0.44510353500004385,
+        0.43740600000000995,
+        0.45024069799995914
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_42ddbaebc80842df84f04b8fb8aeb81a",
+          "entry_version_id": "mem_ver_cf691a296c8b4872936cd7c5d21e6945"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_1d61f323cfcf4cdd80b35abae33f503f",
+          "entry_version_id": "mem_ver_69dceb0a65d541459e387d803179a054"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_40bcaec7cea641358aa04c1a8ff634de",
+          "entry_version_id": "mem_ver_ec6374e7fa58463cbdfa408bcef7dc23"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_57279292beeb4ade80bd4efae5b54c1c",
+          "entry_version_id": "mem_ver_c32bac7a732a4303bda2130cec9e5d44"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_57ab10665c944c26baa21e95756e4888",
+          "entry_version_id": "mem_ver_64e3e54890bc472e98bec81675934d64"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_6661b523af654bd8a86cb846740a0c77",
+          "entry_version_id": "mem_ver_6cfa00e854af46e891ebcdc84f495171"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_66f8e2d529ba4a83b02284a459524d75",
+          "entry_version_id": "mem_ver_24249ca43eaa469292488ce04637c185"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_793058da35714165bfb06b578e49cba6",
+          "entry_version_id": "mem_ver_bc0d171a1a2b4fe48408947dc6ab6f64"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_797c0e7a0c144d5cb73a88aad2d985a4",
+          "entry_version_id": "mem_ver_37e9ee4ad17042ddbc5bb0d5657e32c1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_802ec6f4949b42c098e5a3f05197fafe",
+          "entry_version_id": "mem_ver_e4230473959b4368a701edfb1ec80391"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_8275effcc2fe405e93723e5cb0f3210a",
+          "entry_version_id": "mem_ver_b02e48ae0cb044d8bc2a498d8a90196a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_85188ace3a814d65aeecd97b7e3498eb",
+          "entry_version_id": "mem_ver_29ca5871f65d40ae9464f79b86a06d7c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_9187625db50a4ba19ea0d9d881ad1795",
+          "entry_version_id": "mem_ver_4af66f91abf64e2d81e0dfd318f81b2b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_abdd2bb8ac2d4bc2a381b38e77d1c397",
+          "entry_version_id": "mem_ver_1d53673efdde4333ac93a0e21910a08a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_b7571a903fcf4f858f6e011800ab9e1a",
+          "entry_version_id": "mem_ver_adfb4bebdcb2443bbc16bc5aeb4ebbaa"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_b7c527a7159e47d09f1b20f5becf32e9",
+          "entry_version_id": "mem_ver_ef8573812ee9437ebdd94f63162bfa1c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_de2e61fac7444e7481d06e5d572f4ab9",
+          "entry_version_id": "mem_ver_19ceb68b175c47b59f68a2e2b5fae544"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_dffb24f5c5e144958e9aa985e5072795",
+          "entry_version_id": "mem_ver_dfc9ac1744cd492c930c6fab3656a973"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_ece88202aec44db0ae73c769eee37a59",
+          "entry_version_id": "mem_ver_ac1432514a594b8d96fa02521620bc71"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_f97915921ea34733b6de56081ab1efce",
+          "entry_version_id": "mem_ver_9ca265804c304b1ba9e290fc27239a02"
+        }
+      ],
+      "documents": [
+        {
+          "document": "positiona",
+          "sha256": "4919fce98076002154362831f1dd5d67bedc82e80e0a410042a8efc03718a347",
+          "pages": 1
+        },
+        {
+          "document": "positionb",
+          "sha256": "c51ccf8c4b37641a459eafc07cfb9b1c6692c4c0bbcbacfffefe585378a4d179",
+          "pages": 45
+        }
+      ]
+    },
+    {
+      "query_id": "position-tail",
+      "question": "What was AlphaCo operating income in 2022?",
+      "group": "positions",
+      "categories": [
+        "candidate-position",
+        "tail",
+        "over40"
+      ],
+      "targets": [
+        [
+          "positiona",
+          1
+        ]
+      ],
+      "returned": [
+        [
+          "positiona",
+          1
+        ],
+        [
+          "positionb",
+          34
+        ],
+        [
+          "positionb",
+          2
+        ],
+        [
+          "positionb",
+          31
+        ],
+        [
+          "positionb",
+          36
+        ],
+        [
+          "positionb",
+          22
+        ],
+        [
+          "positionb",
+          33
+        ],
+        [
+          "positionb",
+          6
+        ],
+        [
+          "positionb",
+          40
+        ],
+        [
+          "positionb",
+          21
+        ],
+        [
+          "positionb",
+          43
+        ],
+        [
+          "positionb",
+          44
+        ],
+        [
+          "positionb",
+          29
+        ],
+        [
+          "positionb",
+          12
+        ],
+        [
+          "positionb",
+          18
+        ],
+        [
+          "positionb",
+          13
+        ],
+        [
+          "positionb",
+          4
+        ],
+        [
+          "positionb",
+          28
+        ],
+        [
+          "positionb",
+          27
+        ],
+        [
+          "positionb",
+          1
+        ]
+      ],
+      "target_ranks": [
+        {
+          "location": [
+            "positiona",
+            1
+          ],
+          "rank": 1
+        }
+      ],
+      "recall20": 1.0,
+      "mrr20": 1.0,
+      "false_positives": 19,
+      "candidate_count": 41,
+      "target_in_pool": [
+        {
+          "location": [
+            "positiona",
+            1
+          ],
+          "present": true
+        }
+      ],
+      "search_calls": 7,
+      "calls": [
+        {
+          "query": "alphaco",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 1,
+          "hits": [
+            {
+              "location": [
+                "positiona",
+                1
+              ],
+              "score": 0.01639344262295082
+            }
+          ]
+        },
+        {
+          "query": "operating",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                31
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                33
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                43
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                29
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                4
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                27
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                38
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                14
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                10
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                8
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.01
+            }
+          ]
+        },
+        {
+          "query": "income",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                31
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                33
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                43
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                29
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                4
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                27
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                38
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                14
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                10
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                8
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.01
+            }
+          ]
+        },
+        {
+          "query": "2022",
+          "mode": "fts",
+          "limit": 10,
+          "returned": 10,
+          "hits": [
+            {
+              "location": [
+                "positiona",
+                1
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                31
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                33
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.014285714285714285
+            }
+          ]
+        },
+        {
+          "query": "profit",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                31
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                33
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                43
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                29
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                4
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                27
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                38
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                14
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                10
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                8
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.01
+            }
+          ]
+        },
+        {
+          "query": "earnings",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                31
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                33
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                43
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                29
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                4
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                27
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                38
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                14
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                10
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                8
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                9
+              ],
+              "score": 0.01
+            }
+          ]
+        },
+        {
+          "query": "What was AlphaCo operating income in 2022?",
+          "mode": "fts",
+          "limit": 40,
+          "returned": 40,
+          "hits": [
+            {
+              "location": [
+                "positiona",
+                1
+              ],
+              "score": 0.01639344262295082
+            },
+            {
+              "location": [
+                "positionb",
+                34
+              ],
+              "score": 0.016129032258064516
+            },
+            {
+              "location": [
+                "positionb",
+                2
+              ],
+              "score": 0.015873015873015872
+            },
+            {
+              "location": [
+                "positionb",
+                31
+              ],
+              "score": 0.015625
+            },
+            {
+              "location": [
+                "positionb",
+                36
+              ],
+              "score": 0.015384615384615385
+            },
+            {
+              "location": [
+                "positionb",
+                22
+              ],
+              "score": 0.015151515151515152
+            },
+            {
+              "location": [
+                "positionb",
+                33
+              ],
+              "score": 0.014925373134328358
+            },
+            {
+              "location": [
+                "positionb",
+                6
+              ],
+              "score": 0.014705882352941176
+            },
+            {
+              "location": [
+                "positionb",
+                40
+              ],
+              "score": 0.014492753623188406
+            },
+            {
+              "location": [
+                "positionb",
+                21
+              ],
+              "score": 0.014285714285714285
+            },
+            {
+              "location": [
+                "positionb",
+                43
+              ],
+              "score": 0.014084507042253521
+            },
+            {
+              "location": [
+                "positionb",
+                44
+              ],
+              "score": 0.013888888888888888
+            },
+            {
+              "location": [
+                "positionb",
+                29
+              ],
+              "score": 0.0136986301369863
+            },
+            {
+              "location": [
+                "positionb",
+                12
+              ],
+              "score": 0.013513513513513514
+            },
+            {
+              "location": [
+                "positionb",
+                18
+              ],
+              "score": 0.013333333333333334
+            },
+            {
+              "location": [
+                "positionb",
+                13
+              ],
+              "score": 0.013157894736842105
+            },
+            {
+              "location": [
+                "positionb",
+                4
+              ],
+              "score": 0.012987012987012988
+            },
+            {
+              "location": [
+                "positionb",
+                28
+              ],
+              "score": 0.01282051282051282
+            },
+            {
+              "location": [
+                "positionb",
+                27
+              ],
+              "score": 0.012658227848101266
+            },
+            {
+              "location": [
+                "positionb",
+                1
+              ],
+              "score": 0.0125
+            },
+            {
+              "location": [
+                "positionb",
+                45
+              ],
+              "score": 0.012345679012345678
+            },
+            {
+              "location": [
+                "positionb",
+                23
+              ],
+              "score": 0.012195121951219513
+            },
+            {
+              "location": [
+                "positionb",
+                25
+              ],
+              "score": 0.012048192771084338
+            },
+            {
+              "location": [
+                "positionb",
+                19
+              ],
+              "score": 0.011904761904761904
+            },
+            {
+              "location": [
+                "positionb",
+                16
+              ],
+              "score": 0.011764705882352941
+            },
+            {
+              "location": [
+                "positionb",
+                37
+              ],
+              "score": 0.011627906976744186
+            },
+            {
+              "location": [
+                "positionb",
+                42
+              ],
+              "score": 0.011494252873563218
+            },
+            {
+              "location": [
+                "positionb",
+                11
+              ],
+              "score": 0.011363636363636364
+            },
+            {
+              "location": [
+                "positionb",
+                17
+              ],
+              "score": 0.011235955056179775
+            },
+            {
+              "location": [
+                "positionb",
+                7
+              ],
+              "score": 0.011111111111111112
+            },
+            {
+              "location": [
+                "positionb",
+                20
+              ],
+              "score": 0.01098901098901099
+            },
+            {
+              "location": [
+                "positionb",
+                41
+              ],
+              "score": 0.010869565217391304
+            },
+            {
+              "location": [
+                "positionb",
+                38
+              ],
+              "score": 0.010752688172043012
+            },
+            {
+              "location": [
+                "positionb",
+                14
+              ],
+              "score": 0.010638297872340425
+            },
+            {
+              "location": [
+                "positionb",
+                3
+              ],
+              "score": 0.010526315789473684
+            },
+            {
+              "location": [
+                "positionb",
+                30
+              ],
+              "score": 0.010416666666666666
+            },
+            {
+              "location": [
+                "positionb",
+                10
+              ],
+              "score": 0.010309278350515464
+            },
+            {
+              "location": [
+                "positionb",
+                8
+              ],
+              "score": 0.01020408163265306
+            },
+            {
+              "location": [
+                "positionb",
+                26
+              ],
+              "score": 0.010101010101010102
+            },
+            {
+              "location": [
+                "positionb",
+                15
+              ],
+              "score": 0.01
+            }
+          ]
+        }
+      ],
+      "median_seconds": 0.4552359140000135,
+      "repeat_seconds": [
+        0.4568945429999758,
+        0.4552359140000135,
+        0.4250987309999914
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_2d806916bf3c466bb6824cfdda1c855d",
+          "entry_version_id": "mem_ver_b2915d735228447d9fe1157d233f21c4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_06ac0be3f25445d88ceb538621ed027d",
+          "entry_version_id": "mem_ver_0778f1c322084839b776b0da0610150b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_08bf1593336443299c2ed49b14be960b",
+          "entry_version_id": "mem_ver_59d60b60fddb4cff897a284a7be91237"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_19f4bbb4bde44203933082e7814d0712",
+          "entry_version_id": "mem_ver_044d85c2b56e4a1e8ad497b23d259ee5"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_1a9df6045fdb4aa0a15b3c9433821449",
+          "entry_version_id": "mem_ver_fb4a6a9f39f04fa599295cadbe696974"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_22fa66efcdd847d7ae583660570e6749",
+          "entry_version_id": "mem_ver_91f3462d4ea841679ac82bd65d7889df"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_264cfa7ff7ef45c6818770b7a77c4d3f",
+          "entry_version_id": "mem_ver_1564d032eae64f39904aaa42faf18ae4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_27b9abbb01ed42829ce93a98adc6d42d",
+          "entry_version_id": "mem_ver_5aaa4ab46fcb4008bc7b4ad9f2b1ff6f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_28fdf95813e248d7993bbb486f1ab2a4",
+          "entry_version_id": "mem_ver_1970088bebef4152905113dc46710a40"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_2c5b72960ef949f4862e806580205e48",
+          "entry_version_id": "mem_ver_7341058726cd4558b900db754ed07910"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_2deca6d6ef1144dfb89b214e48edc8f4",
+          "entry_version_id": "mem_ver_979b8163b11b447e862e1828a828b899"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_2fdc99489d354e4a8cc02ae8ced0a02a",
+          "entry_version_id": "mem_ver_67bc79882424439d9d5f378c2ff3d17c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_35b0227adb004c0aae67c82d6ce19c8e",
+          "entry_version_id": "mem_ver_09cb9978c14849dd90719ccc4be242c4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_40ffca66c1524958929c0b97dfe377ae",
+          "entry_version_id": "mem_ver_0dff1375bc03477e92802a01c83faf8c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_419b47c9b4f84dc9a043cfb617665a0d",
+          "entry_version_id": "mem_ver_91acb0ecfaa740098244f165e0ed6f92"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_4f6795740e524ae886333691624e3cdd",
+          "entry_version_id": "mem_ver_28f6529db9254780b7d34b1386c837d8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_513a28d81de34abca07fef8300b59db1",
+          "entry_version_id": "mem_ver_11094413ea9d48bab66813dcfa6f333f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_52163a1e7b2b444a9b3797dd4526f712",
+          "entry_version_id": "mem_ver_f923b9ebb44d4a9f90f8974f08f81fa8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_6ae61665505e404582599e6c90fef5d1",
+          "entry_version_id": "mem_ver_7b09a81f70d1433f9ae8f6c2f0e17e74"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 1
+          },
+          "entry_id": "mem_ent_70deb1d1764b445c80d19325d419c2f9",
+          "entry_version_id": "mem_ver_09bfb3e7ecf74c7bb4462c570dcca5d8"
+        }
+      ],
+      "documents": [
+        {
+          "document": "positiona",
+          "sha256": "4919fce98076002154362831f1dd5d67bedc82e80e0a410042a8efc03718a347",
+          "pages": 1
+        },
+        {
+          "document": "positionb",
+          "sha256": "ea22e232b3586798752194e3e8247fc906e1a1559f6bb4909281826946a5d8bb",
+          "pages": 45
+        }
+      ]
+    }
+  ]
+}

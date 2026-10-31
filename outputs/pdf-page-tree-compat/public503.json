@@ -1,0 +1,2998 @@
+{
+  "python": "3.12.16",
+  "pypdf": "6.19.0",
+  "sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+  "pages": 503,
+  "max_normalized_projection_bytes": 4951,
+  "max_page": 19,
+  "counts_after_reopen": [
+    503,
+    503
+  ],
+  "duplicate_all_pages_flush_processed": false,
+  "all_pages_get_verified": 1006,
+  "queries": [
+    {
+      "reopening": 0,
+      "query": {
+        "financebench_id": "financebench_id_01009",
+        "company": "PepsiCo",
+        "doc_name": "PEPSICO_2022_10K",
+        "question_type": "domain-relevant",
+        "question_reasoning": "Information extraction",
+        "domain_question_num": "dg08",
+        "question": "What are the geographies that Pepsico primarily operates in as of FY2022?",
+        "dataset_subset_label": "OPEN_SOURCE"
+      },
+      "seconds": 0.9080661870000029,
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_bfdc4f949f3e4aa0b4224277ad012876",
+          "entry_version_id": "mem_ver_6e2a9fecd94e4e26a595c82805d36126"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_39e70c7377f14ab49fde89c5d036b563",
+          "entry_version_id": "mem_ver_9bdbcbbf747c466aa869699f14868467"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3fdd1838ecce48809e296afa0cc8bd15",
+          "entry_version_id": "mem_ver_9beb9ed558944c5ea28a9e3287102133"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_96d5e1e3162c4ac78ee735ec72f6fd95",
+          "entry_version_id": "mem_ver_fc1cee2dda1c493e93da992ffeb8673b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_0bfc8a702cd54fe09d8f156ea9a5c24f",
+          "entry_version_id": "mem_ver_b6932ab088db4fbc9f4c0504385dc87f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_769f2f782e3e47d0a87cbcdaec528b64",
+          "entry_version_id": "mem_ver_7119965364c146658b4c6579831c584e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_b96c789f6af64ca2a1267253e888b95a",
+          "entry_version_id": "mem_ver_1e8e4713c3d448ac81a459a77afe1abf"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_21c0e8dcd6964cd0bff6376c04736ab5",
+          "entry_version_id": "mem_ver_77cd701ad949403d8a3bf4bced0fc448"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e469c11fa82644fa84c9f822b8051830",
+          "entry_version_id": "mem_ver_b471643ff35c442e874458c984446b32"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_0eb5c21c5d3243ec8aa7ffec61e0e60d",
+          "entry_version_id": "mem_ver_615cefee3f664faf8b0cbfb25be52292"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_1f29fc79ced64d9fb740d1d90235c0c4",
+          "entry_version_id": "mem_ver_0d0b685bd43940b2a584961769553845"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_60c3c81d957c453fa6a14076ca5cea70",
+          "entry_version_id": "mem_ver_784125958b5e437891274d1404e11dae"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_d6a10b5551f24cb182a6e260b09a4652",
+          "entry_version_id": "mem_ver_58b92632f70d48a9b0d31c45d788d1e0"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_6cc02d9f9f5345bb99fd2ccc29434a23",
+          "entry_version_id": "mem_ver_bdd36d27fb4740219ccf4270541d6ddb"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_6219fb9850934b359e64a3730d7a4775",
+          "entry_version_id": "mem_ver_504b79200363466d94283477ac7c9631"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_56921e40242e42d1adbb71e0b5994605",
+          "entry_version_id": "mem_ver_f0a1b7a1759c411f9390c05f127b14d7"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_b6a30f02e13a4844862bf4a7ac0f906f",
+          "entry_version_id": "mem_ver_b2ac4f81a2154d3c8e0e6ddda4c79c05"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_1b7f5e165d8c446ca10c4d033ce4cebf",
+          "entry_version_id": "mem_ver_326d0e0d0579421b80d09595dca7455a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_aa452ad04e0e4834a8dbf201e9068bc7",
+          "entry_version_id": "mem_ver_dfcae51dbe6342efa0d04b18747e0ee0"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_a99b0edf25fb4333a6551d35c35800f4",
+          "entry_version_id": "mem_ver_c5371f6436124c7fbcdae53830377fda"
+        }
+      ],
+      "locations": [
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 6
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 100
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 55
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 7
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 15
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 488
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 9
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 5
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 141
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 18
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 489
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 45
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 29
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 114
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 69
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 109
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 33
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 44
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 104
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 28
+        }
+      ]
+    },
+    {
+      "reopening": 0,
+      "query": {
+        "financebench_id": "financebench_id_00735",
+        "company": "PepsiCo",
+        "doc_name": "PEPSICO_2022_10K",
+        "question_type": "domain-relevant",
+        "question_reasoning": "Information extraction",
+        "domain_question_num": "dg11",
+        "question": "Has Pepsico reported any materially important ongoing legal battles from FY2022 and FY2021?",
+        "dataset_subset_label": "OPEN_SOURCE"
+      },
+      "seconds": 1.4578907730000026,
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_6dde9c9757a64ff9900b2aefd0edb712",
+          "entry_version_id": "mem_ver_42e830f635d241c587bcaf2b7f1bf9ac"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_45d70257ab3d4ba8865c5797aadd1ee3",
+          "entry_version_id": "mem_ver_fead47d18d7640c5be345a43cdffbfe6"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_759ad9b329944ff9a892e89016f8a37d",
+          "entry_version_id": "mem_ver_d82f241a2e54490a835fa0836608f507"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_ff3fc4db992f429ba67d317411e86aff",
+          "entry_version_id": "mem_ver_c3f0dbaa8f6b4a71b98946821afd91e2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e9cf9287998c41a1a010b59c97df57c3",
+          "entry_version_id": "mem_ver_5fb7ec0d695c43b8a20dcdcb8155d9f1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_0eb5c21c5d3243ec8aa7ffec61e0e60d",
+          "entry_version_id": "mem_ver_615cefee3f664faf8b0cbfb25be52292"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e3ff08cdcf6b46218fb9d5748bbe69c0",
+          "entry_version_id": "mem_ver_cd82072f3e164feca6132c838e0b352a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_2e11dd1e965340a38148fa06c82ca52e",
+          "entry_version_id": "mem_ver_8529aa281d7347138941d44beeed42c4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_a0d4eaa80f894f81b5737c9d8aea6fbd",
+          "entry_version_id": "mem_ver_040e857381564493a2f86baaee986ee8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e193a16942844bf4aaf62785d30b7e26",
+          "entry_version_id": "mem_ver_44c12861ead44cdf977b50c8ecc7f7a1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_d2593bef53c6476b8d4ec9a187e06913",
+          "entry_version_id": "mem_ver_794b023591324b75b56bf7a0cefdb523"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_5a4cc1f6fcb44e089562f58720521b4a",
+          "entry_version_id": "mem_ver_703dd71ace4c4612a05695b401c7f0fd"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_96d5e1e3162c4ac78ee735ec72f6fd95",
+          "entry_version_id": "mem_ver_fc1cee2dda1c493e93da992ffeb8673b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_19ef4e760c5d4ca0868f98764d5be9e6",
+          "entry_version_id": "mem_ver_c239d3d0342f4b1880d2e9acd3ab8949"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_cdfdabb0ca654672ae93bebdccc3ae54",
+          "entry_version_id": "mem_ver_e051a32790fe462c8c0a74f4e44fe307"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_42d327b8e88c4a5eb5434cec49653e96",
+          "entry_version_id": "mem_ver_e6582b5d53434af182651d1a8fe9036b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_ec26086ea59644c9a4e6f768f872a1b3",
+          "entry_version_id": "mem_ver_2f4f9171fbb449b59e2dfc6a6291a189"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_1c48ba23558546be916877e578d0edc9",
+          "entry_version_id": "mem_ver_d3d5565593dd46f6936c107a6790089b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_b7ae410b9f1645fa8e5c669612fb7c57",
+          "entry_version_id": "mem_ver_40286ee6407a4a5495726979b24d4ca1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_d98f9f53d69148d4ad63950f2f306b9a",
+          "entry_version_id": "mem_ver_a2dfbf1cd83c4f81984c27449af57890"
+        }
+      ],
+      "locations": [
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 118
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 4
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 37
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 68
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 24
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 18
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 119
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 218
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 13
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 99
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 2
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 177
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 7
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 338
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 136
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 76
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 131
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 246
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 205
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 239
+        }
+      ]
+    },
+    {
+      "reopening": 0,
+      "query": {
+        "financebench_id": "financebench_id_01328",
+        "company": "PepsiCo",
+        "doc_name": "PEPSICO_2022_10K",
+        "question_type": "domain-relevant",
+        "question_reasoning": "Information extraction",
+        "domain_question_num": "dg21",
+        "question": "What is the quantity of restructuring costs directly outlined in Pepsico's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+        "dataset_subset_label": "OPEN_SOURCE"
+      },
+      "seconds": 1.4277715380000018,
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3fdd1838ecce48809e296afa0cc8bd15",
+          "entry_version_id": "mem_ver_9beb9ed558944c5ea28a9e3287102133"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_9af1fe5ca3d348ebbbae2fc42c0c5f4b",
+          "entry_version_id": "mem_ver_963c99488bd54670a6d265cc093bbd00"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_491f092a673543b680e8207c57a67204",
+          "entry_version_id": "mem_ver_4247806fada142c785d1a57bf5c9d00f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3badd745ce114cb484fd1df37602eed3",
+          "entry_version_id": "mem_ver_d8743877818c494189e5697186735264"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_062fab89ceeb4e2293590717c6be027e",
+          "entry_version_id": "mem_ver_43abf595e85d4f37b3400383d775a633"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_2158acf6a2a844d48c5a09766e87223e",
+          "entry_version_id": "mem_ver_031658408e174e9d98a72f9f6bb1ffe0"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_dfe2cc2af29844f98d1b96af90f61a77",
+          "entry_version_id": "mem_ver_49fb6f85b18f4325b695f3e4705f217b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_1f1fa4e06d994ad7ba1fb4f8b343ba31",
+          "entry_version_id": "mem_ver_90623a2f3cc645bc937de4c6a7b94dde"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_ff3fc4db992f429ba67d317411e86aff",
+          "entry_version_id": "mem_ver_c3f0dbaa8f6b4a71b98946821afd91e2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e5fe6a2f730e44d0af6c789de608285f",
+          "entry_version_id": "mem_ver_b2dee7acc9fb4dfc9cd971d9af80c354"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_42d327b8e88c4a5eb5434cec49653e96",
+          "entry_version_id": "mem_ver_e6582b5d53434af182651d1a8fe9036b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_f901b34c149c4104b4581041fa95cd19",
+          "entry_version_id": "mem_ver_bb926c5bd6fb42918d2078eaeb0f8618"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_56921e40242e42d1adbb71e0b5994605",
+          "entry_version_id": "mem_ver_f0a1b7a1759c411f9390c05f127b14d7"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3879e19c62f4460380ab50b77388f99e",
+          "entry_version_id": "mem_ver_7d9d7bf5c4e945b3ab96b0379276191f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_bf123c2ce24f4feda4ec241ff0804ebf",
+          "entry_version_id": "mem_ver_98d11dc462ed43de9ebd343cc613730d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_caf2e03ed3394765964ed1357fdd2714",
+          "entry_version_id": "mem_ver_e6771aefdc6a4b72b1021b98f6dbed6e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_a4c41938f26548b6ad4e27de233dd436",
+          "entry_version_id": "mem_ver_21385ae6102246fe8358f0c479077236"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_92735bc21e1141688310ef4c442a3dea",
+          "entry_version_id": "mem_ver_64124ec7ec0d4176be7c154c13df4cef"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_44ce3286345b4aceb1aef393f79ecff2",
+          "entry_version_id": "mem_ver_5d5b5d24dd4e46389b02a5acde925328"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e26d421d3c744adcaf189648d6c364aa",
+          "entry_version_id": "mem_ver_b1407157a107433fbe53806764c87536"
+        }
+      ],
+      "locations": [
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 55
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 49
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 78
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 31
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 56
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 57
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 93
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 50
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 68
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 43
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 76
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 79
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 109
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 40
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 52
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 46
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 107
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 495
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 59
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 128
+        }
+      ]
+    },
+    {
+      "reopening": 0,
+      "query": {
+        "financebench_id": "financebench_id_03620",
+        "company": "PepsiCo",
+        "doc_name": "PEPSICO_2022_10K",
+        "question_type": "metrics-generated",
+        "question_reasoning": "Numerical reasoning",
+        "domain_question_num": null,
+        "question": "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.",
+        "dataset_subset_label": "OPEN_SOURCE"
+      },
+      "seconds": 2.3115176320000046,
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_8d41ad91b01049feaf2b9525bc175786",
+          "entry_version_id": "mem_ver_ac20b74d95154718b967f74129e1df6d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3f1a3a45a26540bda2991aeb53eab33d",
+          "entry_version_id": "mem_ver_7ee8747046c744a489cefee09c5bdd75"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_27135aa305954f7e90929539116f4a8a",
+          "entry_version_id": "mem_ver_292e624e250748cea7e8f47b67a972e2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_5672999b6afe43818496c962cdc9c439",
+          "entry_version_id": "mem_ver_3fdb69f19bc94f03976569a84c8b7556"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_23de91557593425e949a85af837699e3",
+          "entry_version_id": "mem_ver_b24fd41dade74931a2cf8ad4ecc70190"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_fdd88d1626b94dfc8d3984b1ef4dc46e",
+          "entry_version_id": "mem_ver_b9c6ba34fa8f4663925d0ecf0086d6f2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_7e4fc52fc241480fbaef705d1748225b",
+          "entry_version_id": "mem_ver_ed4a330cc67449f0b9ea7d25df02e1b1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e8aef4014c3149c384c37eb769060835",
+          "entry_version_id": "mem_ver_e3cc25d84aa84ae3b73bf3dfefc6ff52"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_39e70c7377f14ab49fde89c5d036b563",
+          "entry_version_id": "mem_ver_9bdbcbbf747c466aa869699f14868467"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_f60047e757e04f26818be24bea3199a3",
+          "entry_version_id": "mem_ver_898ba873b8944e1abb539b7711ab6e39"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_b3ca3275eb4d4d858e662287643a0238",
+          "entry_version_id": "mem_ver_9884ebb2693b459ea9685d778cad79bc"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_a4c41938f26548b6ad4e27de233dd436",
+          "entry_version_id": "mem_ver_21385ae6102246fe8358f0c479077236"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e8b1563781944762940fdbb3d4a2f522",
+          "entry_version_id": "mem_ver_a1472d2a4b204fce8927fbbd9590a16c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3fdd1838ecce48809e296afa0cc8bd15",
+          "entry_version_id": "mem_ver_9beb9ed558944c5ea28a9e3287102133"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_ff3fc4db992f429ba67d317411e86aff",
+          "entry_version_id": "mem_ver_c3f0dbaa8f6b4a71b98946821afd91e2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_80ae9d6f3d1c41dbbd289273c94ff1f7",
+          "entry_version_id": "mem_ver_83b417822abb42ab87cee34b84b35aca"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_92735bc21e1141688310ef4c442a3dea",
+          "entry_version_id": "mem_ver_64124ec7ec0d4176be7c154c13df4cef"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e193a16942844bf4aaf62785d30b7e26",
+          "entry_version_id": "mem_ver_44c12861ead44cdf977b50c8ecc7f7a1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_622c308dc98044b48078eef6e025625c",
+          "entry_version_id": "mem_ver_cfa8c9ad6818423aa7e66b0cc235bd0b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_38b5b5b783134b79b58eabe64edd7228",
+          "entry_version_id": "mem_ver_3bf07d31384448d086696004649903dc"
+        }
+      ],
+      "locations": [
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 64
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 47
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 63
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 54
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 116
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 103
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 111
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 77
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 100
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 65
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 106
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 107
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 53
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 55
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 68
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 62
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 495
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 99
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 48
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 105
+        }
+      ]
+    },
+    {
+      "reopening": 0,
+      "query": {
+        "financebench_id": "financebench_id_04481",
+        "company": "PepsiCo",
+        "doc_name": "PEPSICO_2022_10K",
+        "question_type": "metrics-generated",
+        "question_reasoning": "Numerical reasoning",
+        "domain_question_num": null,
+        "question": "What is the FY2022 unadjusted EBITDA % margin for PepsiCo? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement). Give a response to the question by relying on the details shown in the statement of cash flows and the P&L statement.",
+        "dataset_subset_label": "OPEN_SOURCE"
+      },
+      "seconds": 2.1638199349999923,
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_5672999b6afe43818496c962cdc9c439",
+          "entry_version_id": "mem_ver_3fdb69f19bc94f03976569a84c8b7556"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e8aef4014c3149c384c37eb769060835",
+          "entry_version_id": "mem_ver_e3cc25d84aa84ae3b73bf3dfefc6ff52"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_8d41ad91b01049feaf2b9525bc175786",
+          "entry_version_id": "mem_ver_ac20b74d95154718b967f74129e1df6d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_39e70c7377f14ab49fde89c5d036b563",
+          "entry_version_id": "mem_ver_9bdbcbbf747c466aa869699f14868467"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3879e19c62f4460380ab50b77388f99e",
+          "entry_version_id": "mem_ver_7d9d7bf5c4e945b3ab96b0379276191f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_7e4fc52fc241480fbaef705d1748225b",
+          "entry_version_id": "mem_ver_ed4a330cc67449f0b9ea7d25df02e1b1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_6cc02d9f9f5345bb99fd2ccc29434a23",
+          "entry_version_id": "mem_ver_bdd36d27fb4740219ccf4270541d6ddb"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_38083425ff1445fbac5f7661e853103b",
+          "entry_version_id": "mem_ver_e96085e8b28744148e2d250a1fe6ac09"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_27135aa305954f7e90929539116f4a8a",
+          "entry_version_id": "mem_ver_292e624e250748cea7e8f47b67a972e2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_a4c41938f26548b6ad4e27de233dd436",
+          "entry_version_id": "mem_ver_21385ae6102246fe8358f0c479077236"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_38b5b5b783134b79b58eabe64edd7228",
+          "entry_version_id": "mem_ver_3bf07d31384448d086696004649903dc"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_5bc1fdc2665c430895af62de20a391af",
+          "entry_version_id": "mem_ver_4d470953f19d48bd9af77c35901caede"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_fdd88d1626b94dfc8d3984b1ef4dc46e",
+          "entry_version_id": "mem_ver_b9c6ba34fa8f4663925d0ecf0086d6f2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3f1a3a45a26540bda2991aeb53eab33d",
+          "entry_version_id": "mem_ver_7ee8747046c744a489cefee09c5bdd75"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e8b1563781944762940fdbb3d4a2f522",
+          "entry_version_id": "mem_ver_a1472d2a4b204fce8927fbbd9590a16c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_ff3fc4db992f429ba67d317411e86aff",
+          "entry_version_id": "mem_ver_c3f0dbaa8f6b4a71b98946821afd91e2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_b3ca3275eb4d4d858e662287643a0238",
+          "entry_version_id": "mem_ver_9884ebb2693b459ea9685d778cad79bc"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_aa452ad04e0e4834a8dbf201e9068bc7",
+          "entry_version_id": "mem_ver_dfcae51dbe6342efa0d04b18747e0ee0"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_44ce3286345b4aceb1aef393f79ecff2",
+          "entry_version_id": "mem_ver_5d5b5d24dd4e46389b02a5acde925328"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_dfe2cc2af29844f98d1b96af90f61a77",
+          "entry_version_id": "mem_ver_49fb6f85b18f4325b695f3e4705f217b"
+        }
+      ],
+      "locations": [
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 54
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 77
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 64
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 100
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 40
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 111
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 114
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 58
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 63
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 107
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 105
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 34
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 103
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 47
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 53
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 68
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 106
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 104
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 59
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 93
+        }
+      ]
+    },
+    {
+      "reopening": 1,
+      "query": {
+        "financebench_id": "financebench_id_01009",
+        "company": "PepsiCo",
+        "doc_name": "PEPSICO_2022_10K",
+        "question_type": "domain-relevant",
+        "question_reasoning": "Information extraction",
+        "domain_question_num": "dg08",
+        "question": "What are the geographies that Pepsico primarily operates in as of FY2022?",
+        "dataset_subset_label": "OPEN_SOURCE"
+      },
+      "seconds": 0.9574753839999914,
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_bfdc4f949f3e4aa0b4224277ad012876",
+          "entry_version_id": "mem_ver_6e2a9fecd94e4e26a595c82805d36126"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_39e70c7377f14ab49fde89c5d036b563",
+          "entry_version_id": "mem_ver_9bdbcbbf747c466aa869699f14868467"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3fdd1838ecce48809e296afa0cc8bd15",
+          "entry_version_id": "mem_ver_9beb9ed558944c5ea28a9e3287102133"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_96d5e1e3162c4ac78ee735ec72f6fd95",
+          "entry_version_id": "mem_ver_fc1cee2dda1c493e93da992ffeb8673b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_0bfc8a702cd54fe09d8f156ea9a5c24f",
+          "entry_version_id": "mem_ver_b6932ab088db4fbc9f4c0504385dc87f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_769f2f782e3e47d0a87cbcdaec528b64",
+          "entry_version_id": "mem_ver_7119965364c146658b4c6579831c584e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_b96c789f6af64ca2a1267253e888b95a",
+          "entry_version_id": "mem_ver_1e8e4713c3d448ac81a459a77afe1abf"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_21c0e8dcd6964cd0bff6376c04736ab5",
+          "entry_version_id": "mem_ver_77cd701ad949403d8a3bf4bced0fc448"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e469c11fa82644fa84c9f822b8051830",
+          "entry_version_id": "mem_ver_b471643ff35c442e874458c984446b32"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_0eb5c21c5d3243ec8aa7ffec61e0e60d",
+          "entry_version_id": "mem_ver_615cefee3f664faf8b0cbfb25be52292"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_1f29fc79ced64d9fb740d1d90235c0c4",
+          "entry_version_id": "mem_ver_0d0b685bd43940b2a584961769553845"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_60c3c81d957c453fa6a14076ca5cea70",
+          "entry_version_id": "mem_ver_784125958b5e437891274d1404e11dae"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_d6a10b5551f24cb182a6e260b09a4652",
+          "entry_version_id": "mem_ver_58b92632f70d48a9b0d31c45d788d1e0"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_6cc02d9f9f5345bb99fd2ccc29434a23",
+          "entry_version_id": "mem_ver_bdd36d27fb4740219ccf4270541d6ddb"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_6219fb9850934b359e64a3730d7a4775",
+          "entry_version_id": "mem_ver_504b79200363466d94283477ac7c9631"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_56921e40242e42d1adbb71e0b5994605",
+          "entry_version_id": "mem_ver_f0a1b7a1759c411f9390c05f127b14d7"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_b6a30f02e13a4844862bf4a7ac0f906f",
+          "entry_version_id": "mem_ver_b2ac4f81a2154d3c8e0e6ddda4c79c05"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_1b7f5e165d8c446ca10c4d033ce4cebf",
+          "entry_version_id": "mem_ver_326d0e0d0579421b80d09595dca7455a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_aa452ad04e0e4834a8dbf201e9068bc7",
+          "entry_version_id": "mem_ver_dfcae51dbe6342efa0d04b18747e0ee0"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_a99b0edf25fb4333a6551d35c35800f4",
+          "entry_version_id": "mem_ver_c5371f6436124c7fbcdae53830377fda"
+        }
+      ],
+      "locations": [
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 6
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 100
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 55
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 7
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 15
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 488
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 9
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 5
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 141
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 18
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 489
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 45
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 29
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 114
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 69
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 109
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 33
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 44
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 104
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 28
+        }
+      ]
+    },
+    {
+      "reopening": 1,
+      "query": {
+        "financebench_id": "financebench_id_00735",
+        "company": "PepsiCo",
+        "doc_name": "PEPSICO_2022_10K",
+        "question_type": "domain-relevant",
+        "question_reasoning": "Information extraction",
+        "domain_question_num": "dg11",
+        "question": "Has Pepsico reported any materially important ongoing legal battles from FY2022 and FY2021?",
+        "dataset_subset_label": "OPEN_SOURCE"
+      },
+      "seconds": 1.7221986220000076,
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_6dde9c9757a64ff9900b2aefd0edb712",
+          "entry_version_id": "mem_ver_42e830f635d241c587bcaf2b7f1bf9ac"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_45d70257ab3d4ba8865c5797aadd1ee3",
+          "entry_version_id": "mem_ver_fead47d18d7640c5be345a43cdffbfe6"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_759ad9b329944ff9a892e89016f8a37d",
+          "entry_version_id": "mem_ver_d82f241a2e54490a835fa0836608f507"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_ff3fc4db992f429ba67d317411e86aff",
+          "entry_version_id": "mem_ver_c3f0dbaa8f6b4a71b98946821afd91e2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e9cf9287998c41a1a010b59c97df57c3",
+          "entry_version_id": "mem_ver_5fb7ec0d695c43b8a20dcdcb8155d9f1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_0eb5c21c5d3243ec8aa7ffec61e0e60d",
+          "entry_version_id": "mem_ver_615cefee3f664faf8b0cbfb25be52292"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e3ff08cdcf6b46218fb9d5748bbe69c0",
+          "entry_version_id": "mem_ver_cd82072f3e164feca6132c838e0b352a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_2e11dd1e965340a38148fa06c82ca52e",
+          "entry_version_id": "mem_ver_8529aa281d7347138941d44beeed42c4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_a0d4eaa80f894f81b5737c9d8aea6fbd",
+          "entry_version_id": "mem_ver_040e857381564493a2f86baaee986ee8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e193a16942844bf4aaf62785d30b7e26",
+          "entry_version_id": "mem_ver_44c12861ead44cdf977b50c8ecc7f7a1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_d2593bef53c6476b8d4ec9a187e06913",
+          "entry_version_id": "mem_ver_794b023591324b75b56bf7a0cefdb523"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_5a4cc1f6fcb44e089562f58720521b4a",
+          "entry_version_id": "mem_ver_703dd71ace4c4612a05695b401c7f0fd"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_96d5e1e3162c4ac78ee735ec72f6fd95",
+          "entry_version_id": "mem_ver_fc1cee2dda1c493e93da992ffeb8673b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_19ef4e760c5d4ca0868f98764d5be9e6",
+          "entry_version_id": "mem_ver_c239d3d0342f4b1880d2e9acd3ab8949"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_cdfdabb0ca654672ae93bebdccc3ae54",
+          "entry_version_id": "mem_ver_e051a32790fe462c8c0a74f4e44fe307"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_42d327b8e88c4a5eb5434cec49653e96",
+          "entry_version_id": "mem_ver_e6582b5d53434af182651d1a8fe9036b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_ec26086ea59644c9a4e6f768f872a1b3",
+          "entry_version_id": "mem_ver_2f4f9171fbb449b59e2dfc6a6291a189"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_1c48ba23558546be916877e578d0edc9",
+          "entry_version_id": "mem_ver_d3d5565593dd46f6936c107a6790089b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_b7ae410b9f1645fa8e5c669612fb7c57",
+          "entry_version_id": "mem_ver_40286ee6407a4a5495726979b24d4ca1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_d98f9f53d69148d4ad63950f2f306b9a",
+          "entry_version_id": "mem_ver_a2dfbf1cd83c4f81984c27449af57890"
+        }
+      ],
+      "locations": [
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 118
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 4
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 37
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 68
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 24
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 18
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 119
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 218
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 13
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 99
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 2
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 177
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 7
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 338
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 136
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 76
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 131
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 246
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 205
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 239
+        }
+      ]
+    },
+    {
+      "reopening": 1,
+      "query": {
+        "financebench_id": "financebench_id_01328",
+        "company": "PepsiCo",
+        "doc_name": "PEPSICO_2022_10K",
+        "question_type": "domain-relevant",
+        "question_reasoning": "Information extraction",
+        "domain_question_num": "dg21",
+        "question": "What is the quantity of restructuring costs directly outlined in Pepsico's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+        "dataset_subset_label": "OPEN_SOURCE"
+      },
+      "seconds": 1.6360688080000045,
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3fdd1838ecce48809e296afa0cc8bd15",
+          "entry_version_id": "mem_ver_9beb9ed558944c5ea28a9e3287102133"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_9af1fe5ca3d348ebbbae2fc42c0c5f4b",
+          "entry_version_id": "mem_ver_963c99488bd54670a6d265cc093bbd00"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_491f092a673543b680e8207c57a67204",
+          "entry_version_id": "mem_ver_4247806fada142c785d1a57bf5c9d00f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3badd745ce114cb484fd1df37602eed3",
+          "entry_version_id": "mem_ver_d8743877818c494189e5697186735264"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_062fab89ceeb4e2293590717c6be027e",
+          "entry_version_id": "mem_ver_43abf595e85d4f37b3400383d775a633"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_2158acf6a2a844d48c5a09766e87223e",
+          "entry_version_id": "mem_ver_031658408e174e9d98a72f9f6bb1ffe0"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_dfe2cc2af29844f98d1b96af90f61a77",
+          "entry_version_id": "mem_ver_49fb6f85b18f4325b695f3e4705f217b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_1f1fa4e06d994ad7ba1fb4f8b343ba31",
+          "entry_version_id": "mem_ver_90623a2f3cc645bc937de4c6a7b94dde"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_ff3fc4db992f429ba67d317411e86aff",
+          "entry_version_id": "mem_ver_c3f0dbaa8f6b4a71b98946821afd91e2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e5fe6a2f730e44d0af6c789de608285f",
+          "entry_version_id": "mem_ver_b2dee7acc9fb4dfc9cd971d9af80c354"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_42d327b8e88c4a5eb5434cec49653e96",
+          "entry_version_id": "mem_ver_e6582b5d53434af182651d1a8fe9036b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_f901b34c149c4104b4581041fa95cd19",
+          "entry_version_id": "mem_ver_bb926c5bd6fb42918d2078eaeb0f8618"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_56921e40242e42d1adbb71e0b5994605",
+          "entry_version_id": "mem_ver_f0a1b7a1759c411f9390c05f127b14d7"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3879e19c62f4460380ab50b77388f99e",
+          "entry_version_id": "mem_ver_7d9d7bf5c4e945b3ab96b0379276191f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_bf123c2ce24f4feda4ec241ff0804ebf",
+          "entry_version_id": "mem_ver_98d11dc462ed43de9ebd343cc613730d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_caf2e03ed3394765964ed1357fdd2714",
+          "entry_version_id": "mem_ver_e6771aefdc6a4b72b1021b98f6dbed6e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_a4c41938f26548b6ad4e27de233dd436",
+          "entry_version_id": "mem_ver_21385ae6102246fe8358f0c479077236"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_92735bc21e1141688310ef4c442a3dea",
+          "entry_version_id": "mem_ver_64124ec7ec0d4176be7c154c13df4cef"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_44ce3286345b4aceb1aef393f79ecff2",
+          "entry_version_id": "mem_ver_5d5b5d24dd4e46389b02a5acde925328"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e26d421d3c744adcaf189648d6c364aa",
+          "entry_version_id": "mem_ver_b1407157a107433fbe53806764c87536"
+        }
+      ],
+      "locations": [
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 55
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 49
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 78
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 31
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 56
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 57
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 93
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 50
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 68
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 43
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 76
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 79
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 109
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 40
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 52
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 46
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 107
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 495
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 59
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 128
+        }
+      ]
+    },
+    {
+      "reopening": 1,
+      "query": {
+        "financebench_id": "financebench_id_03620",
+        "company": "PepsiCo",
+        "doc_name": "PEPSICO_2022_10K",
+        "question_type": "metrics-generated",
+        "question_reasoning": "Numerical reasoning",
+        "domain_question_num": null,
+        "question": "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.",
+        "dataset_subset_label": "OPEN_SOURCE"
+      },
+      "seconds": 2.4814106290000097,
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_8d41ad91b01049feaf2b9525bc175786",
+          "entry_version_id": "mem_ver_ac20b74d95154718b967f74129e1df6d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3f1a3a45a26540bda2991aeb53eab33d",
+          "entry_version_id": "mem_ver_7ee8747046c744a489cefee09c5bdd75"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_27135aa305954f7e90929539116f4a8a",
+          "entry_version_id": "mem_ver_292e624e250748cea7e8f47b67a972e2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_5672999b6afe43818496c962cdc9c439",
+          "entry_version_id": "mem_ver_3fdb69f19bc94f03976569a84c8b7556"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_23de91557593425e949a85af837699e3",
+          "entry_version_id": "mem_ver_b24fd41dade74931a2cf8ad4ecc70190"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_fdd88d1626b94dfc8d3984b1ef4dc46e",
+          "entry_version_id": "mem_ver_b9c6ba34fa8f4663925d0ecf0086d6f2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_7e4fc52fc241480fbaef705d1748225b",
+          "entry_version_id": "mem_ver_ed4a330cc67449f0b9ea7d25df02e1b1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e8aef4014c3149c384c37eb769060835",
+          "entry_version_id": "mem_ver_e3cc25d84aa84ae3b73bf3dfefc6ff52"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_39e70c7377f14ab49fde89c5d036b563",
+          "entry_version_id": "mem_ver_9bdbcbbf747c466aa869699f14868467"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_f60047e757e04f26818be24bea3199a3",
+          "entry_version_id": "mem_ver_898ba873b8944e1abb539b7711ab6e39"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_b3ca3275eb4d4d858e662287643a0238",
+          "entry_version_id": "mem_ver_9884ebb2693b459ea9685d778cad79bc"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_a4c41938f26548b6ad4e27de233dd436",
+          "entry_version_id": "mem_ver_21385ae6102246fe8358f0c479077236"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e8b1563781944762940fdbb3d4a2f522",
+          "entry_version_id": "mem_ver_a1472d2a4b204fce8927fbbd9590a16c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3fdd1838ecce48809e296afa0cc8bd15",
+          "entry_version_id": "mem_ver_9beb9ed558944c5ea28a9e3287102133"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_ff3fc4db992f429ba67d317411e86aff",
+          "entry_version_id": "mem_ver_c3f0dbaa8f6b4a71b98946821afd91e2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_80ae9d6f3d1c41dbbd289273c94ff1f7",
+          "entry_version_id": "mem_ver_83b417822abb42ab87cee34b84b35aca"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_92735bc21e1141688310ef4c442a3dea",
+          "entry_version_id": "mem_ver_64124ec7ec0d4176be7c154c13df4cef"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e193a16942844bf4aaf62785d30b7e26",
+          "entry_version_id": "mem_ver_44c12861ead44cdf977b50c8ecc7f7a1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_622c308dc98044b48078eef6e025625c",
+          "entry_version_id": "mem_ver_cfa8c9ad6818423aa7e66b0cc235bd0b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_38b5b5b783134b79b58eabe64edd7228",
+          "entry_version_id": "mem_ver_3bf07d31384448d086696004649903dc"
+        }
+      ],
+      "locations": [
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 64
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 47
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 63
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 54
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 116
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 103
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 111
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 77
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 100
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 65
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 106
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 107
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 53
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 55
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 68
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 62
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 495
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 99
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 48
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 105
+        }
+      ]
+    },
+    {
+      "reopening": 1,
+      "query": {
+        "financebench_id": "financebench_id_04481",
+        "company": "PepsiCo",
+        "doc_name": "PEPSICO_2022_10K",
+        "question_type": "metrics-generated",
+        "question_reasoning": "Numerical reasoning",
+        "domain_question_num": null,
+        "question": "What is the FY2022 unadjusted EBITDA % margin for PepsiCo? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement). Give a response to the question by relying on the details shown in the statement of cash flows and the P&L statement.",
+        "dataset_subset_label": "OPEN_SOURCE"
+      },
+      "seconds": 2.493442705999996,
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_5672999b6afe43818496c962cdc9c439",
+          "entry_version_id": "mem_ver_3fdb69f19bc94f03976569a84c8b7556"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e8aef4014c3149c384c37eb769060835",
+          "entry_version_id": "mem_ver_e3cc25d84aa84ae3b73bf3dfefc6ff52"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_8d41ad91b01049feaf2b9525bc175786",
+          "entry_version_id": "mem_ver_ac20b74d95154718b967f74129e1df6d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_39e70c7377f14ab49fde89c5d036b563",
+          "entry_version_id": "mem_ver_9bdbcbbf747c466aa869699f14868467"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3879e19c62f4460380ab50b77388f99e",
+          "entry_version_id": "mem_ver_7d9d7bf5c4e945b3ab96b0379276191f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_7e4fc52fc241480fbaef705d1748225b",
+          "entry_version_id": "mem_ver_ed4a330cc67449f0b9ea7d25df02e1b1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_6cc02d9f9f5345bb99fd2ccc29434a23",
+          "entry_version_id": "mem_ver_bdd36d27fb4740219ccf4270541d6ddb"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_38083425ff1445fbac5f7661e853103b",
+          "entry_version_id": "mem_ver_e96085e8b28744148e2d250a1fe6ac09"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_27135aa305954f7e90929539116f4a8a",
+          "entry_version_id": "mem_ver_292e624e250748cea7e8f47b67a972e2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_a4c41938f26548b6ad4e27de233dd436",
+          "entry_version_id": "mem_ver_21385ae6102246fe8358f0c479077236"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_38b5b5b783134b79b58eabe64edd7228",
+          "entry_version_id": "mem_ver_3bf07d31384448d086696004649903dc"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_5bc1fdc2665c430895af62de20a391af",
+          "entry_version_id": "mem_ver_4d470953f19d48bd9af77c35901caede"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_fdd88d1626b94dfc8d3984b1ef4dc46e",
+          "entry_version_id": "mem_ver_b9c6ba34fa8f4663925d0ecf0086d6f2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_3f1a3a45a26540bda2991aeb53eab33d",
+          "entry_version_id": "mem_ver_7ee8747046c744a489cefee09c5bdd75"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_e8b1563781944762940fdbb3d4a2f522",
+          "entry_version_id": "mem_ver_a1472d2a4b204fce8927fbbd9590a16c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_ff3fc4db992f429ba67d317411e86aff",
+          "entry_version_id": "mem_ver_c3f0dbaa8f6b4a71b98946821afd91e2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_b3ca3275eb4d4d858e662287643a0238",
+          "entry_version_id": "mem_ver_9884ebb2693b459ea9685d778cad79bc"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_aa452ad04e0e4834a8dbf201e9068bc7",
+          "entry_version_id": "mem_ver_dfcae51dbe6342efa0d04b18747e0ee0"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_44ce3286345b4aceb1aef393f79ecff2",
+          "entry_version_id": "mem_ver_5d5b5d24dd4e46389b02a5acde925328"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 6
+          },
+          "entry_id": "mem_ent_dfe2cc2af29844f98d1b96af90f61a77",
+          "entry_version_id": "mem_ver_49fb6f85b18f4325b695f3e4705f217b"
+        }
+      ],
+      "locations": [
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 54
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 77
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 64
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 100
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 40
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 111
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 114
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 58
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 63
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 107
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 105
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 34
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 103
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 47
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 53
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 68
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 106
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 104
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 59
+        },
+        {
+          "document_id": "PEPSICO_2022_10K",
+          "document_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+          "page_number": 93
+        }
+      ]
+    }
+  ],
+  "official_quality": "UNKNOWN",
+  "workspace": "/tmp/pc-pdf-directed-public-9w4oz0jr"
+}

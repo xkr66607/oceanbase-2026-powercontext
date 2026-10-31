@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-page-tree-compat/quality81.py",
+    "verified",
+    "holdout"
+  ],
+  "exit_code": 0,
+  "seconds": 46.768119420999994,
+  "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+  "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162"
+}

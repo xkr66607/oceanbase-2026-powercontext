@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_pdf_page_tree_indirection.py"
+  ],
+  "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+  "environment": {
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "exit_code": 1,
+  "seconds": 14.678049759000002,
+  "python": "3.12.16",
+  "pypdf": "6.19.0",
+  "source_sha256": "bade44cd9a73386777d6b5641352e7162e0f453693065fe8959cbbd2d360306a",
+  "log": "baseline-indirection.log"
+}

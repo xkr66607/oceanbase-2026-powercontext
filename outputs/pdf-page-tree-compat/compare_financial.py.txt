@@ -1,0 +1,9 @@
+from pathlib import Path
+import json,statistics,csv
+r=Path(r'D:/OceanBase-2026/powercontext-pdf');o=r/'outputs/pdf-page-tree-compat';prior=r/'outputs/pdf-final-closure'
+financial=json.loads((o/'verified-financial.json').read_text());old=json.loads((prior/'final-financial.json').read_text());assert financial['entries']==old['entries']==1192 and financial['memory_ref']==old['memory_ref']
+rows=[]
+for a,b in zip(old['rows'],financial['rows'],strict=True):
+ assert a['question']==b['question'] and a['target']==b['target']
+ rows.append(dict(question=a['question'],target=a['target'],baseline_rank=a['rank'],current_rank=b['rank'],baseline_candidates=a['candidates'],current_candidates=b['candidates'],baseline_seconds=a['seconds'],current_seconds=b['seconds']))
+(o/'financial-comparison.json').write_text(json.dumps(rows,indent=2),encoding='utf-8');print('16 ranks identical:',all(x['baseline_rank']==x['current_rank'] for x in rows))

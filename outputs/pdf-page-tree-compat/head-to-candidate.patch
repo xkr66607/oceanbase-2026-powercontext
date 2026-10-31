@@ -1,0 +1,1421 @@
+--- a/src/powercontext/sources/pdf_pages.py
++++ b/src/powercontext/sources/pdf_pages.py
+@@ -35,6 +35,7 @@
+ import math
+ import re
+ from collections.abc import Sequence
++from itertools import zip_longest
+ from typing import TYPE_CHECKING, Any, NamedTuple, Protocol
+ from urllib.parse import quote
+ 
+@@ -44,6 +45,7 @@
+ from pypdf.errors import PdfReadError
+ from pypdf.generic import (
+     ArrayObject,
++    DictionaryObject,
+     IndirectObject,
+     NameObject,
+     NullObject,
+@@ -305,13 +307,20 @@
+ _FINANCE_CONCEPT_GROUPS: tuple[tuple[str, ...], ...] = (
+     ("revenue", "revenues", "sales"),
+     ("income", "profit", "earnings"),
+-    ("ebitda", "depreciation", "amortization"),
+-    ("capex", "capital", "spending"),
+-    ("restructuring", "impairment", "severance"),
+-    ("pension", "retirement", "benefits"),
++    ("ebitda",),
++    ("depreciation",),
++    ("amortization",),
++    ("capex", "capital spending", "capital expenditures"),
++    ("restructuring",),
++    ("impairment",),
++    ("severance",),
++    ("pension",),
++    ("retirement",),
++    ("benefits",),
+     ("tax", "taxes"),
+     ("debt", "borrowings"),
+-    ("equity", "stockholders"),
++    ("equity",),
++    ("stockholders",),
+     ("segment", "segments", "division", "divisions"),
+     ("geography", "geographies", "geographic", "region", "regions"),
+     ("competition", "competitors", "competitive"),
+@@ -395,6 +404,7 @@
+     weight: float
+     decisive: bool = True
+     original: bool = False
++    anchor: bool = False
+ 
+ 
+ class PDFDocumentInput(BaseModel):
+@@ -667,7 +677,7 @@
+             evidence, order, existing, anchor, lexical = collected.get(key, (0.0, 0.0, hit, 0.0, 0.0))
+             if lookup.original and lookup.decisive:
+                 lexical += lookup.weight * float(hit.score)
+-            if lookup.weight == 0:
++            if lookup.anchor:
+                 anchor = max(anchor, 1.0 / rank)
+             if lookup.decisive:
+                 collected[key] = (max(evidence, lookup.weight * float(hit.score)), order, existing, anchor, lexical)
+@@ -688,25 +698,17 @@
+     rather than unconditionally outranking a page absent from that channel.
+     """
+     groups: set[frozenset[str]] = set()
++    ordering_terms = _ordering_terms(question)
+     for term in _query_terms(question):
+-        if term.isdigit() and len(term) == 4:
++        if term in ordering_terms:
+             continue
+         forms = _FINANCE_CONCEPTS.get(_singular(term), (term, *_variants(term)))
+         groups.add(frozenset(_singular(form) for form in forms))
+-    tokens = {key: {_singular(t) for t in _tokens(value[2].text.lower())} for key, value in candidates.items()}
++    tokens = {key: {_singular(t) for t in _tokens(value[2].text)} for key, value in candidates.items()}
+     matched = {group: {key for key, terms in tokens.items() if group.intersection(terms)} for group in groups}
+     weights = {group: math.log1p(len(candidates) / len(keys)) for group, keys in matched.items() if keys}
+     coverage = {key: math.fsum(weights[g] for g in weights if key in matched[g]) for key in candidates}
+-    literal = question.strip().strip('"“”')
+-    exact = bool(re.fullmatch(r"[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*", literal)) and (
+-        len(literal) < 3 or not literal.isalpha()
+-    )
+-    exact = exact and literal.lower() in _query_terms(question)
+-    eligible = list(candidates.items())
+-    if exact:
+-        flags = 0 if literal.isupper() else re.IGNORECASE
+-        pattern = re.compile(r"(?<![A-Za-z0-9])" + re.escape(literal) + r"(?![A-Za-z0-9])", flags)
+-        eligible = [(key, value) for key, value in eligible if pattern.search(value[2].text)]
++    eligible = _eligible_candidates(candidates, question)
+     ordered = sorted(
+         eligible, key=lambda item: (-coverage[item[0]] * (1.0 + item[1][3]), -item[1][0], -item[1][1], item[0])
+     )
+@@ -715,22 +717,47 @@
+ 
+ 
+ def _merge_page_rankings(lexical: Sequence[MemoryHit], conceptual: Sequence[MemoryHit]) -> list[MemoryHit]:
+-    """Retain each evidence route's top ten within a twenty-page result.
+-
+-    An independent original-term route protects literal evidence when extra
+-    query context is absent from a financial table. The concept route protects
+-    paraphrases and candidates missing from per-term windows. Neither route
+-    can fill all result slots by overwhelming the other with repeated votes.
+-    """
++    """Merge complete over-sampled rankings, including their joint agreement.
++
++    Alternation alone can omit a page ranked eleventh in both routes. Add an
++    agreement ordering from their complete union. At depth twenty, reserve up
++    to ten slots for agreement and split the remaining slots between the two
++    routes. Disjoint top tens and additional consensus cannot all fit in twenty;
++    each route retains at least five unique slots when ten consensus pages exist.
++    """
++    positions = []
++    hits: dict[tuple[str, str], MemoryHit] = {}
++    for ranking in (lexical, conceptual):
++        ranks: dict[tuple[str, str], int] = {}
++        for hit in ranking:
++            key = (hit.entry_id, hit.entry_version_id)
++            ranks.setdefault(key, len(ranks) + 1)
++            hits.setdefault(key, hit)
++        positions.append(ranks)
++    left_ranks, right_ranks = positions
++    agreement = sorted(
++        left_ranks.keys() & right_ranks.keys(),
++        key=lambda key: (max(left_ranks[key], right_ranks[key]), left_ranks[key] + right_ranks[key], key),
++    )
++    reserved = set(agreement[:10])
++    selected = set(reserved)
++    for row in zip_longest(conceptual, lexical):
++        for hit in row:
++            if hit is not None and len(selected) < 20:
++                selected.add((hit.entry_id, hit.entry_version_id))
+     seen: set[tuple[str, str]] = set()
+     merged: list[MemoryHit] = []
+-    for left, right in zip(lexical, conceptual, strict=True):
+-        for hit in (right, left):
++    for row in zip_longest(conceptual, lexical, [hits[key] for key in agreement]):
++        for hit in row:
++            if hit is None:
++                continue
+             key = (hit.entry_id, hit.entry_version_id)
+             if key not in seen:
+                 seen.add(key)
+                 merged.append(hit)
+-    return merged
++    return [hit for hit in merged if (hit.entry_id, hit.entry_version_id) in selected] + [
++        hit for hit in merged if (hit.entry_id, hit.entry_version_id) not in selected
++    ]
+ 
+ 
+ def _query_lookups(question: str) -> tuple[_Lookup, ...]:
+@@ -756,24 +783,30 @@
+     decisive: list[_Lookup] = []
+     ordering: list[_Lookup] = []
+ 
+-    _collect_terms(terms, seen, decisive, ordering)
++    _collect_terms(terms, seen, decisive, ordering, _ordering_terms(question))
+     originals = decisive + ordering
+     decisive = []
+     ordering = []
+     _collect_variants(terms, seen, decisive)
+     _collect_concepts(terms, seen, decisive)
+     _collect_aliases(question, seen, ordering)
++    for alias in _retrieval_aliases(question):
++        if alias not in seen:
++            seen.add(alias)
++            decisive.append(_Lookup(alias, 0.0))
+ 
+     expansion_budget = max(0, _MAX_LOOKUPS - len(originals))
+     lookups = originals + (decisive + ordering)[:expansion_budget]
+     # Supplement recall, never silently displace an original term or exceed
+     # the public work budget. A partial full-query match is not a ranking gate.
+     if len(terms) > 1 and len(lookups) < _MAX_SEARCH_CALLS and question not in seen:
+-        lookups.append(_Lookup(question, 0.0))
++        lookups.append(_Lookup(question, 0.0, anchor=True))
+     return tuple(lookups)
+ 
+ 
+-def _collect_terms(terms: Sequence[str], seen: set[str], decisive: list[_Lookup], ordering: list[_Lookup]) -> None:
++def _collect_terms(
++    terms: Sequence[str], seen: set[str], decisive: list[_Lookup], ordering: list[_Lookup], ordering_terms: set[str]
++) -> None:
+     """Collect the lookup of every word of the question.
+ 
+     A word of the question decides the evidence. A year is a word of the
+@@ -785,7 +818,7 @@
+         if term in seen:
+             continue
+         seen.add(term)
+-        if not (term.isdigit() and len(term) == 4):
++        if term not in ordering_terms:
+             decisive.append(_Lookup(term, _WEIGHT_TERM, original=True))
+         else:
+             ordering.append(_Lookup(term, _WEIGHT_YEAR, decisive=False, original=True))
+@@ -829,7 +862,7 @@
+         if alias in seen:
+             continue
+         seen.add(alias)
+-        ordering.append(_Lookup(alias, _WEIGHT_ALIAS, decisive=False))
++        ordering.append(_Lookup(alias, 0.0 if alias == "income" else _WEIGHT_ALIAS, decisive=False))
+ 
+ 
+ def _abbreviation_lookups(question: str) -> tuple[str, ...]:
+@@ -864,24 +897,59 @@
+     return tuple(lookups)
+ 
+ 
++_COMPOUND_FORMS = (
++    (
++        "depreciation and amortization",
++        r"\bd\s*&\s*a\b|\bdepreciation(?:\s*,\s*(?:(?:and|&)\s+)?|\s+(?:and|&)\s+)amortization\b",
++        ("D&A", "depreciation, amortization", "depreciation, and amortization"),
++    ),
++    ("profit and loss", r"\bp\s*&\s*l\b|\bprofit\s+(?:and|&)\s+loss\b", ("P&L",)),
++    ("capex", r"\bcapex\b|\bcapital\s+(?:spending|expenditures?)\b", ("capital spending", "capital expenditures")),
++    ("year over year", r"\byear(?:\s*-\s*|\s+)over(?:\s*-\s*|\s+)year\b", ()),
++)
++_INITIALISM = re.compile(r"(?<![A-Za-z0-9])(?:[A-Za-z]\s*\.\s*){2,5}")
++_MONTHS = (
++    "january|february|march|april|may|june|july|august|september|october|november|december|"
++    "jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec"
++)
++
++
++def _normalize_initialisms(text: str) -> str:
++    """Normalize dotted letter acronyms for retrieval only; keep other punctuation."""
++
++    def normalize(match: re.Match[str]) -> str:
++        letters = "".join(re.findall(r"[A-Za-z]", match[0]))
++        return " " if letters.lower() in {"eg", "ie"} else letters.upper() + " "
++
++    return _INITIALISM.sub(normalize, text)
++
++
++def _compound_terms(text: str) -> tuple[str, list[str]]:
++    compounds = []
++    for canonical, pattern, _aliases in _COMPOUND_FORMS:
++        if re.search(pattern, text, re.IGNORECASE):
++            compounds.append(canonical)
++            text = re.sub(pattern, " ", text, flags=re.IGNORECASE)
++    return text, compounds
++
++
+ def _query_terms(question: str) -> tuple[str, ...]:
+-    """Extract the distinct content terms of one question.
+-
+-    Keep mixed identifiers intact. Short uppercase names and explicitly
+-    quoted words survive, while ordinary short function words remain filtered.
+-    Fiscal-year prefixes retain their existing year-only interpretation.
+-    """
+-
+-    terms: list[str] = []
+-    seen: set[str] = set()
++    """Preserve explicit identifiers and financial phrases without single-letter aliases."""
++    normalized = _normalize_initialisms(question)
++    remaining, terms = _compound_terms(normalized)
++    seen = set(terms)
+     quoted = {t.lower() for t in re.findall(r'["“]([A-Za-z0-9.\-]+)["”]', question)}
+     context = bool(re.search(r"\b(segment|region|ticker|symbol|code|model)\b", question, re.IGNORECASE))
+-    for raw in re.findall(r"[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*", question):
+-        token = raw.lower()
++    for raw in re.findall(r"[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*", remaining):
++        token = "IT" if raw == "IT" else raw.lower()
+         if re.fullmatch(r"fy[0-9]{4}", token):
+             token = token[2:]
+-        explicit = token in quoted or (raw.isupper() and context)
+-        if token in _QUERY_STOP_WORDS and not explicit:
++        explicit = (
++            (token.lower() in quoted and token.lower() not in {"us", "it"})
++            or (raw.isupper() and context)
++            or raw == "IT"
++        )
++        if token.lower() in _QUERY_STOP_WORDS and not explicit:
+             continue
+         if token.isalpha() and len(token) < 3 and not (raw.isupper() or explicit):
+             continue
+@@ -891,15 +959,116 @@
+     return tuple(terms)
+ 
+ 
++def _ordering_terms(question: str) -> set[str]:
++    """Keep temporal/percentage qualifiers, but do not let them dominate text evidence."""
++    terms = _query_terms(question)
++    ordering = {term for term in terms if re.fullmatch(r"(?:19|20)[0-9]{2}", term)}
++    ordering.update(re.findall(r"(?<![0-9.])([0-9]+(?:\.[0-9]+)?)\s*%", question))
++    for match in re.finditer(r"\b(?:[0-9]{4}[-/][0-9]{1,2}[-/][0-9]{1,2}|[0-9]{1,2}/[0-9]{1,2}/[0-9]{4})\b", question):
++        ordering.add(match[0])
++        ordering.update(re.split(r"[-/]", match[0]))
++    date = rf"\b(?:({_MONTHS})\.?\s+([0-9]{{1,2}}),?\s+([0-9]{{4}})|([0-9]{{1,2}})\s+({_MONTHS})\.?\s+([0-9]{{4}}))\b"
++    for match in re.finditer(date, question, re.IGNORECASE):
++        ordering.update(part.lower() for part in match.groups() if part is not None)
++    for term in tuple(ordering):
++        if re.search(r"[$€£]\s*" + re.escape(term) + r"\b", question):
++            ordering.discard(term)
++    return ordering
++
++
++def _retrieval_aliases(question: str) -> tuple[str, ...]:
++    normalized = _normalize_initialisms(question)
++    aliases = []
++    for _canonical, pattern, forms in _COMPOUND_FORMS:
++        if re.search(pattern, normalized, re.IGNORECASE):
++            aliases.extend(forms)
++    for acronym in re.findall(r"(?<![A-Za-z0-9])[A-Z]{2,3}(?![A-Za-z0-9])", normalized):
++        if acronym.lower() not in _QUERY_STOP_WORDS or acronym == "IT":
++            aliases.append(".".join(acronym.lower()) + ".")
++    return tuple(dict.fromkeys(aliases))
++
++
++def _eligible_candidates(
++    candidates: dict[tuple[str, str], tuple[float, float, MemoryHit, float, float]], question: str
++) -> list[tuple[tuple[str, str], tuple[float, float, MemoryHit, float, float]]]:
++    terms = _query_terms(question)
++    eligible = list(candidates.items())
++    compounds = set(terms) & {form[0] for form in _COMPOUND_FORMS}
++    if compounds:
++        # A compound with only temporal qualifiers must match as a whole.
++        # Multi-evidence questions may require different pages for cash flow,
++        # income and capex; admit independent original evidence, not half a
++        # compound or a year alone, rather than requiring all concepts per page.
++        independent = set(terms) - compounds - _ordering_terms(question)
++        groups = [set(_FINANCE_CONCEPTS.get(_singular(term), (term, *_variants(term)))) for term in independent]
++        eligible = [
++            (key, value)
++            for key, value in eligible
++            if (tokens := set(_tokens(value[2].text))) & compounds or any(tokens & group for group in groups)
++        ]
++        if "year over year" in compounds:
++            # This is a comparison qualifier, not a separate accounting item
++            # that can be supplied by another page mentioning only 'revenue'.
++            eligible = [(key, value) for key, value in eligible if "year over year" in _tokens(value[2].text)]
++    countries = set(terms) & {"us", "uk"}
++    if countries:
++        eligible = [
++            (key, value)
++            for key, value in eligible
++            if all(_country_mention(value[2].text, country) for country in countries)
++        ]
++    if "IT" in terms:
++        eligible = [(key, value) for key, value in eligible if "IT" in _tokens(value[2].text)]
++    literal = _normalize_initialisms(question.strip().strip('"“”')).strip()
++    exact = bool(re.fullmatch(r"[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*", literal)) and (
++        len(literal) < 3 or not literal.isalpha()
++    )
++    if not exact or literal.lower() not in {term.lower() for term in terms}:
++        return eligible
++    pattern = r"(?<![A-Za-z0-9])" + re.escape(literal) + r"(?![A-Za-z0-9])"
++    # Letter acronyms share case variants; IT remains distinct from the pronoun.
++    sensitive = literal.isupper() and (not literal.isalpha() or literal == "IT")
++    flags = 0 if sensitive else re.IGNORECASE
++    strict = [
++        (key, value) for key, value in eligible if re.search(pattern, _normalize_initialisms(value[2].text), flags)
++    ]
++    if literal == "IT":
++        return strict
++    # Case-insensitive identifiers may coexist with exact-case hits. The same
++    # scoped candidate pool and country/pronoun gates apply to both paths.
++    return [
++        (key, value)
++        for key, value in eligible
++        if re.search(pattern, _normalize_initialisms(value[2].text), re.IGNORECASE)
++    ]
++
++
++def _country_mention(text: str, country: str) -> bool:
++    """Require an explicit country marker, or a lowercase table-style heading.
++
++    Bare lowercase 'us' in prose is a pronoun. A lowercase financial heading
++    such as 'us revenue' remains readable without admitting 'paid to us'.
++    """
++    normalized = _normalize_initialisms(text)
++    if re.search(r"\b" + country.upper() + r"\b", normalized):
++        return True
++    return bool(re.search(r"(?:^|\n)\s*" + country + r"\s+(?:revenue|sales|segment|operations)\b", text))
++
++
+ def _tokens(text: str) -> list[str]:
+-    """Split one text into the tokens a document could contain."""
+-
+-    tokens: list[str] = re.findall(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*", text)
+-    for raw in _TOKEN.findall(text):
++    """Represent explicit compounds as one concept while retaining literal word tokens."""
++    normalized = _normalize_initialisms(text)
++    _remaining, compounds = _compound_terms(normalized)
++    tokens = list(compounds)
++    if re.search(r"\bIT\b", normalized):
++        tokens.append("IT")
++    lowered = normalized.lower()
++    tokens.extend(re.findall(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*", lowered))
++    for raw in _TOKEN.findall(lowered):
+         if raw.isalpha():
+             tokens.append(raw)
+-            continue
+-        tokens.extend(_ALNUM_PARTS.findall(raw))
++        else:
++            tokens.extend(_ALNUM_PARTS.findall(raw))
+     return tokens
+ 
+ 
+@@ -994,7 +1163,11 @@
+     """Read the physical pages of one opened PDF document."""
+ 
+     try:
+-        pages = list(reader.pages)
++        physical_count = _validate_page_tree(reader)
++        # get_num_pages() trusts /Count on encrypted PDFs. Flatten only after
++        # independently validating every /Kids node, then use the actual list.
++        reader._flatten(False)
++        pages = list(reader.flattened_pages or ())
+         references = [
+             (p.indirect_reference.idnum, p.indirect_reference.generation)
+             for p in pages
+@@ -1002,12 +1175,45 @@
+         ]
+         if len(set(references)) != len(references):
+             raise PdfReadError("Duplicate page object reference")  # noqa: TRY003, TRY301
+-        root: Any = reader.trailer["/Root"]
+-        if len(pages) != int(root["/Pages"]["/Count"]):
++        if len(pages) != physical_count:
+             raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003, TRY301
+     except Exception as error:
+         raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+     return pages
++
++
++def _validate_page_tree(reader: PdfReader) -> int:
++    """Count physical leaves independently of pypdf's permissive flattening."""
++    root = reader.root_object
++    seen: set[tuple[int, int]] = set()
++
++    def walk(reference: Any, depth: int) -> int:
++        if depth > 256 or not isinstance(reference, IndirectObject):
++            raise PdfReadError("Invalid page tree: /Kids must contain indirect page nodes")  # noqa: TRY003
++        key = (reference.idnum, reference.generation)
++        if key in seen:
++            raise PdfReadError("Duplicate page object reference or circular page tree")  # noqa: TRY003
++        seen.add(key)
++        node = reference.get_object()
++        if not isinstance(node, DictionaryObject):
++            raise PdfReadError("Invalid page tree: node is not a dictionary")  # noqa: TRY003
++        node_type = node.get("/Type", NullObject()).get_object()
++        if node_type == "/Page":
++            if "/Kids" in node:
++                raise PdfReadError("Invalid page tree: leaf contains /Kids")  # noqa: TRY003
++            return 1
++        kids = node.get("/Kids", NullObject()).get_object()
++        if node_type != "/Pages" or not isinstance(kids, ArrayObject):
++            raise PdfReadError("Invalid page tree: expected /Pages or /Page")  # noqa: TRY003
++        count = node.get("/Count", NullObject()).get_object()
++        if not isinstance(count, NumberObject) or count < 0:
++            raise PdfReadError("Page tree count must be a nonnegative integer")  # noqa: TRY003
++        actual = sum(walk(child, depth + 1) for child in kids)
++        if actual != count:
++            raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003
++        return actual
++
++    return walk(root.get("/Pages"), 0)
+ 
+ 
+ class _PDFReader(PdfReader):
+@@ -1025,14 +1231,44 @@
+         self._companion_overrides: set[int] = set()
+         self._xref_depth = 0
+         self._xref_length_target: IndirectObject | None = None
+-        self._bootstrap_lengths: dict[tuple[int, int], tuple[int, NumberObject]] = {}
++        self._xref_stack: list[int] = []
++        self._xref_sections: dict[int, dict[int, tuple[int, int, int]]] = {}
++        self._xref_revision: dict[int, int] = {}
++        self._revision_order: dict[int, int] = {}
++        self._bootstrap_lengths: dict[tuple[int, int, int], tuple[int, NumberObject]] = {}
+         self._verified_objects: dict[tuple[int, int], tuple[Any, PdfObject]] = {}
+         super().__init__(*args, **kwargs)
+         if self._xref_chain_error is not None:
+             raise PdfReadError(f"Invalid cross-reference chain: {self._xref_chain_error}") from self._xref_chain_error  # noqa: TRY003
+-        for (generation, number), (offset, expected) in self._bootstrap_lengths.items():
+-            actual = self.get_object(IndirectObject(number, generation, self))
+-            if self.xref.get(generation, {}).get(number) != offset or actual != expected:
++        for (revision, generation, number), (offset, _expected) in self._bootstrap_lengths.items():
++            # Each older stream uses its own revision's Length, not the latest
++            # revision's overwritten value. Verify against the recorded xrefs.
++            declared = next(
++                (
++                    self._xref_sections[section][number]
++                    for section in sorted(
++                        self._xref_sections,
++                        key=lambda section: (
++                            self._revision_order[self._xref_revision[section]],
++                            section == self._xref_revision[section],
++                            section,
++                        ),
++                    )
++                    if self._revision_order[self._xref_revision[section]]
++                    >= self._revision_order[self._xref_revision[revision]]
++                    and number in self._xref_sections[section]
++                ),
++                None,
++            )
++            if declared is None:
++                raise PdfReadError("Reference targets an absent object")  # noqa: TRY003
++            if declared[0] == 0:
++                raise PdfReadError("Reference targets a freed object")  # noqa: TRY003
++            if declared[2] != generation:
++                raise PdfReadError("Reference targets a superseded generation")  # noqa: TRY003
++            if declared[0] == 1:
++                self._validate_object_offset(IndirectObject(number, generation, self), declared[1])
++            if declared != (1, offset, generation):
+                 raise PdfReadError("Xref stream Length disagrees with authoritative object")  # noqa: TRY003
+ 
+     @staticmethod
+@@ -1079,6 +1315,7 @@
+         finally:
+             self._companion_overrides = set()
+             self._xref_depth -= 1
++            self._xref_stack.pop()
+ 
+     @override
+     def _read_pdf15_xref_stream(self, stream: Any) -> StreamObject:
+@@ -1096,6 +1333,8 @@
+             # override its classic placeholders, never a newer revision.
+             companion = result.get("/XRefStm")
+             if companion is not None:
++                if self._xref_depth == 1:
++                    raise PdfReadError("Main xref stream must not contain /XRefStm")  # noqa: TRY003, TRY301
+                 target = self._canonical_xref_offset(stream, int(companion))
+                 stream.seek(target + 1)
+                 self._read_pdf15_xref_stream(stream)
+@@ -1111,6 +1350,7 @@
+             self._xref_length_target = previous_length_target
+             if entered:
+                 self._xref_depth -= 1
++                self._xref_stack.pop()
+         return result
+ 
+     def _xref_stream_length_target(self, stream: Any) -> IndirectObject | None:
+@@ -1139,8 +1379,11 @@
+                 read_non_whitespace(stream)
+                 stream.seek(-1, 1)
+                 value = read_object(stream, self)
+-                if key == "/Length" and isinstance(value, IndirectObject):
+-                    target = value
++                if key == "/Length":
++                    if isinstance(value, IndirectObject):
++                        target = value
++                    elif not isinstance(value, NumberObject) or value < 0:
++                        raise PdfReadError("Xref stream Length must be an integer or indirect reference")  # noqa: TRY003
+         finally:
+             stream.seek(position)
+ 
+@@ -1150,7 +1393,7 @@
+         No other unknown reference can use this path, and no provisional value
+         is installed in pypdf's ordinary object cache or authoritative states.
+         """
+-        key = (reference.generation, reference.idnum)
++        key = (self._xref_stack[-1], reference.generation, reference.idnum)
+         if key in self._bootstrap_lengths:
+             return self._bootstrap_lengths[key][1]
+         raw = self._xref_input.getvalue()
+@@ -1169,9 +1412,10 @@
+             + comments
+             + rb"endobj\b"
+         )
+-        matches = pattern.finditer(raw)
+-        match = next(matches, None)
+-        if match is None or next(matches, None) is not None:
++        matches = list(pattern.finditer(raw))
++        preceding = [match for match in matches if match.start() < key[0]]
++        match = preceding[-1] if preceding else (matches[0] if len(matches) == 1 else None)
++        if match is None:
+             raise PdfReadError("Xref stream Length requires one unambiguous integer object")  # noqa: TRY003
+         value = NumberObject(int(match[1]))
+         if value > len(raw):
+@@ -1186,16 +1430,46 @@
+             raise PdfReadError("Cross-reference nesting exceeds 64")  # noqa: TRY003
+         self._xref_offsets.add(offset)
+         self._xref_depth += 1
++        if not self._xref_stack:
++            self._revision_order[offset] = len(self._revision_order)
++        self._xref_revision[offset] = self._xref_stack[0] if self._xref_stack else offset
++        self._xref_stack.append(offset)
++        self._xref_sections[offset] = {}
+ 
+     @override
+     def _read_standard_xref_table(self, stream: Any) -> None:
++        # Inspect this section before pypdf folds entries into its newest-first
++        # maps (and silently treats an unknown classic flag as live).
++        raw = self._xref_input.getvalue()
++        offset = self._xref_stack[-1]
++        end = raw.find(b"trailer", offset)
++        if end < 0:
++            raise PdfReadError("Classic cross-reference trailer is missing")  # noqa: TRY003
++        lines = iter(raw[offset + 4 : end].splitlines())
++        section = self._xref_sections[offset]
++        for line in lines:
++            line = line.strip()
++            if not line or line.startswith(b"%"):
++                continue
++            header = re.fullmatch(rb"([0-9]+)\s+([0-9]+)", line)
++            if header is None:
++                raise PdfReadError("Malformed xref entries")  # noqa: TRY003
++            start, size = map(int, header.groups())
++            for number in range(start, start + size):
++                entry = re.fullmatch(rb"([0-9]{10}) ([0-9]{5}) (\S)\s*", next(lines, b""))
++                if entry is None:
++                    raise PdfReadError("Malformed xref entries")  # noqa: TRY003
++                first, generation = int(entry[1]), int(entry[2])
++                if entry[3] not in (b"f", b"n"):
++                    raise PdfReadError("Invalid classic cross-reference entry flag")  # noqa: TRY003
++                kind = int(entry[3] == b"n")
++                if kind and generation >= 65535:
++                    raise PdfReadError("Invalid live cross-reference generation")  # noqa: TRY003
++                section[number] = (kind, first, generation)
+         previous_states = set(self._page_object_states)
+         super()._read_standard_xref_table(stream)
+-        for generation, entries in self.xref_free_entry.items():
+-            if generation == 65535:
+-                continue
+-            for number, free in entries.items():
+-                self._page_object_states.setdefault(number, (0 if free else 1, generation))
++        for number, (kind, _first, generation) in section.items():
++            self._page_object_states.setdefault(number, (kind, generation))
+         self._companion_overrides = set(self._page_object_states) - previous_states
+ 
+     @override
+@@ -1213,27 +1487,49 @@
+                 kind, first, second = (get_entry(i) for i in range(3))
+                 if kind not in (0, 1, 2):
+                     raise PdfReadError("Unknown cross-reference entry type")  # noqa: TRY003
+-                if number in self._page_object_states and number not in self._companion_overrides:
+-                    continue
+-                self._companion_overrides.discard(number)
+-                self._page_object_states[number] = (kind, second if kind != 2 else 0)
+-                if kind == 1:
+-                    self.xref.setdefault(second, {})[number] = first
+-                elif kind == 2:
+-                    self.xref_objStm[number] = (first, second)
+-
+-    def _validate_object_offset(self, indirect_reference: IndirectObject) -> None:
+-        offset = self.xref[indirect_reference.generation][indirect_reference.idnum]
+-        position = self.stream.tell()
++                if kind == 1 and second >= 65535:
++                    raise PdfReadError("Invalid live cross-reference generation")  # noqa: TRY003
++                self._xref_sections[self._xref_stack[-1]][number] = (kind, first, second)
++                self._install_xref_entry(number, kind, first, second)
++
++    def _install_xref_entry(self, number: int, kind: int, first: int, second: int) -> None:
++        if number in self._page_object_states and number not in self._companion_overrides:
++            return
++        if number in self._companion_overrides:
++            old_kind, generation = self._page_object_states[number]
++            if old_kind == 0 and generation > 0 and kind != 0:
++                raise PdfReadError("Hybrid cross-reference generation conflict")  # noqa: TRY003
++        # Companion entries take precedence within their revision. Keep every
++        # native index consistent: stale free entries silently yield NullObject.
++        for entries in self.xref.values():
++            entries.pop(number, None)
++        for entries in self.xref_free_entry.values():
++            entries.pop(number, None)
++        self.xref_objStm.pop(number, None)
++        for cache_key in tuple(self.resolved_objects):
++            if cache_key[1] == number:
++                self.resolved_objects.pop(cache_key)
++        self._companion_overrides.discard(number)
++        self._page_object_states[number] = (kind, second if kind != 2 else 0)
++        if kind == 1:
++            self.xref.setdefault(second, {})[number] = first
++        elif kind == 2:
++            self.xref_objStm[number] = (first, second)
++
++    def _validate_object_offset(self, indirect_reference: IndirectObject, offset: int | None = None) -> None:
++        if offset is None:
++            offset = self.xref[indirect_reference.generation][indirect_reference.idnum]
++        stream = self._xref_input
++        position = stream.tell()
+         try:
+             if offset > 0:
+-                self.stream.seek(offset - 1)
+-                if self.stream.read(1) not in b"\x00\t\n\x0c\r ()<>[]{}/%":
++                stream.seek(offset - 1)
++                if stream.read(1) not in b"\x00\t\n\x0c\r ()<>[]{}/%":
+                     raise PdfReadError("Object xref offset is not at a token boundary")  # noqa: TRY003
+-            self.stream.seek(offset)
+-            header = self.stream.read(80)
++            stream.seek(offset)
++            header = stream.read(80)
+         finally:
+-            self.stream.seek(position)
++            stream.seek(position)
+         expected = (
+             rb"\s*"
+             + str(indirect_reference.idnum).encode()
+@@ -1248,10 +1544,10 @@
+     def get_object(self, indirect_reference: int | IndirectObject) -> PdfObject | None:
+         if isinstance(indirect_reference, int):
+             indirect_reference = IndirectObject(indirect_reference, 0, self)
++        if self._xref_length_target is not None and indirect_reference == self._xref_length_target:
++            return self._bootstrap_xref_length(indirect_reference)
+         state = self._page_object_states.get(indirect_reference.idnum)
+         if state is None:
+-            if indirect_reference == self._xref_length_target:
+-                return self._bootstrap_xref_length(indirect_reference)
+             raise PdfReadError("Reference targets an absent object")  # noqa: TRY003
+         if state[0] == 0:
+             raise PdfReadError("Reference targets a freed object")  # noqa: TRY003
+--- /dev/null
++++ b/tests/test_pdf_page_tree_indirection.py
+@@ -0,0 +1,81 @@
++"""Legal PDF object indirection must survive independent page-tree validation."""
++
++import hashlib
++import io
++
++import pytest
++from pypdf import PdfReader, PdfWriter
++from pypdf.generic import ArrayObject, DictionaryObject, IndirectObject, NameObject, NullObject, NumberObject
++
++from powercontext.sources.pdf_pages import PDFDocumentInput, parse_pdf_document
++from tests.test_pdf_pages import _pdf_with_text
++from tests.test_pdf_structure import _assert_reason
++
++
++def _document(fields, encrypted=False, corruption=None):
++    writer = PdfWriter(clone_from=io.BytesIO(_pdf_with_text(["First page", "Second page", ""])))
++    root = writer.root_object["/Pages"]
++    assert isinstance(root, DictionaryObject)
++    kids = root["/Kids"]
++    assert isinstance(kids, ArrayObject)
++    if corruption == "duplicate":
++        root[NameObject("/Kids")] = ArrayObject([kids[0], kids[0], kids[2]])
++    elif corruption == "contents":
++        writer.pages[1][NameObject("/Contents")] = NumberObject(42)
++    for field in fields:
++        root[NameObject(field)] = writer._add_object(root[field])
++    if "/Type" in fields:
++        writer.pages[0][NameObject("/Type")] = writer._add_object(NameObject("/Page"))
++    if corruption in {"count-null", "count-wrong", "kids-null", "kids-number", "type"}:
++        field, value = {
++            "count-null": ("/Count", NullObject()),
++            "count-wrong": ("/Count", NumberObject(2)),
++            "kids-null": ("/Kids", NullObject()),
++            "kids-number": ("/Kids", NumberObject(3)),
++            "type": ("/Type", NameObject("/Bogus")),
++        }[corruption]
++        root[NameObject(field)] = writer._add_object(value)
++    elif corruption in {"count-absent", "kids-absent"}:
++        field = "/Count" if corruption == "count-absent" else "/Kids"
++        root[NameObject(field)] = IndirectObject(999, 0, writer)
++    if encrypted:
++        writer.encrypt("")
++    buffer = io.BytesIO()
++    writer.write(buffer)
++    return buffer.getvalue()
++
++
++@pytest.mark.parametrize("encrypted", [False, True])
++@pytest.mark.parametrize("fields", [(), ("/Count",), ("/Kids",), ("/Type",), ("/Count", "/Kids", "/Type")])
++def test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages(fields, encrypted):
++    raw = _document(fields, encrypted)
++    native = PdfReader(io.BytesIO(raw), strict=True)
++    if encrypted:
++        assert native.decrypt("")
++    expected = [page.extract_text() or "" for page in native.pages]
++    assert len(expected) == 3
++    assert "First page" in expected[0] and "Second page" in expected[1] and not expected[2].strip()
++    pages = parse_pdf_document(PDFDocumentInput(document_id="indirect-tree", content=raw))
++    assert [p.page_number for p in pages] == [1, 2, 3]
++    assert [p.text for p in pages] == expected
++    assert all(p.document_id == "indirect-tree" and p.document_sha256 == hashlib.sha256(raw).hexdigest() for p in pages)
++
++
++@pytest.mark.parametrize("encrypted", [False, True])
++@pytest.mark.parametrize(
++    ("corruption", "reason"),
++    [
++        ("count-null", "Page tree count must be a nonnegative integer"),
++        ("count-wrong", "Page tree count does not match physical pages"),
++        ("kids-null", "Invalid page tree"),
++        ("kids-number", "Invalid page tree"),
++        ("count-absent", "Reference targets an absent object"),
++        ("kids-absent", "Reference targets an absent object"),
++        ("duplicate", "Duplicate page object reference"),
++        ("contents", "PDF page 2 could not be parsed"),
++        ("type", "Invalid page tree"),
++    ],
++)
++def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
++    raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
++    _assert_reason(raw, reason)
+--- /dev/null
++++ b/tests/e2e/test_pdf_indirect_page_tree_roundtrip.py
+@@ -0,0 +1,83 @@
++"""Indirect page-tree fields survive real ingestion, idempotency and restarts."""
++
++import asyncio
++
++import pytest
++
++from powercontext.artifacts import MemoryCitation
++from powercontext.builtin.artifacts.memory.canonical import normalize_text
++from powercontext.builtin.runtime import GetMemoryEntryRequest, SubmitSourceObservation, open_builtin_runtime
++from powercontext.builtin.scope import ScopeDraft
++from powercontext.sources import manifest_for_definition
++from powercontext.sources.pdf_pages import (
++    PDF_PAGE_SOURCE_DEFINITION,
++    PDFDocumentInput,
++    parse_pdf_document,
++    pdf_page_source_id,
++    search_pdf_pages,
++)
++from tests.e2e.test_pdf_pages_evidence import _config, _observations, _PDFPagePipeline
++from tests.test_pdf_page_tree_indirection import _document
++
++
++@pytest.mark.parametrize("encrypted", [False, True])
++def test_indirect_tree_pages_survive_duplicate_capture_and_two_restarts(tmp_path, encrypted):
++    pages = parse_pdf_document(
++        PDFDocumentInput(document_id="indirect-tree", content=_document(("/Count", "/Kids", "/Type"), encrypted))
++    )
++    expected = {
++        pdf_page_source_id(p.document_id, p.document_sha256, p.page_number): normalize_text(
++            f"{p.document_id}\n{p.text}"
++        )
++        for p in pages
++    }
++    config = _config(tmp_path)
++
++    async def scenario():
++        async with open_builtin_runtime(config, candidate_pipeline=_PDFPagePipeline()) as runtime:
++            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
++            assert runtime.scopes is not None
++            scope = await runtime.scopes.create(ScopeDraft(title="Allowed", summary="Pages", idempotency_key="allowed"))
++            other = await runtime.scopes.create(ScopeDraft(title="Other", summary="Empty", idempotency_key="other"))
++            observations = await _observations(pages)
++            for observation in observations:
++                await runtime.ingestion.submit(
++                    SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
++                )
++            memory = runtime.memory.for_scope(scope.scope_id)
++            for _ in range(len(pages) + 1):
++                if not (await memory.flush()).processed:
++                    break
++            listing = await memory.list()
++            assert len(listing.entries) == 3
++            head = listing.memory_ref
++            assert head is not None
++            for observation in observations:
++                await runtime.ingestion.submit(
++                    SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
++                )
++            assert not (await memory.flush()).processed
++            assert (await memory.list()).memory_ref == head
++
++        for _ in range(2):
++            async with open_builtin_runtime(config, candidate_pipeline=_PDFPagePipeline()) as runtime:
++                memory = runtime.memory.for_scope(scope.scope_id)
++                listing = await memory.list()
++                assert listing.memory_ref == head and len(listing.entries) == 3
++                actual = {}
++                for record in listing.entries:
++                    entry = record.entry
++                    citation = MemoryCitation(
++                        memory_ref=head, entry_id=entry.entry_id, entry_version_id=entry.entry_version_id
++                    )
++                    stored = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
++                    actual[stored.sources[0].source_id] = stored.text
++                assert actual == expected
++                citations = await search_pdf_pages(memory, "Second", 20)
++                assert len(citations) == 1
++                entry = (await memory.get(GetMemoryEntryRequest(citation=citations[0]))).entry
++                assert entry.sources[0].source_id == pdf_page_source_id("indirect-tree", pages[1].document_sha256, 2)
++                assert entry.text == expected[entry.sources[0].source_id]
++                assert await search_pdf_pages(runtime.memory.for_scope(other.scope_id), "Second", 20) == ()
++
++    asyncio.run(scenario())
+--- /dev/null
++++ b/tests/test_pdf_query_edges.py
+@@ -0,0 +1,85 @@
++"""Boundary cases for combining the two PDF evidence rankings."""
++
++from __future__ import annotations
++
++import inspect
++
++import pytest
++
++from powercontext.artifacts import ArtifactRef
++from powercontext.builtin.artifacts.memory import MemoryHit
++from powercontext.sources.pdf_pages import _merge_page_rankings, _query_lookups, _query_terms, search_pdf_pages
++
++
++def _hit(number: int) -> MemoryHit:
++    return MemoryHit(
++        memory_ref=ArtifactRef(family="memory", artifact_id="ranks", revision=1),
++        entry_id=f"entry-{number:03}",
++        entry_version_id=f"version-{number:03}",
++        text="Stored page",
++        score=1.0,
++        matched_by=(),
++    )
++
++
++@pytest.mark.parametrize("reverse", [False, True])
++def test_agreement_at_eleventh_rank_is_not_lost_at_twenty(reverse):
++    hits = [_hit(i) for i in range(21)]
++    other = list(reversed(hits)) if reverse else [*hits[11:], hits[10], *hits[:10]]
++    assert other.index(hits[10]) == 10
++    merged = _merge_page_rankings(hits, other)
++    assert hits[10] in merged[:20]
++    assert len({h.entry_id for h in merged}) == 21
++
++
++def test_single_route_and_duplicate_hits_keep_their_identities():
++    first, second = _hit(1), _hit(2)
++    result = _merge_page_rankings([first] * 30, [first, second] * 30)
++    assert {h.entry_id for h in result} == {first.entry_id, second.entry_id}
++
++
++@pytest.mark.parametrize("count", [1, 7, 10])
++def test_top_twenty_reserves_capacity_for_multiple_joint_evidence_pages(count):
++    left = [_hit(i) for i in range(10)]
++    right = [_hit(i + 10) for i in range(10)]
++    common = [_hit(i + 20) for i in range(count)]
++    merged = _merge_page_rankings([*left, *common, *right], [*right, *common, *left])[:20]
++    assert {h.entry_id for h in common}.issubset(h.entry_id for h in merged)
++    assert len({h.entry_id for h in merged}) == 20
++    assert len({h.entry_id for h in left} & {h.entry_id for h in merged}) >= 5
++    assert len({h.entry_id for h in right} & {h.entry_id for h in merged}) >= 5
++
++
++@pytest.mark.parametrize(
++    "question, number",
++    [
++        ("Revenue as of December 31, 2022", "31"),
++        ("Revenue as of 2022-12-31", "2022-12-31"),
++        ("Which revenue line had a 17% margin?", "17"),
++    ],
++)
++def test_date_and_percent_numbers_are_retained_without_deciding_textual_evidence(question, number):
++    lookups = _query_lookups(question)
++    matching = [lookup for lookup in lookups if lookup.query == number]
++    assert matching, "the original numeric constraint must reach scoped Memory"
++    assert not matching[0].decisive
++
++
++@pytest.mark.parametrize("question, number", [("Note 17", "17"), ("Revenue of $1234 million", "1234")])
++def test_explicit_identifiers_and_financial_amounts_remain_evidence(question, number):
++    assert any(lookup.query == number and lookup.decisive for lookup in _query_lookups(question))
++
++
++def test_search_default_limit_keeps_the_public_signature():
++    assert inspect.signature(search_pdf_pages).parameters["limit"].default == 10
++
++
++@pytest.mark.parametrize("question", ["e.g.", "i.e.", "E.G.", "I.E.", '"us"', '"it"'])
++def test_linguistic_examples_and_quoted_pronouns_do_not_create_identifiers(question):
++    assert _query_terms(question) == ()
++
++
++@pytest.mark.parametrize("date", ["December 31, 2023", "Dec. 31, 2023", "12/31/2023", "31 December 2023", "2023-12-31"])
++def test_date_components_are_only_ordering_signals(date):
++    # A zero-weight full-question anchor is not an original date component.
++    assert all(not lookup.decisive for lookup in _query_lookups(date) if lookup.original)
+--- /dev/null
++++ b/tests/e2e/test_pdf_query_edges_runtime.py
+@@ -0,0 +1,166 @@
++"""Financial aliases and identifiers use real scoped Memory and exact citations."""
++
++from __future__ import annotations
++
++import asyncio
++
++import pytest
++
++from powercontext.builtin.runtime import GetMemoryEntryRequest, SubmitSourceObservation, open_builtin_runtime
++from powercontext.builtin.scope import ScopeDraft
++from powercontext.sources import manifest_for_definition
++from powercontext.sources.pdf_pages import (
++    PDF_PAGE_SOURCE_DEFINITION,
++    PDFDocumentInput,
++    parse_pdf_document,
++    search_pdf_pages,
++)
++from tests.e2e.test_pdf_pages_evidence import _config, _observations, _PDFPagePipeline
++from tests.test_pdf_pages import _pdf_with_text
++
++
++async def _store(runtime, documents, key):
++    assert runtime.scopes is not None
++    scope = await runtime.scopes.create(ScopeDraft(title=key, summary="Directed evidence", idempotency_key=key))
++    for document_id, texts in documents:
++        pages = parse_pdf_document(PDFDocumentInput(document_id=document_id, content=_pdf_with_text(texts)))
++        for observation in await _observations(pages):
++            await runtime.ingestion.submit(SubmitSourceObservation(scope_id=scope.scope_id, observation=observation))
++    memory = runtime.memory.for_scope(scope.scope_id)
++    for _ in range(sum(len(texts) for _, texts in documents) + 1):
++        if not (await memory.flush()).processed:
++            break
++    return memory
++
++
++@pytest.mark.parametrize(
++    ("question", "target", "distractor"),
++    [
++        ("US", "U.S. revenue 123", "U.K. revenue 456"),
++        ("U.S.", "US revenue 123", "UK revenue 456"),
++        ("u.s.", "us revenue 123", "uk revenue 456"),
++        ("US", "us revenue 123", "UK revenue 456"),
++        ("IT", "IT services revenue 123", "It is a pronoun in this sentence"),
++        ("IT spending", "IT spending 123", "It is recorded as spending"),
++        ("3M", "3m revenue 123", "3N revenue 456"),
++        ("D&A", "Depreciation and amortization 123", "D and A are separate labels"),
++        ("depreciation and amortization", "D&A 123", "D and A are separate labels"),
++        ("d & a", "DEPRECIATION AND AMORTIZATION 123", "Depreciation alone is 456"),
++        ("P&L", "Profit and loss 123", "P and L are separate labels"),
++        ("profit and loss", "P & L 123", "P and L are separate labels"),
++        ("p & l", "PROFIT AND LOSS 123", "Profit alone is 456"),
++        ("capex", "Capital spending 123", "Capital stock 456"),
++        ("capital spending", "Capex 123", "Spending on payroll 456"),
++        ("year-over-year revenue", "Year over year revenue 123", "Revenue for the year ended 456"),
++        ("year over year revenue", "Year-over-year revenue 123", "Revenue for the year ended 456"),
++    ],
++)
++def test_query_formats_find_the_same_evidence_without_boosting_nearby_symbols(tmp_path, question, target, distractor):
++    async def scenario():
++        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
++            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
++            memory = await _store(runtime, [("evidence", [target]), ("other", [distractor] * 21)], "formats")
++            citations = await search_pdf_pages(memory, question, limit=20)
++            assert citations
++            assert len(citations) == 1
++            for citation in citations:
++                record = await memory.get(GetMemoryEntryRequest(citation=citation))
++                assert record.entry.sources[0].source_id.startswith("pdf:evidence:")
++                assert target in record.entry.text
++
++    asyncio.run(scenario())
++
++
++DISJOINT = [
++    ("ebitda", "depreciation"),
++    ("ebitda", "amortization"),
++    ("capex", "capital"),
++    ("capex", "spending"),
++    ("restructuring", "impairment"),
++    ("restructuring", "severance"),
++    ("impairment", "severance"),
++    ("pension", "retirement"),
++    ("pension", "benefits"),
++    ("retirement", "benefits"),
++    ("equity", "stockholders"),
++]
++
++
++@pytest.mark.parametrize(("left", "right"), DISJOINT)
++def test_distinct_financial_concepts_are_not_bidirectional_synonyms(tmp_path, left, right):
++    async def scenario():
++        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
++            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
++            first = await _store(runtime, [("left", [f"{left} 123"])], "left")
++            second = await _store(runtime, [("right", [f"{right} 456"])], "right")
++            assert await search_pdf_pages(first, left)
++            assert await search_pdf_pages(second, right)
++            assert await search_pdf_pages(first, right) == ()
++            assert await search_pdf_pages(second, left) == ()
++
++    asyncio.run(scenario())
++
++
++def test_case_fallback_and_limits_keep_scope_and_physical_page_identity(tmp_path):
++    async def scenario():
++        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
++            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
++            allowed = await _store(
++                runtime, [("first", ["3m revenue 123"] * 12), ("second", ["3m revenue 456"] * 12)], "allowed"
++            )
++            forbidden = await _store(runtime, [("private", ["3M forbidden-only"] * 22)], "private")
++            default = await search_pdf_pages(allowed, "3M")
++            assert len(default) == 10
++            assert len(await search_pdf_pages(allowed, "3M", 7)) == 7
++            twenty = await search_pdf_pages(allowed, "3M", 20)
++            all_pages = await search_pdf_pages(allowed, "3M", 30)
++            assert len(twenty) == 20 and len(all_pages) == 24
++            sources = [
++                (await allowed.get(GetMemoryEntryRequest(citation=c))).entry.sources[0].source_id for c in all_pages
++            ]
++            assert len(set(sources)) == 24
++            assert any(s.startswith("pdf:first:") and s.endswith(":1") for s in sources)
++            assert any(s.startswith("pdf:second:") and s.endswith(":1") for s in sources)
++            assert all("private" not in s for s in sources)
++            assert await search_pdf_pages(allowed, "forbidden-only") == ()
++            assert await search_pdf_pages(forbidden, "forbidden-only")
++
++    asyncio.run(scenario())
++
++
++def test_dotted_and_case_variants_remain_equivalent_when_they_coexist(tmp_path):
++    async def scenario():
++        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
++            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
++            memory = await _store(
++                runtime, [("country", ["US revenue 123", "U.S. revenue 456", "us revenue 789"])], "mixed"
++            )
++            for question in ("US", "U.S.", "u.s."):
++                citations = await search_pdf_pages(memory, question, 20)
++                assert len(citations) == 3
++                sources = [
++                    (await memory.get(GetMemoryEntryRequest(citation=c))).entry.sources[0].source_id for c in citations
++                ]
++                assert len(set(sources)) == 3
++
++    asyncio.run(scenario())
++
++
++@pytest.mark.parametrize(
++    ("question", "text"),
++    [
++        ("year-over-year", "Year over year growth 123"),
++        ("year over year", "Year-over-year growth 123"),
++    ],
++)
++def test_year_over_year_phrase_does_not_mean_any_mention_of_year(tmp_path, question, text):
++    async def scenario():
++        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
++            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
++            memory = await _store(runtime, [("comparison", [text]), ("date", ["Year ended 2022"] * 21)], "comparison")
++            citations = await search_pdf_pages(memory, question, 20)
++            assert len(citations) == 1
++            record = await memory.get(GetMemoryEntryRequest(citation=citations[0]))
++            assert record.entry.sources[0].source_id.startswith("pdf:comparison:")
++
++    asyncio.run(scenario())
+--- /dev/null
++++ b/tests/test_pdf_final_closure.py
+@@ -0,0 +1,209 @@
++"""Byte-level page-tree and xref regressions for the final closure."""
++
++import io
++import re
++
++import pytest
++from pypdf import PdfReader, PdfWriter
++from pypdf.generic import DictionaryObject, NameObject, NumberObject
++
++from tests.test_pdf_structure import _assert_reason, _objects, _parse, _pdf, _stream
++
++
++@pytest.mark.parametrize("encrypted", [False, True])
++@pytest.mark.parametrize("count", [1, 2])
++def test_hidden_invalid_page_is_rejected_independently_of_count(encrypted, count):
++    writer = PdfWriter()
++    writer.add_blank_page(612, 792)
++    writer.add_blank_page(612, 792)
++    writer.pages[1][NameObject("/Contents")] = NumberObject(42)
++    root_pages = writer.root_object["/Pages"]
++    assert isinstance(root_pages, DictionaryObject)
++    root_pages[NameObject("/Count")] = NumberObject(count)
++    if encrypted:
++        writer.encrypt("")
++    output = io.BytesIO()
++    writer.write(output)
++    _assert_reason(output.getvalue(), "Page tree count|content reference does not resolve")
++
++
++@pytest.mark.parametrize("encrypted", [False, True])
++def test_valid_encrypted_or_plain_blank_pages_keep_order(encrypted):
++    writer = PdfWriter()
++    for _ in range(3):
++        writer.add_blank_page(612, 792)
++    if encrypted:
++        writer.encrypt("")
++    output = io.BytesIO()
++    writer.write(output)
++    assert [(p.page_number, p.text) for p in _parse(output.getvalue())] == [(1, ""), (2, ""), (3, "")]
++
++
++@pytest.mark.parametrize("bad", [b"null", b"42", b"<< /Type /Bogus >>", b"<< >>"])
++def test_kids_cannot_silently_skip_nonpages(bad):
++    objects = _objects()
++    objects[4] = bad
++    objects[2] = objects[2].replace(b"/Count 2", b"/Count 1")
++    _assert_reason(_pdf(objects), "Invalid page tree")
++
++
++@pytest.mark.parametrize("count", [b"2.0", b"(2)", b"true", b"-1"])
++def test_page_tree_count_is_a_nonnegative_integer(count):
++    objects = _objects()
++    objects[2] = objects[2].replace(b"/Count 2", b"/Count " + count)
++    _assert_reason(_pdf(objects), "Page tree count")
++
++
++def test_intermediate_count_is_validated():
++    objects = _objects()
++    objects[2] = b"<< /Type /Pages /Kids [8 0 R] /Count 2 >>"
++    objects[8] = b"<< /Type /Pages /Parent 2 0 R /Kids [3 0 R 4 0 R] /Count 1 >>"
++    _assert_reason(_pdf(objects), "Page tree count")
++
++
++def _hybrid(kind=1, generation=0, bad_offset=False, indirect_length=False):
++    data = bytearray(b"%PDF-1.7\n")
++    offsets = {}
++    objects = _objects()
++    if indirect_length:
++        objects[8] = b"7"
++    for number, body in objects.items():
++        offsets[number] = len(data)
++        data += f"{number} 0 obj\n".encode() + body + b"\nendobj\n"
++    companion = len(data)
++    payload = bytes([kind]) + (1 if bad_offset else offsets[7]).to_bytes(4, "big") + bytes(2)
++    stream = _stream(payload, b"/Type /XRef /Size 11 /Index [7 1] /W [1 4 2]")
++    if indirect_length:
++        stream = stream.replace(b"/Length 7 ", b"/Length 8 0 R ")
++    data += b"10 0 obj\n" + stream + b"\nendobj\n"
++    main = len(data)
++    data += b"xref\n0 11\n0000000000 65535 f \n"
++    for number in range(1, 11):
++        if number == 7:
++            data += f"0000000000 {generation:05d} f \n".encode()
++        elif number in offsets:
++            data += f"{offsets[number]:010d} 00000 n \n".encode()
++        else:
++            data += b"0000000000 00000 f \n"
++    return (
++        bytes(data) + f"trailer\n<< /Size 11 /Root 1 0 R /XRefStm {companion} >>\nstartxref\n{main}\n%%EOF\n".encode()
++    )
++
++
++def test_hybrid_type1_overrides_free_placeholder_and_free_cache():
++    pages = _parse(_hybrid())
++    assert len(pages) == 2 and "Second page" in pages[1].text
++
++
++def test_hybrid_length_uses_classic_integer_without_reader_initialization_attributeerror():
++    pages = _parse(_hybrid(indirect_length=True))
++    assert len(pages) == 2 and "Second page" in pages[1].text
++
++
++@pytest.mark.parametrize("kind", [0, 3])
++def test_hybrid_free_and_invalid_type_are_rejected(kind):
++    _assert_reason(_hybrid(kind), "freed object|Unknown cross-reference entry type")
++
++
++def test_hybrid_does_not_resurrect_a_deleted_generation():
++    _assert_reason(_hybrid(generation=1), "Hybrid cross-reference generation conflict")
++
++
++def test_hybrid_type1_bad_offset_is_not_recovered():
++    _assert_reason(_hybrid(bad_offset=True), "offset does not identify")
++
++
++def _incremental_lengths():
++    objects = _objects()
++    objects[8] = b"70"
++    raw = _pdf(objects).replace(b"/Length 70 /Type /XRef", b"/Length 8 0 R /Type /XRef")
++    match = re.search(rb"startxref\n(\d+)", raw)
++    assert match is not None
++    previous = int(match[1])
++    length_offset = len(raw)
++    raw += b"8 0 obj\n14\nendobj\n"
++    offset = len(raw)
++    payload = b"\x01" + length_offset.to_bytes(4, "big") + bytes(2) + b"\x01" + offset.to_bytes(4, "big") + bytes(2)
++    attrs = f"/Type /XRef /Size 11 /Index [8 1 10 1] /W [1 4 2] /Root 1 0 R /Prev {previous}".encode()
++    raw += b"10 0 obj\n" + _stream(payload, attrs).replace(b"/Length 14 ", b"/Length 8 0 R ") + b"\nendobj\n"
++    return raw + f"startxref\n{offset}\n%%EOF\n".encode()
++
++
++def test_indirect_length_uses_each_incremental_revision():
++    pages = _parse(_incremental_lengths())
++    assert len(pages) == 2 and "Second page" in pages[1].text
++
++
++def test_main_xrefstm_is_explicitly_rejected_without_attributeerror():
++    raw = _pdf().replace(b"/Type /XRef /Size", b"/Type /XRef /XRefStm 1 /Size")
++    _assert_reason(raw, "Main xref stream must not contain /XRefStm")
++
++
++def test_main_xrefstm_with_indirect_length_has_an_explicit_strict_policy():
++    objects = _objects()
++    objects[8] = b"7"
++    objects[10] = _stream(bytes(7), b"/Type /XRef /Size 11 /Index [0 1] /W [1 4 2]").replace(
++        b"/Length 7 ", b"/Length 8 0 R "
++    )
++    raw = _pdf(objects)
++    companion = raw.index(b"10 0 obj")
++    raw = raw.replace(b"/Type /XRef /Size 10", f"/Type /XRef /XRefStm {companion} /Size 10".encode())
++    _assert_reason(raw, "Main xref stream must not contain /XRefStm")
++
++
++def test_stream_length_malformed_name_fails_with_pdf_reason():
++    raw = _pdf().replace(b"/Length 70 /Type", b"/Length /Bogus /Type")
++    _assert_reason(raw, "Xref stream Length must be an integer or indirect reference")
++
++
++def test_classic_invalid_type_flag_is_rejected():
++    writer = PdfWriter()
++    writer.add_blank_page(612, 792)
++    output = io.BytesIO()
++    writer.write(output)
++    raw = output.getvalue().replace(b"00000 n", b"00000 z", 1)
++    _assert_reason(raw, "Invalid classic cross-reference entry flag")
++
++
++def test_generation_65535_is_free_and_never_live():
++    _assert_reason(_pdf(entries={7: (1, 1, 65535)}), "Invalid live cross-reference generation")
++
++
++def test_forward_prev_still_validates_the_target_section():
++    raw = _pdf()
++    match = re.search(rb"startxref\n(\d+)", raw)
++    assert match is not None
++    offset = int(match[1])
++    forward = len(raw) + 100
++    raw = raw.replace(b"/Type /XRef /Size", f"/Type /XRef /Prev {forward} /Size".encode())
++    raw += b" " * (forward - len(raw)) + b"xref\n"
++    _assert_reason(raw, "Classic cross-reference trailer is missing")
++    assert offset < forward
++
++
++def test_forward_prev_with_valid_sections_preserves_all_pages():
++    # Linearized PDFs can point from the first xref to a physically later one.
++    # Authority follows /Prev, not sorted byte offsets.
++    data = bytearray(b"%PDF-1.7\n")
++    main = len(data)
++    data += b"xref\n0 1\n0000000000 65535 f \ntrailer\n<< /Size 10 /Root 1 0 R /Prev 0000000000 >>\n"
++    offsets = {}
++    for number, body in _objects().items():
++        offsets[number] = len(data)
++        data += f"{number} 0 obj\n".encode() + body + b"\nendobj\n"
++    previous = len(data)
++    data = data.replace(b"/Prev 0000000000", f"/Prev {previous:010d}".encode())
++    entries = {number: (1, offset, 0) for number, offset in offsets.items()}
++    entries[9] = (1, previous, 0)
++    payload = b"".join(
++        bytes([k]) + a.to_bytes(4, "big") + b.to_bytes(2, "big")
++        for k, a, b in (entries.get(n, (0, 0, 0)) for n in range(10))
++    )
++    data += b"9 0 obj\n" + _stream(payload, b"/Type /XRef /Size 10 /W [1 4 2]") + b"\nendobj\n"
++    data += f"startxref\n{main}\n%%EOF\n".encode()
++    pages = _parse(bytes(data))
++    assert len(pages) == 2 and "Second page" in pages[1].text
++
++
++def test_valid_input_is_readable_by_native_reader_too():
++    assert len(PdfReader(io.BytesIO(_pdf()), strict=True).pages) == 2
+--- /dev/null
++++ b/tests/e2e/test_pdf_final_closure_runtime.py
+@@ -0,0 +1,78 @@
++"""Whole citation-set precision on real scoped Memory, not just the first hit."""
++
++import asyncio
++
++import pytest
++
++from powercontext.builtin.runtime import GetMemoryEntryRequest, open_builtin_runtime
++from powercontext.sources import manifest_for_definition
++from powercontext.sources.pdf_pages import PDF_PAGE_SOURCE_DEFINITION, search_pdf_pages
++from tests.e2e.test_pdf_pages_evidence import _config, _PDFPagePipeline
++from tests.e2e.test_pdf_query_edges_runtime import _store
++
++
++@pytest.mark.parametrize(
++    ("question", "good", "bad"),
++    [
++        ("US", ["US revenue", "U.S. revenue", "us revenue"], "Customers pay us and give us information"),
++        ("U.S. revenue", ["US revenue", "U.S. revenue"], "Revenue was paid to us by customers"),
++        ("UK", ["UK revenue", "U.K. revenue"], "US revenue and us as a pronoun"),
++        ("U.K.", ["UK revenue", "U.K. revenue"], "US revenue and us as a pronoun"),
++        ("D&A 2023", ["Depreciation and amortization 2023", "D&A 2023"], "Depreciation 2023 without amortization"),
++        ("P&L 2023", ["Profit and loss 2023", "P&L 2023"], "Profit 2023 without a loss statement"),
++        ("depreciation, and amortization", ["D&A 2023"], "Amortization only 2023"),
++        ("D&A", ["Depreciation, amortization 2023"], "Depreciation alone 2023"),
++        ("3M", ["3M revenue", "3m revenue"], "3N revenue"),
++        (
++            "Operating income and D&A 2023",
++            ["Operating income 2023", "Depreciation and amortization 2023"],
++            "Revenue 2023",
++        ),
++        ("D&A and P&L 2023", ["D&A 2023", "P&L 2023"], "Revenue 2023"),
++    ],
++)
++def test_all_returned_citations_are_relevant_and_scoped(tmp_path, question, good, bad):
++    async def scenario():
++        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
++            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
++            memory = await _store(runtime, [("good", good), ("bad", [bad] * 22)], "allowed")
++            await _store(runtime, [("private", good)], "forbidden")
++            citations = await search_pdf_pages(memory, question, 20)
++            assert len(citations) == len(good)
++            sources = []
++            for citation in citations:
++                entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
++                source = entry.sources[0].source_id
++                assert source.startswith("pdf:good:"), entry.text
++                assert entry.text.split("\n", 1)[1] in good
++                sources.append(source)
++            assert len(set(sources)) == len(good)
++
++    asyncio.run(scenario())
++
++
++@pytest.mark.parametrize("question", ["e.g.", "i.e.", '"us"', '"it"'])
++def test_examples_and_quoted_pronouns_are_not_business_identifiers(tmp_path, question):
++    async def scenario():
++        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
++            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
++            memory = await _store(runtime, [("noise", ["e.g. i.e. give us it as an example"] * 22)], "examples")
++            assert await search_pdf_pages(memory, question, 20) == ()
++
++    asyncio.run(scenario())
++
++
++@pytest.mark.parametrize("date", ["December 31, 2023", "Dec. 31, 2023", "12/31/2023", "31 December 2023", "2023-12-31"])
++def test_dates_do_not_outvote_the_textual_evidence(tmp_path, date):
++    async def scenario():
++        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
++            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
++            memory = await _store(
++                runtime, [("target", ["Pension obligation for employees"]), ("noise", [f"Revenue {date}"] * 25)], "date"
++            )
++            citations = await search_pdf_pages(memory, f"Pension {date}", 20)
++            assert citations
++            first = (await memory.get(GetMemoryEntryRequest(citation=citations[0]))).entry
++            assert first.sources[0].source_id.startswith("pdf:target:")
++
++    asyncio.run(scenario())

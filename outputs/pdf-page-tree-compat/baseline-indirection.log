@@ -1,0 +1,1346 @@
+..FFFFFFFFFFFF....FFFFFFFF..                                             [100%]
+=================================== FAILURES ===================================
+_ test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields1-False] _
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfd26e3d40>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+>           physical_count = _validate_page_tree(reader)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/powercontext/sources/pdf_pages.py:1166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:1214: in _validate_page_tree
+    return walk(root.get("/Pages"), 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reference = IndirectObject(2, 0, 140461845921088), depth = 0
+
+    def walk(reference: Any, depth: int) -> int:
+        if depth > 256 or not isinstance(reference, IndirectObject):
+            raise PdfReadError("Invalid page tree: /Kids must contain indirect page nodes")  # noqa: TRY003
+        key = (reference.idnum, reference.generation)
+        if key in seen:
+            raise PdfReadError("Duplicate page object reference or circular page tree")  # noqa: TRY003
+        seen.add(key)
+        node = reference.get_object()
+        if not isinstance(node, DictionaryObject):
+            raise PdfReadError("Invalid page tree: node is not a dictionary")  # noqa: TRY003
+        if node.get("/Type") == "/Page":
+            if "/Kids" in node:
+                raise PdfReadError("Invalid page tree: leaf contains /Kids")  # noqa: TRY003
+            return 1
+        if node.get("/Type") != "/Pages" or not isinstance(node.get("/Kids"), ArrayObject):
+            raise PdfReadError("Invalid page tree: expected /Pages or /Page")  # noqa: TRY003
+        count = node.get("/Count")
+        if not isinstance(count, NumberObject) or count < 0:
+>           raise PdfReadError("Page tree count must be a nonnegative integer")  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pypdf.errors.PdfReadError: Page tree count must be a nonnegative integer
+
+src/powercontext/sources/pdf_pages.py:1208: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+fields = ('/Count',), encrypted = False
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize("fields", [(), ("/Count",), ("/Kids",), ("/Type",), ("/Count", "/Kids", "/Type")])
+    def test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages(fields, encrypted):
+        raw = _document(fields, encrypted)
+        native = PdfReader(io.BytesIO(raw), strict=True)
+        if encrypted:
+            assert native.decrypt("")
+        expected = [page.extract_text() or "" for page in native.pages]
+        assert len(expected) == 3
+        assert "First page" in expected[0] and "Second page" in expected[1] and not expected[2].strip()
+>       pages = parse_pdf_document(PDFDocumentInput(document_id="indirect-tree", content=raw))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_page_tree_indirection.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:496: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:1108: in _extract_pages
+    pages = _read_pages(reader)
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfd26e3d40>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+            physical_count = _validate_page_tree(reader)
+            # get_num_pages() trusts /Count on encrypted PDFs. Flatten only after
+            # independently validating every /Kids node, then use the actual list.
+            reader._flatten(False)
+            pages = list(reader.flattened_pages or ())
+            references = [
+                (p.indirect_reference.idnum, p.indirect_reference.generation)
+                for p in pages
+                if p.indirect_reference is not None
+            ]
+            if len(set(references)) != len(references):
+                raise PdfReadError("Duplicate page object reference")  # noqa: TRY003, TRY301
+            if len(pages) != physical_count:
+                raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003, TRY301
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+src/powercontext/sources/pdf_pages.py:1181: ValueError
+_ test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields1-True] _
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfd26e1b20>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+>           physical_count = _validate_page_tree(reader)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/powercontext/sources/pdf_pages.py:1166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:1214: in _validate_page_tree
+    return walk(root.get("/Pages"), 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reference = IndirectObject(2, 0, 140461845912352), depth = 0
+
+    def walk(reference: Any, depth: int) -> int:
+        if depth > 256 or not isinstance(reference, IndirectObject):
+            raise PdfReadError("Invalid page tree: /Kids must contain indirect page nodes")  # noqa: TRY003
+        key = (reference.idnum, reference.generation)
+        if key in seen:
+            raise PdfReadError("Duplicate page object reference or circular page tree")  # noqa: TRY003
+        seen.add(key)
+        node = reference.get_object()
+        if not isinstance(node, DictionaryObject):
+            raise PdfReadError("Invalid page tree: node is not a dictionary")  # noqa: TRY003
+        if node.get("/Type") == "/Page":
+            if "/Kids" in node:
+                raise PdfReadError("Invalid page tree: leaf contains /Kids")  # noqa: TRY003
+            return 1
+        if node.get("/Type") != "/Pages" or not isinstance(node.get("/Kids"), ArrayObject):
+            raise PdfReadError("Invalid page tree: expected /Pages or /Page")  # noqa: TRY003
+        count = node.get("/Count")
+        if not isinstance(count, NumberObject) or count < 0:
+>           raise PdfReadError("Page tree count must be a nonnegative integer")  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pypdf.errors.PdfReadError: Page tree count must be a nonnegative integer
+
+src/powercontext/sources/pdf_pages.py:1208: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+fields = ('/Count',), encrypted = True
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize("fields", [(), ("/Count",), ("/Kids",), ("/Type",), ("/Count", "/Kids", "/Type")])
+    def test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages(fields, encrypted):
+        raw = _document(fields, encrypted)
+        native = PdfReader(io.BytesIO(raw), strict=True)
+        if encrypted:
+            assert native.decrypt("")
+        expected = [page.extract_text() or "" for page in native.pages]
+        assert len(expected) == 3
+        assert "First page" in expected[0] and "Second page" in expected[1] and not expected[2].strip()
+>       pages = parse_pdf_document(PDFDocumentInput(document_id="indirect-tree", content=raw))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_page_tree_indirection.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:496: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:1108: in _extract_pages
+    pages = _read_pages(reader)
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfd26e1b20>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+            physical_count = _validate_page_tree(reader)
+            # get_num_pages() trusts /Count on encrypted PDFs. Flatten only after
+            # independently validating every /Kids node, then use the actual list.
+            reader._flatten(False)
+            pages = list(reader.flattened_pages or ())
+            references = [
+                (p.indirect_reference.idnum, p.indirect_reference.generation)
+                for p in pages
+                if p.indirect_reference is not None
+            ]
+            if len(set(references)) != len(references):
+                raise PdfReadError("Duplicate page object reference")  # noqa: TRY003, TRY301
+            if len(pages) != physical_count:
+                raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003, TRY301
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+src/powercontext/sources/pdf_pages.py:1181: ValueError
+_ test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields2-False] _
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfdba3fad0>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+>           physical_count = _validate_page_tree(reader)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/powercontext/sources/pdf_pages.py:1166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:1214: in _validate_page_tree
+    return walk(root.get("/Pages"), 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reference = IndirectObject(2, 0, 140462000437968), depth = 0
+
+    def walk(reference: Any, depth: int) -> int:
+        if depth > 256 or not isinstance(reference, IndirectObject):
+            raise PdfReadError("Invalid page tree: /Kids must contain indirect page nodes")  # noqa: TRY003
+        key = (reference.idnum, reference.generation)
+        if key in seen:
+            raise PdfReadError("Duplicate page object reference or circular page tree")  # noqa: TRY003
+        seen.add(key)
+        node = reference.get_object()
+        if not isinstance(node, DictionaryObject):
+            raise PdfReadError("Invalid page tree: node is not a dictionary")  # noqa: TRY003
+        if node.get("/Type") == "/Page":
+            if "/Kids" in node:
+                raise PdfReadError("Invalid page tree: leaf contains /Kids")  # noqa: TRY003
+            return 1
+        if node.get("/Type") != "/Pages" or not isinstance(node.get("/Kids"), ArrayObject):
+>           raise PdfReadError("Invalid page tree: expected /Pages or /Page")  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pypdf.errors.PdfReadError: Invalid page tree: expected /Pages or /Page
+
+src/powercontext/sources/pdf_pages.py:1205: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+fields = ('/Kids',), encrypted = False
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize("fields", [(), ("/Count",), ("/Kids",), ("/Type",), ("/Count", "/Kids", "/Type")])
+    def test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages(fields, encrypted):
+        raw = _document(fields, encrypted)
+        native = PdfReader(io.BytesIO(raw), strict=True)
+        if encrypted:
+            assert native.decrypt("")
+        expected = [page.extract_text() or "" for page in native.pages]
+        assert len(expected) == 3
+        assert "First page" in expected[0] and "Second page" in expected[1] and not expected[2].strip()
+>       pages = parse_pdf_document(PDFDocumentInput(document_id="indirect-tree", content=raw))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_page_tree_indirection.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:496: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:1108: in _extract_pages
+    pages = _read_pages(reader)
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfdba3fad0>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+            physical_count = _validate_page_tree(reader)
+            # get_num_pages() trusts /Count on encrypted PDFs. Flatten only after
+            # independently validating every /Kids node, then use the actual list.
+            reader._flatten(False)
+            pages = list(reader.flattened_pages or ())
+            references = [
+                (p.indirect_reference.idnum, p.indirect_reference.generation)
+                for p in pages
+                if p.indirect_reference is not None
+            ]
+            if len(set(references)) != len(references):
+                raise PdfReadError("Duplicate page object reference")  # noqa: TRY003, TRY301
+            if len(pages) != physical_count:
+                raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003, TRY301
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+src/powercontext/sources/pdf_pages.py:1181: ValueError
+_ test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields2-True] _
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfdb822fc0>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+>           physical_count = _validate_page_tree(reader)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/powercontext/sources/pdf_pages.py:1166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:1214: in _validate_page_tree
+    return walk(root.get("/Pages"), 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reference = IndirectObject(2, 0, 140461998223296), depth = 0
+
+    def walk(reference: Any, depth: int) -> int:
+        if depth > 256 or not isinstance(reference, IndirectObject):
+            raise PdfReadError("Invalid page tree: /Kids must contain indirect page nodes")  # noqa: TRY003
+        key = (reference.idnum, reference.generation)
+        if key in seen:
+            raise PdfReadError("Duplicate page object reference or circular page tree")  # noqa: TRY003
+        seen.add(key)
+        node = reference.get_object()
+        if not isinstance(node, DictionaryObject):
+            raise PdfReadError("Invalid page tree: node is not a dictionary")  # noqa: TRY003
+        if node.get("/Type") == "/Page":
+            if "/Kids" in node:
+                raise PdfReadError("Invalid page tree: leaf contains /Kids")  # noqa: TRY003
+            return 1
+        if node.get("/Type") != "/Pages" or not isinstance(node.get("/Kids"), ArrayObject):
+>           raise PdfReadError("Invalid page tree: expected /Pages or /Page")  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pypdf.errors.PdfReadError: Invalid page tree: expected /Pages or /Page
+
+src/powercontext/sources/pdf_pages.py:1205: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+fields = ('/Kids',), encrypted = True
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize("fields", [(), ("/Count",), ("/Kids",), ("/Type",), ("/Count", "/Kids", "/Type")])
+    def test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages(fields, encrypted):
+        raw = _document(fields, encrypted)
+        native = PdfReader(io.BytesIO(raw), strict=True)
+        if encrypted:
+            assert native.decrypt("")
+        expected = [page.extract_text() or "" for page in native.pages]
+        assert len(expected) == 3
+        assert "First page" in expected[0] and "Second page" in expected[1] and not expected[2].strip()
+>       pages = parse_pdf_document(PDFDocumentInput(document_id="indirect-tree", content=raw))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_page_tree_indirection.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:496: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:1108: in _extract_pages
+    pages = _read_pages(reader)
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfdb822fc0>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+            physical_count = _validate_page_tree(reader)
+            # get_num_pages() trusts /Count on encrypted PDFs. Flatten only after
+            # independently validating every /Kids node, then use the actual list.
+            reader._flatten(False)
+            pages = list(reader.flattened_pages or ())
+            references = [
+                (p.indirect_reference.idnum, p.indirect_reference.generation)
+                for p in pages
+                if p.indirect_reference is not None
+            ]
+            if len(set(references)) != len(references):
+                raise PdfReadError("Duplicate page object reference")  # noqa: TRY003, TRY301
+            if len(pages) != physical_count:
+                raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003, TRY301
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+src/powercontext/sources/pdf_pages.py:1181: ValueError
+_ test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields3-False] _
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfd250ea20>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+>           physical_count = _validate_page_tree(reader)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/powercontext/sources/pdf_pages.py:1166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:1214: in _validate_page_tree
+    return walk(root.get("/Pages"), 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reference = IndirectObject(2, 0, 140461843999264), depth = 0
+
+    def walk(reference: Any, depth: int) -> int:
+        if depth > 256 or not isinstance(reference, IndirectObject):
+            raise PdfReadError("Invalid page tree: /Kids must contain indirect page nodes")  # noqa: TRY003
+        key = (reference.idnum, reference.generation)
+        if key in seen:
+            raise PdfReadError("Duplicate page object reference or circular page tree")  # noqa: TRY003
+        seen.add(key)
+        node = reference.get_object()
+        if not isinstance(node, DictionaryObject):
+            raise PdfReadError("Invalid page tree: node is not a dictionary")  # noqa: TRY003
+        if node.get("/Type") == "/Page":
+            if "/Kids" in node:
+                raise PdfReadError("Invalid page tree: leaf contains /Kids")  # noqa: TRY003
+            return 1
+        if node.get("/Type") != "/Pages" or not isinstance(node.get("/Kids"), ArrayObject):
+>           raise PdfReadError("Invalid page tree: expected /Pages or /Page")  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pypdf.errors.PdfReadError: Invalid page tree: expected /Pages or /Page
+
+src/powercontext/sources/pdf_pages.py:1205: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+fields = ('/Type',), encrypted = False
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize("fields", [(), ("/Count",), ("/Kids",), ("/Type",), ("/Count", "/Kids", "/Type")])
+    def test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages(fields, encrypted):
+        raw = _document(fields, encrypted)
+        native = PdfReader(io.BytesIO(raw), strict=True)
+        if encrypted:
+            assert native.decrypt("")
+        expected = [page.extract_text() or "" for page in native.pages]
+        assert len(expected) == 3
+        assert "First page" in expected[0] and "Second page" in expected[1] and not expected[2].strip()
+>       pages = parse_pdf_document(PDFDocumentInput(document_id="indirect-tree", content=raw))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_page_tree_indirection.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:496: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:1108: in _extract_pages
+    pages = _read_pages(reader)
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfd250ea20>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+            physical_count = _validate_page_tree(reader)
+            # get_num_pages() trusts /Count on encrypted PDFs. Flatten only after
+            # independently validating every /Kids node, then use the actual list.
+            reader._flatten(False)
+            pages = list(reader.flattened_pages or ())
+            references = [
+                (p.indirect_reference.idnum, p.indirect_reference.generation)
+                for p in pages
+                if p.indirect_reference is not None
+            ]
+            if len(set(references)) != len(references):
+                raise PdfReadError("Duplicate page object reference")  # noqa: TRY003, TRY301
+            if len(pages) != physical_count:
+                raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003, TRY301
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+src/powercontext/sources/pdf_pages.py:1181: ValueError
+_ test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields3-True] _
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfd250cce0>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+>           physical_count = _validate_page_tree(reader)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/powercontext/sources/pdf_pages.py:1166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:1214: in _validate_page_tree
+    return walk(root.get("/Pages"), 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reference = IndirectObject(2, 0, 140461843991776), depth = 0
+
+    def walk(reference: Any, depth: int) -> int:
+        if depth > 256 or not isinstance(reference, IndirectObject):
+            raise PdfReadError("Invalid page tree: /Kids must contain indirect page nodes")  # noqa: TRY003
+        key = (reference.idnum, reference.generation)
+        if key in seen:
+            raise PdfReadError("Duplicate page object reference or circular page tree")  # noqa: TRY003
+        seen.add(key)
+        node = reference.get_object()
+        if not isinstance(node, DictionaryObject):
+            raise PdfReadError("Invalid page tree: node is not a dictionary")  # noqa: TRY003
+        if node.get("/Type") == "/Page":
+            if "/Kids" in node:
+                raise PdfReadError("Invalid page tree: leaf contains /Kids")  # noqa: TRY003
+            return 1
+        if node.get("/Type") != "/Pages" or not isinstance(node.get("/Kids"), ArrayObject):
+>           raise PdfReadError("Invalid page tree: expected /Pages or /Page")  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pypdf.errors.PdfReadError: Invalid page tree: expected /Pages or /Page
+
+src/powercontext/sources/pdf_pages.py:1205: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+fields = ('/Type',), encrypted = True
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize("fields", [(), ("/Count",), ("/Kids",), ("/Type",), ("/Count", "/Kids", "/Type")])
+    def test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages(fields, encrypted):
+        raw = _document(fields, encrypted)
+        native = PdfReader(io.BytesIO(raw), strict=True)
+        if encrypted:
+            assert native.decrypt("")
+        expected = [page.extract_text() or "" for page in native.pages]
+        assert len(expected) == 3
+        assert "First page" in expected[0] and "Second page" in expected[1] and not expected[2].strip()
+>       pages = parse_pdf_document(PDFDocumentInput(document_id="indirect-tree", content=raw))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_page_tree_indirection.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:496: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:1108: in _extract_pages
+    pages = _read_pages(reader)
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfd250cce0>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+            physical_count = _validate_page_tree(reader)
+            # get_num_pages() trusts /Count on encrypted PDFs. Flatten only after
+            # independently validating every /Kids node, then use the actual list.
+            reader._flatten(False)
+            pages = list(reader.flattened_pages or ())
+            references = [
+                (p.indirect_reference.idnum, p.indirect_reference.generation)
+                for p in pages
+                if p.indirect_reference is not None
+            ]
+            if len(set(references)) != len(references):
+                raise PdfReadError("Duplicate page object reference")  # noqa: TRY003, TRY301
+            if len(pages) != physical_count:
+                raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003, TRY301
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+src/powercontext/sources/pdf_pages.py:1181: ValueError
+_ test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields4-False] _
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfd25d1880>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+>           physical_count = _validate_page_tree(reader)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/powercontext/sources/pdf_pages.py:1166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:1214: in _validate_page_tree
+    return walk(root.get("/Pages"), 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reference = IndirectObject(2, 0, 140461844797568), depth = 0
+
+    def walk(reference: Any, depth: int) -> int:
+        if depth > 256 or not isinstance(reference, IndirectObject):
+            raise PdfReadError("Invalid page tree: /Kids must contain indirect page nodes")  # noqa: TRY003
+        key = (reference.idnum, reference.generation)
+        if key in seen:
+            raise PdfReadError("Duplicate page object reference or circular page tree")  # noqa: TRY003
+        seen.add(key)
+        node = reference.get_object()
+        if not isinstance(node, DictionaryObject):
+            raise PdfReadError("Invalid page tree: node is not a dictionary")  # noqa: TRY003
+        if node.get("/Type") == "/Page":
+            if "/Kids" in node:
+                raise PdfReadError("Invalid page tree: leaf contains /Kids")  # noqa: TRY003
+            return 1
+        if node.get("/Type") != "/Pages" or not isinstance(node.get("/Kids"), ArrayObject):
+>           raise PdfReadError("Invalid page tree: expected /Pages or /Page")  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pypdf.errors.PdfReadError: Invalid page tree: expected /Pages or /Page
+
+src/powercontext/sources/pdf_pages.py:1205: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+fields = ('/Count', '/Kids', '/Type'), encrypted = False
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize("fields", [(), ("/Count",), ("/Kids",), ("/Type",), ("/Count", "/Kids", "/Type")])
+    def test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages(fields, encrypted):
+        raw = _document(fields, encrypted)
+        native = PdfReader(io.BytesIO(raw), strict=True)
+        if encrypted:
+            assert native.decrypt("")
+        expected = [page.extract_text() or "" for page in native.pages]
+        assert len(expected) == 3
+        assert "First page" in expected[0] and "Second page" in expected[1] and not expected[2].strip()
+>       pages = parse_pdf_document(PDFDocumentInput(document_id="indirect-tree", content=raw))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_page_tree_indirection.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:496: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:1108: in _extract_pages
+    pages = _read_pages(reader)
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfd25d1880>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+            physical_count = _validate_page_tree(reader)
+            # get_num_pages() trusts /Count on encrypted PDFs. Flatten only after
+            # independently validating every /Kids node, then use the actual list.
+            reader._flatten(False)
+            pages = list(reader.flattened_pages or ())
+            references = [
+                (p.indirect_reference.idnum, p.indirect_reference.generation)
+                for p in pages
+                if p.indirect_reference is not None
+            ]
+            if len(set(references)) != len(references):
+                raise PdfReadError("Duplicate page object reference")  # noqa: TRY003, TRY301
+            if len(pages) != physical_count:
+                raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003, TRY301
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+src/powercontext/sources/pdf_pages.py:1181: ValueError
+_ test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields4-True] _
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfd250c0e0>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+>           physical_count = _validate_page_tree(reader)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/powercontext/sources/pdf_pages.py:1166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:1214: in _validate_page_tree
+    return walk(root.get("/Pages"), 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reference = IndirectObject(2, 0, 140461843988704), depth = 0
+
+    def walk(reference: Any, depth: int) -> int:
+        if depth > 256 or not isinstance(reference, IndirectObject):
+            raise PdfReadError("Invalid page tree: /Kids must contain indirect page nodes")  # noqa: TRY003
+        key = (reference.idnum, reference.generation)
+        if key in seen:
+            raise PdfReadError("Duplicate page object reference or circular page tree")  # noqa: TRY003
+        seen.add(key)
+        node = reference.get_object()
+        if not isinstance(node, DictionaryObject):
+            raise PdfReadError("Invalid page tree: node is not a dictionary")  # noqa: TRY003
+        if node.get("/Type") == "/Page":
+            if "/Kids" in node:
+                raise PdfReadError("Invalid page tree: leaf contains /Kids")  # noqa: TRY003
+            return 1
+        if node.get("/Type") != "/Pages" or not isinstance(node.get("/Kids"), ArrayObject):
+>           raise PdfReadError("Invalid page tree: expected /Pages or /Page")  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pypdf.errors.PdfReadError: Invalid page tree: expected /Pages or /Page
+
+src/powercontext/sources/pdf_pages.py:1205: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+fields = ('/Count', '/Kids', '/Type'), encrypted = True
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize("fields", [(), ("/Count",), ("/Kids",), ("/Type",), ("/Count", "/Kids", "/Type")])
+    def test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages(fields, encrypted):
+        raw = _document(fields, encrypted)
+        native = PdfReader(io.BytesIO(raw), strict=True)
+        if encrypted:
+            assert native.decrypt("")
+        expected = [page.extract_text() or "" for page in native.pages]
+        assert len(expected) == 3
+        assert "First page" in expected[0] and "Second page" in expected[1] and not expected[2].strip()
+>       pages = parse_pdf_document(PDFDocumentInput(document_id="indirect-tree", content=raw))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_page_tree_indirection.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:496: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:1108: in _extract_pages
+    pages = _read_pages(reader)
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7fbfd250c0e0>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+            physical_count = _validate_page_tree(reader)
+            # get_num_pages() trusts /Count on encrypted PDFs. Flatten only after
+            # independently validating every /Kids node, then use the actual list.
+            reader._flatten(False)
+            pages = list(reader.flattened_pages or ())
+            references = [
+                (p.indirect_reference.idnum, p.indirect_reference.generation)
+                for p in pages
+                if p.indirect_reference is not None
+            ]
+            if len(set(references)) != len(references):
+                raise PdfReadError("Duplicate page object reference")  # noqa: TRY003, TRY301
+            if len(pages) != physical_count:
+                raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003, TRY301
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+src/powercontext/sources/pdf_pages.py:1181: ValueError
+_ test_resolving_legal_indirection_does_not_relax_atomic_failure[count-null-Page tree count must be a nonnegative integer-False] _
+
+corruption = 'count-null'
+reason = 'Page tree count must be a nonnegative integer', encrypted = False
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize(
+        ("corruption", "reason"),
+        [
+            ("count-null", "Page tree count must be a nonnegative integer"),
+            ("count-wrong", "Page tree count does not match physical pages"),
+            ("kids-null", "Invalid page tree"),
+            ("kids-number", "Invalid page tree"),
+            ("count-absent", "Reference targets an absent object"),
+            ("kids-absent", "Reference targets an absent object"),
+            ("duplicate", "Duplicate page object reference"),
+            ("contents", "PDF page 2 could not be parsed"),
+            ("type", "Invalid page tree"),
+        ],
+    )
+    def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
+        raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
+>       _assert_reason(raw, reason)
+
+tests/test_pdf_page_tree_indirection.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.3\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<<\n/Type /Catalog\n/Pages 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/Type 12 0 R\n/Kids...4 00000 n \n0000000977 00000 n \n0000000999 00000 n \ntrailer\n<<\n/Size 15\n/Root 1 0 R\n>>\nstartxref\n1020\n%%EOF\n'
+reason = 'Page tree count must be a nonnegative integer'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page']
+E       assert None
+E        +  where None = <function search at 0x7fbfdc7f3600>('Page tree count must be a nonnegative integer', 'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page')
+E        +    where <function search at 0x7fbfdc7f3600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page' = <built-in method join of str object at 0x7fbfd269c7e0>(['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page'])
+E        +      where <built-in method join of str object at 0x7fbfd269c7e0> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_resolving_legal_indirection_does_not_relax_atomic_failure[count-null-Page tree count must be a nonnegative integer-True] _
+
+corruption = 'count-null'
+reason = 'Page tree count must be a nonnegative integer', encrypted = True
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize(
+        ("corruption", "reason"),
+        [
+            ("count-null", "Page tree count must be a nonnegative integer"),
+            ("count-wrong", "Page tree count does not match physical pages"),
+            ("kids-null", "Invalid page tree"),
+            ("kids-number", "Invalid page tree"),
+            ("count-absent", "Reference targets an absent object"),
+            ("kids-absent", "Reference targets an absent object"),
+            ("duplicate", "Duplicate page object reference"),
+            ("contents", "PDF page 2 could not be parsed"),
+            ("type", "Invalid page tree"),
+        ],
+    )
+    def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
+        raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
+>       _assert_reason(raw, reason)
+
+tests/test_pdf_page_tree_indirection.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.3\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<<\n/Type /Catalog\n/Pages 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/Type 12 0 R\n/Kids...3> <3533636265383063663133356266353331616339636433356361656330373663> ]\n/Encrypt 15 0 R\n>>\nstartxref\n1236\n%%EOF\n'
+reason = 'Page tree count must be a nonnegative integer'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page']
+E       assert None
+E        +  where None = <function search at 0x7fbfdc7f3600>('Page tree count must be a nonnegative integer', 'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page')
+E        +    where <function search at 0x7fbfdc7f3600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page' = <built-in method join of str object at 0x7fbfd269c7e0>(['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page'])
+E        +      where <built-in method join of str object at 0x7fbfd269c7e0> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_resolving_legal_indirection_does_not_relax_atomic_failure[count-wrong-Page tree count does not match physical pages-False] _
+
+corruption = 'count-wrong'
+reason = 'Page tree count does not match physical pages', encrypted = False
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize(
+        ("corruption", "reason"),
+        [
+            ("count-null", "Page tree count must be a nonnegative integer"),
+            ("count-wrong", "Page tree count does not match physical pages"),
+            ("kids-null", "Invalid page tree"),
+            ("kids-number", "Invalid page tree"),
+            ("count-absent", "Reference targets an absent object"),
+            ("kids-absent", "Reference targets an absent object"),
+            ("duplicate", "Duplicate page object reference"),
+            ("contents", "PDF page 2 could not be parsed"),
+            ("type", "Invalid page tree"),
+        ],
+    )
+    def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
+        raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
+>       _assert_reason(raw, reason)
+
+tests/test_pdf_page_tree_indirection.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.3\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<<\n/Type /Catalog\n/Pages 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/Type 12 0 R\n/Kids...4 00000 n \n0000000977 00000 n \n0000000999 00000 n \ntrailer\n<<\n/Size 15\n/Root 1 0 R\n>>\nstartxref\n1017\n%%EOF\n'
+reason = 'Page tree count does not match physical pages'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page']
+E       assert None
+E        +  where None = <function search at 0x7fbfdc7f3600>('Page tree count does not match physical pages', 'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page')
+E        +    where <function search at 0x7fbfdc7f3600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page' = <built-in method join of str object at 0x7fbfd269c7e0>(['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page'])
+E        +      where <built-in method join of str object at 0x7fbfd269c7e0> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_resolving_legal_indirection_does_not_relax_atomic_failure[count-wrong-Page tree count does not match physical pages-True] _
+
+corruption = 'count-wrong'
+reason = 'Page tree count does not match physical pages', encrypted = True
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize(
+        ("corruption", "reason"),
+        [
+            ("count-null", "Page tree count must be a nonnegative integer"),
+            ("count-wrong", "Page tree count does not match physical pages"),
+            ("kids-null", "Invalid page tree"),
+            ("kids-number", "Invalid page tree"),
+            ("count-absent", "Reference targets an absent object"),
+            ("kids-absent", "Reference targets an absent object"),
+            ("duplicate", "Duplicate page object reference"),
+            ("contents", "PDF page 2 could not be parsed"),
+            ("type", "Invalid page tree"),
+        ],
+    )
+    def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
+        raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
+>       _assert_reason(raw, reason)
+
+tests/test_pdf_page_tree_indirection.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.3\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<<\n/Type /Catalog\n/Pages 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/Type 12 0 R\n/Kids...4> <3930393739343539326538633364653137393361326639643139313430633134> ]\n/Encrypt 15 0 R\n>>\nstartxref\n1233\n%%EOF\n'
+reason = 'Page tree count does not match physical pages'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page']
+E       assert None
+E        +  where None = <function search at 0x7fbfdc7f3600>('Page tree count does not match physical pages', 'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page')
+E        +    where <function search at 0x7fbfdc7f3600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page' = <built-in method join of str object at 0x7fbfd269c7e0>(['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page'])
+E        +      where <built-in method join of str object at 0x7fbfd269c7e0> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_resolving_legal_indirection_does_not_relax_atomic_failure[count-absent-Reference targets an absent object-False] _
+
+corruption = 'count-absent', reason = 'Reference targets an absent object'
+encrypted = False
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize(
+        ("corruption", "reason"),
+        [
+            ("count-null", "Page tree count must be a nonnegative integer"),
+            ("count-wrong", "Page tree count does not match physical pages"),
+            ("kids-null", "Invalid page tree"),
+            ("kids-number", "Invalid page tree"),
+            ("count-absent", "Reference targets an absent object"),
+            ("kids-absent", "Reference targets an absent object"),
+            ("duplicate", "Duplicate page object reference"),
+            ("contents", "PDF page 2 could not be parsed"),
+            ("type", "Invalid page tree"),
+        ],
+    )
+    def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
+        raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
+>       _assert_reason(raw, reason)
+
+tests/test_pdf_page_tree_indirection.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.3\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<<\n/Type /Catalog\n/Pages 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/Type 12 0 R\n/Kids...7 00000 n \n0000000955 00000 n \n0000000978 00000 n \ntrailer\n<<\n/Size 14\n/Root 1 0 R\n>>\nstartxref\n1000\n%%EOF\n'
+reason = 'Reference targets an absent object'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page']
+E       assert None
+E        +  where None = <function search at 0x7fbfdc7f3600>('Reference targets an absent object', 'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page')
+E        +    where <function search at 0x7fbfdc7f3600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page' = <built-in method join of str object at 0x7fbfd269c7e0>(['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page'])
+E        +      where <built-in method join of str object at 0x7fbfd269c7e0> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_resolving_legal_indirection_does_not_relax_atomic_failure[count-absent-Reference targets an absent object-True] _
+
+corruption = 'count-absent', reason = 'Reference targets an absent object'
+encrypted = True
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize(
+        ("corruption", "reason"),
+        [
+            ("count-null", "Page tree count must be a nonnegative integer"),
+            ("count-wrong", "Page tree count does not match physical pages"),
+            ("kids-null", "Invalid page tree"),
+            ("kids-number", "Invalid page tree"),
+            ("count-absent", "Reference targets an absent object"),
+            ("kids-absent", "Reference targets an absent object"),
+            ("duplicate", "Duplicate page object reference"),
+            ("contents", "PDF page 2 could not be parsed"),
+            ("type", "Invalid page tree"),
+        ],
+    )
+    def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
+        raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
+>       _assert_reason(raw, reason)
+
+tests/test_pdf_page_tree_indirection.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b"%PDF-1.3\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<<\n/Type /Catalog\n/Pages 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/Type 12 0 R\n/Kids...4> <3931353232323962363561623738303035313334326463663233333931656334> ]\n/Encrypt 14 0 R\n>>\nstartxref\n1216\n%%EOF\n"
+reason = 'Reference targets an absent object'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page']
+E       assert None
+E        +  where None = <function search at 0x7fbfdc7f3600>('Reference targets an absent object', 'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page')
+E        +    where <function search at 0x7fbfdc7f3600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page' = <built-in method join of str object at 0x7fbfd269c7e0>(['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page'])
+E        +      where <built-in method join of str object at 0x7fbfd269c7e0> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_resolving_legal_indirection_does_not_relax_atomic_failure[kids-absent-Reference targets an absent object-False] _
+
+corruption = 'kids-absent', reason = 'Reference targets an absent object'
+encrypted = False
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize(
+        ("corruption", "reason"),
+        [
+            ("count-null", "Page tree count must be a nonnegative integer"),
+            ("count-wrong", "Page tree count does not match physical pages"),
+            ("kids-null", "Invalid page tree"),
+            ("kids-number", "Invalid page tree"),
+            ("count-absent", "Reference targets an absent object"),
+            ("kids-absent", "Reference targets an absent object"),
+            ("duplicate", "Duplicate page object reference"),
+            ("contents", "PDF page 2 could not be parsed"),
+            ("type", "Invalid page tree"),
+        ],
+    )
+    def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
+        raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
+>       _assert_reason(raw, reason)
+
+tests/test_pdf_page_tree_indirection.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.3\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<<\n/Type /Catalog\n/Pages 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/Type 12 0 R\n/Kids...7 00000 n \n0000000955 00000 n \n0000000978 00000 n \ntrailer\n<<\n/Size 14\n/Root 1 0 R\n>>\nstartxref\n1000\n%%EOF\n'
+reason = 'Reference targets an absent object'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page']
+E       assert None
+E        +  where None = <function search at 0x7fbfdc7f3600>('Reference targets an absent object', 'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page')
+E        +    where <function search at 0x7fbfdc7f3600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page' = <built-in method join of str object at 0x7fbfd269c7e0>(['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page'])
+E        +      where <built-in method join of str object at 0x7fbfd269c7e0> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_resolving_legal_indirection_does_not_relax_atomic_failure[kids-absent-Reference targets an absent object-True] _
+
+corruption = 'kids-absent', reason = 'Reference targets an absent object'
+encrypted = True
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize(
+        ("corruption", "reason"),
+        [
+            ("count-null", "Page tree count must be a nonnegative integer"),
+            ("count-wrong", "Page tree count does not match physical pages"),
+            ("kids-null", "Invalid page tree"),
+            ("kids-number", "Invalid page tree"),
+            ("count-absent", "Reference targets an absent object"),
+            ("kids-absent", "Reference targets an absent object"),
+            ("duplicate", "Duplicate page object reference"),
+            ("contents", "PDF page 2 could not be parsed"),
+            ("type", "Invalid page tree"),
+        ],
+    )
+    def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
+        raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
+>       _assert_reason(raw, reason)
+
+tests/test_pdf_page_tree_indirection.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.3\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<<\n/Type /Catalog\n/Pages 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/Type 12 0 R\n/Kids...9> <3661626165386434393735646635623430393033343037303434653335336539> ]\n/Encrypt 14 0 R\n>>\nstartxref\n1216\n%%EOF\n'
+reason = 'Reference targets an absent object'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page']
+E       assert None
+E        +  where None = <function search at 0x7fbfdc7f3600>('Reference targets an absent object', 'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page')
+E        +    where <function search at 0x7fbfdc7f3600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page' = <built-in method join of str object at 0x7fbfd269c7e0>(['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page'])
+E        +      where <built-in method join of str object at 0x7fbfd269c7e0> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_resolving_legal_indirection_does_not_relax_atomic_failure[duplicate-Duplicate page object reference-False] _
+
+corruption = 'duplicate', reason = 'Duplicate page object reference'
+encrypted = False
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize(
+        ("corruption", "reason"),
+        [
+            ("count-null", "Page tree count must be a nonnegative integer"),
+            ("count-wrong", "Page tree count does not match physical pages"),
+            ("kids-null", "Invalid page tree"),
+            ("kids-number", "Invalid page tree"),
+            ("count-absent", "Reference targets an absent object"),
+            ("kids-absent", "Reference targets an absent object"),
+            ("duplicate", "Duplicate page object reference"),
+            ("contents", "PDF page 2 could not be parsed"),
+            ("type", "Invalid page tree"),
+        ],
+    )
+    def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
+        raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
+>       _assert_reason(raw, reason)
+
+tests/test_pdf_page_tree_indirection.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.3\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<<\n/Type /Catalog\n/Pages 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/Type 12 0 R\n/Kids...16 00000 n \n0000000954 00000 n \n0000000977 00000 n \ntrailer\n<<\n/Size 14\n/Root 1 0 R\n>>\nstartxref\n999\n%%EOF\n'
+reason = 'Duplicate page object reference'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page']
+E       assert None
+E        +  where None = <function search at 0x7fbfdc7f3600>('Duplicate page object reference', 'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page')
+E        +    where <function search at 0x7fbfdc7f3600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page' = <built-in method join of str object at 0x7fbfd269c7e0>(['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page'])
+E        +      where <built-in method join of str object at 0x7fbfd269c7e0> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_resolving_legal_indirection_does_not_relax_atomic_failure[duplicate-Duplicate page object reference-True] _
+
+corruption = 'duplicate', reason = 'Duplicate page object reference'
+encrypted = True
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize(
+        ("corruption", "reason"),
+        [
+            ("count-null", "Page tree count must be a nonnegative integer"),
+            ("count-wrong", "Page tree count does not match physical pages"),
+            ("kids-null", "Invalid page tree"),
+            ("kids-number", "Invalid page tree"),
+            ("count-absent", "Reference targets an absent object"),
+            ("kids-absent", "Reference targets an absent object"),
+            ("duplicate", "Duplicate page object reference"),
+            ("contents", "PDF page 2 could not be parsed"),
+            ("type", "Invalid page tree"),
+        ],
+    )
+    def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
+        raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
+>       _assert_reason(raw, reason)
+
+tests/test_pdf_page_tree_indirection.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.3\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<<\n/Type /Catalog\n/Pages 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/Type 12 0 R\n/Kids...1> <3138313434636262663666336333643137346462326637323730373736313531> ]\n/Encrypt 14 0 R\n>>\nstartxref\n1215\n%%EOF\n'
+reason = 'Duplicate page object reference'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page']
+E       assert None
+E        +  where None = <function search at 0x7fbfdc7f3600>('Duplicate page object reference', 'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page')
+E        +    where <function search at 0x7fbfdc7f3600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page' = <built-in method join of str object at 0x7fbfd269c7e0>(['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page'])
+E        +      where <built-in method join of str object at 0x7fbfd269c7e0> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_resolving_legal_indirection_does_not_relax_atomic_failure[contents-PDF page 2 could not be parsed-False] _
+
+corruption = 'contents', reason = 'PDF page 2 could not be parsed'
+encrypted = False
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize(
+        ("corruption", "reason"),
+        [
+            ("count-null", "Page tree count must be a nonnegative integer"),
+            ("count-wrong", "Page tree count does not match physical pages"),
+            ("kids-null", "Invalid page tree"),
+            ("kids-number", "Invalid page tree"),
+            ("count-absent", "Reference targets an absent object"),
+            ("kids-absent", "Reference targets an absent object"),
+            ("duplicate", "Duplicate page object reference"),
+            ("contents", "PDF page 2 could not be parsed"),
+            ("type", "Invalid page tree"),
+        ],
+    )
+    def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
+        raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
+>       _assert_reason(raw, reason)
+
+tests/test_pdf_page_tree_indirection.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.3\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<<\n/Type /Catalog\n/Pages 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/Type 12 0 R\n/Kids...13 00000 n \n0000000951 00000 n \n0000000974 00000 n \ntrailer\n<<\n/Size 14\n/Root 1 0 R\n>>\nstartxref\n996\n%%EOF\n'
+reason = 'PDF page 2 could not be parsed'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page']
+E       assert None
+E        +  where None = <function search at 0x7fbfdc7f3600>('PDF page 2 could not be parsed', 'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page')
+E        +    where <function search at 0x7fbfdc7f3600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page' = <built-in method join of str object at 0x7fbfd269c7e0>(['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page'])
+E        +      where <built-in method join of str object at 0x7fbfd269c7e0> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_ test_resolving_legal_indirection_does_not_relax_atomic_failure[contents-PDF page 2 could not be parsed-True] _
+
+corruption = 'contents', reason = 'PDF page 2 could not be parsed'
+encrypted = True
+
+    @pytest.mark.parametrize("encrypted", [False, True])
+    @pytest.mark.parametrize(
+        ("corruption", "reason"),
+        [
+            ("count-null", "Page tree count must be a nonnegative integer"),
+            ("count-wrong", "Page tree count does not match physical pages"),
+            ("kids-null", "Invalid page tree"),
+            ("kids-number", "Invalid page tree"),
+            ("count-absent", "Reference targets an absent object"),
+            ("kids-absent", "Reference targets an absent object"),
+            ("duplicate", "Duplicate page object reference"),
+            ("contents", "PDF page 2 could not be parsed"),
+            ("type", "Invalid page tree"),
+        ],
+    )
+    def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
+        raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
+>       _assert_reason(raw, reason)
+
+tests/test_pdf_page_tree_indirection.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.3\n%\xe2\xe3\xcf\xd3\n1 0 obj\n<<\n/Type /Catalog\n/Pages 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/Type 12 0 R\n/Kids...5> <6564643031353637366165303135616335393932373835646639666231393965> ]\n/Encrypt 14 0 R\n>>\nstartxref\n1212\n%%EOF\n'
+reason = 'PDF page 2 could not be parsed'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page']
+E       assert None
+E        +  where None = <function search at 0x7fbfdc7f3600>('PDF page 2 could not be parsed', 'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page')
+E        +    where <function search at 0x7fbfdc7f3600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Invalid page tree: expected /Pages or /Page' = <built-in method join of str object at 0x7fbfd269c7e0>(['PDF document could not be read: PdfReadError', 'Invalid page tree: expected /Pages or /Page'])
+E        +      where <built-in method join of str object at 0x7fbfd269c7e0> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pdf_page_tree_indirection.py::test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields1-False]
+FAILED tests/test_pdf_page_tree_indirection.py::test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields1-True]
+FAILED tests/test_pdf_page_tree_indirection.py::test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields2-False]
+FAILED tests/test_pdf_page_tree_indirection.py::test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields2-True]
+FAILED tests/test_pdf_page_tree_indirection.py::test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields3-False]
+FAILED tests/test_pdf_page_tree_indirection.py::test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields3-True]
+FAILED tests/test_pdf_page_tree_indirection.py::test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields4-False]
+FAILED tests/test_pdf_page_tree_indirection.py::test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages[fields4-True]
+FAILED tests/test_pdf_page_tree_indirection.py::test_resolving_legal_indirection_does_not_relax_atomic_failure[count-null-Page tree count must be a nonnegative integer-False]
+FAILED tests/test_pdf_page_tree_indirection.py::test_resolving_legal_indirection_does_not_relax_atomic_failure[count-null-Page tree count must be a nonnegative integer-True]
+FAILED tests/test_pdf_page_tree_indirection.py::test_resolving_legal_indirection_does_not_relax_atomic_failure[count-wrong-Page tree count does not match physical pages-False]
+FAILED tests/test_pdf_page_tree_indirection.py::test_resolving_legal_indirection_does_not_relax_atomic_failure[count-wrong-Page tree count does not match physical pages-True]
+FAILED tests/test_pdf_page_tree_indirection.py::test_resolving_legal_indirection_does_not_relax_atomic_failure[count-absent-Reference targets an absent object-False]
+FAILED tests/test_pdf_page_tree_indirection.py::test_resolving_legal_indirection_does_not_relax_atomic_failure[count-absent-Reference targets an absent object-True]
+FAILED tests/test_pdf_page_tree_indirection.py::test_resolving_legal_indirection_does_not_relax_atomic_failure[kids-absent-Reference targets an absent object-False]
+FAILED tests/test_pdf_page_tree_indirection.py::test_resolving_legal_indirection_does_not_relax_atomic_failure[kids-absent-Reference targets an absent object-True]
+FAILED tests/test_pdf_page_tree_indirection.py::test_resolving_legal_indirection_does_not_relax_atomic_failure[duplicate-Duplicate page object reference-False]
+FAILED tests/test_pdf_page_tree_indirection.py::test_resolving_legal_indirection_does_not_relax_atomic_failure[duplicate-Duplicate page object reference-True]
+FAILED tests/test_pdf_page_tree_indirection.py::test_resolving_legal_indirection_does_not_relax_atomic_failure[contents-PDF page 2 could not be parsed-False]
+FAILED tests/test_pdf_page_tree_indirection.py::test_resolving_legal_indirection_does_not_relax_atomic_failure[contents-PDF page 2 could not be parsed-True]
+20 failed, 8 passed in 13.60s

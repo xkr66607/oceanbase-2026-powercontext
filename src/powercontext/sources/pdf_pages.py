@@ -35,6 +35,7 @@ import json
 import math
 import re
 from collections.abc import Sequence
+from itertools import zip_longest
 from typing import TYPE_CHECKING, Any, NamedTuple, Protocol
 from urllib.parse import quote
 
@@ -44,6 +45,7 @@ from pypdf._utils import read_non_whitespace, skip_over_comment
 from pypdf.errors import PdfReadError
 from pypdf.generic import (
     ArrayObject,
+    DictionaryObject,
     IndirectObject,
     NameObject,
     NullObject,
@@ -305,13 +307,20 @@ _WEIGHT_CONCEPT = 1.0
 _FINANCE_CONCEPT_GROUPS: tuple[tuple[str, ...], ...] = (
     ("revenue", "revenues", "sales"),
     ("income", "profit", "earnings"),
-    ("ebitda", "depreciation", "amortization"),
-    ("capex", "capital", "spending"),
-    ("restructuring", "impairment", "severance"),
-    ("pension", "retirement", "benefits"),
+    ("ebitda",),
+    ("depreciation",),
+    ("amortization",),
+    ("capex", "capital spending", "capital expenditures"),
+    ("restructuring",),
+    ("impairment",),
+    ("severance",),
+    ("pension",),
+    ("retirement",),
+    ("benefits",),
     ("tax", "taxes"),
     ("debt", "borrowings"),
-    ("equity", "stockholders"),
+    ("equity",),
+    ("stockholders",),
     ("segment", "segments", "division", "divisions"),
     ("geography", "geographies", "geographic", "region", "regions"),
     ("competition", "competitors", "competitive"),
@@ -395,6 +404,7 @@ class _Lookup(NamedTuple):
     weight: float
     decisive: bool = True
     original: bool = False
+    anchor: bool = False
 
 
 class PDFDocumentInput(BaseModel):
@@ -667,7 +677,7 @@ async def _collect_candidates(
             evidence, order, existing, anchor, lexical = collected.get(key, (0.0, 0.0, hit, 0.0, 0.0))
             if lookup.original and lookup.decisive:
                 lexical += lookup.weight * float(hit.score)
-            if lookup.weight == 0:
+            if lookup.anchor:
                 anchor = max(anchor, 1.0 / rank)
             if lookup.decisive:
                 collected[key] = (max(evidence, lookup.weight * float(hit.score)), order, existing, anchor, lexical)
@@ -688,25 +698,17 @@ def _rank(
     rather than unconditionally outranking a page absent from that channel.
     """
     groups: set[frozenset[str]] = set()
+    ordering_terms = _ordering_terms(question)
     for term in _query_terms(question):
-        if term.isdigit() and len(term) == 4:
+        if term in ordering_terms:
             continue
         forms = _FINANCE_CONCEPTS.get(_singular(term), (term, *_variants(term)))
         groups.add(frozenset(_singular(form) for form in forms))
-    tokens = {key: {_singular(t) for t in _tokens(value[2].text.lower())} for key, value in candidates.items()}
+    tokens = {key: {_singular(t) for t in _tokens(value[2].text)} for key, value in candidates.items()}
     matched = {group: {key for key, terms in tokens.items() if group.intersection(terms)} for group in groups}
     weights = {group: math.log1p(len(candidates) / len(keys)) for group, keys in matched.items() if keys}
     coverage = {key: math.fsum(weights[g] for g in weights if key in matched[g]) for key in candidates}
-    literal = question.strip().strip('"“”')
-    exact = bool(re.fullmatch(r"[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*", literal)) and (
-        len(literal) < 3 or not literal.isalpha()
-    )
-    exact = exact and literal.lower() in _query_terms(question)
-    eligible = list(candidates.items())
-    if exact:
-        flags = 0 if literal.isupper() else re.IGNORECASE
-        pattern = re.compile(r"(?<![A-Za-z0-9])" + re.escape(literal) + r"(?![A-Za-z0-9])", flags)
-        eligible = [(key, value) for key, value in eligible if pattern.search(value[2].text)]
+    eligible = _eligible_candidates(candidates, question)
     ordered = sorted(
         eligible, key=lambda item: (-coverage[item[0]] * (1.0 + item[1][3]), -item[1][0], -item[1][1], item[0])
     )
@@ -715,22 +717,47 @@ def _rank(
 
 
 def _merge_page_rankings(lexical: Sequence[MemoryHit], conceptual: Sequence[MemoryHit]) -> list[MemoryHit]:
-    """Retain each evidence route's top ten within a twenty-page result.
+    """Merge complete over-sampled rankings, including their joint agreement.
 
-    An independent original-term route protects literal evidence when extra
-    query context is absent from a financial table. The concept route protects
-    paraphrases and candidates missing from per-term windows. Neither route
-    can fill all result slots by overwhelming the other with repeated votes.
+    Alternation alone can omit a page ranked eleventh in both routes. Add an
+    agreement ordering from their complete union. At depth twenty, reserve up
+    to ten slots for agreement and split the remaining slots between the two
+    routes. Disjoint top tens and additional consensus cannot all fit in twenty;
+    each route retains at least five unique slots when ten consensus pages exist.
     """
+    positions = []
+    hits: dict[tuple[str, str], MemoryHit] = {}
+    for ranking in (lexical, conceptual):
+        ranks: dict[tuple[str, str], int] = {}
+        for hit in ranking:
+            key = (hit.entry_id, hit.entry_version_id)
+            ranks.setdefault(key, len(ranks) + 1)
+            hits.setdefault(key, hit)
+        positions.append(ranks)
+    left_ranks, right_ranks = positions
+    agreement = sorted(
+        left_ranks.keys() & right_ranks.keys(),
+        key=lambda key: (max(left_ranks[key], right_ranks[key]), left_ranks[key] + right_ranks[key], key),
+    )
+    reserved = set(agreement[:10])
+    selected = set(reserved)
+    for row in zip_longest(conceptual, lexical):
+        for hit in row:
+            if hit is not None and len(selected) < 20:
+                selected.add((hit.entry_id, hit.entry_version_id))
     seen: set[tuple[str, str]] = set()
     merged: list[MemoryHit] = []
-    for left, right in zip(lexical, conceptual, strict=True):
-        for hit in (right, left):
+    for row in zip_longest(conceptual, lexical, [hits[key] for key in agreement]):
+        for hit in row:
+            if hit is None:
+                continue
             key = (hit.entry_id, hit.entry_version_id)
             if key not in seen:
                 seen.add(key)
                 merged.append(hit)
-    return merged
+    return [hit for hit in merged if (hit.entry_id, hit.entry_version_id) in selected] + [
+        hit for hit in merged if (hit.entry_id, hit.entry_version_id) not in selected
+    ]
 
 
 def _query_lookups(question: str) -> tuple[_Lookup, ...]:
@@ -756,24 +783,30 @@ def _query_lookups(question: str) -> tuple[_Lookup, ...]:
     decisive: list[_Lookup] = []
     ordering: list[_Lookup] = []
 
-    _collect_terms(terms, seen, decisive, ordering)
+    _collect_terms(terms, seen, decisive, ordering, _ordering_terms(question))
     originals = decisive + ordering
     decisive = []
     ordering = []
     _collect_variants(terms, seen, decisive)
     _collect_concepts(terms, seen, decisive)
     _collect_aliases(question, seen, ordering)
+    for alias in _retrieval_aliases(question):
+        if alias not in seen:
+            seen.add(alias)
+            decisive.append(_Lookup(alias, 0.0))
 
     expansion_budget = max(0, _MAX_LOOKUPS - len(originals))
     lookups = originals + (decisive + ordering)[:expansion_budget]
     # Supplement recall, never silently displace an original term or exceed
     # the public work budget. A partial full-query match is not a ranking gate.
     if len(terms) > 1 and len(lookups) < _MAX_SEARCH_CALLS and question not in seen:
-        lookups.append(_Lookup(question, 0.0))
+        lookups.append(_Lookup(question, 0.0, anchor=True))
     return tuple(lookups)
 
 
-def _collect_terms(terms: Sequence[str], seen: set[str], decisive: list[_Lookup], ordering: list[_Lookup]) -> None:
+def _collect_terms(
+    terms: Sequence[str], seen: set[str], decisive: list[_Lookup], ordering: list[_Lookup], ordering_terms: set[str]
+) -> None:
     """Collect the lookup of every word of the question.
 
     A word of the question decides the evidence. A year is a word of the
@@ -785,7 +818,7 @@ def _collect_terms(terms: Sequence[str], seen: set[str], decisive: list[_Lookup]
         if term in seen:
             continue
         seen.add(term)
-        if not (term.isdigit() and len(term) == 4):
+        if term not in ordering_terms:
             decisive.append(_Lookup(term, _WEIGHT_TERM, original=True))
         else:
             ordering.append(_Lookup(term, _WEIGHT_YEAR, decisive=False, original=True))
@@ -829,7 +862,7 @@ def _collect_aliases(question: str, seen: set[str], ordering: list[_Lookup]) -> 
         if alias in seen:
             continue
         seen.add(alias)
-        ordering.append(_Lookup(alias, _WEIGHT_ALIAS, decisive=False))
+        ordering.append(_Lookup(alias, 0.0 if alias == "income" else _WEIGHT_ALIAS, decisive=False))
 
 
 def _abbreviation_lookups(question: str) -> tuple[str, ...]:
@@ -864,24 +897,59 @@ def _concept_lookups(terms: Sequence[str]) -> tuple[str, ...]:
     return tuple(lookups)
 
 
+_COMPOUND_FORMS = (
+    (
+        "depreciation and amortization",
+        r"\bd\s*&\s*a\b|\bdepreciation(?:\s*,\s*(?:(?:and|&)\s+)?|\s+(?:and|&)\s+)amortization\b",
+        ("D&A", "depreciation, amortization", "depreciation, and amortization"),
+    ),
+    ("profit and loss", r"\bp\s*&\s*l\b|\bprofit\s+(?:and|&)\s+loss\b", ("P&L",)),
+    ("capex", r"\bcapex\b|\bcapital\s+(?:spending|expenditures?)\b", ("capital spending", "capital expenditures")),
+    ("year over year", r"\byear(?:\s*-\s*|\s+)over(?:\s*-\s*|\s+)year\b", ()),
+)
+_INITIALISM = re.compile(r"(?<![A-Za-z0-9])(?:[A-Za-z]\s*\.\s*){2,5}")
+_MONTHS = (
+    "january|february|march|april|may|june|july|august|september|october|november|december|"
+    "jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec"
+)
+
+
+def _normalize_initialisms(text: str) -> str:
+    """Normalize dotted letter acronyms for retrieval only; keep other punctuation."""
+
+    def normalize(match: re.Match[str]) -> str:
+        letters = "".join(re.findall(r"[A-Za-z]", match[0]))
+        return " " if letters.lower() in {"eg", "ie"} else letters.upper() + " "
+
+    return _INITIALISM.sub(normalize, text)
+
+
+def _compound_terms(text: str) -> tuple[str, list[str]]:
+    compounds = []
+    for canonical, pattern, _aliases in _COMPOUND_FORMS:
+        if re.search(pattern, text, re.IGNORECASE):
+            compounds.append(canonical)
+            text = re.sub(pattern, " ", text, flags=re.IGNORECASE)
+    return text, compounds
+
+
 def _query_terms(question: str) -> tuple[str, ...]:
-    """Extract the distinct content terms of one question.
-
-    Keep mixed identifiers intact. Short uppercase names and explicitly
-    quoted words survive, while ordinary short function words remain filtered.
-    Fiscal-year prefixes retain their existing year-only interpretation.
-    """
-
-    terms: list[str] = []
-    seen: set[str] = set()
+    """Preserve explicit identifiers and financial phrases without single-letter aliases."""
+    normalized = _normalize_initialisms(question)
+    remaining, terms = _compound_terms(normalized)
+    seen = set(terms)
     quoted = {t.lower() for t in re.findall(r'["“]([A-Za-z0-9.\-]+)["”]', question)}
     context = bool(re.search(r"\b(segment|region|ticker|symbol|code|model)\b", question, re.IGNORECASE))
-    for raw in re.findall(r"[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*", question):
-        token = raw.lower()
+    for raw in re.findall(r"[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*", remaining):
+        token = "IT" if raw == "IT" else raw.lower()
         if re.fullmatch(r"fy[0-9]{4}", token):
             token = token[2:]
-        explicit = token in quoted or (raw.isupper() and context)
-        if token in _QUERY_STOP_WORDS and not explicit:
+        explicit = (
+            (token.lower() in quoted and token.lower() not in {"us", "it"})
+            or (raw.isupper() and context)
+            or raw == "IT"
+        )
+        if token.lower() in _QUERY_STOP_WORDS and not explicit:
             continue
         if token.isalpha() and len(token) < 3 and not (raw.isupper() or explicit):
             continue
@@ -891,15 +959,116 @@ def _query_terms(question: str) -> tuple[str, ...]:
     return tuple(terms)
 
 
-def _tokens(text: str) -> list[str]:
-    """Split one text into the tokens a document could contain."""
+def _ordering_terms(question: str) -> set[str]:
+    """Keep temporal/percentage qualifiers, but do not let them dominate text evidence."""
+    terms = _query_terms(question)
+    ordering = {term for term in terms if re.fullmatch(r"(?:19|20)[0-9]{2}", term)}
+    ordering.update(re.findall(r"(?<![0-9.])([0-9]+(?:\.[0-9]+)?)\s*%", question))
+    for match in re.finditer(r"\b(?:[0-9]{4}[-/][0-9]{1,2}[-/][0-9]{1,2}|[0-9]{1,2}/[0-9]{1,2}/[0-9]{4})\b", question):
+        ordering.add(match[0])
+        ordering.update(re.split(r"[-/]", match[0]))
+    date = rf"\b(?:({_MONTHS})\.?\s+([0-9]{{1,2}}),?\s+([0-9]{{4}})|([0-9]{{1,2}})\s+({_MONTHS})\.?\s+([0-9]{{4}}))\b"
+    for match in re.finditer(date, question, re.IGNORECASE):
+        ordering.update(part.lower() for part in match.groups() if part is not None)
+    for term in tuple(ordering):
+        if re.search(r"[$€£]\s*" + re.escape(term) + r"\b", question):
+            ordering.discard(term)
+    return ordering
 
-    tokens: list[str] = re.findall(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*", text)
-    for raw in _TOKEN.findall(text):
+
+def _retrieval_aliases(question: str) -> tuple[str, ...]:
+    normalized = _normalize_initialisms(question)
+    aliases = []
+    for _canonical, pattern, forms in _COMPOUND_FORMS:
+        if re.search(pattern, normalized, re.IGNORECASE):
+            aliases.extend(forms)
+    for acronym in re.findall(r"(?<![A-Za-z0-9])[A-Z]{2,3}(?![A-Za-z0-9])", normalized):
+        if acronym.lower() not in _QUERY_STOP_WORDS or acronym == "IT":
+            aliases.append(".".join(acronym.lower()) + ".")
+    return tuple(dict.fromkeys(aliases))
+
+
+def _eligible_candidates(
+    candidates: dict[tuple[str, str], tuple[float, float, MemoryHit, float, float]], question: str
+) -> list[tuple[tuple[str, str], tuple[float, float, MemoryHit, float, float]]]:
+    terms = _query_terms(question)
+    eligible = list(candidates.items())
+    compounds = set(terms) & {form[0] for form in _COMPOUND_FORMS}
+    if compounds:
+        # A compound with only temporal qualifiers must match as a whole.
+        # Multi-evidence questions may require different pages for cash flow,
+        # income and capex; admit independent original evidence, not half a
+        # compound or a year alone, rather than requiring all concepts per page.
+        independent = set(terms) - compounds - _ordering_terms(question)
+        groups = [set(_FINANCE_CONCEPTS.get(_singular(term), (term, *_variants(term)))) for term in independent]
+        eligible = [
+            (key, value)
+            for key, value in eligible
+            if (tokens := set(_tokens(value[2].text))) & compounds or any(tokens & group for group in groups)
+        ]
+        if "year over year" in compounds:
+            # This is a comparison qualifier, not a separate accounting item
+            # that can be supplied by another page mentioning only 'revenue'.
+            eligible = [(key, value) for key, value in eligible if "year over year" in _tokens(value[2].text)]
+    countries = set(terms) & {"us", "uk"}
+    if countries:
+        eligible = [
+            (key, value)
+            for key, value in eligible
+            if all(_country_mention(value[2].text, country) for country in countries)
+        ]
+    if "IT" in terms:
+        eligible = [(key, value) for key, value in eligible if "IT" in _tokens(value[2].text)]
+    literal = _normalize_initialisms(question.strip().strip('"“”')).strip()
+    exact = bool(re.fullmatch(r"[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*", literal)) and (
+        len(literal) < 3 or not literal.isalpha()
+    )
+    if not exact or literal.lower() not in {term.lower() for term in terms}:
+        return eligible
+    pattern = r"(?<![A-Za-z0-9])" + re.escape(literal) + r"(?![A-Za-z0-9])"
+    # Letter acronyms share case variants; IT remains distinct from the pronoun.
+    sensitive = literal.isupper() and (not literal.isalpha() or literal == "IT")
+    flags = 0 if sensitive else re.IGNORECASE
+    strict = [
+        (key, value) for key, value in eligible if re.search(pattern, _normalize_initialisms(value[2].text), flags)
+    ]
+    if literal == "IT":
+        return strict
+    # Case-insensitive identifiers may coexist with exact-case hits. The same
+    # scoped candidate pool and country/pronoun gates apply to both paths.
+    return [
+        (key, value)
+        for key, value in eligible
+        if re.search(pattern, _normalize_initialisms(value[2].text), re.IGNORECASE)
+    ]
+
+
+def _country_mention(text: str, country: str) -> bool:
+    """Require an explicit country marker, or a lowercase table-style heading.
+
+    Bare lowercase 'us' in prose is a pronoun. A lowercase financial heading
+    such as 'us revenue' remains readable without admitting 'paid to us'.
+    """
+    normalized = _normalize_initialisms(text)
+    if re.search(r"\b" + country.upper() + r"\b", normalized):
+        return True
+    return bool(re.search(r"(?:^|\n)\s*" + country + r"\s+(?:revenue|sales|segment|operations)\b", text))
+
+
+def _tokens(text: str) -> list[str]:
+    """Represent explicit compounds as one concept while retaining literal word tokens."""
+    normalized = _normalize_initialisms(text)
+    _remaining, compounds = _compound_terms(normalized)
+    tokens = list(compounds)
+    if re.search(r"\bIT\b", normalized):
+        tokens.append("IT")
+    lowered = normalized.lower()
+    tokens.extend(re.findall(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*", lowered))
+    for raw in _TOKEN.findall(lowered):
         if raw.isalpha():
             tokens.append(raw)
-            continue
-        tokens.extend(_ALNUM_PARTS.findall(raw))
+        else:
+            tokens.extend(_ALNUM_PARTS.findall(raw))
     return tokens
 
 
@@ -994,7 +1163,11 @@ def _read_pages(reader: PdfReader) -> list[PageObject]:
     """Read the physical pages of one opened PDF document."""
 
     try:
-        pages = list(reader.pages)
+        physical_count = _validate_page_tree(reader)
+        # get_num_pages() trusts /Count on encrypted PDFs. Flatten only after
+        # independently validating every /Kids node, then use the actual list.
+        reader._flatten(False)
+        pages = list(reader.flattened_pages or ())
         references = [
             (p.indirect_reference.idnum, p.indirect_reference.generation)
             for p in pages
@@ -1002,12 +1175,45 @@ def _read_pages(reader: PdfReader) -> list[PageObject]:
         ]
         if len(set(references)) != len(references):
             raise PdfReadError("Duplicate page object reference")  # noqa: TRY003, TRY301
-        root: Any = reader.trailer["/Root"]
-        if len(pages) != int(root["/Pages"]["/Count"]):
+        if len(pages) != physical_count:
             raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003, TRY301
     except Exception as error:
         raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
     return pages
+
+
+def _validate_page_tree(reader: PdfReader) -> int:
+    """Count physical leaves independently of pypdf's permissive flattening."""
+    root = reader.root_object
+    seen: set[tuple[int, int]] = set()
+
+    def walk(reference: Any, depth: int) -> int:
+        if depth > 256 or not isinstance(reference, IndirectObject):
+            raise PdfReadError("Invalid page tree: /Kids must contain indirect page nodes")  # noqa: TRY003
+        key = (reference.idnum, reference.generation)
+        if key in seen:
+            raise PdfReadError("Duplicate page object reference or circular page tree")  # noqa: TRY003
+        seen.add(key)
+        node = reference.get_object()
+        if not isinstance(node, DictionaryObject):
+            raise PdfReadError("Invalid page tree: node is not a dictionary")  # noqa: TRY003
+        node_type = node.get("/Type", NullObject()).get_object()
+        if node_type == "/Page":
+            if "/Kids" in node:
+                raise PdfReadError("Invalid page tree: leaf contains /Kids")  # noqa: TRY003
+            return 1
+        kids = node.get("/Kids", NullObject()).get_object()
+        if node_type != "/Pages" or not isinstance(kids, ArrayObject):
+            raise PdfReadError("Invalid page tree: expected /Pages or /Page")  # noqa: TRY003
+        count = node.get("/Count", NullObject()).get_object()
+        if not isinstance(count, NumberObject) or count < 0:
+            raise PdfReadError("Page tree count must be a nonnegative integer")  # noqa: TRY003
+        actual = sum(walk(child, depth + 1) for child in kids)
+        if actual != count:
+            raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003
+        return actual
+
+    return walk(root.get("/Pages"), 0)
 
 
 class _PDFReader(PdfReader):
@@ -1025,14 +1231,44 @@ class _PDFReader(PdfReader):
         self._companion_overrides: set[int] = set()
         self._xref_depth = 0
         self._xref_length_target: IndirectObject | None = None
-        self._bootstrap_lengths: dict[tuple[int, int], tuple[int, NumberObject]] = {}
+        self._xref_stack: list[int] = []
+        self._xref_sections: dict[int, dict[int, tuple[int, int, int]]] = {}
+        self._xref_revision: dict[int, int] = {}
+        self._revision_order: dict[int, int] = {}
+        self._bootstrap_lengths: dict[tuple[int, int, int], tuple[int, NumberObject]] = {}
         self._verified_objects: dict[tuple[int, int], tuple[Any, PdfObject]] = {}
         super().__init__(*args, **kwargs)
         if self._xref_chain_error is not None:
             raise PdfReadError(f"Invalid cross-reference chain: {self._xref_chain_error}") from self._xref_chain_error  # noqa: TRY003
-        for (generation, number), (offset, expected) in self._bootstrap_lengths.items():
-            actual = self.get_object(IndirectObject(number, generation, self))
-            if self.xref.get(generation, {}).get(number) != offset or actual != expected:
+        for (revision, generation, number), (offset, _expected) in self._bootstrap_lengths.items():
+            # Each older stream uses its own revision's Length, not the latest
+            # revision's overwritten value. Verify against the recorded xrefs.
+            declared = next(
+                (
+                    self._xref_sections[section][number]
+                    for section in sorted(
+                        self._xref_sections,
+                        key=lambda section: (
+                            self._revision_order[self._xref_revision[section]],
+                            section == self._xref_revision[section],
+                            section,
+                        ),
+                    )
+                    if self._revision_order[self._xref_revision[section]]
+                    >= self._revision_order[self._xref_revision[revision]]
+                    and number in self._xref_sections[section]
+                ),
+                None,
+            )
+            if declared is None:
+                raise PdfReadError("Reference targets an absent object")  # noqa: TRY003
+            if declared[0] == 0:
+                raise PdfReadError("Reference targets a freed object")  # noqa: TRY003
+            if declared[2] != generation:
+                raise PdfReadError("Reference targets a superseded generation")  # noqa: TRY003
+            if declared[0] == 1:
+                self._validate_object_offset(IndirectObject(number, generation, self), declared[1])
+            if declared != (1, offset, generation):
                 raise PdfReadError("Xref stream Length disagrees with authoritative object")  # noqa: TRY003
 
     @staticmethod
@@ -1079,6 +1315,7 @@ class _PDFReader(PdfReader):
         finally:
             self._companion_overrides = set()
             self._xref_depth -= 1
+            self._xref_stack.pop()
 
     @override
     def _read_pdf15_xref_stream(self, stream: Any) -> StreamObject:
@@ -1096,6 +1333,8 @@ class _PDFReader(PdfReader):
             # override its classic placeholders, never a newer revision.
             companion = result.get("/XRefStm")
             if companion is not None:
+                if self._xref_depth == 1:
+                    raise PdfReadError("Main xref stream must not contain /XRefStm")  # noqa: TRY003, TRY301
                 target = self._canonical_xref_offset(stream, int(companion))
                 stream.seek(target + 1)
                 self._read_pdf15_xref_stream(stream)
@@ -1111,6 +1350,7 @@ class _PDFReader(PdfReader):
             self._xref_length_target = previous_length_target
             if entered:
                 self._xref_depth -= 1
+                self._xref_stack.pop()
         return result
 
     def _xref_stream_length_target(self, stream: Any) -> IndirectObject | None:
@@ -1139,8 +1379,11 @@ class _PDFReader(PdfReader):
                 read_non_whitespace(stream)
                 stream.seek(-1, 1)
                 value = read_object(stream, self)
-                if key == "/Length" and isinstance(value, IndirectObject):
-                    target = value
+                if key == "/Length":
+                    if isinstance(value, IndirectObject):
+                        target = value
+                    elif not isinstance(value, NumberObject) or value < 0:
+                        raise PdfReadError("Xref stream Length must be an integer or indirect reference")  # noqa: TRY003
         finally:
             stream.seek(position)
 
@@ -1150,7 +1393,7 @@ class _PDFReader(PdfReader):
         No other unknown reference can use this path, and no provisional value
         is installed in pypdf's ordinary object cache or authoritative states.
         """
-        key = (reference.generation, reference.idnum)
+        key = (self._xref_stack[-1], reference.generation, reference.idnum)
         if key in self._bootstrap_lengths:
             return self._bootstrap_lengths[key][1]
         raw = self._xref_input.getvalue()
@@ -1169,9 +1412,10 @@ class _PDFReader(PdfReader):
             + comments
             + rb"endobj\b"
         )
-        matches = pattern.finditer(raw)
-        match = next(matches, None)
-        if match is None or next(matches, None) is not None:
+        matches = list(pattern.finditer(raw))
+        preceding = [match for match in matches if match.start() < key[0]]
+        match = preceding[-1] if preceding else (matches[0] if len(matches) == 1 else None)
+        if match is None:
             raise PdfReadError("Xref stream Length requires one unambiguous integer object")  # noqa: TRY003
         value = NumberObject(int(match[1]))
         if value > len(raw):
@@ -1186,16 +1430,46 @@ class _PDFReader(PdfReader):
             raise PdfReadError("Cross-reference nesting exceeds 64")  # noqa: TRY003
         self._xref_offsets.add(offset)
         self._xref_depth += 1
+        if not self._xref_stack:
+            self._revision_order[offset] = len(self._revision_order)
+        self._xref_revision[offset] = self._xref_stack[0] if self._xref_stack else offset
+        self._xref_stack.append(offset)
+        self._xref_sections[offset] = {}
 
     @override
     def _read_standard_xref_table(self, stream: Any) -> None:
+        # Inspect this section before pypdf folds entries into its newest-first
+        # maps (and silently treats an unknown classic flag as live).
+        raw = self._xref_input.getvalue()
+        offset = self._xref_stack[-1]
+        end = raw.find(b"trailer", offset)
+        if end < 0:
+            raise PdfReadError("Classic cross-reference trailer is missing")  # noqa: TRY003
+        lines = iter(raw[offset + 4 : end].splitlines())
+        section = self._xref_sections[offset]
+        for line in lines:
+            line = line.strip()
+            if not line or line.startswith(b"%"):
+                continue
+            header = re.fullmatch(rb"([0-9]+)\s+([0-9]+)", line)
+            if header is None:
+                raise PdfReadError("Malformed xref entries")  # noqa: TRY003
+            start, size = map(int, header.groups())
+            for number in range(start, start + size):
+                entry = re.fullmatch(rb"([0-9]{10}) ([0-9]{5}) (\S)\s*", next(lines, b""))
+                if entry is None:
+                    raise PdfReadError("Malformed xref entries")  # noqa: TRY003
+                first, generation = int(entry[1]), int(entry[2])
+                if entry[3] not in (b"f", b"n"):
+                    raise PdfReadError("Invalid classic cross-reference entry flag")  # noqa: TRY003
+                kind = int(entry[3] == b"n")
+                if kind and generation >= 65535:
+                    raise PdfReadError("Invalid live cross-reference generation")  # noqa: TRY003
+                section[number] = (kind, first, generation)
         previous_states = set(self._page_object_states)
         super()._read_standard_xref_table(stream)
-        for generation, entries in self.xref_free_entry.items():
-            if generation == 65535:
-                continue
-            for number, free in entries.items():
-                self._page_object_states.setdefault(number, (0 if free else 1, generation))
+        for number, (kind, _first, generation) in section.items():
+            self._page_object_states.setdefault(number, (kind, generation))
         self._companion_overrides = set(self._page_object_states) - previous_states
 
     @override
@@ -1213,27 +1487,49 @@ class _PDFReader(PdfReader):
                 kind, first, second = (get_entry(i) for i in range(3))
                 if kind not in (0, 1, 2):
                     raise PdfReadError("Unknown cross-reference entry type")  # noqa: TRY003
-                if number in self._page_object_states and number not in self._companion_overrides:
-                    continue
-                self._companion_overrides.discard(number)
-                self._page_object_states[number] = (kind, second if kind != 2 else 0)
-                if kind == 1:
-                    self.xref.setdefault(second, {})[number] = first
-                elif kind == 2:
-                    self.xref_objStm[number] = (first, second)
+                if kind == 1 and second >= 65535:
+                    raise PdfReadError("Invalid live cross-reference generation")  # noqa: TRY003
+                self._xref_sections[self._xref_stack[-1]][number] = (kind, first, second)
+                self._install_xref_entry(number, kind, first, second)
 
-    def _validate_object_offset(self, indirect_reference: IndirectObject) -> None:
-        offset = self.xref[indirect_reference.generation][indirect_reference.idnum]
-        position = self.stream.tell()
+    def _install_xref_entry(self, number: int, kind: int, first: int, second: int) -> None:
+        if number in self._page_object_states and number not in self._companion_overrides:
+            return
+        if number in self._companion_overrides:
+            old_kind, generation = self._page_object_states[number]
+            if old_kind == 0 and generation > 0 and kind != 0:
+                raise PdfReadError("Hybrid cross-reference generation conflict")  # noqa: TRY003
+        # Companion entries take precedence within their revision. Keep every
+        # native index consistent: stale free entries silently yield NullObject.
+        for entries in self.xref.values():
+            entries.pop(number, None)
+        for entries in self.xref_free_entry.values():
+            entries.pop(number, None)
+        self.xref_objStm.pop(number, None)
+        for cache_key in tuple(self.resolved_objects):
+            if cache_key[1] == number:
+                self.resolved_objects.pop(cache_key)
+        self._companion_overrides.discard(number)
+        self._page_object_states[number] = (kind, second if kind != 2 else 0)
+        if kind == 1:
+            self.xref.setdefault(second, {})[number] = first
+        elif kind == 2:
+            self.xref_objStm[number] = (first, second)
+
+    def _validate_object_offset(self, indirect_reference: IndirectObject, offset: int | None = None) -> None:
+        if offset is None:
+            offset = self.xref[indirect_reference.generation][indirect_reference.idnum]
+        stream = self._xref_input
+        position = stream.tell()
         try:
             if offset > 0:
-                self.stream.seek(offset - 1)
-                if self.stream.read(1) not in b"\x00\t\n\x0c\r ()<>[]{}/%":
+                stream.seek(offset - 1)
+                if stream.read(1) not in b"\x00\t\n\x0c\r ()<>[]{}/%":
                     raise PdfReadError("Object xref offset is not at a token boundary")  # noqa: TRY003
-            self.stream.seek(offset)
-            header = self.stream.read(80)
+            stream.seek(offset)
+            header = stream.read(80)
         finally:
-            self.stream.seek(position)
+            stream.seek(position)
         expected = (
             rb"\s*"
             + str(indirect_reference.idnum).encode()
@@ -1248,10 +1544,10 @@ class _PDFReader(PdfReader):
     def get_object(self, indirect_reference: int | IndirectObject) -> PdfObject | None:
         if isinstance(indirect_reference, int):
             indirect_reference = IndirectObject(indirect_reference, 0, self)
+        if self._xref_length_target is not None and indirect_reference == self._xref_length_target:
+            return self._bootstrap_xref_length(indirect_reference)
         state = self._page_object_states.get(indirect_reference.idnum)
         if state is None:
-            if indirect_reference == self._xref_length_target:
-                return self._bootstrap_xref_length(indirect_reference)
             raise PdfReadError("Reference targets an absent object")  # noqa: TRY003
         if state[0] == 0:
             raise PdfReadError("Reference targets a freed object")  # noqa: TRY003

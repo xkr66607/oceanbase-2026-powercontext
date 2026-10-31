@@ -1,0 +1,29 @@
+from pathlib import Path
+import json,hashlib,subprocess,difflib,os
+r=Path(r'D:/OceanBase-2026/powercontext-pdf');o=r/'outputs/pdf-page-tree-compat';w=r/'work/pdf-page-tree-compat';base=json.loads((o/'baseline.json').read_text());check=json.loads((o/'delivery-check.json').read_text());files=list(check['product_and_test_files'])
+def git(*a):return subprocess.check_output(['git',*a],cwd=r).decode('utf-8')
+assert git('rev-parse','HEAD').strip()==base['head'] and git('branch','--show-current').strip()==base['branch'];assert not git('diff','--cached','--name-only').strip();assert git('diff','--name-only').splitlines()==['src/powercontext/sources/pdf_pages.py']
+assert all((r/p).exists() and hashlib.sha256((r/p).read_bytes()).hexdigest()==h for p,h in base['protected_files'].items())
+assert all(hashlib.sha256((r/p).read_bytes()).hexdigest()==h for p,h in check['product_and_test_files'].items())
+refmap=lambda s:dict((x.split()[1],x.split()[0]) for x in s.splitlines());a,b=refmap(base['refs']),refmap(git('show-ref','--heads'))
+for key in check['protected_refs_unchanged']:assert a[key]==b[key]
+check['external_ref_changes']=[dict(ref=k,before=a.get(k),after=b.get(k)) for k in a.keys()|b.keys() if a.get(k)!=b.get(k)];check['full_status']=git('--no-optional-locks','status','--porcelain','--untracked-files=normal');check['protected_ref_semantics']='only explicitly listed main/integration-final/PDF refs; external changes listed separately'
+patch='';temp=w/'head-patch-roundtrip';temp.mkdir(exist_ok=True)
+for p in files:
+ proc=subprocess.run(['git','show',base['head']+':'+p],cwd=r,capture_output=True);old=proc.stdout.decode('utf-8') if proc.returncode==0 else '';new=(r/p).read_text(encoding='utf-8')
+ if old:
+  target=temp/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(old,encoding='utf-8',newline='\n')
+ patch+=''.join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile='a/'+p if old else '/dev/null',tofile='b/'+p))
+p=o/'head-to-candidate.patch';p.write_text(patch,encoding='utf-8',newline='\n');env=os.environ.copy();env['GIT_CEILING_DIRECTORIES']=str(temp.parent)
+for flag in [['--check'],[]]:
+ proc=subprocess.run(['git','apply',*flag,str(p)],cwd=temp,env=env,capture_output=True,text=True);assert proc.returncode==0,proc.stderr
+assert all((temp/p).read_text(encoding='utf-8')==(r/p).read_text(encoding='utf-8') for p in files)
+check['cumulative_head_patch_roundtrip']='PASS for all seven product/test files on isolated LF snapshot'
+assert subprocess.run(['git','diff','--check'],cwd=r,capture_output=True).returncode==0
+(o/'delivery-check.json').write_text(json.dumps(check,ensure_ascii=False,indent=2),encoding='utf-8')
+for p in w.glob('*.py'):(o/(p.name+'.txt')).write_text(p.read_text(encoding='utf-8-sig'),encoding='utf-8')
+(o/'incoming-pdf_pages.py.txt').write_bytes((w/'incoming-pdf_pages.py').read_bytes())
+for p in ['REPORT.md','TEST_MATRIX.md','REVIEW_START_HERE.md']:assert (o/p).stat().st_size>100
+manifest=dict(head=base['head'],product_and_test_files=check['product_and_test_files'],raw_source_sha256=check['source_sha256'],normalized_lf_source_sha256=hashlib.sha256((r/'src/powercontext/sources/pdf_pages.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest(),evidence={p.relative_to(o).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in o.rglob('*') if p.is_file() and p.name!='manifest.json'},official_quality='NOT VERIFIED',git_committed=False)
+(o/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8');assert all(hashlib.sha256((o/p).read_bytes()).hexdigest()==h for p,h in manifest['evidence'].items())
+print(json.dumps(dict(head=base['head'],source_sha256=check['source_sha256'],protected_files=len(base['protected_files']),code_test_files=len(files),evidence_files=len(manifest['evidence']),index_empty=True,diff_check=0),indent=2))

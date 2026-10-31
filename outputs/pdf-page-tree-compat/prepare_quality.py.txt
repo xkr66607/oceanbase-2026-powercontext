@@ -1,0 +1,7 @@
+from pathlib import Path
+import sqlite3
+r=Path(r'D:/OceanBase-2026/powercontext-pdf');w=r/'work/pdf-page-tree-compat'
+for name in ['quality81.py','run81.py','financial.py','run_financial.py','matrix81.py']:
+ s=(r/'work/pdf-final-closure'/name).read_text(encoding='utf-8-sig').replace('outputs/pdf-final-closure','outputs/pdf-page-tree-compat').replace('work/pdf-final-closure','work/pdf-page-tree-compat');(w/name).write_text(s,encoding='utf-8')
+with sqlite3.connect(f'file:{r/"work/pdf-final-closure/financial-collection.db"}?mode=ro',uri=True) as a,sqlite3.connect(w/'financial-collection.db') as b:a.backup(b)
+print('Frozen query drivers and isolated existing collection copy prepared')

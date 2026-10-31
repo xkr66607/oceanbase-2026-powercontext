@@ -1,0 +1,14 @@
+from pathlib import Path
+import json,shlex,re,hashlib,difflib
+r=Path(r'D:/OceanBase-2026/powercontext-pdf');o=r/'outputs/pdf-page-tree-compat';w=r/'work/pdf-page-tree-compat';records=[]
+for p in sorted(o.glob('*-command.json')):
+ d=json.loads(p.read_text(encoding='utf-8'));d['record']=p.name;log=o/d.get('log',p.name.replace('-command.json','.log'));s=log.read_text(encoding='utf-8',errors='replace') if log.exists() else '';matches=re.findall(r'^.*(?:[0-9]+ passed|[0-9]+ failed|DONE verified).*$' ,s,re.M);d['result_summary']=matches[-1] if matches else 'see JSON/raw output';records.append(d)
+for d in json.loads((o/'quality-checks-closure.json').read_text()):d['record']='quality-checks-closure.json';d['result_summary']='see closure-'+d['name']+'.log';records.append(d)
+(o/'command-index.json').write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding='utf-8')
+lines=['# 实际测试矩阵','', '本轮主环境：Python3.12.16 / pypdf6.19.0；既有powercontext-dev环境用于Ruff/ty和HTTP容量测试，未安装依赖。','', '完整PDF276通过（含此前246及新增30）；三题组合公开验收38通过，其中Pi公开资产使用从同一HEAD导出的原始LF字节隔离副本。Memory/Runtime80通过/16环境跳过，HTTP容量4通过，CSV/Pi产品回归及doctest95通过。503页全链路和五样本扫描通过。','', '主测试cwd为 `/mnt/d/OceanBase-2026/powercontext-pdf`，PYTHONPATH、完整argv和实际源码SHA保存在各command.json。主调用入口：','', '```powershell','wsl -e /home/dev/venvs/pc-csv/bin/python /mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-page-tree-compat/run.py <new-log-name> -m pytest <arguments>','```','', '复跑用新的日志名和phase，不覆盖原始证据。以下包含真实基线失败；baseline-indirection有8个合法输入失败，另外12项是损坏控制的错误原因被提前拒绝遮蔽，不解释为20个独立缺陷。','']
+for d in records:
+ lines += ['## '+d['record'],'',f"exit={d['exit_code']}；驱动秒数={d.get('seconds',0):.3f}；{d['result_summary']}",'','`'+shlex.join(d['command'])+'`','']
+lines+=['## 范围与未验证','', '- 三题38通过不是声称原Windows CRLF fixture被修正：该原文件未变，Pi镜像10文件与Git blob逐字节相同。','- 16项OceanBase后端测试需要专用数据库，NOT VERIFIED，没有新增skip。','- 本轮未运行make命令；使用了实际官方pytest路径/配置，不能将之前make缺失的历史退出码冒充本轮执行。','- 6.21.3未重跑，官方冻结质量/隐藏Recall仍NOT VERIFIED。','- 81问和16问的当前端本轮实际重跑，比较基线是上一候选保存的原始记录；没有声称本轮再次执行历史基线。','- 276是不同PDF测试总数，后续独立重复运行的2项不能再次相加。','']
+(o/'TEST_MATRIX.md').write_text('\n'.join(lines),encoding='utf-8')
+old=(w/'incoming-pdf_pages.py').read_text(encoding='utf-8');new=(r/'src/powercontext/sources/pdf_pages.py').read_text(encoding='utf-8');delta=list(difflib.unified_diff(old.splitlines(),new.splitlines()));stat=dict(insertions=sum(x.startswith('+') and not x.startswith('+++') for x in delta),deletions=sum(x.startswith('-') and not x.startswith('---') for x in delta));assert stat==dict(insertions=6,deletions=4),stat
+(o/'incremental-source-stat.json').write_text(json.dumps(stat));print('command records',len(records),'production delta',stat)

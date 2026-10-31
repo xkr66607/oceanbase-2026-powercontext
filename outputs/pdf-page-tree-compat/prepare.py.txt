@@ -1,0 +1,9 @@
+from pathlib import Path
+import subprocess,hashlib,json
+r=Path(r'D:/OceanBase-2026/powercontext-pdf');w=r/'work/pdf-page-tree-compat';o=r/'outputs/pdf-page-tree-compat'
+public=(r/'work/pdf-final-closure/public503.py').read_text(encoding='utf-8').replace('outputs/pdf-final-closure','outputs/pdf-page-tree-compat');(w/'public503.py').write_text(public,encoding='utf-8')
+s=(r/'work/pdf-final-closure/checks.py').read_text(encoding='utf-8').replace('outputs/pdf-final-closure','outputs/pdf-page-tree-compat').replace("'tests/e2e/test_pdf_final_closure_runtime.py']", "'tests/e2e/test_pdf_final_closure_runtime.py','tests/test_pdf_page_tree_indirection.py','tests/e2e/test_pdf_indirect_page_tree_roundtrip.py']");(w/'checks.py').write_text(s,encoding='utf-8')
+paths=subprocess.check_output(['git','ls-tree','-r','--name-only','HEAD','--','competition/challenges/source-02-pi-history'],cwd=r).decode().splitlines();manifest={}
+for p in paths:
+ raw=subprocess.check_output(['git','show','HEAD:'+p],cwd=r);target=w/'lf-checkout'/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw);manifest[p]=hashlib.sha256(raw).hexdigest()
+(o/'pi-lf-checkout-manifest.json').write_text(json.dumps(dict(commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=r).decode().strip(),files=manifest),indent=2),encoding='utf-8');print('Pi official Git bytes exported to isolated work mirror:',len(paths),'files')

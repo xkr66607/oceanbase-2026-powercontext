@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/home/dev/venvs/powercontext-dev/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/e2e/test_memory_capacity.py"
+  ],
+  "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+  "environment": {
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "exit_code": 0,
+  "seconds": 24.539860263999998,
+  "python": "3.12.16",
+  "pypdf": "6.19.0",
+  "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+  "log": "memory-capacity.log"
+}

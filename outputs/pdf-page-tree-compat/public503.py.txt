@@ -1,0 +1,31 @@
+import asyncio,hashlib,json,tempfile,time,platform,re,collections
+from pathlib import Path
+import pypdf
+from powercontext.artifacts import MemoryCitation
+from powercontext.builtin.runtime import GetMemoryEntryRequest,SubmitSourceObservation,open_builtin_runtime
+from powercontext.builtin.artifacts.memory.canonical import normalize_text
+from powercontext.sources import SourceDefinitionRegistry,project_source_for_transport
+from powercontext.sources.pdf_pages import PDF_PAGE_SOURCE_DEFINITION,PDFDocumentInput,parse_pdf_document,search_pdf_pages
+from powercontext.sources.projections import TEXT_EVIDENCE_PROJECTION_KEY
+from selftest_support.source_acceptance import persist,EvidencePipeline
+root=Path('/mnt/d/OceanBase-2026/powercontext-pdf');out=root/'outputs/pdf-page-tree-compat';workload=root/'competition/challenges/source-03-pdf-retrieval/workload/public';case=json.loads((workload/'cases.json').read_text())['cases'][0]
+async def main():
+ raw=(workload/case['file']).read_bytes();pages=parse_pdf_document(PDFDocumentInput(document_id=case['document_id'],content=raw));assert len(pages)==503 and hashlib.sha256(raw).hexdigest()==case['sha256']
+ reg=SourceDefinitionRegistry((PDF_PAGE_SOURCE_DEFINITION,));observations=[project_source_for_transport(reg,await reg.resolve(p)) for p in pages];byid={o.name:o for o in observations};sizes=[len(normalize_text(o.projection(TEXT_EVIDENCE_PROJECTION_KEY)['content']).encode()) for o in observations]
+ tmp=Path(tempfile.mkdtemp(prefix='pc-pdf-directed-public-'));cfg,scope,stored=await persist(tmp,PDF_PAGE_SOURCE_DEFINITION,observations);queries=[];allc=[];counts=[]
+ for reopening in range(2):
+  async with open_builtin_runtime(cfg,candidate_pipeline=EvidencePipeline()) as runtime:
+   memory=runtime.memory.for_scope(scope);listing=await memory.list();entries=listing.entries;assert len(entries)==503;counts.append(len(entries))
+   for record in entries:
+    e=record.entry;c=MemoryCitation(memory_ref=listing.memory_ref,entry_id=e.entry_id,entry_version_id=e.entry_version_id);actual=(await memory.get(GetMemoryEntryRequest(citation=c))).entry;ref=actual.sources[0];expected=byid[ref.source_id].projection(TEXT_EVIDENCE_PROJECTION_KEY);assert actual.text==normalize_text(expected['content']);assert expected['metadata']['document_sha256']==case['sha256'];allc.append(c.model_dump(mode='json'))
+   if reopening==0:
+    before=(await memory.list()).memory_ref
+    for obs in observations:await runtime.ingestion.submit(SubmitSourceObservation(scope_id=scope,observation=obs))
+    flushed=await memory.flush();assert not flushed.processed;assert (await memory.list()).memory_ref==before
+   for q in case['questions']:
+    start=time.perf_counter();citations=await search_pdf_pages(memory,q['question'],20);elapsed=time.perf_counter()-start;assert citations and len(citations)<=20;locations=[]
+    for c in citations:
+     rec=await memory.get(GetMemoryEntryRequest(citation=c));evidence=byid[rec.entry.sources[0].source_id].projection(TEXT_EVIDENCE_PROJECTION_KEY);assert rec.entry.text==normalize_text(evidence['content']);locations.append(evidence['metadata'])
+    assert len({m['page_number'] for m in locations})==len(citations);queries.append(dict(reopening=reopening,query=q,seconds=elapsed,citations=[c.model_dump(mode='json') for c in citations],locations=locations))
+ result=dict(python=platform.python_version(),pypdf=pypdf.__version__,sha256=case['sha256'],pages=len(pages),max_normalized_projection_bytes=max(sizes),max_page=sizes.index(max(sizes))+1,counts_after_reopen=counts,duplicate_all_pages_flush_processed=False,all_pages_get_verified=len(allc),queries=queries,official_quality='UNKNOWN',workspace=str(tmp));(out/'public503.json').write_text(json.dumps(result,indent=2));print(json.dumps({k:v for k,v in result.items() if k!='queries'},indent=2))
+asyncio.run(main())

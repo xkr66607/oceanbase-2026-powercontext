@@ -1,0 +1,5 @@
+import subprocess,sys
+from pathlib import Path
+w=Path('/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-page-tree-compat')
+for group in ['old27','holdout','positions']:
+ r=subprocess.run([sys.executable,str(w/'run81.py'),sys.argv[1],group]);assert r.returncode==0

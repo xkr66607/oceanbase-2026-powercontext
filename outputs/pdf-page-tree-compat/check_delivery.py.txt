@@ -1,0 +1,24 @@
+from pathlib import Path
+import ast,json,hashlib,subprocess,difflib,os
+r=Path(r'D:/OceanBase-2026/powercontext-pdf');w=r/'work/pdf-page-tree-compat';o=r/'outputs/pdf-page-tree-compat';base=json.loads((o/'baseline.json').read_text())
+def git(*a):return subprocess.check_output(['git',*a],cwd=r).decode('utf-8')
+assert git('rev-parse','HEAD').strip()==base['head'] and git('branch','--show-current').strip()==base['branch']
+assert not git('diff','--cached','--name-only').strip()
+assert all((r/p).exists() and hashlib.sha256((r/p).read_bytes()).hexdigest()==h for p,h in base['protected_files'].items())
+source='src/powercontext/sources/pdf_pages.py';old=(w/'incoming-pdf_pages.py').read_text(encoding='utf-8');new=(r/source).read_text(encoding='utf-8')
+nodes=lambda s:{n.name:ast.dump(n,include_attributes=False) for n in ast.parse(s).body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef))};a,b=nodes(old),nodes(new);changed=[n for n in a if a[n]!=b[n]];assert changed==['_validate_page_tree'],changed
+files=[source,'tests/test_pdf_page_tree_indirection.py','tests/e2e/test_pdf_indirect_page_tree_roundtrip.py'];prior=['tests/test_pdf_query_edges.py','tests/e2e/test_pdf_query_edges_runtime.py','tests/test_pdf_final_closure.py','tests/e2e/test_pdf_final_closure_runtime.py'];patch='';temp=w/'patch-roundtrip';temp.mkdir(exist_ok=True)
+for p in files:
+ previous=old if p==source else '';current=(r/p).read_text(encoding='utf-8')
+ if previous:
+  t=temp/p;t.parent.mkdir(parents=True,exist_ok=True);t.write_text(previous,encoding='utf-8',newline='\n')
+ patch+=''.join(difflib.unified_diff(previous.splitlines(True),current.splitlines(True),fromfile='a/'+p if previous else '/dev/null',tofile='b/'+p))
+patchpath=o/'incremental.patch';patchpath.write_text(patch,encoding='utf-8',newline='\n');env=os.environ.copy();env['GIT_CEILING_DIRECTORIES']=str(temp.parent)
+for flags in [['--check'],[]]:
+ result=subprocess.run(['git','apply',*flags,str(patchpath)],cwd=temp,env=env,capture_output=True,text=True);assert result.returncode==0,result.stderr
+assert all((temp/p).read_text(encoding='utf-8')==(r/p).read_text(encoding='utf-8') for p in files)
+refmap=lambda s:dict((l.split()[1],l.split()[0]) for l in s.splitlines());a,b=refmap(base['refs']),refmap(git('show-ref','--heads'))
+protected=['refs/heads/main','refs/heads/integration/powercontext-final','refs/heads/competition/source-03-pdf'];assert all(a[k]==b[k] for k in protected)
+res=subprocess.run(['git','diff','--check'],cwd=r,capture_output=True,text=True);assert res.returncode==0
+record=dict(head=base['head'],branch=base['branch'],baseline_source_sha256=base['source_sha256'],source_sha256=hashlib.sha256((r/source).read_bytes()).hexdigest(),modified_existing_nodes=changed,protected_files_unchanged=len(base['protected_files']),protected_refs_unchanged=protected,external_ref_changes=[dict(ref=k,before=a.get(k),after=b.get(k)) for k in a.keys()|b.keys() if a.get(k)!=b.get(k)],index_empty=True,full_status=git('--no-optional-locks','status','--porcelain','--untracked-files=normal'),tracked_numstat_relative_HEAD=git('diff','--numstat'),patch_check_and_roundtrip='PASS on isolated LF snapshot',diff_check_exit_code=res.returncode,product_and_test_files={p:hashlib.sha256((r/p).read_bytes()).hexdigest() for p in files+prior})
+(o/'delivery-check.json').write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8');print({k:v for k,v in record.items() if k not in ['full_status','product_and_test_files','external_ref_changes']})

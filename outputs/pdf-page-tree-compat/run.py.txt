@@ -1,0 +1,11 @@
+import os,sys,json,subprocess,time,hashlib,platform,importlib.metadata
+from pathlib import Path
+root=Path('/mnt/d/OceanBase-2026/powercontext-pdf');out=root/'outputs/pdf-page-tree-compat';name=sys.argv[1];args=sys.argv[2:];env=os.environ.copy();env.update(PYTHONPATH=f'{root}/src:{root}/competition:{root}',PYTHONDONTWRITEBYTECODE='1',PYTHONHASHSEED='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',TZ='UTC')
+source_root=root/'src'
+if name.startswith('incoming-'):
+ source_root=root/'work/pdf-final-closure/incoming-source/src';env['PYTHONPATH']=f'{source_root}:{root}/competition:{root}'
+if 'acceptance' in name:env['PYTEST_DISABLE_PLUGIN_AUTOLOAD']='1'
+start=time.monotonic();command=[sys.executable,*args]
+try:r=subprocess.run(command,cwd=root,env=env,capture_output=True,text=True,timeout=1200);code=r.returncode;log=r.stdout+r.stderr
+except subprocess.TimeoutExpired as x:code=124;log=str(x)
+(out/(name+'.log')).write_text(log,encoding='utf-8');record=dict(command=command,cwd=str(root),environment={k:env[k] for k in ['PYTHONPATH','PYTHONDONTWRITEBYTECODE','PYTHONHASHSEED','OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','TZ']},exit_code=code,seconds=time.monotonic()-start,python=platform.python_version(),pypdf=importlib.metadata.version('pypdf'),source_sha256=hashlib.sha256((source_root/'powercontext/sources/pdf_pages.py').read_bytes()).hexdigest(),log=name+'.log');(out/(name+'-command.json')).write_text(json.dumps(record,indent=2));print(name,code,log[-3200:],flush=True)

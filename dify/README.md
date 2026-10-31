@@ -19,7 +19,7 @@
 | 官方 PowerContext 插件安装成功 | `knqiufan/powercontext:0.0.1`，20 个工具全部注册 | `evidence/m2_plugin.txt` |
 | 真实调用 PowerContext API | `pc_remember` 写入 + `pc_search` 命中 + 服务端 `/v1/memory/entries/list` 对账 | `evidence/m2_e2e.txt` |
 | Chatflow 可运行 | `dsl/npc-tavern.yml`，9 节点 advanced-chat（v10-grounded） | 本文件第 6 节 |
-| **跨会话记忆复用** | A/B 两个独立 `conversation_id`，B 报出物品 / 位置 / 标记 / 暗号四项整串命中且不串味（25 项断言全过） | `evidence/m3_real_acceptance.txt`、`evidence/acceptance_result.json` |
+| **跨会话记忆复用** | A/B 两个独立 `conversation_id`，B 报出物品 / 位置 / 标记 / 暗号四项整串命中且不串味（26 项断言全过） | `evidence/m3_real_acceptance.txt`、`evidence/acceptance_result.json` |
 | 无记忆时不编造 | 问不存在的「翡翠扳指」，老陈明确回"账本上没记" | 同上（测试 D） |
 | 无关记忆不干扰 | 问灯笼上的涂鸦，只答"乌龟"，不串到别的账目 | 同上（测试 C） |
 | DSL 可重新导入 | 已做"导出 → 全新应用导入(status=completed,warnings=[]) → 发布 → 实跑两轮" | `evidence/import_test.txt` |
@@ -528,7 +528,7 @@ dify/
     ├── INDEPENDENT_AUDIT.md        # 独立只读复核（另一执行体完成）
     ├── DEEPSEEK_EXECUTION_LOG.md   # CHECKPOINT 1–5 执行日志（含命令与退出码）
     ├── FINAL_CLOSURE_REPORT.md     # 最终报告：十个问题的逐项回答与结论
-    ├── m3_real_acceptance.txt      # M3 真实 A–E(+F) 验收原始输出（25 项断言）
+    ├── m3_real_acceptance.txt      # M3 真实 A–E(+F) 验收原始输出（26 项断言）
     ├── acceptance_result.json      # 同上，机读版（含 conversation_id / memory_id）
     ├── import_test.txt             # DSL 全新应用导入 → 发布 → 实跑 两轮
     ├── audit/                      # 整改前的线上草稿与已发布图快照
@@ -550,7 +550,7 @@ dify/
 - `m2_plugin.txt`：插件安装结果与 20 个 `pc_*` 工具名单。
 - `m2_e2e.txt`：探针工作流 `start → pc_remember → pc_search → end` 的节点输出，
   以及 PowerContext `/v1/memory/entries/list` 的对账结果。
-- `m3_real_acceptance.txt` / `acceptance_result.json`：**整改后**的 A–E+F 真实验收（25 项断言），
+- `m3_real_acceptance.txt` / `acceptance_result.json`：**整改后**的 A–E+F 真实验收（26 项断言），
   含每轮 HTTP 状态码、`conversation_id`、`memory_id`、原始回答、账本条目增减与逐项断言结果。
 - `import_test.txt`：把 `dsl/npc-tavern.yml` 原样导入一个**全新应用**（`status=completed`、`warnings=[]`），
   发布后实跑"写入 → 换会话召回"两轮，四项整串命中。

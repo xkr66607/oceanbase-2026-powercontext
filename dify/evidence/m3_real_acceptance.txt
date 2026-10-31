@@ -7,7 +7,7 @@ M3 真实跨会话验收（v10-grounded，强断言版）—— 原始输出
       → 线上已发布工作流 v10-grounded（9 节点 / 9 边）
       → PowerContext 1.4.0 http://127.0.0.1:18000（scope scp_11jkzk20vg44thgpwz16hywjrc）
 脚本退出码：0
-断言：25 项全部 PASS（TOTAL: PASS）
+断言：26 项全部 PASS（TOTAL: PASS）
 机读结果：dify/evidence/acceptance_result.json
 
 说明：本版对照独立审核意见 I1 加强了断言 ——
@@ -84,7 +84,7 @@ M3 真实跨会话验收（v10-grounded，强断言版）—— 原始输出
   不认"挂"；修复后再跑通过。这条失败记录保留在 DEEPSEEK_EXECUTION_LOG 的 CHECKPOINT 4。
 
 ================================================================================
-判定（25 项，逐项）
+判定（26 项，逐项）
 
   PASS  A/B 为不同会话
   PASS  A 轮 HTTP 200

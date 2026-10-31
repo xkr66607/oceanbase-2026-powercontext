@@ -181,7 +181,7 @@ M4 独立复核 + M5 收尾。
 
 | 编号 | 审核意见 | 整改动作 | 结果 |
 | --- | --- | --- | --- |
-| I1 | `acceptance.py` 断言偏弱（位置拆词命中、C 只查"乌龟"、E 无法区分 6 条桂花酒、未断言提问轮不写库） | 重写为强断言：位置/标记/暗号**整串**命中；按 `来源会话=conv_id` 精确核对落库；断言每轮账本条目增减；新增 F 组第二件唯一素材 | 25 项断言全 PASS |
+| I1 | `acceptance.py` 断言偏弱（位置拆词命中、C 只查"乌龟"、E 无法区分 6 条桂花酒、未断言提问轮不写库） | 重写为强断言：位置/标记/暗号**整串**命中；按 `来源会话=conv_id` 精确核对落库；断言每轮账本条目增减；新增 F 组第二件唯一素材 | 26 项断言全 PASS |
 | I2 | README 声称 9 节点 DSL 做过全新导入，但证据只是旧 8 节点应用 | 真做一次：`POST /apps/imports`（`status=completed`、`warnings=[]`）→ 发布 → 跑两轮 | 四项整串命中，见 `evidence/import_test.txt` |
 | I3 | `n_code` 覆盖校验是部分词面匹配，模型"点到再附加编造"会放行；README"事实只能来自账本"过度 | 回忆类回答**完全**由账本确定性生成，取消"覆盖即采信"分支；README 第 6 节改写并写明代价 | 语义与文档一致（v9） |
 | I4 | 库内 49 条污染；泛问取最新会拿到桂花酒；README"新建 scope"在本机 422 不可行 | README 第 9 节改为如实描述：不能新建 scope、泛问取最近写入、演示须先写后问 | 已改 |
@@ -212,14 +212,14 @@ M4 独立复核 + M5 收尾。
 | `python3 test_extract.py`（6 种放置动词） | 0，6/6 OK |
 | `python3 test_logic.py`（7 场景） | 0，全部符合预期 |
 | `POST /workflows/draft` + `publish`（v9、v10） | 200 × 4 |
-| `python3 acceptance.py`（8 轮真实对话，25 断言） | 0，TOTAL: PASS |
+| `python3 acceptance.py`（8 轮真实对话，26 断言） | 0，TOTAL: PASS |
 | `POST /console/api/apps/imports`（交付 DSL） | 200，`completed`，`warnings=[]` |
 | `POST /v1/chat-messages`（新应用 2 轮） | 200 × 2，四项整串命中 |
 | 最终回归（容器/HTTP/插件/记忆/应用数/DSL 比对） | 0，DSL 两侧 md5 均为 `d5037255…` |
 
 ### 测试结果
 
-- 真实验收 25/25 PASS（A/B/C/D/E/F 六组，8 轮对话）
+- 真实验收 26/26 PASS（A/B/C/D/E/F 六组，8 轮对话）
 - 交付 DSL 全新导入 → 发布 → 运行：PASS
 - 既有服务未受影响：Dify 15 容器、Harbor 栈 10 容器全部 Up
 - 应用 25 个（原 23 + 2 个 `IMPORT-TEST-*`），插件工具 20 个

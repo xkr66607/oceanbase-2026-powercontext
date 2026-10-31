@@ -1,0 +1,461 @@
+app:
+  description: 酒馆老板「老陈」会记住每一位客人做过的恶作剧，并在下一次见面时算账。记忆由 PowerContext 跨会话保存。
+  icon: 🍶
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 老陈的酒馆
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: knqiufan/powercontext:0.0.1@4dbd70e19f610b0ef87469eef25ddce9975301139013406f830c23f380a3dbb7
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/ollama:1.0.3@1086758302d98263d5b7881de8ba95fc219351fdf97831d18a7807378674d203
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types: []
+      allowed_file_upload_methods: []
+      enabled: false
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: （老陈头也不抬，拿抹布擦着杯子）喝点什么？
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - 老板，我上次是不是把你这儿的椅子换了？
+    - 来壶茶，记账上。
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: e1
+      source: n_start
+      sourceHandle: source
+      target: n_ctx
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: e_ctx_search
+      source: n_ctx
+      sourceHandle: source
+      target: n_search
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: e_search_clean
+      source: n_search
+      sourceHandle: source
+      target: n_clean
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: e2b
+      source: n_clean
+      sourceHandle: source
+      target: n_llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: e3
+      source: n_llm
+      sourceHandle: source
+      target: n_code
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: e4
+      source: n_code
+      sourceHandle: source
+      target: n_remember
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: e5
+      source: n_remember
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 玩家发言
+        type: start
+        variables: []
+      height: 90
+      id: n_start
+      position:
+        x: 30
+        y: 258
+      positionAbsolute:
+        x: 30
+        y: 258
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: 从 PowerContext 读取最近的记忆账本
+        is_team_authorization: true
+        params: {}
+        plugin_id: knqiufan/powercontext
+        plugin_unique_identifier: knqiufan/powercontext:0.0.1@4dbd70e19f610b0ef87469eef25ddce9975301139013406f830c23f380a3dbb7
+        provider_id: knqiufan/powercontext/powercontext
+        provider_name: knqiufan/powercontext/powercontext
+        provider_type: builtin
+        selected: false
+        title: 翻账本
+        tool_configurations: {}
+        tool_label: pc_memory_list
+        tool_name: pc_memory_list
+        tool_node_version: '2'
+        tool_parameters:
+          limit:
+            type: constant
+            value: 15
+        type: tool
+      height: 116
+      id: n_ctx
+      position:
+        x: 334
+        y: 258
+      positionAbsolute:
+        x: 334
+        y: 258
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: 按当前话题检索相关记忆
+        is_team_authorization: true
+        params: {}
+        plugin_id: knqiufan/powercontext
+        plugin_unique_identifier: knqiufan/powercontext:0.0.1@4dbd70e19f610b0ef87469eef25ddce9975301139013406f830c23f380a3dbb7
+        provider_id: knqiufan/powercontext/powercontext
+        provider_name: knqiufan/powercontext/powercontext
+        provider_type: builtin
+        selected: false
+        title: 按话题检索
+        tool_configurations: {}
+        tool_label: pc_search
+        tool_name: pc_search
+        tool_node_version: '2'
+        tool_parameters:
+          limit:
+            type: constant
+            value: 6
+          query:
+            type: variable
+            value:
+            - sys
+            - query
+        type: tool
+      height: 116
+      id: n_search
+      position:
+        x: 620
+        y: 60
+      positionAbsolute:
+        x: 620
+        y: 60
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "def _walk(o, out):\n    if isinstance(o, dict):\n        t = o.get(\"\
+          text\")\n        if isinstance(t, str) and t.strip() and not t.startswith(\"\
+          PowerContext\"):\n            out.append(t.strip())\n        for v in o.values():\n\
+          \            _walk(v, out)\n    elif isinstance(o, list):\n        for v\
+          \ in o:\n            _walk(v, out)\n\n\ndef _tidy(t):\n    for p in (\"\
+          玩家对老陈说：\", \"客人对老陈说：\", \"客人说：\"):\n        if t.startswith(p):\n      \
+          \      t = t[len(p):]\n            break\n    return t.strip().strip(\"\
+          「」\").strip()\n\n\ndef main(raw_search, raw_list, query) -> dict:\n    seen,\
+          \ lines = set(), []\n    for raw in (raw_search, raw_list):\n        out\
+          \ = []\n        _walk(raw, out)\n        for t in out:\n            t =\
+          \ _tidy(t)\n            if not t or t in seen or t == (query or \"\").strip():\n\
+          \                continue\n            seen.add(t)\n            lines.append(\"\
+          - 客人说：「\" + t[:60] + \"」\")\n    if not lines:\n        lines = [\"- （账本还空着）\"\
+          ]\n    return {\"ledger\": \"\\n\".join(lines[:10])}\n"
+        code_language: python3
+        desc: 把记忆清洗成账本清单
+        outputs:
+          ledger:
+            children: null
+            type: string
+        selected: false
+        title: 整理账本
+        type: code
+        variables:
+        - value_selector:
+          - n_ctx
+          - json
+          value_type: array[object]
+          variable: raw_list
+        - value_selector:
+          - n_search
+          - json
+          value_type: array[object]
+          variable: raw_search
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: query
+      height: 54
+      id: n_clean
+      position:
+        x: 900
+        y: 60
+      positionAbsolute:
+        x: 900
+        y: 60
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 200
+            temperature: 0.4
+          mode: chat
+          name: qwen2.5:3b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - role: system
+          text: '你是「老陈」，江湖小酒馆的掌柜。脾气直，记仇，说话冲。
+
+
+            【账本 - 这位客人干过的事】
+
+            {{#n_clean.ledger#}}
+
+
+            【他刚说】
+
+            「{{#sys.query#}}」
+
+
+            【任务】用一两句老陈的台词回应他。账本里有他干过的事，就挑一件压他；账本里没有，就正常招呼，不许编。只写台词，不要旁白，不要写「老陈：」。'
+        - role: user
+          text: 直接给出台词。
+        selected: false
+        title: 老陈开口
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 120
+      id: n_llm
+      position:
+        x: 638
+        y: 258
+      positionAbsolute:
+        x: 638
+        y: 258
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import re\n\nMIN_BG = 4\n\n_CJK = re.compile(r\"[^\\u4e00-\\u9fffA-Za-z0-9]\"\
+          )\n\n\ndef _norm(s):\n    return _CJK.sub(\"\", s or \"\")\n\n\ndef _items(ledger):\n\
+          \    out = []\n    for line in (ledger or \"\").splitlines():\n        line\
+          \ = line.strip()\n        if not line.startswith(\"- \"):\n            continue\n\
+          \        t = line[2:].strip()\n        for p in (\"客人说：「\", \"客人说：\"):\n\
+          \            if t.startswith(p):\n                t = t[len(p):]\n     \
+          \           break\n        t = t.strip().strip(\"「」\").strip()\n       \
+          \ if t:\n            out.append(t)\n    return out\n\n\ndef _chars(s):\n\
+          \    return set(_norm(s))\n\n\ndef _bg(s):\n    c = _norm(s)\n    return\
+          \ {c[i:i + 2] for i in range(len(c) - 1)}\n\n\ndef main(reply, query, ledger):\n\
+          \    r = (reply or \"\").strip()\n    if r.startswith(\"「\") and r.endswith(\"\
+          」\"):\n        r = r[1:-1].strip()\n    q = (query or \"\").strip()\n  \
+          \  items = _items(ledger)\n    qc, qb, rc, rb = _chars(q), _bg(q), _chars(r),\
+          \ _bg(r)\n\n    parrot = False\n    if r and q:\n        parrot = (len(rc\
+          \ & qc) / max(1, len(rc)) >= 0.7) or r in q or q in r\n\n    best, best_bg,\
+          \ best_ch, second_bg = \"\", 0, 0, 0\n    for it in items:\n        b =\
+          \ len(_bg(it) & qb)\n        c = len(_chars(it) & qc)\n        if b > best_bg\
+          \ or (b == best_bg and c > best_ch):\n            second_bg = best_bg\n\
+          \            best, best_bg, best_ch = it, b, c\n        elif b > second_bg:\n\
+          \            second_bg = b\n\n    anchored = bool(best) and len(_bg(best)\
+          \ & rb) >= 3\n    # 需要足够强、且明显强于次优，才认为是\"对上了这条旧账\"\n    strong = best_bg\
+          \ >= MIN_BG and (best_bg - second_bg) >= 2\n\n    if strong and not anchored:\n\
+          \        r = \"「\" + best[:40] + \"」——这话我可记着呢，别装傻。\"\n    elif parrot or\
+          \ not r:\n        if strong:\n            r = \"「\" + best[:40] + \"」——这话我可记着呢，别装傻。\"\
+          \n        else:\n            r = \"你这话说的，我一时没听明白，再说一遍。\"\n\n    mem = (\"\
+          客人对老陈说：\" + q) if q else \"客人来过酒馆，没说话。\"\n    return {\"reply\": r, \"memory\"\
+          : mem, \"raw\": (reply or \"\"), \"hit\": best[:60] if strong else \"\"\
+          }\n"
+        code_language: python3
+        desc: 校验模型台词；若复读或未点到旧账，用确定性台词兜底
+        outputs:
+          hit:
+            type: string
+          memory:
+            type: string
+          raw:
+            type: string
+          reply:
+            type: string
+        selected: false
+        title: 校对台词
+        type: code
+        variables:
+        - value_selector:
+          - n_llm
+          - text
+          value_type: string
+          variable: reply
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: query
+        - value_selector:
+          - n_clean
+          - ledger
+          value_type: string
+          variable: ledger
+      height: 54
+      id: n_code
+      position:
+        x: 942
+        y: 258
+      positionAbsolute:
+        x: 942
+        y: 258
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: 把本轮记忆写回 PowerContext
+        is_team_authorization: true
+        params: {}
+        plugin_id: knqiufan/powercontext
+        plugin_unique_identifier: knqiufan/powercontext:0.0.1@4dbd70e19f610b0ef87469eef25ddce9975301139013406f830c23f380a3dbb7
+        provider_id: knqiufan/powercontext/powercontext
+        provider_name: knqiufan/powercontext/powercontext
+        provider_type: builtin
+        selected: false
+        title: 记下这一笔
+        tool_configurations: {}
+        tool_label: pc_remember
+        tool_name: pc_remember
+        tool_node_version: '2'
+        tool_parameters:
+          kind:
+            type: constant
+            value: agent-note
+          text:
+            type: variable
+            value:
+            - n_code
+            - memory
+        type: tool
+      height: 116
+      id: n_remember
+      position:
+        x: 1246
+        y: 258
+      positionAbsolute:
+        x: 1246
+        y: 258
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#n_code.reply#}}'
+        desc: ''
+        selected: false
+        title: 老陈说
+        type: answer
+        variables: []
+      height: 105
+      id: answer
+      position:
+        x: 1550
+        y: 258
+      positionAbsolute:
+        x: 1550
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+  rag_pipeline_variables: []

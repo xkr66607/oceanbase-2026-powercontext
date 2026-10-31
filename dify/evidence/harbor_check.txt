@@ -1,0 +1,14 @@
+# Harbor + baseline regression check  2026-10-30T21:12:55+08:00
+## Harbor stack (9 containers expected)
+harbor-core|goharbor/harbor-core:v2.10.0|Up About an hour (healthy)
+harbor-db|goharbor/harbor-db:v2.10.0|Up About an hour (healthy)
+harbor-jobservice|goharbor/harbor-jobservice:v2.10.0|Up About an hour (healthy)
+harbor-log|goharbor/harbor-log:v2.10.0|Up About an hour (healthy)
+harbor-portal|goharbor/harbor-portal:v2.10.0|Up About an hour (healthy)
+nginx|goharbor/nginx-photon:v2.10.0|Up About an hour (healthy)
+redis|goharbor/redis-photon:v2.10.0|Up About an hour (healthy)
+registryctl|goharbor/harbor-registryctl:v2.10.0|Up About an hour (healthy)
+registry|goharbor/registry-photon:v2.10.0|Up About an hour (healthy)
+
+## powercontext
+powercontext|Up 9 minutes (healthy)

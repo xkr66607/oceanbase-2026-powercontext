@@ -1,0 +1,25 @@
+# M2 plugin evidence 2026-10-30T21:12:41+08:00
+## installed plugins
+knqiufan/powercontext 0.0.1
+## tool count
+tool_count: 20
+ - pc_search
+ - pc_memory_list
+ - pc_memory_get
+ - pc_memory_state
+ - pc_remember
+ - pc_memory_revise
+ - pc_memory_retire
+ - pc_prepare_context
+ - pc_capture_source
+ - pc_handoff_activate
+ - pc_handoff_prepare
+ - pc_handoff_finalize
+ - pc_handoff_commit
+ - pc_handoff_continue
+ - pc_experience_generate
+ - pc_experience_get
+ - pc_skill_generate
+ - pc_skill_get
+ - pc_review_list
+ - pc_review_get

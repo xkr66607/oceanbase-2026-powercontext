@@ -1,0 +1,29 @@
+# Final runtime recheck 2026-10-31T09:43:23+08:00
+
+## Dify
+- Dify Web install endpoint: HTTP 200
+- Console setup endpoint: {"step":"finished","setup_at":"2026-10-30T12:59:32"}
+- Running Dify Compose containers: 15
+- Plugin Daemon image: langgenius/dify-plugin-daemon:0.6.10-local
+- Host ports: 0.0.0.0:8088 -> 80; 0.0.0.0:8448 -> 443; 0.0.0.0:5003 -> 5003
+- Dify API, PostgreSQL, Redis, Sandbox and local_sandbox were observed healthy in the current container listing.
+
+## PowerContext and model
+- PowerContext container: running, healthy
+- Unauthenticated GET /health: HTTP 401 (expected with ACCESS_MODE=enforced)
+- Host mapping: 127.0.0.1:18000 -> container 8000
+- Ollama container: running
+- Ollama host mapping: 127.0.0.1:11434 -> container 11434
+- Ollama CLI: 0.40.13
+- PowerContext image ID: sha256:cf72b796f53104d558eced0ede5afff7f19bb56c64beb6fccf3aa98da2aa646e
+
+## Docker and network
+- Docker Engine: 29.7.2, build a7dcaa6
+- Docker Compose: v5.5.0
+- Dify network: dify_default, 172.20.0.0/16
+- Dify Compose running container count: 15
+- Harbor Compose running container count: 9
+- Harbor containers were all reported healthy in the current container listing.
+
+## Evidence boundary
+This file records a runtime recheck only. It does not replace the earlier M3/M4 application-level cross-session evidence in m3_m4_cross_session.txt and regression.txt. No API keys or bearer tokens are recorded here.

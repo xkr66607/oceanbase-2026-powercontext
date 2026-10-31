@@ -1,0 +1,121 @@
+# 回归测试 2026-10-30 22:12:24
+
+## 1. 容器状态
+dify-agent_backend-1|Up About an hour
+dify-agent_ssrf_proxy-1|Up About an hour
+dify-api-1|Up About an hour (healthy)
+dify-api_websocket-1|Up About an hour
+dify-db_postgres-1|Up About an hour (healthy)
+dify-local_sandbox-1|Up About an hour (healthy)
+dify-nginx-1|Up About an hour
+dify-plugin_daemon-1|Up About an hour
+dify-redis-1|Up About an hour (healthy)
+dify-sandbox-1|Up About an hour (healthy)
+dify-ssrf_proxy-1|Up About an hour
+dify-weaviate-1|Up About an hour
+dify-web-1|Up About an hour
+dify-worker-1|Up About an hour
+dify-worker_beat-1|Up About an hour
+harbor-core|Up 2 hours (healthy)
+harbor-db|Up 2 hours (healthy)
+harbor-jobservice|Up 2 hours (healthy)
+harbor-log|Up 2 hours (healthy)
+harbor-portal|Up 2 hours (healthy)
+nginx|Up 2 hours (healthy)
+ollama|Up 54 minutes
+portainer|Up 2 hours
+powercontext|Up About an hour (healthy)
+redis|Up 2 hours (healthy)
+registryctl|Up 2 hours (healthy)
+registry|Up 2 hours (healthy)
+
+## 2. Harbor 未受影响
+harbor 相关容器数（按 compose project 标签）: 9
+nginx|Up 2 hours (healthy)
+harbor-jobservice|Up 2 hours (healthy)
+harbor-core|Up 2 hours (healthy)
+registryctl|Up 2 hours (healthy)
+harbor-db|Up 2 hours (healthy)
+registry|Up 2 hours (healthy)
+redis|Up 2 hours (healthy)
+harbor-portal|Up 2 hours (healthy)
+harbor-log|Up 2 hours (healthy)
+
+## 3. Dify HTTP
+GET / -> 307
+{"step":"finished","setup_at":"2026-10-30T12:59:32"}
+
+## 4. PowerContext
+GET /health (无 token) -> 401
+scope 记忆条数: 33
+
+## 5. 插件工具数
+已注册工具数: 20
+工具名: pc_capture_source, pc_experience_generate, pc_experience_get, pc_handoff_activate, pc_handoff_commit, pc_handoff_continue, pc_handoff_finalize, pc_handoff_prepare, pc_memory_get, pc_memory_list, pc_memory_retire, pc_memory_revise, pc_memory_state, pc_prepare_context, pc_remember, pc_review_get, pc_review_list, pc_search, pc_skill_generate, pc_skill_get
+
+## 6. 跨会话记忆可复现性（换一组全新素材再跑一次）
+== 会话 A（新建会话）==
+玩家：老陈，你院子里那口石磨，我推去碾了两斗黄豆。
+老陈：你这是要自己磨豆浆还是咋的？
+conversation_id：0b4e9fc0-977d-48de-9039-1d3d60a13938
+
+== 会话 B（另一个全新会话，无任何历史消息）==
+玩家：老陈，你院子里那口石磨还在转吗？
+老陈：「老陈，你院子里那口石磨，我推去碾了两斗黄豆。」——这话我可记着呢，别装傻。
+conversation_id：1e3bf18c-5c15-4c13-b38a-5621b8ecb4c5
+
+== 判定 ==
+✅ 两次会话的 conversation_id 不同（确为两个独立会话）
+✅ 会话 B 的回答包含「黄豆」——该信息只出现在会话 A，说明跨会话记忆生效
+
+== PowerContext 侧对账 ==
+scope 内共有 35 条记忆
+  - [agent-note] 玩家对老陈说：老陈，跟你说个事——我在你门口那盏灯笼上画了只乌龟，画得还挺像。  (artifact=art_0f2e8130ce454a10b7c4dc1eb1d9d125)
+  - [agent-note] 客人对老陈说：老陈，我坦白——你门口那盏灯笼上的乌龟，是我上周三晚上画的。  (artifact=art_19655dda48dc4591b9f9a6303e54f257)
+  - [agent-note] 客人对老陈说：老陈，你门口那盏灯笼还亮着吗？  (artifact=art_3eab5b4e2084480fa1ab7203acb69142)
+  - [agent-note] 客人对老陈说：老陈，你门口那盏灯笼还亮着吗？  (artifact=art_51493b3af0d44d0e847a1d22089588f4)
+  - [agent-note] 客人对老陈说：老陈，你门口那盏灯笼还亮着吗？  (artifact=art_6b107d21c03a4aaeae4a2e655e3e87c7)
+
+✅ 验收通过：跨会话记忆可复用
+REPEAT_EXIT=0
+
+## 7. 交付脚本最终版本实跑（与仓库文件 md5 一致）
+
+```text
+== 会话 A（新建会话）==
+玩家：老陈，你磨坊那盘碾子，我借去碾了半袋黄米。
+老陈：「老陈，你院子里那口石磨，我推去碾了两斗黄豆。」——这话我可记着呢，别装傻。
+conversation_id：5e2d13c3-2adf-4cf8-beb3-3dbcbffd9386
+
+== 会话 B（另一个全新会话，无任何历史消息）==
+玩家：老陈，你磨坊那盘碾子还在吗？
+老陈：「老陈，你磨坊那盘碾子，我借去碾了半袋黄米。」——这话我可记着呢，别装傻。
+conversation_id：77cba3f4-6d65-473f-8173-30669ddc6738
+
+== 判定 ==
+✅ 两次会话的 conversation_id 不同（确为两个独立会话）
+✅ 会话 B 的回答包含「黄米」——该信息只出现在会话 A，说明跨会话记忆生效
+
+== PowerContext 侧对账 ==
+scope 内共有 37 条记忆
+  - [agent-note] 客人对老陈说：老陈，你磨坊那盘碾子，我借去碾了半袋黄米。  (artifact=art_e34b737b3d164620bfac0beba0bcafb7)
+
+✅ 验收通过：跨会话记忆可复用
+```
+
+- 脚本 md5：92226ab63ecbf3885ab8540084903ce4（与仓库 dify/examples/verify-cross-session.sh 一致）
+- 退出码：0
+- 说明：特意换用全新素材（磨坊 / 碾子 / 黄米），验证脚本的关键词过滤与判定链路在最终版本下可用。
+
+
+## 8. 验收后的交付审计（2026-10-31）
+
+第 7 节记录的 MD5 和退出码对应 2026-10-30 22:12 执行的旧版脚本。交付审计期间，
+verify-cross-session.sh 已收紧为 fail-closed：DIFY_APP_KEY、PWC_TOKEN、PWC_SCOPE_ID
+均为必填；两次 Dify 请求必须返回 HTTP 200；两个 conversation_id 必须不同；
+B 轮回答必须包含 A 轮独有关键词；PowerContext 列表接口必须返回 A 轮完整 PRANK 文本。
+
+修订后的脚本已通过 bash -n，以及缺少三项凭据时的负向测试（预期退出码 1，实际提示
+DIFY_APP_KEY is required）。DSL YAML 解析成功，8 个节点类型与 7 条边的端点类型全部一致，
+git diff --check 通过。本次审计没有对修订后的脚本重新执行完整在线 E2E，因此第 7 节旧版
+MD5 不代表当前脚本。此前 M3/M4 的在线跨会话实测仍是有效的历史运行证据。

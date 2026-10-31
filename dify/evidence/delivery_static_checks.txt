@@ -1,0 +1,22 @@
+# 交付静态检查 2026-10-31
+
+## Shell 脚本语法
+命令：bash -n dify/examples/verify-cross-session.sh
+结果：PASS
+
+## Fail-closed 负向测试
+命令：env -u DIFY_APP_KEY -u PWC_TOKEN -u PWC_SCOPE_ID bash dify/examples/verify-cross-session.sh
+预期：缺少凭据时，在发起任何 HTTP 请求前退出，退出码为 1。
+实际：FAIL: DIFY_APP_KEY is required；退出码 1。
+结果：PASS
+
+## Dify DSL 结构
+- YAML 解析：PASS
+- 节点数量：8
+- 边数量：7
+- 所有 sourceType / targetType 均与所引用节点的 data.type 一致：PASS
+- 节点路径：start -> tool -> tool -> code -> llm -> code -> tool -> answer
+
+## 仓库卫生
+- git diff --check：PASS
+- 修订后脚本的完整在线 E2E：本次未重跑，详见 regression.txt 第 8 节。

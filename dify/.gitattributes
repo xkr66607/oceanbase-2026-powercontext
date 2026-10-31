@@ -1,0 +1,6 @@
+# Keep Linux deployment scripts and text artifacts usable from Windows/WSL.
+*.sh text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.example text eol=lf

@@ -46,9 +46,18 @@ fails=0
 pass() { echo "  [PASS] $*"; }
 fail() { echo "  [FAIL] $*"; fails=$((fails + 1)); }
 
+if [ -n "$DIFY_APP_KEY" ] || true; then :; fi
+
 if [ -z "$DIFY_APP_KEY" ]; then
   echo "请先 export DIFY_APP_KEY（Dify 应用 → 访问 API → 创建密钥）" >&2
   exit 2
+fi
+
+# 只给了 token 没给 scope 时，自动从 /v1/scopes 取第一个 scope，省去手工填
+if [ -n "$PWC_TOKEN" ] && [ -z "$PWC_SCOPE_ID" ]; then
+  PWC_SCOPE_ID=$(curl -s -H "Authorization: Bearer $PWC_TOKEN" --max-time 20 "$PWC_HOST/v1/scopes" \
+    | python3 -c 'import json,sys;d=json.load(sys.stdin);print(((d.get("items") or [{}])[0] or {}).get("scope_id",""))' 2>/dev/null || true)
+  [ -n "$PWC_SCOPE_ID" ] && echo "（已自动发现 scope：$PWC_SCOPE_ID）"
 fi
 
 # 提交一轮对话，返回原始 JSON

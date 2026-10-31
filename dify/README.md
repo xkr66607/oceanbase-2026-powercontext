@@ -270,7 +270,9 @@ Dify 控制台 → 工作室 → 创建空白应用 → **导入 DSL 文件** �
 
 1. 打开应用 → 画布上「老陈开口」节点 → 右上角模型下拉框，选 `qwen2.5:3b`（离线）或你刚配的在线模型；
 2. 「按话题检索」「记下这一笔」两个工具节点 → 确认凭据里选的是 4.5 配的那份（`is_team_authorization: true` 时会自动用团队凭据）；
-3. 确认「校对台词」节点接收 `n_search.json`，且「判断是否写入」的 true 分支连到 `pc_remember`、false 分支直达回答；
+3. 确认画布是 **9 个节点**：`玩家发言 → 按话题检索 / 翻账本 → 挑选证据 → 老陈开口 → 校对台词 → 判断是否写入`，
+   true 分支连到 `记下这一笔`（`pc_remember`），false 分支直达 `老陈说`（answer）；
+   两个代码节点（挑选证据、校对台词）的源码见 `src/`；
 4. 点「发布」。
 
 ### 4.8 建 API Key
@@ -287,12 +289,14 @@ Dify 控制台 → 工作室 → 创建空白应用 → **导入 DSL 文件** �
 ```bash
 export DIFY_HOST=http://192.168.253.128:8088
 export DIFY_APP_KEY=app-xxxxxxxxxxxxxxxx
-# 可选但强烈建议：服务端对账
+# 可选但建议：服务端对账（只给 TOKEN 即可，scope 会自动发现）
 export PWC_HOST=http://127.0.0.1:18000
 export PWC_TOKEN=<PowerContext auth token>
-export PWC_SCOPE_ID=scp_xxxxxxxxxxxxxxxxxxxxxxxx
 bash examples/verify-cross-session.sh
 ```
+
+> 脚本已实测两次（10/10 断言 PASS，exit=0），执行记录见
+> [`evidence/m3_real_acceptance.txt`](evidence/m3_real_acceptance.txt) 附二。
 
 脚本做的事：
 

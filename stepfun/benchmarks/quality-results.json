@@ -1,0 +1,888 @@
+{
+  "generatedAt": "2026-10-31T12:49:41.906Z",
+  "dataset": "stepknow-bge-zh-eval-v1",
+  "datasetSize": {
+    "documents": 28,
+    "queries": 16
+  },
+  "runtime": "@huggingface/transformers 3.7.5",
+  "method": "Exact cosine ranking over 512-d normalized embeddings. The production app stores the same vectors in seekdb and uses DBMS_HYBRID_SEARCH (IK fulltext + HNSW cosine, RRF). Exact ranking isolates quantization effects from ANN approximation.",
+  "metrics": [
+    "Recall@5",
+    "nDCG@10",
+    "MRR@10"
+  ],
+  "caveat": "Embedding numbers are CPU-only quality runs, separate from browser WebGPU/WASM latency. The INT8 artifact is the upstream Xenova model_int8.onnx; quantize_config.json records per-channel QInt8, reduce_range=true.",
+  "variants": [
+    {
+      "variant": "fp32",
+      "label": "FP32 baseline",
+      "dtype": "fp32",
+      "modelFile": "model.onnx",
+      "modelBytes": 94851877,
+      "modelMiB": 90.46,
+      "compressionRatioToFp32": 1,
+      "fp32SizeMiB": 90.46,
+      "embeddingRuntime": {
+        "loadMs": 210,
+        "docEmbeddingMs": 974,
+        "docEmbeddingDocsPerSecond": 28.747,
+        "queryEmbeddingMs": 49,
+        "queryEmbeddingMsPerQuery": 3.06
+      },
+      "ranking": {
+        "recall5": 0.9375,
+        "ndcg10": 0.9169,
+        "mrr10": 0.9152
+      },
+      "perQuery": [
+        {
+          "queryId": "q01",
+          "query": "seekdb 混合检索如何融合向量与全文结果",
+          "top5": [
+            "sample-01",
+            "sample-06",
+            "sample-05",
+            "sample-10",
+            "sample-11"
+          ],
+          "relevant": [
+            "sample-01",
+            "sample-06"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q02",
+          "query": "WebGPU 不可用时如何自动降级",
+          "top5": [
+            "sample-02",
+            "distractor-15",
+            "sample-08",
+            "sample-12",
+            "distractor-10"
+          ],
+          "relevant": [
+            "sample-02"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q03",
+          "query": "INT8 量化后模型体积和检索质量有什么变化",
+          "top5": [
+            "sample-03",
+            "distractor-14",
+            "sample-04",
+            "sample-07",
+            "sample-12"
+          ],
+          "relevant": [
+            "sample-03"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q04",
+          "query": "BGE 中文模型的查询指令前缀是什么",
+          "top5": [
+            "sample-04",
+            "sample-11",
+            "distractor-16",
+            "distractor-15",
+            "sample-08"
+          ],
+          "relevant": [
+            "sample-04"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q05",
+          "query": "HNSW 索引写入新向量后如何刷新",
+          "top5": [
+            "sample-05",
+            "sample-07",
+            "distractor-16",
+            "sample-01",
+            "sample-11"
+          ],
+          "relevant": [
+            "sample-05"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q06",
+          "query": "RRF 为什么适合融合不同检索器",
+          "top5": [
+            "sample-06",
+            "sample-11",
+            "sample-01",
+            "sample-10",
+            "sample-05"
+          ],
+          "relevant": [
+            "sample-06"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q07",
+          "query": "个人知识库如何支持增量导入和原文回查",
+          "top5": [
+            "sample-07",
+            "distractor-16",
+            "sample-01",
+            "sample-11",
+            "distractor-15"
+          ],
+          "relevant": [
+            "sample-07"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q08",
+          "query": "端侧向量化的批处理和模型预热",
+          "top5": [
+            "sample-08",
+            "sample-12",
+            "distractor-15",
+            "sample-03",
+            "distractor-14"
+          ],
+          "relevant": [
+            "sample-08"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q09",
+          "query": "本地推理的数据隐私边界",
+          "top5": [
+            "sample-09",
+            "distractor-13",
+            "sample-02",
+            "sample-04",
+            "sample-01"
+          ],
+          "relevant": [
+            "sample-09"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q10",
+          "query": "OceanBase 和 seekdb 的部署形态",
+          "top5": [
+            "sample-10",
+            "sample-05",
+            "sample-01",
+            "sample-03",
+            "sample-02"
+          ],
+          "relevant": [
+            "sample-10"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q11",
+          "query": "IK 分词器的智能切分",
+          "top5": [
+            "sample-11",
+            "distractor-16",
+            "sample-04",
+            "sample-06",
+            "sample-07"
+          ],
+          "relevant": [
+            "sample-11"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q12",
+          "query": "性能测试为什么要报告 P95",
+          "top5": [
+            "sample-12",
+            "sample-07",
+            "sample-03",
+            "sample-02",
+            "sample-06"
+          ],
+          "relevant": [
+            "sample-12"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q13",
+          "query": "如何避免每个文件都触发一次索引重建",
+          "top5": [
+            "distractor-16",
+            "sample-07",
+            "distractor-15",
+            "sample-11",
+            "sample-12"
+          ],
+          "relevant": [
+            "sample-05",
+            "sample-08"
+          ],
+          "recall5": 0,
+          "ndcg10": 0.3583
+        },
+        {
+          "queryId": "q14",
+          "query": "WASM 和 WebGPU 应该怎么选择模型精度",
+          "top5": [
+            "sample-03",
+            "sample-04",
+            "sample-02",
+            "sample-07",
+            "sample-05"
+          ],
+          "relevant": [
+            "sample-02",
+            "sample-03"
+          ],
+          "recall5": 1,
+          "ndcg10": 0.6885
+        },
+        {
+          "queryId": "q15",
+          "query": "向量检索和全文检索各自擅长什么",
+          "top5": [
+            "sample-11",
+            "sample-06",
+            "sample-01",
+            "sample-07",
+            "sample-05"
+          ],
+          "relevant": [
+            "sample-06",
+            "sample-01"
+          ],
+          "recall5": 1,
+          "ndcg10": 0.659
+        },
+        {
+          "queryId": "q16",
+          "query": "检索评测应该使用哪些指标",
+          "top5": [
+            "sample-12",
+            "sample-06",
+            "sample-07",
+            "sample-11",
+            "sample-05"
+          ],
+          "relevant": [
+            "sample-12",
+            "sample-07"
+          ],
+          "recall5": 1,
+          "ndcg10": 0.9639
+        }
+      ],
+      "deltaVsFp32": {
+        "recall5": 0,
+        "ndcg10": 0,
+        "mrr10": 0
+      }
+    },
+    {
+      "variant": "fp16",
+      "label": "FP16",
+      "dtype": "fp16",
+      "modelFile": "model_fp16.onnx",
+      "modelBytes": 47497427,
+      "modelMiB": 45.3,
+      "compressionRatioToFp32": 1.997,
+      "fp32SizeMiB": 90.46,
+      "embeddingRuntime": {
+        "loadMs": 75,
+        "docEmbeddingMs": 1228,
+        "docEmbeddingDocsPerSecond": 22.801,
+        "queryEmbeddingMs": 63,
+        "queryEmbeddingMsPerQuery": 3.94
+      },
+      "ranking": {
+        "recall5": 0.9375,
+        "ndcg10": 0.9169,
+        "mrr10": 0.9152
+      },
+      "perQuery": [
+        {
+          "queryId": "q01",
+          "query": "seekdb 混合检索如何融合向量与全文结果",
+          "top5": [
+            "sample-01",
+            "sample-06",
+            "sample-05",
+            "sample-10",
+            "sample-11"
+          ],
+          "relevant": [
+            "sample-01",
+            "sample-06"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q02",
+          "query": "WebGPU 不可用时如何自动降级",
+          "top5": [
+            "sample-02",
+            "distractor-15",
+            "sample-08",
+            "sample-12",
+            "distractor-10"
+          ],
+          "relevant": [
+            "sample-02"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q03",
+          "query": "INT8 量化后模型体积和检索质量有什么变化",
+          "top5": [
+            "sample-03",
+            "distractor-14",
+            "sample-04",
+            "sample-07",
+            "sample-12"
+          ],
+          "relevant": [
+            "sample-03"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q04",
+          "query": "BGE 中文模型的查询指令前缀是什么",
+          "top5": [
+            "sample-04",
+            "sample-11",
+            "distractor-16",
+            "distractor-15",
+            "sample-08"
+          ],
+          "relevant": [
+            "sample-04"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q05",
+          "query": "HNSW 索引写入新向量后如何刷新",
+          "top5": [
+            "sample-05",
+            "sample-07",
+            "distractor-16",
+            "sample-01",
+            "sample-11"
+          ],
+          "relevant": [
+            "sample-05"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q06",
+          "query": "RRF 为什么适合融合不同检索器",
+          "top5": [
+            "sample-06",
+            "sample-11",
+            "sample-01",
+            "sample-10",
+            "sample-05"
+          ],
+          "relevant": [
+            "sample-06"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q07",
+          "query": "个人知识库如何支持增量导入和原文回查",
+          "top5": [
+            "sample-07",
+            "distractor-16",
+            "sample-01",
+            "sample-11",
+            "distractor-15"
+          ],
+          "relevant": [
+            "sample-07"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q08",
+          "query": "端侧向量化的批处理和模型预热",
+          "top5": [
+            "sample-08",
+            "sample-12",
+            "distractor-15",
+            "sample-03",
+            "distractor-14"
+          ],
+          "relevant": [
+            "sample-08"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q09",
+          "query": "本地推理的数据隐私边界",
+          "top5": [
+            "sample-09",
+            "distractor-13",
+            "sample-02",
+            "sample-04",
+            "sample-01"
+          ],
+          "relevant": [
+            "sample-09"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q10",
+          "query": "OceanBase 和 seekdb 的部署形态",
+          "top5": [
+            "sample-10",
+            "sample-05",
+            "sample-01",
+            "sample-03",
+            "sample-02"
+          ],
+          "relevant": [
+            "sample-10"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q11",
+          "query": "IK 分词器的智能切分",
+          "top5": [
+            "sample-11",
+            "distractor-16",
+            "sample-04",
+            "sample-06",
+            "sample-07"
+          ],
+          "relevant": [
+            "sample-11"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q12",
+          "query": "性能测试为什么要报告 P95",
+          "top5": [
+            "sample-12",
+            "sample-07",
+            "sample-03",
+            "sample-02",
+            "sample-06"
+          ],
+          "relevant": [
+            "sample-12"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q13",
+          "query": "如何避免每个文件都触发一次索引重建",
+          "top5": [
+            "distractor-16",
+            "sample-07",
+            "distractor-15",
+            "sample-11",
+            "sample-12"
+          ],
+          "relevant": [
+            "sample-05",
+            "sample-08"
+          ],
+          "recall5": 0,
+          "ndcg10": 0.3583
+        },
+        {
+          "queryId": "q14",
+          "query": "WASM 和 WebGPU 应该怎么选择模型精度",
+          "top5": [
+            "sample-03",
+            "sample-04",
+            "sample-02",
+            "sample-07",
+            "sample-05"
+          ],
+          "relevant": [
+            "sample-02",
+            "sample-03"
+          ],
+          "recall5": 1,
+          "ndcg10": 0.6885
+        },
+        {
+          "queryId": "q15",
+          "query": "向量检索和全文检索各自擅长什么",
+          "top5": [
+            "sample-11",
+            "sample-06",
+            "sample-01",
+            "sample-07",
+            "sample-05"
+          ],
+          "relevant": [
+            "sample-06",
+            "sample-01"
+          ],
+          "recall5": 1,
+          "ndcg10": 0.659
+        },
+        {
+          "queryId": "q16",
+          "query": "检索评测应该使用哪些指标",
+          "top5": [
+            "sample-12",
+            "sample-06",
+            "sample-07",
+            "sample-11",
+            "sample-05"
+          ],
+          "relevant": [
+            "sample-12",
+            "sample-07"
+          ],
+          "recall5": 1,
+          "ndcg10": 0.9639
+        }
+      ],
+      "deltaVsFp32": {
+        "recall5": 0,
+        "ndcg10": 0,
+        "mrr10": 0
+      }
+    },
+    {
+      "variant": "int8",
+      "label": "INT8",
+      "dtype": "int8",
+      "modelFile": "model_int8.onnx",
+      "modelBytes": 23903394,
+      "modelMiB": 22.8,
+      "compressionRatioToFp32": 3.9681,
+      "fp32SizeMiB": 90.46,
+      "embeddingRuntime": {
+        "loadMs": 51,
+        "docEmbeddingMs": 457,
+        "docEmbeddingDocsPerSecond": 61.269,
+        "queryEmbeddingMs": 21,
+        "queryEmbeddingMsPerQuery": 1.31
+      },
+      "ranking": {
+        "recall5": 0.9375,
+        "ndcg10": 0.9112,
+        "mrr10": 0.9048
+      },
+      "perQuery": [
+        {
+          "queryId": "q01",
+          "query": "seekdb 混合检索如何融合向量与全文结果",
+          "top5": [
+            "sample-01",
+            "sample-06",
+            "sample-05",
+            "sample-10",
+            "sample-11"
+          ],
+          "relevant": [
+            "sample-01",
+            "sample-06"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q02",
+          "query": "WebGPU 不可用时如何自动降级",
+          "top5": [
+            "sample-02",
+            "sample-08",
+            "distractor-15",
+            "sample-07",
+            "sample-11"
+          ],
+          "relevant": [
+            "sample-02"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q03",
+          "query": "INT8 量化后模型体积和检索质量有什么变化",
+          "top5": [
+            "sample-03",
+            "sample-04",
+            "distractor-14",
+            "sample-07",
+            "sample-12"
+          ],
+          "relevant": [
+            "sample-03"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q04",
+          "query": "BGE 中文模型的查询指令前缀是什么",
+          "top5": [
+            "sample-04",
+            "sample-11",
+            "distractor-16",
+            "distractor-15",
+            "sample-05"
+          ],
+          "relevant": [
+            "sample-04"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q05",
+          "query": "HNSW 索引写入新向量后如何刷新",
+          "top5": [
+            "sample-05",
+            "sample-07",
+            "distractor-16",
+            "sample-11",
+            "sample-01"
+          ],
+          "relevant": [
+            "sample-05"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q06",
+          "query": "RRF 为什么适合融合不同检索器",
+          "top5": [
+            "sample-06",
+            "sample-11",
+            "sample-01",
+            "sample-10",
+            "sample-05"
+          ],
+          "relevant": [
+            "sample-06"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q07",
+          "query": "个人知识库如何支持增量导入和原文回查",
+          "top5": [
+            "sample-07",
+            "distractor-16",
+            "sample-01",
+            "sample-11",
+            "distractor-15"
+          ],
+          "relevant": [
+            "sample-07"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q08",
+          "query": "端侧向量化的批处理和模型预热",
+          "top5": [
+            "sample-08",
+            "sample-12",
+            "distractor-15",
+            "sample-03",
+            "distractor-14"
+          ],
+          "relevant": [
+            "sample-08"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q09",
+          "query": "本地推理的数据隐私边界",
+          "top5": [
+            "sample-09",
+            "distractor-13",
+            "sample-07",
+            "sample-04",
+            "sample-02"
+          ],
+          "relevant": [
+            "sample-09"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q10",
+          "query": "OceanBase 和 seekdb 的部署形态",
+          "top5": [
+            "sample-10",
+            "sample-05",
+            "sample-01",
+            "sample-03",
+            "sample-02"
+          ],
+          "relevant": [
+            "sample-10"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q11",
+          "query": "IK 分词器的智能切分",
+          "top5": [
+            "sample-11",
+            "sample-04",
+            "distractor-16",
+            "sample-06",
+            "sample-07"
+          ],
+          "relevant": [
+            "sample-11"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q12",
+          "query": "性能测试为什么要报告 P95",
+          "top5": [
+            "sample-12",
+            "sample-07",
+            "sample-03",
+            "sample-02",
+            "sample-06"
+          ],
+          "relevant": [
+            "sample-12"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        },
+        {
+          "queryId": "q13",
+          "query": "如何避免每个文件都触发一次索引重建",
+          "top5": [
+            "distractor-16",
+            "sample-07",
+            "distractor-15",
+            "sample-11",
+            "sample-12"
+          ],
+          "relevant": [
+            "sample-05",
+            "sample-08"
+          ],
+          "recall5": 0,
+          "ndcg10": 0.3583
+        },
+        {
+          "queryId": "q14",
+          "query": "WASM 和 WebGPU 应该怎么选择模型精度",
+          "top5": [
+            "sample-03",
+            "sample-04",
+            "sample-02",
+            "sample-07",
+            "sample-08"
+          ],
+          "relevant": [
+            "sample-02",
+            "sample-03"
+          ],
+          "recall5": 1,
+          "ndcg10": 0.6885
+        },
+        {
+          "queryId": "q15",
+          "query": "向量检索和全文检索各自擅长什么",
+          "top5": [
+            "sample-07",
+            "sample-11",
+            "sample-06",
+            "sample-01",
+            "sample-05"
+          ],
+          "relevant": [
+            "sample-06",
+            "sample-01"
+          ],
+          "recall5": 1,
+          "ndcg10": 0.5317
+        },
+        {
+          "queryId": "q16",
+          "query": "检索评测应该使用哪些指标",
+          "top5": [
+            "sample-12",
+            "sample-07",
+            "sample-06",
+            "sample-11",
+            "sample-05"
+          ],
+          "relevant": [
+            "sample-12",
+            "sample-07"
+          ],
+          "recall5": 1,
+          "ndcg10": 1
+        }
+      ],
+      "deltaVsFp32": {
+        "recall5": 0,
+        "ndcg10": -0.0057,
+        "mrr10": -0.0104
+      }
+    }
+  ]
+}

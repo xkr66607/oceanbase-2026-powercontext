@@ -1,0 +1,74 @@
+[
+  {
+    "title": "seekdb 混合检索：向量与全文的一次数据库查询",
+    "sourceName": "seekdb-hybrid-search.md",
+    "content": "seekdb 在数据库内部提供 DBMS_HYBRID_SEARCH 能力。应用把查询文本交给数据库后，数据库分别执行全文检索与向量近邻检索，并在数据库内部使用 RRF（Reciprocal Rank Fusion，倒数排名融合）合并两路候选，最终返回一个统一的排序结果。\n\n这种方式与“客户端先取回向量 TopK 和全文 TopK，再在 JavaScript 中自行拼合”有本质区别：混合排序发生在 seekdb 内部，应用只收到一份最终结果。数据库还能针对两路检索分别应用元数据过滤条件，例如只检索某个知识库、某个文档或某个时间范围。\n\n在 seekdb-js 中，调用 collection.hybridSearch({ query: { whereDocument: { $contains: \"关键词\" } }, knn: { queryEmbeddings: [向量] }, rank: { rrf: {} } }) 即可。query 走全文索引，knn 走向量索引，rank.rrf 指定融合策略，nResults 控制最终返回条数。",
+    "tags": ["seekdb", "混合检索", "RRF"]
+  },
+  {
+    "title": "浏览器端 WebGPU 推理：把 embedding 留在用户设备上",
+    "sourceName": "webgpu-local-inference.md",
+    "content": "WebGPU 为浏览器提供了接近原生 GPU 的计算能力。ONNX Runtime Web 通过 JSEP 后端把模型图映射到 WebGPU，从而在本地完成 Transformer 推理。对于 embedding 模型，WebGPU 通常能显著降低批量向量化的延迟，尤其是批大小较大时。\n\nWebGPU 并不是所有设备都可用：浏览器版本、显卡驱动、无头模式、企业策略都可能让 navigator.gpu 存在但 requestAdapter 失败。因此应用必须在运行时探测适配器，失败时自动降级到 WASM。降级不是简单重试，而是选择与后端匹配的模型精度：WebGPU 优先 FP16，WASM 优先 INT8。\n\n界面上必须明确显示当前实际使用的推理后端、模型精度和降级原因，避免用户误以为正在使用 GPU。",
+    "tags": ["WebGPU", "浏览器推理", "降级"]
+  },
+  {
+    "title": "INT8 动态量化：模型体积与检索质量如何权衡",
+    "sourceName": "int8-quantization.md",
+    "content": "INT8 动态量化把 Transformer 中的权重从 32 位浮点数量化为 8 位整数，推理时再动态反量化激活值。它不需要校准数据集，适合 embedding 这类对精度不极端敏感的模型。\n\n以 BGE-small-zh-v1.5 为例：FP32 ONNX 模型约 90.46 MiB，INT8 模型约 22.80 MiB，压缩比约 3.97 倍。FP16 模型约 45.30 MiB，压缩比约 2.00 倍。体积之外，还要在固定评测集上比较 Recall@K、nDCG@K 与 MRR，确认量化后检索质量没有明显下降。\n\n量化模型的优势不仅是下载更快，还包括更小的内存占用和更好的 CPU 缓存命中率；在 WASM 后端上，INT8 往往比 FP32 更快。",
+    "tags": ["INT8", "量化", "性能"]
+  },
+  {
+    "title": "BGE-small-zh-v1.5：面向中文检索的轻量 embedding 模型",
+    "sourceName": "bge-small-zh-model-card.md",
+    "content": "BAAI/bge-small-zh-v1.5 是北京智源人工智能研究院发布的轻量中文 embedding 模型，采用 BERT 架构，隐藏维度 512，最大输入长度 512 个 token，模型权重约 24M 参数，许可证为 MIT。\n\n在检索任务中，文档侧直接编码原文即可；查询侧建议加入中文指令前缀“为这个句子生成表示以用于检索相关文章：”。该模型使用 CLS pooling，并对输出向量做 L2 归一化，因此余弦相似度与内积排序一致。\n\n本项目使用 Xenova 转换的 ONNX 版本，以便在 Transformers.js / ONNX Runtime Web 中运行。模型文件与分词器随应用一起分发，推理完全在浏览器内完成，不调用任何云端 embedding API。",
+    "tags": ["BGE", "中文", "模型"]
+  },
+  {
+    "title": "HNSW 与余弦距离：seekdb 向量索引的基本原理",
+    "sourceName": "hnsw-cosine.md",
+    "content": "HNSW（Hierarchical Navigable Small World）是一种分层的近似最近邻图索引。查询从稀疏的顶层图开始，逐层向下跳转，最终在底层图中定位与查询向量最接近的候选。相比逐条扫描，HNSW 能在毫秒级返回高召回的结果。\n\nseekdb 的向量索引可以配置 HNSW 参数和距离度量。对于经过 L2 归一化的 embedding，余弦距离、内积和欧氏距离在排序上等价；本项目使用 cosine，以便与 BGE 模型的训练目标保持一致。\n\nHNSW 是近似索引，写入新向量后需要让索引可见。seekdb-js 提供 refresh_index()，在追加导入后调用它，确保新文档能立即参与检索。工程上应把同一批导入的刷新合并为一次，避免每个文件都触发重建。",
+    "tags": ["HNSW", "向量索引", "seekdb"]
+  },
+  {
+    "title": "RRF 融合：为什么混合检索比单路检索更稳",
+    "sourceName": "rrf-fusion.md",
+    "content": "RRF（Reciprocal Rank Fusion）只使用排名而不依赖不同检索器的原始分数，因此特别适合融合向量相似度与 BM25/全文得分。每个文档的融合分数为 Σ 1/(k + rank_i)，其中 k 是平滑常数，常用 60。\n\n向量检索擅长语义相近但字面不同的查询，例如“怎么让模型跑得更快”可以召回“推理性能优化”；全文检索擅长精确术语、错误码、产品名和缩写。混合检索把两类信号合并，通常能同时提升召回率与首条结果的稳定性。\n\n在 seekdb 中，DBMS_HYBRID_SEARCH 的 rank.rrf 参数控制融合；rankWindowSize 决定每路候选窗口，rankConstant 对应公式中的 k。应用不应在客户端重复实现融合，否则既增加延迟，也绕过了数据库的排序能力。",
+    "tags": ["RRF", "混合检索", "排序"]
+  },
+  {
+    "title": "从 RAG 到个人知识库：检索质量决定回答上限",
+    "sourceName": "rag-knowledge-base.md",
+    "content": "RAG（Retrieval-Augmented Generation）把外部知识检索结果作为上下文交给生成模型。检索阶段如果找不到正确证据，生成阶段再强也无法弥补。因此知识库应用的第一优先级是把“导入、切块、向量化、索引、召回”这条链路做对。\n\n一个好的个人知识库应支持增量导入、按知识库隔离、查看原文与字符位置，并能在导入后立即检索到新内容。切块要保留段落边界和少量重叠，避免把一句话截断；元数据要保留文档标题、来源、块序号和字符区间，方便引用回查。\n\n本项目把生成式回答留给后续扩展，先把检索基础设施做扎实：浏览器本地 embedding、seekdb 持久化、数据库内混合检索和可复现的性能测量。",
+    "tags": ["RAG", "知识库", "检索"]
+  },
+  {
+    "title": "批处理与模型预热：端侧向量化的两个低成本优化",
+    "sourceName": "batching-warmup.md",
+    "content": "端侧推理的固定开销主要来自模型加载、ONNX 会话初始化和首个 batch 的算子编译。应用启动后先做一次短文本预热，可以把首次查询的冷启动成本前移，并让后续查询延迟更稳定。\n\n文档向量化应使用批处理：一次把 8 到 16 个分块送入模型，充分利用 GPU 或 WASM 的并行能力，减少 JS 与 WASM 之间的往返次数。批大小不是越大越好，过大的 batch 会增加峰值内存并拉长单次等待；应根据设备显存与输入长度动态选择。\n\n查询侧通常只有一个输入，重点是避免重复加载模型和重复创建 session。把 embedding 引擎作为单例缓存，切换知识库时不重新加载模型，是端到端延迟最明显的优化之一。",
+    "tags": ["批处理", "预热", "性能"]
+  },
+  {
+    "title": "数据不离开设备：本地推理的隐私边界",
+    "sourceName": "privacy-local-first.md",
+    "content": "本地推理意味着模型的输入不会发送到云端推理 API。对于个人笔记、合同草稿、内部文档等敏感语料，这一点非常重要。模型文件可以随应用分发，也可以在首次使用时从公开地址下载；无论哪种方式，真正的矩阵计算都发生在用户设备的 WebGPU 或 WASM 运行时中。\n\n需要区分“推理位置”和“数据存储位置”。本项目把浏览器计算出的向量、分块原文和元数据写入本机 seekdb；应用服务只监听 127.0.0.1，不把数据转发到外部服务。若部署到远程服务器，应明确告知用户数据会离开设备。\n\n禁止把远程 embedding API 伪装成本地推理，也禁止预先在服务端算好向量再回放。技术说明中应给出模型来源、量化方式和可复现的验证方法。",
+    "tags": ["隐私", "本地推理", "安全"]
+  },
+  {
+    "title": "OceanBase 与 seekdb：同源能力，不同部署形态",
+    "sourceName": "oceanbase-seekdb.md",
+    "content": "seekdb 是面向 AI 应用与边缘场景的轻量数据库，兼容 MySQL 协议，并提供向量、全文与标量数据的统一查询能力。OceanBase 可以理解为 seekdb 的分布式、多租户版本，两者在 SQL 与向量检索接口上保持高度兼容。\n\nseekdb-js 同时支持嵌入式模式和 server 模式。嵌入式模式把数据库引擎作为本地库加载，不需要单独部署数据库进程，适合桌面应用、浏览器配套服务和比赛演示；server 模式通过 MySQL 协议连接已部署的 seekdb 或 OceanBase。\n\n本项目采用 seekdb-js 嵌入式模式：Node 服务通过本地 seekdb 打开数据目录，浏览器只与 127.0.0.1 上的应用服务通信。这样既满足“检索由 seekdb 完成”，又避免了额外的数据库运维。",
+    "tags": ["OceanBase", "seekdb", "嵌入式"]
+  },
+  {
+    "title": "中文全文检索与 IK 分词器",
+    "sourceName": "chinese-fulltext-ik.md",
+    "content": "中文没有天然的空格分隔，全文索引需要分词器把句子切成词项。IK 分词器支持智能切分（ik_smart）和细粒度切分（ik_max_word）；检索场景通常使用智能切分，以减少索引膨胀并保持较好的语义单元。\n\nseekdb 的全文索引支持指定 analyzer。本项目在创建集合时使用 FulltextIndexConfig(\"ik\", { ik_mode: \"smart\" })，让“数据库连接池”这类查询可以匹配到包含“数据库”“连接池”的文档。对于英文术语、错误码和产品名，全文检索仍按词项精确匹配。\n\n全文检索与向量检索互补：前者保证关键词命中，后者保证语义召回。混合检索在数据库内部完成融合，不需要应用手动合并两个列表。",
+    "tags": ["IK", "中文分词", "全文检索"]
+  },
+  {
+    "title": "如何做一次可信的端侧检索性能测试",
+    "sourceName": "benchmark-methodology.md",
+    "content": "性能数字必须可复现。固定设备、浏览器版本、模型版本、精度、推理后端、批大小、语料和查询集，是进行比较的前提。首次加载和预热后的性能要分开报告，并对同一操作重复多次，报告中位数与 P95，而不是只挑最快的一次。\n\n端到端查询延迟可以拆成五段：查询向量化、网络往返、seekdb 检索、结果传输和界面渲染。文档导入则拆成解析切块、embedding、写入、索引刷新和可见性验证。只有分阶段计时，才能判断优化是否真的有效。\n\n检索质量应使用带标注的评测集，报告 Recall@K、nDCG@K 或 MRR 等指标，并在量化前后使用完全相同的查询与相关性标注。技术说明中注明评测方法、数据规模和计时范围。",
+    "tags": ["基准测试", "性能", "可复现"]
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "measuredAt": "2026-10-31T13:00:00Z",
+  "environment": {
+    "device": "Windows 11, Intel Gen-12LP integrated GPU, 24 logical cores",
+    "browser": "Google Chrome 156.0.8078.76 (headed)",
+    "server": "Ubuntu 26.04 on WSL2, Node 24.20.0",
+    "seekdb": "seekdb-js 1.4.0 embedded, seekdb-v1.4.0.0",
+    "model": "Xenova/bge-small-zh-v1.5 ONNX, 512 dimensions",
+    "index": "IK smart fulltext + HNSW cosine",
+    "corpus": "12 documents / 13 chunks (bundled sample corpus)"
+  },
+  "query_latency_10_runs": {
+    "webgpu_fp16": {
+      "e2e_ms": { "first": 287, "median": 80.5, "p95": 287, "min": 64, "max": 287 },
+      "query_embedding_ms": { "first": 152, "median": 26, "p95": 152, "min": 14, "max": 152 },
+      "seekdb_search_ms": { "first": 83, "median": 4, "p95": 83, "min": 4, "max": 83 },
+      "samples_ms": [287, 85, 123, 76, 90, 80, 81, 69, 75, 64]
+    },
+    "wasm_int8": {
+      "e2e_ms": { "first": 60, "median": 59.5, "p95": 63, "min": 57, "max": 63 },
+      "query_embedding_ms": { "first": 9, "median": 7, "p95": 9, "min": 6, "max": 9 },
+      "seekdb_search_ms": { "first": 5, "median": 4, "p95": 5, "min": 4, "max": 5 },
+      "samples_ms": [60, 63, 57, 60, 60, 59, 57, 58, 57, 60]
+    }
+  },
+  "model_load": {
+    "webgpu_fp16_first_ms": 1940,
+    "webgpu_fp16_warm_reload_ms": 826,
+    "wasm_int8_first_ms": 2260,
+    "wasm_int8_warm_reload_ms": 300,
+    "notes": "Local model files are served from the same origin; no remote model host is used at runtime."
+  },
+  "batch_size_microbenchmark": {
+    "texts": 16,
+    "webgpu_fp16": [
+      { "batchSize": 1, "totalMs": 3250, "itemsPerSecond": 5, "charsPerSecond": 221 },
+      { "batchSize": 8, "totalMs": 468, "itemsPerSecond": 34, "charsPerSecond": 1532 },
+      { "batchSize": 16, "totalMs": 274, "itemsPerSecond": 58, "charsPerSecond": 2617 }
+    ],
+    "wasm_int8": [
+      { "batchSize": 1, "totalMs": 135, "itemsPerSecond": 119, "charsPerSecond": 5311 },
+      { "batchSize": 8, "totalMs": 91, "itemsPerSecond": 176, "charsPerSecond": 7879 },
+      { "batchSize": 16, "totalMs": 94, "itemsPerSecond": 170, "charsPerSecond": 7628 }
+    ],
+    "decision": "WebGPU uses batch 16; WASM uses batch 8, which is the measured optimum for INT8."
+  },
+  "sample_import": {
+    "chunks": 13,
+    "webgpu_fp16": { "embeddingMs": 814, "refreshIndexMs": 912, "charsPerSecond": 5490, "indexVerified": true },
+    "wasm_int8": { "embeddingMs": 716, "refreshIndexMs": 603, "charsPerSecond": 6240, "indexVerified": true }
+  },
+  "index_refresh_coalescing": {
+    "documents": 6,
+    "one_batch": { "wallMs": 587, "refreshIndexMs": 407.8, "refreshCalls": 1 },
+    "one_document_per_request": { "wallMs": 2298, "refreshIndexSumMs": 2105, "refreshCalls": 6 },
+    "wall_speedup": 3.91,
+    "refresh_speedup": 5.16
+  },
+  "quality": {
+    "dataset": "28 documents, 16 Chinese queries, graded relevance",
+    "fp32": { "recall5": 0.9375, "ndcg10": 0.9169, "mrr10": 0.9152 },
+    "fp16": { "recall5": 0.9375, "ndcg10": 0.9169, "mrr10": 0.9152 },
+    "int8": { "recall5": 0.9375, "ndcg10": 0.9112, "mrr10": 0.9048 },
+    "int8_delta": { "recall5": 0, "ndcg10": -0.0057, "mrr10": -0.0104 },
+    "method": "Exact cosine ranking over normalized 512-d vectors; production app stores the same vectors and queries via seekdb DBMS_HYBRID_SEARCH."
+  },
+  "backend_selection": {
+    "auto_prefers_webgpu": true,
+    "webgpu_failure_fallback": "WASM INT8",
+    "verified_fallback": true,
+    "fallback_message": "未找到可用的 WebGPU 适配器",
+    "note": "On this Intel iGPU, WASM INT8 has lower single-query latency while WebGPU wins for batch-16 throughput; the UI keeps an explicit backend selector so both paths are testable."
+  }
+}

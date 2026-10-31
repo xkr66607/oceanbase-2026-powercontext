@@ -1,0 +1,13 @@
+node_modules/
+dist/
+data/
+.bench-cache/
+.tmp/
+.tmpbuild/
+_*.mjs
+*.log
+.env
+.env.*
+benchmarks/browser-latest.json
+benchmarks/batch-latest.json
+.DS_Store

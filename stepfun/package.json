@@ -1,0 +1,42 @@
+{
+  "name": "stepfun-powercontext-kb",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-local embedding + seekdb hybrid retrieval knowledge base",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"node scripts/launch.mjs\" \"vite --host 127.0.0.1\"",
+    "build": "vite build",
+    "start": "node scripts/launch.mjs",
+    "setup": "node scripts/setup.mjs",
+    "bench": "node scripts/evaluate-quality.mjs",
+    "test": "node --test tests/core.test.mjs",
+    "bench:embed": "node scripts/embed-eval.mjs",
+    "bench:quality": "node scripts/evaluate-quality.mjs",
+    "bench:browser": "node benchmarks/browser-benchmark.mjs",
+    "bench:batch": "node benchmarks/batch-benchmark.mjs",
+    "prebuild": "node scripts/assemble-model.mjs",
+    "prestart": "node scripts/assemble-model.mjs",
+    "predev": "node scripts/assemble-model.mjs"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "express": "5.3.0",
+    "seekdb": "1.4.0"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "3.7.5",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "5.1.2",
+    "concurrently": "9.2.1",
+    "playwright-core": "^1.56.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "vite": "8.3.5"
+  }
+}

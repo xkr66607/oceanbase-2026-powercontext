@@ -192,8 +192,12 @@ README 覆盖：第 4 章从零部署（构建镜像 → 启动 Dify → 启动 
 
 - 整改前：`dify/` 全部 untracked，评审拉取分支看不到任何交付物。
 - 整改后：`dify/` 全量 `git add` + 本地 commit（**未 push、未提测、未打 Tag**）。
-- 提交前已做凭据正则扫描（`sk-…`、`app-…`、`Bearer …`、`password:`），无命中。
-- 提交内容见文末提交记录；`git status --porcelain` 除本日志的后续追加外为空。
+  提交：`216132a9` — `feat(dify): 交付 Dify x PowerContext 跨会话记忆 NPC（9 节点 v10-grounded）`，
+  30 files changed, 4651 insertions(+)。
+- 提交前已做凭据正则扫描（`sk-…`、`app-…`、`Bearer …`、64 位 hex），命中的 64 位 hex 全部是
+  插件包校验和（`plugin_unique_identifier: knqiufan/powercontext:0.0.1@4dbd70e…`），不是 token。
+- 提交后 `git status --porcelain` 仅剩两个**本次任务之前就存在**的根目录未跟踪笔记
+  （`DIFY_HANDOVER_AUDIT.md`、`M0_ENVIRONMENT_REPORT.md`），不属于 `dify/` 交付范围，未提交。
 
 ---
 

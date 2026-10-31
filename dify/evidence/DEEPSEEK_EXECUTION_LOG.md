@@ -256,13 +256,17 @@ M5：Git 收尾（`git add dify/ && git commit`，不 push、不提测、不打 
 | 命令 | 退出码 / 结果 |
 | --- | --- |
 | `git add dify/` | 0 |
-| `git status --porcelain` | 仅 `dify/` 变更（A 状态） |
-| `git commit -m "..."` | 0 |
+| `git status --porcelain` | 仅 `dify/` 为 `A`（新增），另有 2 个早前会话遗留的根目录笔记未跟踪 |
+| `git commit -F .git/MSG.txt` | 0，`216132a9`，30 files changed, 4651 insertions(+) |
 
 ### 测试结果
 
-- `git status --porcelain` 提交后为空（除本日志的后续追加）。
-- 提交内容不含任何凭据（提交前已做正则扫描，无命中）。
+- `git status --porcelain` 提交后仅剩 `?? DIFY_HANDOVER_AUDIT.md`、`?? M0_ENVIRONMENT_REPORT.md`
+  （**这两个文件是本次任务之前就存在的环境审计笔记，不在 `dify/` 交付范围内，未提交**）。
+- 提交内容不含任何凭据：扫描命中的 64 位 hex 全部是插件包校验和
+  （`plugin_unique_identifier: knqiufan/powercontext:0.0.1@4dbd70e…`、`langgenius/ollama:1.0.3@108675…`），
+  不是 token。
+- 提交号：`216132a91bd507e0853e570719c93762e1105797`（`216132a9`）。
 
 ### 当前阻塞
 

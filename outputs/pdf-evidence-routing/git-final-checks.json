@@ -1,0 +1,90 @@
+{
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "output": "74f4147d356ce5f5e58e8e205b34c65964ddf515"
+    },
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "output": "competition/source-03-pdf"
+    },
+    {
+      "command": [
+        "git",
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "output": "worktree D:/OceanBase-2026/powercontext\nHEAD 2424b59e9382862193197f291abc269b0384eaa0\nbranch refs/heads/2026-competition-ecosystem\n\nworktree D:/OceanBase-2026/powercontext-count-trigger\nHEAD 809b9089cf17259044902264fd3b86b0a4e6ee10\nbranch refs/heads/competition/processing-01-count-trigger\n\nworktree D:/OceanBase-2026/powercontext-csv\nHEAD e0dd4a3c25e13f330b464aaca55f9c6678632cd1\nbranch refs/heads/competition/source-01-csv\n\nworktree D:/OceanBase-2026/powercontext-dify-fix\nHEAD 265a8d67d55783b6cbac0097d3456db2d6f2f246\nbranch refs/heads/fix/dify-delivery-audit\n\nworktree D:/OceanBase-2026/powercontext-ecosystem\nHEAD 49c0c034d08de86f40e4598beaf622c5f5a114b1\nbranch refs/heads/ecosystem/gaode-skill-remediation\n\nworktree D:/OceanBase-2026/powercontext-embedding\nHEAD 0e3f1d823182b40f161f38e68ca66320cb28c3b3\nbranch refs/heads/competition/memory-02-embedding-batches\n\nworktree D:/OceanBase-2026/powercontext-evidence\nHEAD a7b2351d5f3d4a2312183d1ca2996adbe0904b65\nbranch refs/heads/competition/context-01-evidence-selection\n\nworktree D:/OceanBase-2026/powercontext-final\nHEAD 0989bef7f3f03fcf470937382aecee549474987d\nbranch refs/heads/integration/powercontext-final\n\nworktree D:/OceanBase-2026/powercontext-hybrid\nHEAD d341f453b93600932a87123d49f5a2cd63ab67c6\nbranch refs/heads/competition/retrieval-02-hybrid-search\n\nworktree D:/OceanBase-2026/powercontext-incremental\nHEAD 7b94460c5bbb81ca4478409aa81fd05aa66f105b\nbranch refs/heads/competition/context-02-incremental-pack\n\nworktree D:/OceanBase-2026/powercontext-integration\nHEAD 6099e23dd0b046d3970a7fa2f3d80415226fec05\nbranch refs/heads/integration/competition-six-to-nine\n\nworktree D:/OceanBase-2026/powercontext-lifecycle\nHEAD 16951d59aa245a4e121e4f4a4b36af45485cc5c7\nbranch refs/heads/competition/memory-01-source-lifecycle\n\nworktree D:/OceanBase-2026/powercontext-minimax\nHEAD 52f5f60f08cf7eeda54abcb63cd60d0ca14a2816\nbranch refs/heads/minimax/sdd-context\n\nworktree D:/OceanBase-2026/powercontext-pdf\nHEAD 74f4147d356ce5f5e58e8e205b34c65964ddf515\nbranch refs/heads/competition/source-03-pdf\n\nworktree D:/OceanBase-2026/powercontext-pi\nHEAD 6e6535185515758feab9a4fd231b9644cd7a6be7\nbranch refs/heads/competition/source-02-pi\n\nworktree D:/OceanBase-2026/powercontext-rerank\nHEAD dc3e728a4be8addeca4d3888b96532d267da0871\nbranch refs/heads/competition/retrieval-01-rerank\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--name-status"
+      ],
+      "exit_code": 0,
+      "output": "M\tsrc/powercontext/sources/pdf_pages.py"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--untracked-files=no"
+      ],
+      "exit_code": 0,
+      "output": " M src/powercontext/sources/pdf_pages.py"
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "--reverse",
+        "--check",
+        "outputs/pdf-evidence-routing/candidate.patch"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "protected_refs": {
+    "refs/heads/main": {
+      "before": "17e7f17385fba6461c67f6e66a89f30a4e094fd1",
+      "after": "17e7f17385fba6461c67f6e66a89f30a4e094fd1",
+      "unchanged": true
+    },
+    "refs/heads/integration/powercontext-final": {
+      "before": "0989bef7f3f03fcf470937382aecee549474987d",
+      "after": "0989bef7f3f03fcf470937382aecee549474987d",
+      "unchanged": true
+    },
+    "refs/heads/integration/competition-six-to-nine": {
+      "before": "6099e23dd0b046d3970a7fa2f3d80415226fec05",
+      "after": "6099e23dd0b046d3970a7fa2f3d80415226fec05",
+      "unchanged": true
+    }
+  },
+  "commit_created": false,
+  "push_performed": false
+}

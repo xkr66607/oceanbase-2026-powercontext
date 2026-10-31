@@ -1,0 +1,8403 @@
+{
+  "rows": [
+    {
+      "query_id": "matrix-d1-p6-t2",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            6
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            5
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.1793715609999822
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            6
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            5
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.17974597300002415
+      }
+    },
+    {
+      "query_id": "matrix-d1-p6-t3",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            5
+          ],
+          [
+            "documenta",
+            6
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.2437465600000337
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            5
+          ],
+          [
+            "documenta",
+            6
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.23016229000000976
+      }
+    },
+    {
+      "query_id": "matrix-d1-p6-t5",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            5
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            6
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.59306856500001
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            5
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            6
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.35043043600001056
+      }
+    },
+    {
+      "query_id": "matrix-d1-p22-t2",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            6
+          ],
+          [
+            "documenta",
+            16
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            13
+          ],
+          [
+            "documenta",
+            5
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            14
+          ],
+          [
+            "documenta",
+            10
+          ],
+          [
+            "documenta",
+            20
+          ],
+          [
+            "documenta",
+            22
+          ],
+          [
+            "documenta",
+            18
+          ],
+          [
+            "documenta",
+            21
+          ],
+          [
+            "documenta",
+            15
+          ],
+          [
+            "documenta",
+            9
+          ],
+          [
+            "documenta",
+            12
+          ],
+          [
+            "documenta",
+            19
+          ],
+          [
+            "documenta",
+            11
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.3031496039999979
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            6
+          ],
+          [
+            "documenta",
+            16
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            13
+          ],
+          [
+            "documenta",
+            5
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            14
+          ],
+          [
+            "documenta",
+            10
+          ],
+          [
+            "documenta",
+            20
+          ],
+          [
+            "documenta",
+            22
+          ],
+          [
+            "documenta",
+            18
+          ],
+          [
+            "documenta",
+            21
+          ],
+          [
+            "documenta",
+            15
+          ],
+          [
+            "documenta",
+            9
+          ],
+          [
+            "documenta",
+            12
+          ],
+          [
+            "documenta",
+            19
+          ],
+          [
+            "documenta",
+            11
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2937080000000378
+      }
+    },
+    {
+      "query_id": "matrix-d1-p22-t3",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            5
+          ],
+          [
+            "documenta",
+            11
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            17
+          ],
+          [
+            "documenta",
+            21
+          ],
+          [
+            "documenta",
+            12
+          ],
+          [
+            "documenta",
+            8
+          ],
+          [
+            "documenta",
+            18
+          ],
+          [
+            "documenta",
+            20
+          ],
+          [
+            "documenta",
+            13
+          ],
+          [
+            "documenta",
+            14
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            10
+          ],
+          [
+            "documenta",
+            9
+          ],
+          [
+            "documenta",
+            16
+          ],
+          [
+            "documenta",
+            19
+          ],
+          [
+            "documenta",
+            22
+          ],
+          [
+            "documenta",
+            6
+          ],
+          [
+            "documenta",
+            7
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.3441143160000024
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            5
+          ],
+          [
+            "documenta",
+            11
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            17
+          ],
+          [
+            "documenta",
+            21
+          ],
+          [
+            "documenta",
+            12
+          ],
+          [
+            "documenta",
+            8
+          ],
+          [
+            "documenta",
+            18
+          ],
+          [
+            "documenta",
+            20
+          ],
+          [
+            "documenta",
+            13
+          ],
+          [
+            "documenta",
+            14
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            10
+          ],
+          [
+            "documenta",
+            9
+          ],
+          [
+            "documenta",
+            16
+          ],
+          [
+            "documenta",
+            19
+          ],
+          [
+            "documenta",
+            22
+          ],
+          [
+            "documenta",
+            6
+          ],
+          [
+            "documenta",
+            7
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.3581937019999941
+      }
+    },
+    {
+      "query_id": "matrix-d1-p22-t5",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            20
+          ],
+          [
+            "documenta",
+            21
+          ],
+          [
+            "documenta",
+            12
+          ],
+          [
+            "documenta",
+            10
+          ],
+          [
+            "documenta",
+            9
+          ],
+          [
+            "documenta",
+            19
+          ],
+          [
+            "documenta",
+            11
+          ],
+          [
+            "documenta",
+            15
+          ],
+          [
+            "documenta",
+            6
+          ],
+          [
+            "documenta",
+            7
+          ],
+          [
+            "documenta",
+            22
+          ],
+          [
+            "documenta",
+            18
+          ],
+          [
+            "documenta",
+            14
+          ],
+          [
+            "documenta",
+            17
+          ],
+          [
+            "documenta",
+            8
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            5
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.4503269120000368
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            20
+          ],
+          [
+            "documenta",
+            21
+          ],
+          [
+            "documenta",
+            12
+          ],
+          [
+            "documenta",
+            10
+          ],
+          [
+            "documenta",
+            9
+          ],
+          [
+            "documenta",
+            19
+          ],
+          [
+            "documenta",
+            11
+          ],
+          [
+            "documenta",
+            15
+          ],
+          [
+            "documenta",
+            6
+          ],
+          [
+            "documenta",
+            7
+          ],
+          [
+            "documenta",
+            22
+          ],
+          [
+            "documenta",
+            18
+          ],
+          [
+            "documenta",
+            14
+          ],
+          [
+            "documenta",
+            17
+          ],
+          [
+            "documenta",
+            8
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            5
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.44600275999999894
+      }
+    },
+    {
+      "query_id": "matrix-d1-p46-t2",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            20
+          ],
+          [
+            "documenta",
+            29
+          ],
+          [
+            "documenta",
+            35
+          ],
+          [
+            "documenta",
+            19
+          ],
+          [
+            "documenta",
+            46
+          ],
+          [
+            "documenta",
+            14
+          ],
+          [
+            "documenta",
+            32
+          ],
+          [
+            "documenta",
+            37
+          ],
+          [
+            "documenta",
+            39
+          ],
+          [
+            "documenta",
+            43
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            36
+          ],
+          [
+            "documenta",
+            10
+          ],
+          [
+            "documenta",
+            5
+          ],
+          [
+            "documenta",
+            42
+          ],
+          [
+            "documenta",
+            31
+          ],
+          [
+            "documenta",
+            33
+          ],
+          [
+            "documenta",
+            40
+          ],
+          [
+            "documenta",
+            44
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.3114122279999947
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            20
+          ],
+          [
+            "documenta",
+            29
+          ],
+          [
+            "documenta",
+            35
+          ],
+          [
+            "documenta",
+            19
+          ],
+          [
+            "documenta",
+            46
+          ],
+          [
+            "documenta",
+            14
+          ],
+          [
+            "documenta",
+            32
+          ],
+          [
+            "documenta",
+            37
+          ],
+          [
+            "documenta",
+            39
+          ],
+          [
+            "documenta",
+            43
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            36
+          ],
+          [
+            "documenta",
+            10
+          ],
+          [
+            "documenta",
+            5
+          ],
+          [
+            "documenta",
+            42
+          ],
+          [
+            "documenta",
+            31
+          ],
+          [
+            "documenta",
+            33
+          ],
+          [
+            "documenta",
+            40
+          ],
+          [
+            "documenta",
+            44
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.32143067999999175
+      }
+    },
+    {
+      "query_id": "matrix-d1-p46-t3",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            28
+          ],
+          [
+            "documenta",
+            23
+          ],
+          [
+            "documenta",
+            29
+          ],
+          [
+            "documenta",
+            46
+          ],
+          [
+            "documenta",
+            7
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            5
+          ],
+          [
+            "documenta",
+            12
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            20
+          ],
+          [
+            "documenta",
+            25
+          ],
+          [
+            "documenta",
+            10
+          ],
+          [
+            "documenta",
+            34
+          ],
+          [
+            "documenta",
+            15
+          ],
+          [
+            "documenta",
+            13
+          ],
+          [
+            "documenta",
+            43
+          ],
+          [
+            "documenta",
+            39
+          ],
+          [
+            "documenta",
+            27
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.3872436209999819
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            28
+          ],
+          [
+            "documenta",
+            23
+          ],
+          [
+            "documenta",
+            29
+          ],
+          [
+            "documenta",
+            46
+          ],
+          [
+            "documenta",
+            7
+          ],
+          [
+            "documenta",
+            2
+          ],
+          [
+            "documenta",
+            5
+          ],
+          [
+            "documenta",
+            12
+          ],
+          [
+            "documenta",
+            3
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            20
+          ],
+          [
+            "documenta",
+            25
+          ],
+          [
+            "documenta",
+            10
+          ],
+          [
+            "documenta",
+            34
+          ],
+          [
+            "documenta",
+            15
+          ],
+          [
+            "documenta",
+            13
+          ],
+          [
+            "documenta",
+            43
+          ],
+          [
+            "documenta",
+            39
+          ],
+          [
+            "documenta",
+            27
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.3705665190000218
+      }
+    },
+    {
+      "query_id": "matrix-d1-p46-t5",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            22
+          ],
+          [
+            "documenta",
+            23
+          ],
+          [
+            "documenta",
+            21
+          ],
+          [
+            "documenta",
+            33
+          ],
+          [
+            "documenta",
+            45
+          ],
+          [
+            "documenta",
+            16
+          ],
+          [
+            "documenta",
+            38
+          ],
+          [
+            "documenta",
+            37
+          ],
+          [
+            "documenta",
+            30
+          ],
+          [
+            "documenta",
+            28
+          ],
+          [
+            "documenta",
+            14
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            10
+          ],
+          [
+            "documenta",
+            13
+          ],
+          [
+            "documenta",
+            12
+          ],
+          [
+            "documenta",
+            42
+          ],
+          [
+            "documenta",
+            43
+          ],
+          [
+            "documenta",
+            29
+          ],
+          [
+            "documenta",
+            15
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.47990397500001336
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documenta",
+            22
+          ],
+          [
+            "documenta",
+            23
+          ],
+          [
+            "documenta",
+            21
+          ],
+          [
+            "documenta",
+            33
+          ],
+          [
+            "documenta",
+            45
+          ],
+          [
+            "documenta",
+            16
+          ],
+          [
+            "documenta",
+            38
+          ],
+          [
+            "documenta",
+            37
+          ],
+          [
+            "documenta",
+            30
+          ],
+          [
+            "documenta",
+            28
+          ],
+          [
+            "documenta",
+            14
+          ],
+          [
+            "documenta",
+            4
+          ],
+          [
+            "documenta",
+            10
+          ],
+          [
+            "documenta",
+            13
+          ],
+          [
+            "documenta",
+            12
+          ],
+          [
+            "documenta",
+            42
+          ],
+          [
+            "documenta",
+            43
+          ],
+          [
+            "documenta",
+            29
+          ],
+          [
+            "documenta",
+            15
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.4840938210000445
+      }
+    },
+    {
+      "query_id": "matrix-d2-p6-t2",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentb",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.1511045330000229
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentb",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.150367770999992
+      }
+    },
+    {
+      "query_id": "matrix-d2-p6-t3",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            2
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.19591246999999612
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            2
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.186538325000015
+      }
+    },
+    {
+      "query_id": "matrix-d2-p6-t5",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentb",
+            3
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.25606541600001265
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentb",
+            3
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.2611720539999851
+      }
+    },
+    {
+      "query_id": "matrix-d2-p22-t2",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            14
+          ],
+          [
+            "documentb",
+            17
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentb",
+            20
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            10
+          ],
+          [
+            "documentb",
+            19
+          ],
+          [
+            "documentb",
+            18
+          ],
+          [
+            "documentb",
+            16
+          ],
+          [
+            "documentb",
+            11
+          ],
+          [
+            "documentb",
+            12
+          ],
+          [
+            "documentb",
+            9
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            15
+          ],
+          [
+            "documentb",
+            21
+          ],
+          [
+            "documentb",
+            3
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2653760240000338
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            14
+          ],
+          [
+            "documentb",
+            17
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentb",
+            20
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            10
+          ],
+          [
+            "documentb",
+            19
+          ],
+          [
+            "documentb",
+            18
+          ],
+          [
+            "documentb",
+            16
+          ],
+          [
+            "documentb",
+            11
+          ],
+          [
+            "documentb",
+            12
+          ],
+          [
+            "documentb",
+            9
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            15
+          ],
+          [
+            "documentb",
+            21
+          ],
+          [
+            "documentb",
+            3
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2560828059999949
+      }
+    },
+    {
+      "query_id": "matrix-d2-p22-t3",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            11
+          ],
+          [
+            "documentb",
+            19
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            20
+          ],
+          [
+            "documentb",
+            15
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentb",
+            13
+          ],
+          [
+            "documentb",
+            14
+          ],
+          [
+            "documentb",
+            9
+          ],
+          [
+            "documentb",
+            12
+          ],
+          [
+            "documentb",
+            21
+          ],
+          [
+            "documentb",
+            16
+          ],
+          [
+            "documentb",
+            18
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            4
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.3659744699999692
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            11
+          ],
+          [
+            "documentb",
+            19
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            20
+          ],
+          [
+            "documentb",
+            15
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentb",
+            13
+          ],
+          [
+            "documentb",
+            14
+          ],
+          [
+            "documentb",
+            9
+          ],
+          [
+            "documentb",
+            12
+          ],
+          [
+            "documentb",
+            21
+          ],
+          [
+            "documentb",
+            16
+          ],
+          [
+            "documentb",
+            18
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            4
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.307598315000007
+      }
+    },
+    {
+      "query_id": "matrix-d2-p22-t5",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            9
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            21
+          ],
+          [
+            "documentb",
+            11
+          ],
+          [
+            "documentb",
+            17
+          ],
+          [
+            "documentb",
+            12
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentb",
+            20
+          ],
+          [
+            "documentb",
+            10
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            13
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            19
+          ],
+          [
+            "documentb",
+            14
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            16
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.4078168159999791
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            9
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            21
+          ],
+          [
+            "documentb",
+            11
+          ],
+          [
+            "documentb",
+            17
+          ],
+          [
+            "documentb",
+            12
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentb",
+            20
+          ],
+          [
+            "documentb",
+            10
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            13
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            19
+          ],
+          [
+            "documentb",
+            14
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            16
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.386405314000001
+      }
+    },
+    {
+      "query_id": "matrix-d2-p46-t2",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            33
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documentb",
+            35
+          ],
+          [
+            "documentb",
+            22
+          ],
+          [
+            "documentb",
+            38
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            24
+          ],
+          [
+            "documentb",
+            21
+          ],
+          [
+            "documentb",
+            39
+          ],
+          [
+            "documentb",
+            37
+          ],
+          [
+            "documentb",
+            26
+          ],
+          [
+            "documentb",
+            27
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            18
+          ],
+          [
+            "documentb",
+            29
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            25
+          ],
+          [
+            "documentb",
+            17
+          ],
+          [
+            "documentb",
+            32
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.289570193999964
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            33
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documentb",
+            35
+          ],
+          [
+            "documentb",
+            22
+          ],
+          [
+            "documentb",
+            38
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            24
+          ],
+          [
+            "documentb",
+            21
+          ],
+          [
+            "documentb",
+            39
+          ],
+          [
+            "documentb",
+            37
+          ],
+          [
+            "documentb",
+            26
+          ],
+          [
+            "documentb",
+            27
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            18
+          ],
+          [
+            "documentb",
+            29
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            25
+          ],
+          [
+            "documentb",
+            17
+          ],
+          [
+            "documentb",
+            32
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2771527819999733
+      }
+    },
+    {
+      "query_id": "matrix-d2-p46-t3",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            15
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            43
+          ],
+          [
+            "documentb",
+            44
+          ],
+          [
+            "documentb",
+            21
+          ],
+          [
+            "documentb",
+            31
+          ],
+          [
+            "documentb",
+            35
+          ],
+          [
+            "documentb",
+            22
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            39
+          ],
+          [
+            "documentb",
+            9
+          ],
+          [
+            "documentb",
+            18
+          ],
+          [
+            "documentb",
+            14
+          ],
+          [
+            "documentb",
+            32
+          ],
+          [
+            "documentb",
+            24
+          ],
+          [
+            "documentb",
+            45
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            37
+          ],
+          [
+            "documentb",
+            34
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.33267217500002744
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            15
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            43
+          ],
+          [
+            "documentb",
+            44
+          ],
+          [
+            "documentb",
+            21
+          ],
+          [
+            "documentb",
+            31
+          ],
+          [
+            "documentb",
+            35
+          ],
+          [
+            "documentb",
+            22
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            39
+          ],
+          [
+            "documentb",
+            9
+          ],
+          [
+            "documentb",
+            18
+          ],
+          [
+            "documentb",
+            14
+          ],
+          [
+            "documentb",
+            32
+          ],
+          [
+            "documentb",
+            24
+          ],
+          [
+            "documentb",
+            45
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            37
+          ],
+          [
+            "documentb",
+            34
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.3444215679999729
+      }
+    },
+    {
+      "query_id": "matrix-d2-p46-t5",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            20
+          ],
+          [
+            "documentb",
+            45
+          ],
+          [
+            "documentb",
+            31
+          ],
+          [
+            "documentb",
+            40
+          ],
+          [
+            "documentb",
+            12
+          ],
+          [
+            "documentb",
+            39
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            33
+          ],
+          [
+            "documentb",
+            19
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            25
+          ],
+          [
+            "documentb",
+            41
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            35
+          ],
+          [
+            "documentb",
+            17
+          ],
+          [
+            "documentb",
+            16
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            37
+          ],
+          [
+            "documentb",
+            32
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.48900409899999886
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            20
+          ],
+          [
+            "documentb",
+            45
+          ],
+          [
+            "documentb",
+            31
+          ],
+          [
+            "documentb",
+            40
+          ],
+          [
+            "documentb",
+            12
+          ],
+          [
+            "documentb",
+            39
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            33
+          ],
+          [
+            "documentb",
+            19
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            25
+          ],
+          [
+            "documentb",
+            41
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            35
+          ],
+          [
+            "documentb",
+            17
+          ],
+          [
+            "documentb",
+            16
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            37
+          ],
+          [
+            "documentb",
+            32
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.4373075710000194
+      }
+    },
+    {
+      "query_id": "matrix-d5-p6-t2",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documentd",
+            1
+          ],
+          [
+            "documentc",
+            1
+          ],
+          [
+            "documentb",
+            2
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.14543059800001856
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documentd",
+            1
+          ],
+          [
+            "documentc",
+            1
+          ],
+          [
+            "documentb",
+            2
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.14080207699998937
+      }
+    },
+    {
+      "query_id": "matrix-d5-p6-t3",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documentc",
+            1
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentd",
+            1
+          ],
+          [
+            "documentb",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.19387176800000816
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documentc",
+            1
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentd",
+            1
+          ],
+          [
+            "documentb",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.1837586999999985
+      }
+    },
+    {
+      "query_id": "matrix-d5-p6-t5",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentc",
+            1
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentd",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.35929110500001116
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentc",
+            1
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentd",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 5,
+        "seconds": 0.3154190340000014
+      }
+    },
+    {
+      "query_id": "matrix-d5-p22-t2",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentd",
+            5
+          ],
+          [
+            "documente",
+            5
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documente",
+            3
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documente",
+            2
+          ],
+          [
+            "documentc",
+            3
+          ],
+          [
+            "documentd",
+            3
+          ],
+          [
+            "documentc",
+            1
+          ],
+          [
+            "documentc",
+            2
+          ],
+          [
+            "documentd",
+            2
+          ],
+          [
+            "documentc",
+            4
+          ],
+          [
+            "documentd",
+            1
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documentc",
+            5
+          ],
+          [
+            "documentb",
+            2
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.25797167300004276
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentd",
+            5
+          ],
+          [
+            "documente",
+            5
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documente",
+            3
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documente",
+            2
+          ],
+          [
+            "documentc",
+            3
+          ],
+          [
+            "documentd",
+            3
+          ],
+          [
+            "documentc",
+            1
+          ],
+          [
+            "documentc",
+            2
+          ],
+          [
+            "documentd",
+            2
+          ],
+          [
+            "documentc",
+            4
+          ],
+          [
+            "documentd",
+            1
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documentc",
+            5
+          ],
+          [
+            "documentb",
+            2
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2610158000000524
+      }
+    },
+    {
+      "query_id": "matrix-d5-p22-t3",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentd",
+            5
+          ],
+          [
+            "documentc",
+            2
+          ],
+          [
+            "documentd",
+            4
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentc",
+            1
+          ],
+          [
+            "documentc",
+            5
+          ],
+          [
+            "documentc",
+            4
+          ],
+          [
+            "documente",
+            2
+          ],
+          [
+            "documente",
+            5
+          ],
+          [
+            "documentd",
+            3
+          ],
+          [
+            "documente",
+            3
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documentd",
+            2
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documente",
+            4
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.3009074290000058
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentd",
+            5
+          ],
+          [
+            "documentc",
+            2
+          ],
+          [
+            "documentd",
+            4
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentc",
+            1
+          ],
+          [
+            "documentc",
+            5
+          ],
+          [
+            "documentc",
+            4
+          ],
+          [
+            "documente",
+            2
+          ],
+          [
+            "documente",
+            5
+          ],
+          [
+            "documentd",
+            3
+          ],
+          [
+            "documente",
+            3
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documentd",
+            2
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documente",
+            4
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.3048080439999694
+      }
+    },
+    {
+      "query_id": "matrix-d5-p22-t5",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documente",
+            2
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documente",
+            3
+          ],
+          [
+            "documentc",
+            4
+          ],
+          [
+            "documentd",
+            3
+          ],
+          [
+            "documentc",
+            5
+          ],
+          [
+            "documente",
+            5
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentd",
+            2
+          ],
+          [
+            "documentc",
+            3
+          ],
+          [
+            "documentd",
+            4
+          ],
+          [
+            "documente",
+            4
+          ],
+          [
+            "documentc",
+            1
+          ],
+          [
+            "documentc",
+            2
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentd",
+            5
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.42891469299996743
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documente",
+            2
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documente",
+            3
+          ],
+          [
+            "documentc",
+            4
+          ],
+          [
+            "documentd",
+            3
+          ],
+          [
+            "documentc",
+            5
+          ],
+          [
+            "documente",
+            5
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documentd",
+            2
+          ],
+          [
+            "documentc",
+            3
+          ],
+          [
+            "documentd",
+            4
+          ],
+          [
+            "documente",
+            4
+          ],
+          [
+            "documentc",
+            1
+          ],
+          [
+            "documentc",
+            2
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentd",
+            5
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.3976092940000058
+      }
+    },
+    {
+      "query_id": "matrix-d5-p46-t2",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentd",
+            8
+          ],
+          [
+            "documentd",
+            7
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documentc",
+            3
+          ],
+          [
+            "documente",
+            5
+          ],
+          [
+            "documentc",
+            5
+          ],
+          [
+            "documentb",
+            12
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentd",
+            2
+          ],
+          [
+            "documentb",
+            11
+          ],
+          [
+            "documentd",
+            9
+          ],
+          [
+            "documentd",
+            6
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documente",
+            8
+          ],
+          [
+            "documentd",
+            4
+          ],
+          [
+            "documente",
+            9
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2727282580000292
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentd",
+            8
+          ],
+          [
+            "documentd",
+            7
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documentc",
+            3
+          ],
+          [
+            "documente",
+            5
+          ],
+          [
+            "documentc",
+            5
+          ],
+          [
+            "documentb",
+            12
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documente",
+            1
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentd",
+            2
+          ],
+          [
+            "documentb",
+            11
+          ],
+          [
+            "documentd",
+            9
+          ],
+          [
+            "documentd",
+            6
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documente",
+            8
+          ],
+          [
+            "documentd",
+            4
+          ],
+          [
+            "documente",
+            9
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2892484480000235
+      }
+    },
+    {
+      "query_id": "matrix-d5-p46-t3",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documente",
+            8
+          ],
+          [
+            "documentc",
+            9
+          ],
+          [
+            "documentc",
+            4
+          ],
+          [
+            "documentd",
+            4
+          ],
+          [
+            "documente",
+            4
+          ],
+          [
+            "documentd",
+            10
+          ],
+          [
+            "documentc",
+            7
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documentc",
+            5
+          ],
+          [
+            "documentd",
+            5
+          ],
+          [
+            "documentd",
+            11
+          ],
+          [
+            "documentd",
+            6
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentc",
+            3
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            12
+          ],
+          [
+            "documentc",
+            10
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.33234902700002067
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documente",
+            8
+          ],
+          [
+            "documentc",
+            9
+          ],
+          [
+            "documentc",
+            4
+          ],
+          [
+            "documentd",
+            4
+          ],
+          [
+            "documente",
+            4
+          ],
+          [
+            "documentd",
+            10
+          ],
+          [
+            "documentc",
+            7
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documentc",
+            5
+          ],
+          [
+            "documentd",
+            5
+          ],
+          [
+            "documentd",
+            11
+          ],
+          [
+            "documentd",
+            6
+          ],
+          [
+            "documentb",
+            6
+          ],
+          [
+            "documentc",
+            3
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            12
+          ],
+          [
+            "documentc",
+            10
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.4409183399999961
+      }
+    },
+    {
+      "query_id": "matrix-d5-p46-t5",
+      "group": "old27",
+      "targets": [
+        [
+          "documenta",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            10
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documente",
+            8
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documente",
+            7
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentc",
+            2
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentd",
+            5
+          ],
+          [
+            "documente",
+            3
+          ],
+          [
+            "documente",
+            5
+          ],
+          [
+            "documentc",
+            8
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documente",
+            4
+          ],
+          [
+            "documentc",
+            9
+          ],
+          [
+            "documentd",
+            9
+          ],
+          [
+            "documentd",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.44438900900001954
+      },
+      "candidate": {
+        "returned": [
+          [
+            "documenta",
+            1
+          ],
+          [
+            "documentb",
+            10
+          ],
+          [
+            "documentb",
+            7
+          ],
+          [
+            "documente",
+            8
+          ],
+          [
+            "documentb",
+            4
+          ],
+          [
+            "documente",
+            7
+          ],
+          [
+            "documentb",
+            2
+          ],
+          [
+            "documentc",
+            2
+          ],
+          [
+            "documentb",
+            1
+          ],
+          [
+            "documentd",
+            5
+          ],
+          [
+            "documente",
+            3
+          ],
+          [
+            "documente",
+            5
+          ],
+          [
+            "documentc",
+            8
+          ],
+          [
+            "documentb",
+            3
+          ],
+          [
+            "documentb",
+            8
+          ],
+          [
+            "documentb",
+            5
+          ],
+          [
+            "documente",
+            4
+          ],
+          [
+            "documentc",
+            9
+          ],
+          [
+            "documentd",
+            9
+          ],
+          [
+            "documentd",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.45634470199996713
+      }
+    },
+    {
+      "query_id": "revenue",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfoliob",
+            1
+          ],
+          [
+            "portfoliob",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfoliob",
+            7
+          ],
+          [
+            "portfoliob",
+            2
+          ],
+          [
+            "portfoliob",
+            8
+          ],
+          [
+            "portfoliob",
+            17
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfoliob",
+            9
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfolioa",
+            16
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2873367689999782
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfoliob",
+            1
+          ],
+          [
+            "portfoliob",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfoliob",
+            7
+          ],
+          [
+            "portfoliob",
+            2
+          ],
+          [
+            "portfoliob",
+            8
+          ],
+          [
+            "portfoliob",
+            17
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfoliob",
+            9
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfolioa",
+            16
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.29423352700001715
+      }
+    },
+    {
+      "query_id": "operating",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          3
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfoliob",
+            3
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfoliob",
+            12
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfolioa",
+            18
+          ],
+          [
+            "portfolioa",
+            11
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfolioa",
+            13
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.32411870699996825
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfoliob",
+            3
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfoliob",
+            12
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfolioa",
+            18
+          ],
+          [
+            "portfolioa",
+            11
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfolioa",
+            13
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.33347896200001514
+      }
+    },
+    {
+      "query_id": "capex",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          4
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfoliob",
+            4
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfolioa",
+            18
+          ],
+          [
+            "portfolioa",
+            11
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfolioa",
+            13
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 18,
+        "seconds": 0.29979432400000405
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfoliob",
+            4
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfolioa",
+            18
+          ],
+          [
+            "portfolioa",
+            11
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfolioa",
+            13
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 18,
+        "seconds": 0.25917599799998925
+      }
+    },
+    {
+      "query_id": "debt",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfoliob",
+          5
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfoliob",
+            5
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfoliob",
+            1
+          ],
+          [
+            "portfoliob",
+            13
+          ],
+          [
+            "portfoliob",
+            2
+          ],
+          [
+            "portfoliob",
+            12
+          ],
+          [
+            "portfoliob",
+            6
+          ],
+          [
+            "portfoliob",
+            7
+          ],
+          [
+            "portfoliob",
+            4
+          ],
+          [
+            "portfoliob",
+            3
+          ],
+          [
+            "portfoliob",
+            8
+          ],
+          [
+            "portfoliob",
+            17
+          ],
+          [
+            "portfoliob",
+            14
+          ],
+          [
+            "portfoliob",
+            9
+          ],
+          [
+            "portfoliob",
+            16
+          ],
+          [
+            "portfoliob",
+            15
+          ],
+          [
+            "portfoliob",
+            11
+          ],
+          [
+            "portfoliob",
+            18
+          ],
+          [
+            "portfoliob",
+            10
+          ],
+          [
+            "portfolioa",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2462297380000109
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfoliob",
+            5
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfoliob",
+            1
+          ],
+          [
+            "portfoliob",
+            13
+          ],
+          [
+            "portfoliob",
+            2
+          ],
+          [
+            "portfoliob",
+            12
+          ],
+          [
+            "portfoliob",
+            6
+          ],
+          [
+            "portfoliob",
+            7
+          ],
+          [
+            "portfoliob",
+            4
+          ],
+          [
+            "portfoliob",
+            3
+          ],
+          [
+            "portfoliob",
+            8
+          ],
+          [
+            "portfoliob",
+            17
+          ],
+          [
+            "portfoliob",
+            14
+          ],
+          [
+            "portfoliob",
+            9
+          ],
+          [
+            "portfoliob",
+            16
+          ],
+          [
+            "portfoliob",
+            15
+          ],
+          [
+            "portfoliob",
+            11
+          ],
+          [
+            "portfoliob",
+            18
+          ],
+          [
+            "portfoliob",
+            10
+          ],
+          [
+            "portfolioa",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2558204179999848
+      }
+    },
+    {
+      "query_id": "tax",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          14
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfoliob",
+            14
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfolioa",
+            18
+          ],
+          [
+            "portfolioa",
+            11
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfolioa",
+            13
+          ],
+          [
+            "portfoliob",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2943980789999614
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfoliob",
+            14
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfolioa",
+            18
+          ],
+          [
+            "portfolioa",
+            11
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfolioa",
+            13
+          ],
+          [
+            "portfoliob",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.36937405300000137
+      }
+    },
+    {
+      "query_id": "literal-US",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          6
+        ],
+        [
+          "portfoliob",
+          6
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfoliob",
+            6
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.06337581500002898
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfoliob",
+            6
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.05697095199997193
+      }
+    },
+    {
+      "query_id": "literal-UK",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          7
+        ],
+        [
+          "portfoliob",
+          7
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfoliob",
+            7
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.05964484700001549
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfoliob",
+            7
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.058697271999960776
+      }
+    },
+    {
+      "query_id": "literal-AI",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          9
+        ],
+        [
+          "portfoliob",
+          9
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfoliob",
+            9
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.06019577899996875
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfoliob",
+            9
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.05665295899996181
+      }
+    },
+    {
+      "query_id": "literal-IT",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          8
+        ],
+        [
+          "portfoliob",
+          8
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfoliob",
+            8
+          ],
+          [
+            "portfolioa",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.05612042500001735
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfoliob",
+            8
+          ],
+          [
+            "portfolioa",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.06289582699997709
+      }
+    },
+    {
+      "query_id": "literal-17",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          10
+        ],
+        [
+          "portfoliob",
+          10
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfoliob",
+            10
+          ],
+          [
+            "portfolioa",
+            10
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.04023918899997625
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfoliob",
+            10
+          ],
+          [
+            "portfolioa",
+            10
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.03966874899998629
+      }
+    },
+    {
+      "query_id": "literal-3M",
+      "group": "holdout",
+      "targets": [],
+      "baseline": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 0.023054383999976835
+      },
+      "candidate": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 0.02161932799998567
+      }
+    },
+    {
+      "query_id": "literal-BRK.A",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          15
+        ],
+        [
+          "portfoliob",
+          15
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfoliob",
+            15
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.05791362799999433
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfoliob",
+            15
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.05676291899999342
+      }
+    },
+    {
+      "query_id": "literal-BRK.B",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          16
+        ],
+        [
+          "portfoliob",
+          16
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfoliob",
+            16
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.06238271999995959
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfoliob",
+            16
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.05982580699998152
+      }
+    },
+    {
+      "query_id": "literal-B2B",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          17
+        ],
+        [
+          "portfoliob",
+          17
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfoliob",
+            17
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.03924991000002365
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfoliob",
+            17
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.03448014399998556
+      }
+    },
+    {
+      "query_id": "literal-10-K",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          18
+        ],
+        [
+          "portfoliob",
+          18
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfoliob",
+            18
+          ],
+          [
+            "portfolioa",
+            18
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.03528491199995187
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfoliob",
+            18
+          ],
+          [
+            "portfolioa",
+            18
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.03581908000001022
+      }
+    },
+    {
+      "query_id": "literal-tax",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          14
+        ],
+        [
+          "portfoliob",
+          14
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfoliob",
+            14
+          ],
+          [
+            "portfolioa",
+            14
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.05853036199999906
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfoliob",
+            14
+          ],
+          [
+            "portfolioa",
+            14
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.05507706000003054
+      }
+    },
+    {
+      "query_id": "company-only",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          1
+        ],
+        [
+          "portfolioa",
+          2
+        ],
+        [
+          "portfolioa",
+          3
+        ],
+        [
+          "portfolioa",
+          4
+        ],
+        [
+          "portfolioa",
+          5
+        ],
+        [
+          "portfolioa",
+          6
+        ],
+        [
+          "portfolioa",
+          7
+        ],
+        [
+          "portfolioa",
+          8
+        ],
+        [
+          "portfolioa",
+          9
+        ],
+        [
+          "portfolioa",
+          10
+        ],
+        [
+          "portfolioa",
+          11
+        ],
+        [
+          "portfolioa",
+          12
+        ],
+        [
+          "portfolioa",
+          13
+        ],
+        [
+          "portfolioa",
+          14
+        ],
+        [
+          "portfolioa",
+          15
+        ],
+        [
+          "portfolioa",
+          16
+        ],
+        [
+          "portfolioa",
+          17
+        ],
+        [
+          "portfolioa",
+          18
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfolioa",
+            18
+          ],
+          [
+            "portfolioa",
+            11
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfolioa",
+            13
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.16092108300000518
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfolioa",
+            18
+          ],
+          [
+            "portfolioa",
+            11
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfolioa",
+            13
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.16682477500000914
+      }
+    },
+    {
+      "query_id": "multi-company",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          3
+        ],
+        [
+          "portfoliob",
+          3
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfoliob",
+            3
+          ],
+          [
+            "portfoliob",
+            12
+          ],
+          [
+            "portfoliob",
+            1
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            13
+          ],
+          [
+            "portfoliob",
+            13
+          ],
+          [
+            "portfoliob",
+            2
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfoliob",
+            6
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfoliob",
+            7
+          ],
+          [
+            "portfoliob",
+            4
+          ],
+          [
+            "portfoliob",
+            5
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfoliob",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 18,
+        "seconds": 0.37684620700002824
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfoliob",
+            3
+          ],
+          [
+            "portfoliob",
+            12
+          ],
+          [
+            "portfoliob",
+            1
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            13
+          ],
+          [
+            "portfoliob",
+            13
+          ],
+          [
+            "portfoliob",
+            2
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfoliob",
+            6
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfoliob",
+            7
+          ],
+          [
+            "portfoliob",
+            4
+          ],
+          [
+            "portfoliob",
+            5
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfoliob",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 18,
+        "seconds": 0.3486791349999976
+      }
+    },
+    {
+      "query_id": "note17",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          10
+        ],
+        [
+          "portfoliob",
+          10
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfoliob",
+            10
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfoliob",
+            11
+          ],
+          [
+            "portfolioa",
+            11
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 2,
+        "seconds": 0.15897734999998647
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfoliob",
+            10
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfoliob",
+            11
+          ],
+          [
+            "portfolioa",
+            11
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 2,
+        "seconds": 0.15763526400002092
+      }
+    },
+    {
+      "query_id": "us-context",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          6
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfoliob",
+            6
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 1,
+        "seconds": 0.1832774090000271
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfoliob",
+            6
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 1,
+        "seconds": 0.1924769339999557
+      }
+    },
+    {
+      "query_id": "it-context",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          8
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfoliob",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 1,
+        "seconds": 0.275239216999978
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfoliob",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 1,
+        "seconds": 0.3064412630000106
+      }
+    },
+    {
+      "query_id": "repeat-original",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          3
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfoliob",
+            3
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfoliob",
+            12
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfolioa",
+            18
+          ],
+          [
+            "portfolioa",
+            11
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfolioa",
+            13
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2951394810000352
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfoliob",
+            3
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfoliob",
+            12
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfolioa",
+            18
+          ],
+          [
+            "portfolioa",
+            11
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfolioa",
+            13
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2874392659999785
+      }
+    },
+    {
+      "query_id": "concept-pair",
+      "group": "holdout",
+      "targets": [
+        [
+          "portfolioa",
+          5
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfoliob",
+            5
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfolioa",
+            18
+          ],
+          [
+            "portfolioa",
+            11
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfolioa",
+            13
+          ],
+          [
+            "portfoliob",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.28154306299995824
+      },
+      "candidate": {
+        "returned": [
+          [
+            "portfolioa",
+            5
+          ],
+          [
+            "portfoliob",
+            5
+          ],
+          [
+            "portfolioa",
+            1
+          ],
+          [
+            "portfolioa",
+            2
+          ],
+          [
+            "portfolioa",
+            6
+          ],
+          [
+            "portfolioa",
+            7
+          ],
+          [
+            "portfolioa",
+            12
+          ],
+          [
+            "portfolioa",
+            4
+          ],
+          [
+            "portfolioa",
+            3
+          ],
+          [
+            "portfolioa",
+            9
+          ],
+          [
+            "portfolioa",
+            17
+          ],
+          [
+            "portfolioa",
+            14
+          ],
+          [
+            "portfolioa",
+            16
+          ],
+          [
+            "portfolioa",
+            15
+          ],
+          [
+            "portfolioa",
+            8
+          ],
+          [
+            "portfolioa",
+            18
+          ],
+          [
+            "portfolioa",
+            11
+          ],
+          [
+            "portfolioa",
+            10
+          ],
+          [
+            "portfolioa",
+            13
+          ],
+          [
+            "portfoliob",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.27943983500000513
+      }
+    },
+    {
+      "query_id": "stop-in",
+      "group": "holdout",
+      "targets": [],
+      "baseline": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 4.443099999207334e-05
+      },
+      "candidate": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 3.0391999985113216e-05
+      }
+    },
+    {
+      "query_id": "stop-it",
+      "group": "holdout",
+      "targets": [],
+      "baseline": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 1.8752000016775128e-05
+      },
+      "candidate": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 1.309600003196465e-05
+      }
+    },
+    {
+      "query_id": "stop-us",
+      "group": "holdout",
+      "targets": [],
+      "baseline": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 1.816799999687646e-05
+      },
+      "candidate": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 1.1943999993491161e-05
+      }
+    },
+    {
+      "query_id": "stop-sentence",
+      "group": "holdout",
+      "targets": [],
+      "baseline": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 2.7177999982086476e-05
+      },
+      "candidate": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 1.669699997819407e-05
+      }
+    },
+    {
+      "query_id": "stop-be",
+      "group": "holdout",
+      "targets": [],
+      "baseline": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 1.7407999962415488e-05
+      },
+      "candidate": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 1.2254000012035249e-05
+      }
+    },
+    {
+      "query_id": "unknown",
+      "group": "holdout",
+      "targets": [],
+      "baseline": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 0.059610657999996874
+      },
+      "candidate": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 0.05923813300000802
+      }
+    },
+    {
+      "query_id": "number-none",
+      "group": "holdout",
+      "targets": [],
+      "baseline": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 0.023307613999975274
+      },
+      "candidate": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 0.01890663599999698
+      }
+    },
+    {
+      "query_id": "symbol-none",
+      "group": "holdout",
+      "targets": [],
+      "baseline": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 0.02019048200003226
+      },
+      "candidate": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 0.019222305000027973
+      }
+    },
+    {
+      "query_id": "empty",
+      "group": "holdout",
+      "targets": [],
+      "baseline": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 3.45369999763534e-05
+      },
+      "candidate": {
+        "returned": [],
+        "recall20": null,
+        "mrr20": null,
+        "non_target_returns": 0,
+        "seconds": 1.6318000007231603e-05
+      }
+    },
+    {
+      "query_id": "code-US",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.04512600999998995
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.046885628000040924
+      }
+    },
+    {
+      "query_id": "code-UK",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          2
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            2
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.0443816299999753
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            2
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.048232554999970034
+      }
+    },
+    {
+      "query_id": "code-17",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          3
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            3
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.025570169000047827
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            3
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.026283846000012545
+      }
+    },
+    {
+      "query_id": "code-18",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          4
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            4
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.0273378139999636
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            4
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.024916914000016277
+      }
+    },
+    {
+      "query_id": "code-3M",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          5
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            5
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.026670093000007
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            5
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.02856448699998282
+      }
+    },
+    {
+      "query_id": "code-3N",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          6
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            6
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.02623314400000254
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            6
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.028547895999963657
+      }
+    },
+    {
+      "query_id": "code-BRK.A",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          7
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            7
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.04504551600001605
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            7
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.04725068700003021
+      }
+    },
+    {
+      "query_id": "code-BRK.B",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          8
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.04502466500002811
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.04995455900001389
+      }
+    },
+    {
+      "query_id": "code-AAPL",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          9
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            9
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.02928832900005318
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            9
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.026969217999976536
+      }
+    },
+    {
+      "query_id": "code-MSFT",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          10
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            10
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.026816226999983428
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            10
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.024697547999949165
+      }
+    },
+    {
+      "query_id": "code-B2B",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          11
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            11
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.02548096399999622
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            11
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.026142518000028758
+      }
+    },
+    {
+      "query_id": "code-B3B",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          12
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            12
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.026864767000006395
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            12
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.026702320000026702
+      }
+    },
+    {
+      "query_id": "natural-US",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.14312924199998633
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            1
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 0,
+        "seconds": 0.14527916599996615
+      }
+    },
+    {
+      "query_id": "natural-17",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          3
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            3
+          ],
+          [
+            "identifiers",
+            2
+          ],
+          [
+            "identifiers",
+            12
+          ],
+          [
+            "identifiers",
+            10
+          ],
+          [
+            "identifiers",
+            11
+          ],
+          [
+            "identifiers",
+            4
+          ],
+          [
+            "identifiers",
+            1
+          ],
+          [
+            "identifiers",
+            6
+          ],
+          [
+            "identifiers",
+            5
+          ],
+          [
+            "identifiers",
+            9
+          ],
+          [
+            "identifiers",
+            7
+          ],
+          [
+            "identifiers",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 11,
+        "seconds": 0.22129332100001875
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            3
+          ],
+          [
+            "identifiers",
+            2
+          ],
+          [
+            "identifiers",
+            12
+          ],
+          [
+            "identifiers",
+            10
+          ],
+          [
+            "identifiers",
+            11
+          ],
+          [
+            "identifiers",
+            4
+          ],
+          [
+            "identifiers",
+            1
+          ],
+          [
+            "identifiers",
+            6
+          ],
+          [
+            "identifiers",
+            5
+          ],
+          [
+            "identifiers",
+            9
+          ],
+          [
+            "identifiers",
+            7
+          ],
+          [
+            "identifiers",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 11,
+        "seconds": 0.25419464300000527
+      }
+    },
+    {
+      "query_id": "natural-3M",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          5
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            5
+          ],
+          [
+            "identifiers",
+            2
+          ],
+          [
+            "identifiers",
+            3
+          ],
+          [
+            "identifiers",
+            12
+          ],
+          [
+            "identifiers",
+            10
+          ],
+          [
+            "identifiers",
+            11
+          ],
+          [
+            "identifiers",
+            4
+          ],
+          [
+            "identifiers",
+            1
+          ],
+          [
+            "identifiers",
+            6
+          ],
+          [
+            "identifiers",
+            9
+          ],
+          [
+            "identifiers",
+            7
+          ],
+          [
+            "identifiers",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 11,
+        "seconds": 0.22997168499995269
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            5
+          ],
+          [
+            "identifiers",
+            2
+          ],
+          [
+            "identifiers",
+            3
+          ],
+          [
+            "identifiers",
+            12
+          ],
+          [
+            "identifiers",
+            10
+          ],
+          [
+            "identifiers",
+            11
+          ],
+          [
+            "identifiers",
+            4
+          ],
+          [
+            "identifiers",
+            1
+          ],
+          [
+            "identifiers",
+            6
+          ],
+          [
+            "identifiers",
+            9
+          ],
+          [
+            "identifiers",
+            7
+          ],
+          [
+            "identifiers",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 11,
+        "seconds": 0.22007992900000772
+      }
+    },
+    {
+      "query_id": "natural-BRK.A",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          7
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            7
+          ],
+          [
+            "identifiers",
+            8
+          ],
+          [
+            "identifiers",
+            2
+          ],
+          [
+            "identifiers",
+            3
+          ],
+          [
+            "identifiers",
+            12
+          ],
+          [
+            "identifiers",
+            10
+          ],
+          [
+            "identifiers",
+            11
+          ],
+          [
+            "identifiers",
+            4
+          ],
+          [
+            "identifiers",
+            1
+          ],
+          [
+            "identifiers",
+            6
+          ],
+          [
+            "identifiers",
+            5
+          ],
+          [
+            "identifiers",
+            9
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 11,
+        "seconds": 0.22814397799999142
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            7
+          ],
+          [
+            "identifiers",
+            8
+          ],
+          [
+            "identifiers",
+            2
+          ],
+          [
+            "identifiers",
+            3
+          ],
+          [
+            "identifiers",
+            12
+          ],
+          [
+            "identifiers",
+            10
+          ],
+          [
+            "identifiers",
+            11
+          ],
+          [
+            "identifiers",
+            4
+          ],
+          [
+            "identifiers",
+            1
+          ],
+          [
+            "identifiers",
+            6
+          ],
+          [
+            "identifiers",
+            5
+          ],
+          [
+            "identifiers",
+            9
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 11,
+        "seconds": 0.2212613739999938
+      }
+    },
+    {
+      "query_id": "natural-AAPL",
+      "group": "holdout",
+      "targets": [
+        [
+          "identifiers",
+          9
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "identifiers",
+            9
+          ],
+          [
+            "identifiers",
+            2
+          ],
+          [
+            "identifiers",
+            3
+          ],
+          [
+            "identifiers",
+            12
+          ],
+          [
+            "identifiers",
+            10
+          ],
+          [
+            "identifiers",
+            11
+          ],
+          [
+            "identifiers",
+            4
+          ],
+          [
+            "identifiers",
+            1
+          ],
+          [
+            "identifiers",
+            6
+          ],
+          [
+            "identifiers",
+            5
+          ],
+          [
+            "identifiers",
+            7
+          ],
+          [
+            "identifiers",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 11,
+        "seconds": 0.19968506800000796
+      },
+      "candidate": {
+        "returned": [
+          [
+            "identifiers",
+            9
+          ],
+          [
+            "identifiers",
+            2
+          ],
+          [
+            "identifiers",
+            3
+          ],
+          [
+            "identifiers",
+            12
+          ],
+          [
+            "identifiers",
+            10
+          ],
+          [
+            "identifiers",
+            11
+          ],
+          [
+            "identifiers",
+            4
+          ],
+          [
+            "identifiers",
+            1
+          ],
+          [
+            "identifiers",
+            6
+          ],
+          [
+            "identifiers",
+            5
+          ],
+          [
+            "identifiers",
+            7
+          ],
+          [
+            "identifiers",
+            8
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 11,
+        "seconds": 0.20129274300001043
+      }
+    },
+    {
+      "query_id": "semantic-capex",
+      "group": "holdout",
+      "targets": [
+        [
+          "semantica",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "semantica",
+            1
+          ],
+          [
+            "semanticb",
+            1
+          ],
+          [
+            "semanticb",
+            10
+          ],
+          [
+            "semanticb",
+            20
+          ],
+          [
+            "semanticb",
+            14
+          ],
+          [
+            "semanticb",
+            7
+          ],
+          [
+            "semanticb",
+            4
+          ],
+          [
+            "semanticb",
+            16
+          ],
+          [
+            "semanticb",
+            3
+          ],
+          [
+            "semanticb",
+            18
+          ],
+          [
+            "semanticb",
+            21
+          ],
+          [
+            "semanticb",
+            6
+          ],
+          [
+            "semanticb",
+            15
+          ],
+          [
+            "semanticb",
+            5
+          ],
+          [
+            "semanticb",
+            8
+          ],
+          [
+            "semanticb",
+            2
+          ],
+          [
+            "semanticb",
+            19
+          ],
+          [
+            "semanticb",
+            12
+          ],
+          [
+            "semanticb",
+            11
+          ],
+          [
+            "semanticb",
+            13
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.31479733500003704
+      },
+      "candidate": {
+        "returned": [
+          [
+            "semantica",
+            1
+          ],
+          [
+            "semanticb",
+            1
+          ],
+          [
+            "semanticb",
+            10
+          ],
+          [
+            "semanticb",
+            20
+          ],
+          [
+            "semanticb",
+            14
+          ],
+          [
+            "semanticb",
+            7
+          ],
+          [
+            "semanticb",
+            4
+          ],
+          [
+            "semanticb",
+            16
+          ],
+          [
+            "semanticb",
+            3
+          ],
+          [
+            "semanticb",
+            18
+          ],
+          [
+            "semanticb",
+            21
+          ],
+          [
+            "semanticb",
+            6
+          ],
+          [
+            "semanticb",
+            15
+          ],
+          [
+            "semanticb",
+            5
+          ],
+          [
+            "semanticb",
+            8
+          ],
+          [
+            "semanticb",
+            2
+          ],
+          [
+            "semanticb",
+            19
+          ],
+          [
+            "semanticb",
+            12
+          ],
+          [
+            "semanticb",
+            11
+          ],
+          [
+            "semanticb",
+            13
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.2757600549999779
+      }
+    },
+    {
+      "query_id": "compare-two",
+      "group": "holdout",
+      "targets": [
+        [
+          "comparison",
+          1
+        ],
+        [
+          "comparison",
+          2
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "comparison",
+            1
+          ],
+          [
+            "comparison",
+            2
+          ],
+          [
+            "comparison",
+            5
+          ],
+          [
+            "comparison",
+            15
+          ],
+          [
+            "comparison",
+            22
+          ],
+          [
+            "comparison",
+            17
+          ],
+          [
+            "comparison",
+            6
+          ],
+          [
+            "comparison",
+            3
+          ],
+          [
+            "comparison",
+            11
+          ],
+          [
+            "comparison",
+            4
+          ],
+          [
+            "comparison",
+            14
+          ],
+          [
+            "comparison",
+            10
+          ],
+          [
+            "comparison",
+            16
+          ],
+          [
+            "comparison",
+            13
+          ],
+          [
+            "comparison",
+            7
+          ],
+          [
+            "comparison",
+            9
+          ],
+          [
+            "comparison",
+            20
+          ],
+          [
+            "comparison",
+            23
+          ],
+          [
+            "comparison",
+            18
+          ],
+          [
+            "comparison",
+            19
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 18,
+        "seconds": 0.3394412640000155
+      },
+      "candidate": {
+        "returned": [
+          [
+            "comparison",
+            1
+          ],
+          [
+            "comparison",
+            2
+          ],
+          [
+            "comparison",
+            5
+          ],
+          [
+            "comparison",
+            15
+          ],
+          [
+            "comparison",
+            22
+          ],
+          [
+            "comparison",
+            17
+          ],
+          [
+            "comparison",
+            6
+          ],
+          [
+            "comparison",
+            3
+          ],
+          [
+            "comparison",
+            11
+          ],
+          [
+            "comparison",
+            4
+          ],
+          [
+            "comparison",
+            14
+          ],
+          [
+            "comparison",
+            10
+          ],
+          [
+            "comparison",
+            16
+          ],
+          [
+            "comparison",
+            13
+          ],
+          [
+            "comparison",
+            7
+          ],
+          [
+            "comparison",
+            9
+          ],
+          [
+            "comparison",
+            20
+          ],
+          [
+            "comparison",
+            23
+          ],
+          [
+            "comparison",
+            18
+          ],
+          [
+            "comparison",
+            19
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 18,
+        "seconds": 0.33823655999998437
+      }
+    },
+    {
+      "query_id": "position-front",
+      "group": "positions",
+      "targets": [
+        [
+          "positiona",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "positiona",
+            1
+          ],
+          [
+            "positionb",
+            4
+          ],
+          [
+            "positionb",
+            22
+          ],
+          [
+            "positionb",
+            15
+          ],
+          [
+            "positionb",
+            39
+          ],
+          [
+            "positionb",
+            9
+          ],
+          [
+            "positionb",
+            40
+          ],
+          [
+            "positionb",
+            6
+          ],
+          [
+            "positionb",
+            28
+          ],
+          [
+            "positionb",
+            10
+          ],
+          [
+            "positionb",
+            7
+          ],
+          [
+            "positionb",
+            41
+          ],
+          [
+            "positionb",
+            43
+          ],
+          [
+            "positionb",
+            31
+          ],
+          [
+            "positionb",
+            20
+          ],
+          [
+            "positionb",
+            16
+          ],
+          [
+            "positionb",
+            5
+          ],
+          [
+            "positionb",
+            42
+          ],
+          [
+            "positionb",
+            1
+          ],
+          [
+            "positionb",
+            13
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.39470473900001934
+      },
+      "candidate": {
+        "returned": [
+          [
+            "positiona",
+            1
+          ],
+          [
+            "positionb",
+            4
+          ],
+          [
+            "positionb",
+            22
+          ],
+          [
+            "positionb",
+            15
+          ],
+          [
+            "positionb",
+            39
+          ],
+          [
+            "positionb",
+            9
+          ],
+          [
+            "positionb",
+            40
+          ],
+          [
+            "positionb",
+            6
+          ],
+          [
+            "positionb",
+            28
+          ],
+          [
+            "positionb",
+            10
+          ],
+          [
+            "positionb",
+            7
+          ],
+          [
+            "positionb",
+            41
+          ],
+          [
+            "positionb",
+            43
+          ],
+          [
+            "positionb",
+            31
+          ],
+          [
+            "positionb",
+            20
+          ],
+          [
+            "positionb",
+            16
+          ],
+          [
+            "positionb",
+            5
+          ],
+          [
+            "positionb",
+            42
+          ],
+          [
+            "positionb",
+            1
+          ],
+          [
+            "positionb",
+            13
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.49268244000001005
+      }
+    },
+    {
+      "query_id": "position-middle",
+      "group": "positions",
+      "targets": [
+        [
+          "positiona",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "positiona",
+            1
+          ],
+          [
+            "positionb",
+            13
+          ],
+          [
+            "positionb",
+            18
+          ],
+          [
+            "positionb",
+            12
+          ],
+          [
+            "positionb",
+            4
+          ],
+          [
+            "positionb",
+            14
+          ],
+          [
+            "positionb",
+            7
+          ],
+          [
+            "positionb",
+            9
+          ],
+          [
+            "positionb",
+            5
+          ],
+          [
+            "positionb",
+            11
+          ],
+          [
+            "positionb",
+            2
+          ],
+          [
+            "positionb",
+            10
+          ],
+          [
+            "positionb",
+            15
+          ],
+          [
+            "positionb",
+            20
+          ],
+          [
+            "positionb",
+            21
+          ],
+          [
+            "positionb",
+            19
+          ],
+          [
+            "positionb",
+            17
+          ],
+          [
+            "positionb",
+            6
+          ],
+          [
+            "positionb",
+            8
+          ],
+          [
+            "positionb",
+            16
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.33486972800000103
+      },
+      "candidate": {
+        "returned": [
+          [
+            "positiona",
+            1
+          ],
+          [
+            "positionb",
+            13
+          ],
+          [
+            "positionb",
+            18
+          ],
+          [
+            "positionb",
+            12
+          ],
+          [
+            "positionb",
+            4
+          ],
+          [
+            "positionb",
+            14
+          ],
+          [
+            "positionb",
+            7
+          ],
+          [
+            "positionb",
+            9
+          ],
+          [
+            "positionb",
+            5
+          ],
+          [
+            "positionb",
+            11
+          ],
+          [
+            "positionb",
+            2
+          ],
+          [
+            "positionb",
+            10
+          ],
+          [
+            "positionb",
+            15
+          ],
+          [
+            "positionb",
+            20
+          ],
+          [
+            "positionb",
+            21
+          ],
+          [
+            "positionb",
+            19
+          ],
+          [
+            "positionb",
+            17
+          ],
+          [
+            "positionb",
+            6
+          ],
+          [
+            "positionb",
+            8
+          ],
+          [
+            "positionb",
+            16
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.331647887000031
+      }
+    },
+    {
+      "query_id": "position-tail",
+      "group": "positions",
+      "targets": [
+        [
+          "positiona",
+          1
+        ]
+      ],
+      "baseline": {
+        "returned": [
+          [
+            "positiona",
+            1
+          ],
+          [
+            "positionb",
+            34
+          ],
+          [
+            "positionb",
+            38
+          ],
+          [
+            "positionb",
+            39
+          ],
+          [
+            "positionb",
+            12
+          ],
+          [
+            "positionb",
+            18
+          ],
+          [
+            "positionb",
+            4
+          ],
+          [
+            "positionb",
+            6
+          ],
+          [
+            "positionb",
+            20
+          ],
+          [
+            "positionb",
+            43
+          ],
+          [
+            "positionb",
+            41
+          ],
+          [
+            "positionb",
+            22
+          ],
+          [
+            "positionb",
+            42
+          ],
+          [
+            "positionb",
+            31
+          ],
+          [
+            "positionb",
+            35
+          ],
+          [
+            "positionb",
+            11
+          ],
+          [
+            "positionb",
+            33
+          ],
+          [
+            "positionb",
+            28
+          ],
+          [
+            "positionb",
+            44
+          ],
+          [
+            "positionb",
+            16
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.3163062140000079
+      },
+      "candidate": {
+        "returned": [
+          [
+            "positiona",
+            1
+          ],
+          [
+            "positionb",
+            34
+          ],
+          [
+            "positionb",
+            38
+          ],
+          [
+            "positionb",
+            39
+          ],
+          [
+            "positionb",
+            12
+          ],
+          [
+            "positionb",
+            18
+          ],
+          [
+            "positionb",
+            4
+          ],
+          [
+            "positionb",
+            6
+          ],
+          [
+            "positionb",
+            20
+          ],
+          [
+            "positionb",
+            43
+          ],
+          [
+            "positionb",
+            41
+          ],
+          [
+            "positionb",
+            22
+          ],
+          [
+            "positionb",
+            42
+          ],
+          [
+            "positionb",
+            31
+          ],
+          [
+            "positionb",
+            35
+          ],
+          [
+            "positionb",
+            11
+          ],
+          [
+            "positionb",
+            33
+          ],
+          [
+            "positionb",
+            28
+          ],
+          [
+            "positionb",
+            44
+          ],
+          [
+            "positionb",
+            16
+          ]
+        ],
+        "recall20": 1.0,
+        "mrr20": 1.0,
+        "non_target_returns": 19,
+        "seconds": 0.33141559899996764
+      }
+    }
+  ],
+  "baseline_source_sha256": "809b36acced98a06cb8dde6a6d5c8b624b8b0674accdf2c87e4d312d130a9b4f",
+  "candidate_source_sha256": "58a244672682c500f59a7187b70d7af9f695ef680746ffeac82db80fe9ca8a45",
+  "note": "Both implementations query the same scoped Memory, immutable head, document bytes and IDs; first ten exact page locations asserted equal. Financial benchmark timed separately."
+}

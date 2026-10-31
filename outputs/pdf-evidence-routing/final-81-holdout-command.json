@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-evidence-routing/quality81.py",
+    "final",
+    "holdout"
+  ],
+  "exit_code": 0,
+  "seconds": 51.65214876900001,
+  "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+  "source_sha256": "58a244672682c500f59a7187b70d7af9f695ef680746ffeac82db80fe9ca8a45"
+}

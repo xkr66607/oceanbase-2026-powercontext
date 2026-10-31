@@ -1,0 +1,2163 @@
+check for case conflicts.................................................Passed
+check for merge conflicts................................................Passed
+check toml...........................................(no files to check)Skipped
+check yaml...............................................................Passed
+check json...........................................(no files to check)Skipped
+pretty format json...................................(no files to check)Skipped
+fix end of files.........................................................Passed
+trim trailing whitespace.................................................Passed
+ruff check...............................................................Passed
+ruff format..............................................................Passed
+ty check.................................................................Failed
+- hook id: ty-check
+- exit code: 1
+
+  error[unresolved-attribute]: Attribute `create` is not defined on `None` in union `ScopeApplication | None`
+    --> competition\challenges\context-01-evidence-selection\acceptance\runner.py:37:27
+     |
+  37 |             scope = await runtime.scopes.create(
+     |                           ^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[unresolved-attribute]: Object of type `PreparedContextBuild` has no attribute `fragments`
+    --> competition\challenges\context-01-evidence-selection\acceptance\runner.py:66:33
+     |
+  66 |                 for fragment in result.fragments:
+     |                                 ^^^^^^^^^^^^^^^^
+     |
+
+  error[unresolved-attribute]: Object of type `PreparedContextBuild` has no attribute `fragments`
+    --> competition\challenges\context-01-evidence-selection\acceptance\runner.py:89:58
+     |
+  89 |                 for item, fragment, origin in zip(items, result.fragments, result.origins, strict=True):
+     |                                                          ^^^^^^^^^^^^^^^^
+     |
+
+  error[invalid-argument-type]: Argument to function `module_from_spec` is incorrect
+   --> competition\challenges\context-01-evidence-selection\acceptance\test_evidence_selection.py:9:42
+    |
+  9 | runner = importlib.util.module_from_spec(spec)
+    |                                          ^^^^ Expected `ModuleSpec`, found `ModuleSpec | None`
+    |
+  info: element `None` of union `ModuleSpec | None` is not assignable to `ModuleSpec`
+  info: Function defined here
+    --> stdlib\_frozen_importlib.pyi:44:5
+     |
+  44 | def module_from_spec(spec: importlib.machinery.ModuleSpec) -> types.ModuleType:
+     |     ^^^^^^^^^^^^^^^^ ------------------------------------ Parameter declared here
+     |
+
+  error[unresolved-attribute]: Attribute `exec_module` is not defined on `None` in union `Loader | None`
+    --> competition\challenges\context-01-evidence-selection\acceptance\test_evidence_selection.py:10:1
+     |
+  10 | spec.loader.exec_module(runner)
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[unresolved-attribute]: Attribute `loader` is not defined on `None` in union `ModuleSpec | None`
+    --> competition\challenges\context-01-evidence-selection\acceptance\test_evidence_selection.py:10:1
+     |
+  10 | spec.loader.exec_module(runner)
+     | ^^^^^^^^^^^
+     |
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.runtime.context_pack`
+    --> competition\challenges\context-02-incremental-pack\acceptance\test_incremental_pack.py:25:10
+     |
+  25 |     from powercontext.builtin.runtime.context_pack import ContextPack, ContextPackDelta, ContextPackError
+     |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.runtime.context_pack`
+    --> competition\challenges\context-02-incremental-pack\acceptance\test_incremental_pack.py:59:10
+     |
+  59 |     from powercontext.builtin.runtime.context_pack import ContextPack, ContextPackDelta, apply_context_pack_delta
+     |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.runtime.context_pack`
+    --> competition\challenges\context-02-incremental-pack\acceptance\test_incremental_pack.py:69:10
+     |
+  69 |     from powercontext.builtin.runtime.context_pack import (
+     |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.runtime.context_pack`
+    --> competition\challenges\context-02-incremental-pack\acceptance\test_incremental_pack.py:83:10
+     |
+  83 |     from powercontext.builtin.runtime.context_pack import ContextPack
+     |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.runtime.context_pack`
+    --> competition\challenges\context-02-incremental-pack\acceptance\test_incremental_pack.py:94:10
+     |
+  94 |     from powercontext.builtin.runtime.context_pack import ContextPack, ContextPackDelta, apply_context_pack_delta
+     |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.runtime.context_pack`
+     --> competition\challenges\context-02-incremental-pack\acceptance\test_incremental_pack.py:114:10
+      |
+  114 |     from powercontext.builtin.runtime.context_pack import ContextPack, ContextPackDelta, ContextPackError
+      |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.runtime.context_pack`
+     --> competition\challenges\context-02-incremental-pack\acceptance\test_incremental_pack.py:126:10
+      |
+  126 |     from powercontext.builtin.runtime.context_pack import ContextPack, ContextPackDelta, ContextPackError
+      |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.runtime.context_pack`
+     --> competition\challenges\context-02-incremental-pack\acceptance\test_incremental_pack.py:137:10
+      |
+  137 |     from powercontext.builtin.runtime.context_pack import (
+      |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.runtime.context_pack`
+     --> competition\challenges\context-02-incremental-pack\acceptance\test_incremental_pack.py:156:10
+      |
+  156 |     from powercontext.builtin.runtime.context_pack import ContextPack, ContextPackDelta, apply_context_pack_delta
+      |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[unresolved-attribute]: Attribute `create` is not defined on `None` in union `ScopeApplication | None`
+     --> competition\challenges\context-02-incremental-pack\acceptance\test_incremental_pack.py:160:23
+      |
+  160 |         scope = await runtime.scopes.create(
+      |                       ^^^^^^^^^^^^^^^^^^^^^
+      |
+
+  error[unresolved-attribute]: Object of type `ScopedContextApplication` has no attribute `prepare_incremental`
+     --> competition\challenges\context-02-incremental-pack\acceptance\test_incremental_pack.py:173:23
+      |
+  173 |         first = await context.prepare_incremental(PrepareContextRequest(query=sample["query"], max_bytes=4096))
+      |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+
+  error[unresolved-attribute]: Object of type `ScopedContextApplication` has no attribute `prepare_incremental`
+     --> competition\challenges\context-02-incremental-pack\acceptance\test_incremental_pack.py:179:24
+      |
+  179 |         second = await context.prepare_incremental(
+      |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.runtime.source_lifecycle`
+    --> competition\challenges\memory-01-source-lifecycle\acceptance\checks.py:16:6
+     |
+  16 | from powercontext.builtin.runtime.source_lifecycle import SourceLifecycleEvent
+     |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.runtime.source_lifecycle`
+    --> competition\challenges\memory-01-source-lifecycle\acceptance\test_lifecycle.py:11:6
+     |
+  11 | from powercontext.builtin.runtime.source_lifecycle import SourceLifecycleError, SourceLifecycleEvent
+     |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[unresolved-import]: Cannot resolve imported module `.checks`
+    --> competition\challenges\memory-01-source-lifecycle\acceptance\test_lifecycle.py:14:7
+     |
+  14 | from .checks import assert_runtime, build, event, oracle
+     |       ^^^^^^
+     |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[unresolved-attribute]: Object of type `BuiltinRuntime` has no attribute `lifecycle`
+    --> competition\challenges\memory-01-source-lifecycle\acceptance\test_lifecycle.py:37:23
+     |
+  37 |             service = runtime.lifecycle.for_scope(scope)
+     |                       ^^^^^^^^^^^^^^^^^
+     |
+
+  error[unresolved-attribute]: Attribute `citation` is not defined on `None` in union `MemoryEntryRecord | None`
+    --> competition\challenges\memory-01-source-lifecycle\acceptance\test_lifecycle.py:83:53
+     |
+  83 |             await lifecycle.register_memory("late", created.entry.citation, parents=("root0",), policy="all")
+     |                                                     ^^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[unresolved-attribute]: Attribute `citation` is not defined on `None` in union `MemoryEntryRecord | None`
+    --> competition\challenges\memory-01-source-lifecycle\acceptance\test_lifecycle.py:85:33
+     |
+  85 |             citations["late"] = created.entry.citation
+     |                                 ^^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[unresolved-attribute]: Attribute `citation` is not defined on `None` in union `MemoryEntryRecord | None`
+     --> competition\challenges\memory-01-source-lifecycle\acceptance\test_lifecycle.py:118:55
+      |
+  118 |                 await lifecycle.register_memory(node, created.entry.citation, parents=(parent,), policy="all")
+      |                                                       ^^^^^^^^^^^^^^^^^^^^^^
+      |
+
+  error[unresolved-attribute]: Attribute `citation` is not defined on `None` in union `MemoryEntryRecord | None`
+     --> competition\challenges\memory-01-source-lifecycle\acceptance\test_lifecycle.py:120:35
+      |
+  120 |                 citations[node] = created.entry.citation
+      |                                   ^^^^^^^^^^^^^^^^^^^^^^
+      |
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.inference.coalescing`
+   --> competition\challenges\memory-02-embedding-batches\acceptance\test_coalescing.py:8:6
+    |
+  8 | from powercontext.builtin.inference.coalescing import CoalescingEmbeddingModel
+    |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[missing-override-decorator]: Method `embed` overrides `Embedding.embed` but is not decorated with `@override`
+    --> competition\challenges\memory-02-embedding-batches\acceptance\test_coalescing.py:43:19
+     |
+  43 |         async def embed(self, texts):
+     |                   ^^^^^
+     |
+    ::: competition\challenges\memory-02-embedding-batches\acceptance\test_coalescing.py:19:15
+     |
+  19 |     async def embed(self, texts):
+     |               ----- `Embedding.embed` defined here
+     |
+  info: Decorate the method with `@typing.override` to make the override explicit
+
+  error[missing-override-decorator]: Method `embed` overrides `Embedding.embed` but is not decorated with `@override`
+    --> competition\challenges\memory-02-embedding-batches\acceptance\test_coalescing.py:86:19
+     |
+  86 |         async def embed(self, texts):
+     |                   ^^^^^
+     |
+    ::: competition\challenges\memory-02-embedding-batches\acceptance\test_coalescing.py:19:15
+     |
+  19 |     async def embed(self, texts):
+     |               ----- `Embedding.embed` defined here
+     |
+  info: Decorate the method with `@typing.override` to make the override explicit
+
+  error[missing-override-decorator]: Method `embed` overrides `Embedding.embed` but is not decorated with `@override`
+     --> competition\challenges\memory-02-embedding-batches\acceptance\test_coalescing.py:110:19
+      |
+  110 |         async def embed(self, texts):
+      |                   ^^^^^
+      |
+     ::: competition\challenges\memory-02-embedding-batches\acceptance\test_coalescing.py:19:15
+      |
+   19 |     async def embed(self, texts):
+      |               ----- `Embedding.embed` defined here
+      |
+  info: Decorate the method with `@typing.override` to make the override explicit
+
+  error[missing-override-decorator]: Method `embed` overrides `Embedding.embed` but is not decorated with `@override`
+     --> competition\challenges\memory-02-embedding-batches\acceptance\test_coalescing.py:127:19
+      |
+  127 |         async def embed(self, texts):
+      |                   ^^^^^
+      |
+     ::: competition\challenges\memory-02-embedding-batches\acceptance\test_coalescing.py:19:15
+      |
+   19 |     async def embed(self, texts):
+      |               ----- `Embedding.embed` defined here
+      |
+  info: Decorate the method with `@typing.override` to make the override explicit
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.inference.coalescing`
+   --> competition\challenges\memory-02-embedding-batches\acceptance\test_native_request_budget.py:8:6
+    |
+  8 | from powercontext.builtin.inference.coalescing import CoalescingEmbeddingModel
+    |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\memory-02-embedding-batches\acceptance\test_native_request_budget.py:63:61
+     |
+  63 |                 result = await service.search(texts[index], memories=(memory,), limit=1, mode="vector")
+     |                                                             ^^^^^^^^^^^^^^^^^^ Expected `Sequence[Memory]`, found `tuple[Memory | None]`
+     |
+  info: element `None` of union `Memory | None` is not assignable to `Memory`
+
+  error[missing-override-decorator]: Method `log_message` overrides `BaseHTTPRequestHandler.log_message` but is not decorated with `@override`
+    --> competition\challenges\processing-01-count-trigger\acceptance\checks.py:52:9
+     |
+  52 |     def log_message(self, format, *args):
+     |         ^^^^^^^^^^^
+     |
+  info: Decorate the method with `@typing.override` to make the override explicit
+
+  error[unresolved-attribute]: Object of type `BaseServer` has no attribute `generation_calls`
+    --> competition\challenges\processing-01-count-trigger\acceptance\checks.py:67:13
+     |
+  67 |             self.server.generation_calls += 1
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[unresolved-attribute]: Object of type `BaseServer` has no attribute `fail_generation`
+    --> competition\challenges\processing-01-count-trigger\acceptance\checks.py:68:16
+     |
+  68 |             if self.server.fail_generation:
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[unresolved-attribute]: Object of type `BaseServer` has no attribute `evidence_requests`
+    --> competition\challenges\processing-01-count-trigger\acceptance\checks.py:74:13
+     |
+  74 |             self.server.evidence_requests.extend(evidence)
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[unresolved-import]: Cannot resolve imported module `.checks`
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:20:7
+     |
+  20 | from .checks import (
+     |       ^^^^^^
+     |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `DreamBudget`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `DreamBudget`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `Literal["all", "api", "background"]`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `Literal["all", "api", "background"]`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `Literal["global", "dedicated"]`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `Literal["global", "dedicated"]`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `Literal["yes", "no"]`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `Literal["yes", "no"]`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `MemoryExtractionProfile`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `MemoryExtractionProfile`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `bool`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `bool`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `bool`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `bool`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `bool`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `bool`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `bool`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `bool`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int | float`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int | float`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int | float`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int | float`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int | float`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int | float`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int | float`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int | float`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int | float`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int | float`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int | float`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int | float`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int | float`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `int`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `str`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `str`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `str`, found `None | int`
+     |
+  info: element `None` of union `None | int` is not assignable to `str`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:39:42
+     |
+  39 |             assert getattr(RuntimeConfig(**{field: value}), field) == value
+     |                                          ^^^^^^^^^^^^^^^^ Expected `tuple[str, ...] | None`, found `None | int`
+     |
+  info: element `int` of union `None | int` is not assignable to `tuple[str, ...] | None`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `DreamBudget`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `DreamBudget`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `Literal["all", "api", "background"]`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `Literal["all", "api", "background"]`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `Literal["global", "dedicated"]`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `Literal["global", "dedicated"]`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `Literal["yes", "no"]`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `Literal["yes", "no"]`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `MemoryExtractionProfile`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `MemoryExtractionProfile`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `bool`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `bool`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `bool`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `bool`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `bool`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `bool`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `bool`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `bool`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `bool`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float | None`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float | None`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float | None`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float | None`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float | None`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float | None`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float | None`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float | None`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float | None`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float | None`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int | float`, found `int | float | str`
+     |
+  info: element `str` of union `int | float | str` is not assignable to `int | float`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `int`, found `int | float | str`
+     |
+  info: element `float` of union `int | float | str` is not assignable to `int`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `str`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `str`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `str`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `str`
+
+  error[invalid-argument-type]: Argument is incorrect
+    --> competition\challenges\processing-01-count-trigger\acceptance\test_count.py:42:31
+     |
+  42 |                 RuntimeConfig(**{field: value})
+     |                               ^^^^^^^^^^^^^^^^ Expected `tuple[str, ...] | None`, found `int | float | str`
+     |
+  info: element `int` of union `int | float | str` is not assignable to `tuple[str, ...] | None`
+
+  error[unresolved-import]: Cannot resolve imported module `powercontext.builtin.artifacts.memory.http_reranker`
+    --> competition\challenges\retrieval-01-reranking\acceptance\test_http_reranker.py:10:6
+     |
+  10 | from powercontext.builtin.artifacts.memory.http_reranker import HTTPMemoryReranker
+     |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+  info: Searched in the following paths during module resolution:
+  info:   1. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\scripts (extra search path specified on the CLI or in your config file)
+  info:   2. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   3. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\claude-code\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   4. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext (extra search path specified on the CLI or in your config file)
+  info:   5. D:\OceanBase-2026\powercontext-pdf\work\pdf-evidence-routing\precommit-q70ybhsv\integrations\codex\plugins\powercontext\scripts (extra search path specified on the CLI or in your config file)
+  info:   ... and 14 more paths. Run with `-v` to see all paths.
+  info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+  error[invalid-argument-type]: Argument to bound method `AsyncConnection.exec_driver_sql` is incorrect
+     --> competition\challenges\retrieval-02-hybrid-search\acceptance\test_native_hybrid.py:166:98
+      |
+  166 |                 str(row[0]) for row in (await connection.exec_driver_sql(f"EXPLAIN {statement}", parameters)).all()
+      |                                                                                                  ^^^^^^^^^^ Expected `Sequence[Sequence[Any]] | Sequence[Mapping[str, Any]] | Sequence[Any] | Mapping[str, Any] | None`, found `object`
+      |
+  info: Method defined here
+     --> D:\OceanBase-2026\powercontext-pdf\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py:497:15
+      |
+  497 |     async def exec_driver_sql(
+      |               ^^^^^^^^^^^^^^^
+  498 |         self,
+  499 |         statement: str,
+  500 |         parameters: Optional[_DBAPIAnyExecuteParams] = None,
+      |         --------------------------------------------------- Parameter declared here
+      |
+
+  error[unresolved-attribute]: Object of type `Source` has no attribute `source_id`
+     --> competition\challenges\source-01-table-evidence\acceptance\test_csv_rows.py:174:48
+      |
+  174 |             resolved[row.primary_key_value] = (source.source_id, evidence.content)
+      |                                                ^^^^^^^^^^^^^^^^
+      |
+
+  error[unresolved-attribute]: Object of type `Source` has no attribute `source_id`
+     --> competition\challenges\source-01-table-evidence\acceptance\test_csv_rows.py:196:12
+      |
+  196 |     assert first_source.source_id == "csv:space-keys:%20key%20"
+      |            ^^^^^^^^^^^^^^^^^^^^^^
+      |
+
+  error[unresolved-attribute]: Attribute `create` is not defined on `None` in union `ScopeApplication | None`
+     --> competition\challenges\source-01-table-evidence\acceptance\test_csv_rows.py:230:27
+      |
+  230 |             scope = await runtime.scopes.create(
+      |                           ^^^^^^^^^^^^^^^^^^^^^
+      |
+
+  error[unresolved-attribute]: Object of type `Source` has no attribute `projection`
+     --> competition\challenges\source-01-table-evidence\acceptance\test_csv_rows.py:287:56
+      |
+  287 |                 evidence = TextEvidence.model_validate(source.projection(TEXT_EVIDENCE_PROJECTION_KEY))
+      |                                                        ^^^^^^^^^^^^^^^^^
+      |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `Overload[(i: SupportsIndex, /) -> Divergent, (s: slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> list[Divergent]]` cannot be called with key of type `Literal["source_type"]` on object of type `list[Divergent]`
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:40:20
+     |
+  40 |             assert evidence["source_type"] == "pi-event"
+     |                    ^^^^^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `bound method str.__getitem__(key: SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> str` cannot be called with key of type `Literal["source_type"]` on object of type `str`
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:40:20
+     |
+  40 |             assert evidence["source_type"] == "pi-event"
+     |                    ^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `None` with no `__getitem__` method
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:40:20
+     |
+  40 |             assert evidence["source_type"] == "pi-event"
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `float` with no `__getitem__` method
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:40:20
+     |
+  40 |             assert evidence["source_type"] == "pi-event"
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:40:20
+     |
+  40 |             assert evidence["source_type"] == "pi-event"
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `Overload[(i: SupportsIndex, /) -> Divergent, (s: slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> list[Divergent]]` cannot be called with key of type `Literal["source_id"]` on object of type `list[Divergent]`
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:41:20
+     |
+  41 |             assert evidence["source_id"] == source.name
+     |                    ^^^^^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `bound method str.__getitem__(key: SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> str` cannot be called with key of type `Literal["source_id"]` on object of type `str`
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:41:20
+     |
+  41 |             assert evidence["source_id"] == source.name
+     |                    ^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `None` with no `__getitem__` method
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:41:20
+     |
+  41 |             assert evidence["source_id"] == source.name
+     |                    ^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `float` with no `__getitem__` method
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:41:20
+     |
+  41 |             assert evidence["source_id"] == source.name
+     |                    ^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:41:20
+     |
+  41 |             assert evidence["source_id"] == source.name
+     |                    ^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `Overload[(i: SupportsIndex, /) -> Divergent, (s: slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> list[Divergent]]` cannot be called with key of type `Literal["content"]` on object of type `list[Divergent]`
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:42:20
+     |
+  42 |             assert evidence["content"] == expected["content"]
+     |                    ^^^^^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `bound method str.__getitem__(key: SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> str` cannot be called with key of type `Literal["content"]` on object of type `str`
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:42:20
+     |
+  42 |             assert evidence["content"] == expected["content"]
+     |                    ^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `None` with no `__getitem__` method
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:42:20
+     |
+  42 |             assert evidence["content"] == expected["content"]
+     |                    ^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `float` with no `__getitem__` method
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:42:20
+     |
+  42 |             assert evidence["content"] == expected["content"]
+     |                    ^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:42:20
+     |
+  42 |             assert evidence["content"] == expected["content"]
+     |                    ^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `Overload[(i: SupportsIndex, /) -> Divergent, (s: slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> list[Divergent]]` cannot be called with key of type `Literal["metadata"]` on object of type `list[Divergent]`
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:44:24
+     |
+  44 |                 assert evidence["metadata"][key] == expected[key]
+     |                        ^^^^^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `bound method str.__getitem__(key: SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> str` cannot be called with key of type `Literal["metadata"]` on object of type `str`
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:44:24
+     |
+  44 |                 assert evidence["metadata"][key] == expected[key]
+     |                        ^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `None` with no `__getitem__` method
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:44:24
+     |
+  44 |                 assert evidence["metadata"][key] == expected[key]
+     |                        ^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `float` with no `__getitem__` method
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:44:24
+     |
+  44 |                 assert evidence["metadata"][key] == expected[key]
+     |                        ^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+    --> competition\challenges\source-02-pi-history\acceptance\checks.py:44:24
+     |
+  44 |                 assert evidence["metadata"][key] == expected[key]
+     |                        ^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[unresolved-attribute]: Attribute `create` is not defined on `None` in union `ScopeApplication | None`
+    --> competition\challenges\source-02-pi-history\acceptance\evidence_store.py:35:23
+     |
+  35 |         scope = await runtime.scopes.create(ScopeDraft(title="Session", summary="Evidence", idempotency_key="sessions"))
+     |                       ^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[unresolved-attribute]: Object of type `SourceStore[Source]` has no attribute `get`
+    --> competition\challenges\source-02-pi-history\acceptance\evidence_store.py:53:26
+     |
+  53 |             assert await (await contexts.get(scope.scope_id)).sources.store.get(entry.source) == entry.source
+     |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[missing-type-argument]: Missing type arguments for generic class `dict` (expected 2 type arguments)
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:18:60
+     |
+  18 | async def check_documents(workload: Path, output: Path) -> dict:
+     |                                                            ^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `Overload[(i: SupportsIndex, /) -> Divergent, (s: slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> list[Divergent]]` cannot be called with key of type `Literal["source_type"]` on object of type `list[Divergent]`
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:36:20
+     |
+  36 |             assert text["source_type"] == "pdf-page"
+     |                    ^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `bound method str.__getitem__(key: SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> str` cannot be called with key of type `Literal["source_type"]` on object of type `str`
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:36:20
+     |
+  36 |             assert text["source_type"] == "pdf-page"
+     |                    ^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `None` with no `__getitem__` method
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:36:20
+     |
+  36 |             assert text["source_type"] == "pdf-page"
+     |                    ^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `float` with no `__getitem__` method
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:36:20
+     |
+  36 |             assert text["source_type"] == "pdf-page"
+     |                    ^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:36:20
+     |
+  36 |             assert text["source_type"] == "pdf-page"
+     |                    ^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `Overload[(i: SupportsIndex, /) -> Divergent, (s: slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> list[Divergent]]` cannot be called with key of type `Literal["source_id"]` on object of type `list[Divergent]`
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:37:20
+     |
+  37 |             assert text["source_id"] == source.name
+     |                    ^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `bound method str.__getitem__(key: SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> str` cannot be called with key of type `Literal["source_id"]` on object of type `str`
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:37:20
+     |
+  37 |             assert text["source_id"] == source.name
+     |                    ^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `None` with no `__getitem__` method
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:37:20
+     |
+  37 |             assert text["source_id"] == source.name
+     |                    ^^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `float` with no `__getitem__` method
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:37:20
+     |
+  37 |             assert text["source_id"] == source.name
+     |                    ^^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:37:20
+     |
+  37 |             assert text["source_id"] == source.name
+     |                    ^^^^^^^^^^^^^^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `Overload[(i: SupportsIndex, /) -> Divergent, (s: slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> list[Divergent]]` cannot be called with key of type `Literal["content"]` on object of type `list[Divergent]`
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:38:20
+     |
+  38 |             assert text["content"] == f"{page.document_id}\n{page.text}"
+     |                    ^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `bound method str.__getitem__(key: SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> str` cannot be called with key of type `Literal["content"]` on object of type `str`
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:38:20
+     |
+  38 |             assert text["content"] == f"{page.document_id}\n{page.text}"
+     |                    ^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `None` with no `__getitem__` method
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:38:20
+     |
+  38 |             assert text["content"] == f"{page.document_id}\n{page.text}"
+     |                    ^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `float` with no `__getitem__` method
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:38:20
+     |
+  38 |             assert text["content"] == f"{page.document_id}\n{page.text}"
+     |                    ^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:38:20
+     |
+  38 |             assert text["content"] == f"{page.document_id}\n{page.text}"
+     |                    ^^^^^^^^^^^^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `Overload[(i: SupportsIndex, /) -> Divergent, (s: slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> list[Divergent]]` cannot be called with key of type `Literal["metadata"]` on object of type `list[Divergent]`
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:39:20
+     |
+  39 |             assert text["metadata"] == {
+     |                    ^^^^
+     |
+
+  error[invalid-argument-type]: Method `__getitem__` of type `bound method str.__getitem__(key: SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> str` cannot be called with key of type `Literal["metadata"]` on object of type `str`
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:39:20
+     |
+  39 |             assert text["metadata"] == {
+     |                    ^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `None` with no `__getitem__` method
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:39:20
+     |
+  39 |             assert text["metadata"] == {
+     |                    ^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `float` with no `__getitem__` method
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:39:20
+     |
+  39 |             assert text["metadata"] == {
+     |                    ^^^^^^^^^^^^^^^^
+     |
+
+  error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+    --> competition\challenges\source-03-pdf-retrieval\acceptance\checks.py:39:20
+     |
+  39 |             assert text["metadata"] == {
+     |                    ^^^^^^^^^^^^^^^^
+     |
+
+  error[unresolved-attribute]: Attribute `create` is not defined on `None` in union `ScopeApplication | None`
+    --> competition\selftest_support\runtime_fixture.py:50:23
+     |
+  50 |         scope = await runtime.scopes.create(
+     |                       ^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[unresolved-attribute]: Attribute `create` is not defined on `None` in union `ScopeApplication | None`
+    --> competition\selftest_support\source_acceptance.py:39:23
+     |
+  39 |         scope = await runtime.scopes.create(ScopeDraft(title="Sources", summary="Evidence", idempotency_key="sources"))
+     |                       ^^^^^^^^^^^^^^^^^^^^^
+     |
+
+  error[missing-type-argument]: Missing type arguments for generic class `dict` (expected 2 type arguments)
+    --> competition\selftest_support\source_acceptance.py:60:54
+     |
+  60 | async def search_sources(memory, query: str, stored: dict, limit: int = 10):
+     |                                                      ^^^^
+     |
+
+  error[unresolved-attribute]: Module `os` has no member `O_NOFOLLOW`
+    --> src\powercontext\builtin\code\cache.py:39:57
+     |
+  39 |     descriptor = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+     |                                                         ^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_NOFOLLOW` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `fcntl` has no member `flock`
+    --> src\powercontext\builtin\code\cache.py:43:17
+     |
+  43 |                 fcntl.flock(descriptor, (fcntl.LOCK_SH if shared else fcntl.LOCK_EX) | fcntl.LOCK_NB)
+     |                 ^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `flock` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `fcntl` has no member `LOCK_SH`
+    --> src\powercontext\builtin\code\cache.py:43:42
+     |
+  43 |                 fcntl.flock(descriptor, (fcntl.LOCK_SH if shared else fcntl.LOCK_EX) | fcntl.LOCK_NB)
+     |                                          ^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `LOCK_SH` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `fcntl` has no member `LOCK_EX`
+    --> src\powercontext\builtin\code\cache.py:43:71
+     |
+  43 |                 fcntl.flock(descriptor, (fcntl.LOCK_SH if shared else fcntl.LOCK_EX) | fcntl.LOCK_NB)
+     |                                                                       ^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `LOCK_EX` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `fcntl` has no member `LOCK_NB`
+    --> src\powercontext\builtin\code\cache.py:43:88
+     |
+  43 |                 fcntl.flock(descriptor, (fcntl.LOCK_SH if shared else fcntl.LOCK_EX) | fcntl.LOCK_NB)
+     |                                                                                        ^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `LOCK_NB` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_NOFOLLOW`
+    --> src\powercontext\builtin\code\cache.py:59:46
+     |
+  59 |     descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+     |                                              ^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_NOFOLLOW` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_NONBLOCK`
+    --> src\powercontext\builtin\code\cache.py:59:62
+     |
+  59 |     descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+     |                                                              ^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_NONBLOCK` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_NOFOLLOW`
+    --> src\powercontext\builtin\code\cache.py:71:50
+     |
+  71 |         descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+     |                                                  ^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_NOFOLLOW` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_NONBLOCK`
+    --> src\powercontext\builtin\code\cache.py:71:66
+     |
+  71 |         descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+     |                                                                  ^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_NONBLOCK` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_DIRECTORY`
+     --> src\powercontext\builtin\code\cache.py:207:54
+      |
+  207 |             descriptor = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+      |                                                      ^^^^^^^^^^^^^^
+      |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_DIRECTORY` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_NOFOLLOW`
+     --> src\powercontext\builtin\code\cache.py:207:71
+      |
+  207 |             descriptor = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+      |                                                                       ^^^^^^^^^^^^^
+      |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_NOFOLLOW` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_DIRECTORY`
+     --> src\powercontext\builtin\code\cache.py:237:64
+      |
+  237 |             descriptor = os.open(self.directory, os.O_RDONLY | os.O_DIRECTORY)
+      |                                                                ^^^^^^^^^^^^^^
+      |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_DIRECTORY` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_DIRECTORY`
+     --> src\powercontext\builtin\code\cache.py:266:64
+      |
+  266 |             descriptor = os.open(self.directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+      |                                                                ^^^^^^^^^^^^^^
+      |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_DIRECTORY` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_NOFOLLOW`
+     --> src\powercontext\builtin\code\cache.py:266:81
+      |
+  266 |             descriptor = os.open(self.directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+      |                                                                                 ^^^^^^^^^^^^^
+      |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_NOFOLLOW` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_DIRECTORY`
+     --> src\powercontext\builtin\code\capture.py:247:51
+      |
+  247 |             current = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=current)
+      |                                                   ^^^^^^^^^^^^^^
+      |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_DIRECTORY` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_NOFOLLOW`
+     --> src\powercontext\builtin\code\capture.py:247:68
+      |
+  247 |             current = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=current)
+      |                                                                    ^^^^^^^^^^^^^
+      |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_NOFOLLOW` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_NOFOLLOW`
+     --> src\powercontext\builtin\code\capture.py:249:55
+      |
+  249 |         descriptor = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=current)
+      |                                                       ^^^^^^^^^^^^^
+      |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_NOFOLLOW` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_NONBLOCK`
+     --> src\powercontext\builtin\code\capture.py:249:71
+      |
+  249 |         descriptor = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=current)
+      |                                                                       ^^^^^^^^^^^^^
+      |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_NONBLOCK` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_DIRECTORY`
+     --> src\powercontext\builtin\code\capture.py:299:47
+      |
+  299 |         root_fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+      |                                               ^^^^^^^^^^^^^^
+      |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_DIRECTORY` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_NOFOLLOW`
+     --> src\powercontext\builtin\code\capture.py:299:64
+      |
+  299 |         root_fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+      |                                                                ^^^^^^^^^^^^^
+      |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_NOFOLLOW` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_DIRECTORY`
+     --> src\powercontext\builtin\code\seekdb.py:257:55
+      |
+  257 |         descriptor = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+      |                                                       ^^^^^^^^^^^^^^
+      |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_DIRECTORY` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `O_NOFOLLOW`
+     --> src\powercontext\builtin\code\seekdb.py:257:72
+      |
+  257 |         descriptor = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+      |                                                                        ^^^^^^^^^^^^^
+      |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `O_NOFOLLOW` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `resource` has no member `getrusage`
+    --> src\powercontext\builtin\code\telemetry.py:79:21
+     |
+  79 |                     resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * scale
+     |                     ^^^^^^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `getrusage` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `resource` has no member `RUSAGE_SELF`
+    --> src\powercontext\builtin\code\telemetry.py:79:40
+     |
+  79 |                     resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * scale
+     |                                        ^^^^^^^^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `RUSAGE_SELF` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `resource` has no member `getrusage`
+    --> src\powercontext\builtin\code\telemetry.py:82:21
+     |
+  82 |                     resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss * scale
+     |                     ^^^^^^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `getrusage` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `resource` has no member `RUSAGE_CHILDREN`
+    --> src\powercontext\builtin\code\telemetry.py:82:40
+     |
+  82 |                     resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss * scale
+     |                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `RUSAGE_CHILDREN` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `resource` has no member `setrlimit`
+    --> src\powercontext\builtin\code\worker.py:30:5
+     |
+  30 |     resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
+     |     ^^^^^^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `setrlimit` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  error[unresolved-attribute]: Module `resource` has no member `RLIMIT_AS`
+    --> src\powercontext\builtin\code\worker.py:30:24
+     |
+  30 |     resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
+     |                        ^^^^^^^^^^^^^^^^^^
+     |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `RLIMIT_AS` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  warning[deprecated]: The function `url2pathname` is deprecated
+    --> src\powercontext\cli\opencode.py:35:28
+     |
+  35 | from urllib.request import url2pathname, urlopen
+     |                            ^^^^^^^^^^^^ The `nturl2path` module is deprecated since Python 3.14.
+     |
+
+  warning[deprecated]: The function `url2pathname` is deprecated
+     --> src\powercontext\cli\opencode.py:293:19
+      |
+  293 |             raw = url2pathname(f"{authority}{parsed.path}")
+      |                   ^^^^^^^^^^^^ The `nturl2path` module is deprecated since Python 3.14.
+      |
+
+  warning[deprecated]: The function `url2pathname` is deprecated
+     --> src\powercontext\cli\opencode.py:622:25
+      |
+  622 |             path = Path(url2pathname(f"{authority}{parsed.path}"))
+      |                         ^^^^^^^^^^^^ The `nturl2path` module is deprecated since Python 3.14.
+      |
+
+  error[unresolved-attribute]: Module `os` has no member `mkfifo`
+      --> tests\builtin\test_native_code.py:1058:5
+       |
+  1058 |     os.mkfifo(pointer)
+       |     ^^^^^^^^^
+       |
+  info: The member may be available on other Python versions or platforms
+  info: Python 3.11 was assumed when resolving the `mkfifo` attribute
+     --> pyproject.toml:167:18
+      |
+  167 | python-version = "3.11"
+      |                  ^^^^^^ Python version configuration
+      |
+
+  Found 237 diagnostics

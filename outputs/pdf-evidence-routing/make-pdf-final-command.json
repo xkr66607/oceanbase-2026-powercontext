@@ -1,0 +1,18 @@
+{
+  "command": [
+    "make",
+    "-C",
+    "competition",
+    "PYTHON=/home/dev/venvs/pc-csv/bin/python",
+    "test-pdf"
+  ],
+  "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+  "exit_code": 1,
+  "exit_code_scope": "Python launcher; make not started",
+  "process_started": false,
+  "seconds": 0.16742296400002488,
+  "python": "3.12.16",
+  "pypdf": "6.19.0",
+  "source_sha256": "58a244672682c500f59a7187b70d7af9f695ef680746ffeac82db80fe9ca8a45",
+  "log": "make-pdf-final.log"
+}

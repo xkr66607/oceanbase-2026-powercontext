@@ -1,0 +1,17 @@
+['3M_2022_10K', 48] {'baseline': 4.90416670999997, 'candidate': 4.836048738999978} {'baseline': 4, 'candidate': 4}
+['3M_2022_10K', 50] {'candidate': 3.9323869240000136, 'baseline': 3.5679998400000272} {'candidate': 1, 'baseline': 1}
+['3M_2022_10K', 52] {'baseline': 3.3398897750000174, 'candidate': 3.3851323509999816} {'baseline': 7, 'candidate': 7}
+['3M_2022_10K', 25] {'candidate': 6.262231023000027, 'baseline': 6.134538731000021} {'candidate': 4, 'baseline': 4}
+['ADOBE_2022_10K', 53] {'baseline': 3.684517346000007, 'candidate': 3.761018078999996} {'baseline': 2, 'candidate': 2}
+['ADOBE_2022_10K', 54] {'candidate': 4.310915881999961, 'baseline': 4.413942574999965} {'candidate': 2, 'baseline': 2}
+['ADOBE_2022_10K', 57] {'baseline': 4.037137010000038, 'candidate': 3.8641931139999315} {'baseline': 3, 'candidate': 3}
+['ADOBE_2022_10K', 41] {'candidate': 3.613142267999933, 'baseline': 3.9478542289999723} {'candidate': 6, 'baseline': 6}
+['AES_2022_10K', 130] {'baseline': 5.202316945999996, 'candidate': 5.176390003000051} {'baseline': 2, 'candidate': 2}
+['AES_2022_10K', 132] {'candidate': 5.185371700000019, 'baseline': 4.766039572999944} {'candidate': 1, 'baseline': 1}
+['AES_2022_10K', 135] {'baseline': 5.082167322000032, 'candidate': 4.812413315000072} {'baseline': 7, 'candidate': 7}
+['AES_2022_10K', 183] {'candidate': 5.870513335000055, 'baseline': 5.4739707840000165} {'candidate': None, 'baseline': None}
+['AMAZON_2022_10K', 37] {'baseline': 3.603823387000034, 'candidate': 3.678294026000003} {'baseline': 2, 'candidate': 2}
+['AMAZON_2022_10K', 39] {'candidate': 3.5630478530000573, 'baseline': 3.4615841749999845} {'candidate': 1, 'baseline': 1}
+['AMAZON_2022_10K', 36] {'baseline': 3.8231785060000902, 'candidate': 4.009594525000011} {'baseline': 1, 'candidate': 1}
+['AMAZON_2022_10K', 32] {'candidate': 5.862712128999988, 'baseline': 5.301389534999998} {'candidate': 7, 'baseline': 7}
+4.421532277750007 4.507712829125005

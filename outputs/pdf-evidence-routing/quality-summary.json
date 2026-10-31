@@ -1,0 +1,356 @@
+{
+  "baseline": {
+    "queries": 81,
+    "positive_queries": 71,
+    "negative_queries": 10,
+    "targets": 101,
+    "hits": 101.0,
+    "macro_recall20": 1.0,
+    "mrr20": 1.0,
+    "non_target_returns": 679,
+    "negative_returns": 0
+  },
+  "candidate": {
+    "queries": 81,
+    "positive_queries": 71,
+    "negative_queries": 10,
+    "targets": 101,
+    "hits": 101.0,
+    "macro_recall20": 1.0,
+    "mrr20": 1.0,
+    "non_target_returns": 679,
+    "negative_returns": 0
+  },
+  "regressions81": [],
+  "first10_unchanged81": true,
+  "candidate81_execution": {
+    "mean_query_median_seconds": 0.272257531666666,
+    "mean_candidates": 14.506172839506172,
+    "max_search_calls": 12,
+    "mean_search_calls": 4.827160493827161
+  },
+  "public_manual": {
+    "note": "Independent source-document inspection, not official gold; labels are incomplete and not used in production.",
+    "targets": 8,
+    "before_hits": 5,
+    "after_hits": 8,
+    "rows": [
+      {
+        "query_id": "financebench_id_01009",
+        "page": 5,
+        "in_pool_before": true,
+        "lexical_rank_before": 11,
+        "conceptual_rank_before": 4,
+        "final_rank_before": 8,
+        "final_rank_after": 8
+      },
+      {
+        "query_id": "financebench_id_01009",
+        "page": 6,
+        "in_pool_before": true,
+        "lexical_rank_before": 9,
+        "conceptual_rank_before": 1,
+        "final_rank_before": 1,
+        "final_rank_after": 1
+      },
+      {
+        "query_id": "financebench_id_00735",
+        "page": 26,
+        "in_pool_before": true,
+        "lexical_rank_before": 28,
+        "conceptual_rank_before": 39,
+        "final_rank_before": null,
+        "final_rank_after": 11
+      },
+      {
+        "query_id": "financebench_id_01328",
+        "page": 62,
+        "in_pool_before": true,
+        "lexical_rank_before": 30,
+        "conceptual_rank_before": 41,
+        "final_rank_before": null,
+        "final_rank_after": 11
+      },
+      {
+        "query_id": "financebench_id_03620",
+        "page": 62,
+        "in_pool_before": true,
+        "lexical_rank_before": 9,
+        "conceptual_rank_before": 26,
+        "final_rank_before": 16,
+        "final_rank_after": 11
+      },
+      {
+        "query_id": "financebench_id_03620",
+        "page": 64,
+        "in_pool_before": true,
+        "lexical_rank_before": 1,
+        "conceptual_rank_before": 1,
+        "final_rank_before": 1,
+        "final_rank_after": 1
+      },
+      {
+        "query_id": "financebench_id_04481",
+        "page": 62,
+        "in_pool_before": true,
+        "lexical_rank_before": 19,
+        "conceptual_rank_before": 43,
+        "final_rank_before": null,
+        "final_rank_after": 11
+      },
+      {
+        "query_id": "financebench_id_04481",
+        "page": 64,
+        "in_pool_before": true,
+        "lexical_rank_before": 2,
+        "conceptual_rank_before": 2,
+        "final_rank_before": 3,
+        "final_rank_after": 3
+      }
+    ]
+  },
+  "fresh_public503_manual": [
+    {
+      "reopening": 0,
+      "query_id": "financebench_id_01009",
+      "ranks": {
+        "5": 7,
+        "6": 1
+      }
+    },
+    {
+      "reopening": 0,
+      "query_id": "financebench_id_00735",
+      "ranks": {
+        "26": 11
+      }
+    },
+    {
+      "reopening": 0,
+      "query_id": "financebench_id_01328",
+      "ranks": {
+        "62": 11
+      }
+    },
+    {
+      "reopening": 0,
+      "query_id": "financebench_id_03620",
+      "ranks": {
+        "62": 11,
+        "64": 1
+      }
+    },
+    {
+      "reopening": 0,
+      "query_id": "financebench_id_04481",
+      "ranks": {
+        "62": 11,
+        "64": 3
+      }
+    },
+    {
+      "reopening": 1,
+      "query_id": "financebench_id_01009",
+      "ranks": {
+        "5": 7,
+        "6": 1
+      }
+    },
+    {
+      "reopening": 1,
+      "query_id": "financebench_id_00735",
+      "ranks": {
+        "26": 11
+      }
+    },
+    {
+      "reopening": 1,
+      "query_id": "financebench_id_01328",
+      "ranks": {
+        "62": 11
+      }
+    },
+    {
+      "reopening": 1,
+      "query_id": "financebench_id_03620",
+      "ranks": {
+        "62": 11,
+        "64": 1
+      }
+    },
+    {
+      "reopening": 1,
+      "query_id": "financebench_id_04481",
+      "ranks": {
+        "62": 11,
+        "64": 3
+      }
+    }
+  ],
+  "financial16": {
+    "before_hits": 15,
+    "after_hits": 15,
+    "before_mrr": 0.4642857142857143,
+    "after_mrr": 0.4642857142857143,
+    "non_target_returns": 305,
+    "mean_candidates": 238.8125,
+    "mean_seconds": 4.661786816749995,
+    "rows": [
+      {
+        "question": "What was 3M's consolidated income for the year ended December 31, 2022?",
+        "target": [
+          "3M_2022_10K",
+          48
+        ],
+        "before_rank": 4,
+        "after_rank": 4
+      },
+      {
+        "question": "What were 3M's total assets as of December 31, 2022?",
+        "target": [
+          "3M_2022_10K",
+          50
+        ],
+        "before_rank": 1,
+        "after_rank": 1
+      },
+      {
+        "question": "How much cash did 3M generate from operating activities in 2022?",
+        "target": [
+          "3M_2022_10K",
+          52
+        ],
+        "before_rank": 7,
+        "after_rank": 7
+      },
+      {
+        "question": "How did 3M's sales and operating results vary across its business segments in 2022?",
+        "target": [
+          "3M_2022_10K",
+          25
+        ],
+        "before_rank": 4,
+        "after_rank": 4
+      },
+      {
+        "question": "What were Adobe's total assets as of December 2, 2022?",
+        "target": [
+          "ADOBE_2022_10K",
+          53
+        ],
+        "before_rank": 2,
+        "after_rank": 2
+      },
+      {
+        "question": "What were Adobe's revenue and net income in fiscal 2022?",
+        "target": [
+          "ADOBE_2022_10K",
+          54
+        ],
+        "before_rank": 2,
+        "after_rank": 2
+      },
+      {
+        "question": "How much net cash did Adobe generate from operating activities in fiscal 2022?",
+        "target": [
+          "ADOBE_2022_10K",
+          57
+        ],
+        "before_rank": 3,
+        "after_rank": 3
+      },
+      {
+        "question": "How much subscription revenue did Adobe report for Digital Media in fiscal 2022?",
+        "target": [
+          "ADOBE_2022_10K",
+          41
+        ],
+        "before_rank": 6,
+        "after_rank": 6
+      },
+      {
+        "question": "What were AES's total assets at December 31, 2022?",
+        "target": [
+          "AES_2022_10K",
+          130
+        ],
+        "before_rank": 2,
+        "after_rank": 2
+      },
+      {
+        "question": "What was AES's revenue from regulated operations in 2022?",
+        "target": [
+          "AES_2022_10K",
+          132
+        ],
+        "before_rank": 1,
+        "after_rank": 1
+      },
+      {
+        "question": "How much net cash was provided by AES's operating activities in 2022?",
+        "target": [
+          "AES_2022_10K",
+          135
+        ],
+        "before_rank": 7,
+        "after_rank": 7
+      },
+      {
+        "question": "How did AES report total revenue and capital expenditures by geographic area in 2022?",
+        "target": [
+          "AES_2022_10K",
+          183
+        ],
+        "before_rank": null,
+        "after_rank": null
+      },
+      {
+        "question": "What were Amazon's net product sales in 2022?",
+        "target": [
+          "AMAZON_2022_10K",
+          37
+        ],
+        "before_rank": 2,
+        "after_rank": 2
+      },
+      {
+        "question": "What were Amazon's total assets at December 31, 2022?",
+        "target": [
+          "AMAZON_2022_10K",
+          39
+        ],
+        "before_rank": 1,
+        "after_rank": 1
+      },
+      {
+        "question": "How much net cash did Amazon generate from operating activities in 2022?",
+        "target": [
+          "AMAZON_2022_10K",
+          36
+        ],
+        "before_rank": 1,
+        "after_rank": 1
+      },
+      {
+        "question": "What share of Amazon's consolidated revenue came from its International segment in 2022?",
+        "target": [
+          "AMAZON_2022_10K",
+          32
+        ],
+        "before_rank": 7,
+        "after_rank": 7
+      }
+    ],
+    "note": "Historical verified baseline is supplemented by fresh same-head paired comparison in paired-timing-final.json; non-target is not necessarily incorrect evidence."
+  },
+  "same_head_financial": {
+    "baseline_hits": 15,
+    "candidate_hits": 15,
+    "baseline_mrr": 0.4642857142857143,
+    "candidate_mrr": 0.4642857142857143,
+    "baseline_mean_seconds": 4.421532277750007,
+    "candidate_mean_seconds": 4.507712829125005,
+    "top10_unchanged": true,
+    "note": "one paired observation per question; alternating order, same open scoped Memory and head; not an SLA benchmark"
+  }
+}

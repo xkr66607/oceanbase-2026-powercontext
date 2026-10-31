@@ -1,0 +1,711 @@
+app:
+  description: 酒馆老板「老陈」会记住每一位客人做过的恶作剧，并在下一次见面时算账。记忆由 PowerContext 跨会话保存。
+  icon: 🍶
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 老陈的酒馆
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: knqiufan/powercontext:0.0.1@4dbd70e19f610b0ef87469eef25ddce9975301139013406f830c23f380a3dbb7
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/ollama:1.0.3@1086758302d98263d5b7881de8ba95fc219351fdf97831d18a7807378674d203
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types: []
+      allowed_file_upload_methods: []
+      enabled: false
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: （老陈头也不抬，拿抹布擦着杯子）喝点什么？
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - 老板，我上次是不是把你这儿的椅子换了？
+    - 来壶茶，记账上。
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: ''
+        targetType: ''
+      id: n_start-source-n_search-target
+      source: n_start
+      sourceHandle: source
+      target: n_search
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: ''
+        targetType: ''
+      id: n_search-source-n_ctx-target
+      source: n_search
+      sourceHandle: source
+      target: n_ctx
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: ''
+        targetType: ''
+      id: n_ctx-source-n_pick-target
+      source: n_ctx
+      sourceHandle: source
+      target: n_pick
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: ''
+        targetType: ''
+      id: n_pick-source-n_llm-target
+      source: n_pick
+      sourceHandle: source
+      target: n_llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: ''
+        targetType: ''
+      id: n_llm-source-n_code-target
+      source: n_llm
+      sourceHandle: source
+      target: n_code
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: ''
+        targetType: ''
+      id: n_code-source-n_gate-target
+      source: n_code
+      sourceHandle: source
+      target: n_gate
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: ''
+        targetType: ''
+      id: n_gate-true-n_remember-target
+      source: n_gate
+      sourceHandle: 'true'
+      target: n_remember
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: ''
+        targetType: ''
+      id: n_gate-false-answer-target
+      source: n_gate
+      sourceHandle: 'false'
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: ''
+        targetType: ''
+      id: n_remember-source-answer-target
+      source: n_remember
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 玩家发言
+        type: start
+        variables: []
+      height: 72
+      id: n_start
+      position:
+        x: 80
+        y: 280
+      positionAbsolute:
+        x: 80
+        y: 280
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: 按当前话题检索相关记忆
+        is_team_authorization: true
+        params: {}
+        plugin_id: knqiufan/powercontext
+        plugin_unique_identifier: knqiufan/powercontext:0.0.1@4dbd70e19f610b0ef87469eef25ddce9975301139013406f830c23f380a3dbb7
+        provider_id: knqiufan/powercontext/powercontext
+        provider_name: knqiufan/powercontext/powercontext
+        provider_type: builtin
+        selected: false
+        title: 按话题检索
+        tool_configurations: {}
+        tool_label: pc_search
+        tool_name: pc_search
+        tool_node_version: '2'
+        tool_parameters:
+          limit:
+            type: constant
+            value: 8
+          query:
+            type: variable
+            value:
+            - sys
+            - query
+        type: tool
+      height: 79
+      id: n_search
+      position:
+        x: 400
+        y: 280
+      positionAbsolute:
+        x: 400
+        y: 280
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: 列出账本里最近的记忆，作为检索的兜底
+        is_team_authorization: true
+        params: {}
+        plugin_id: knqiufan/powercontext
+        plugin_unique_identifier: knqiufan/powercontext:0.0.1@4dbd70e19f610b0ef87469eef25ddce9975301139013406f830c23f380a3dbb7
+        provider_id: knqiufan/powercontext/powercontext
+        provider_name: knqiufan/powercontext/powercontext
+        provider_type: builtin
+        selected: false
+        title: 翻账本
+        tool_configurations: {}
+        tool_label: pc_search
+        tool_name: pc_memory_list
+        tool_node_version: '2'
+        tool_parameters:
+          include_inactive:
+            type: constant
+            value: false
+          limit:
+            type: constant
+            value: 100
+        type: tool
+      height: 79
+      id: n_ctx
+      position:
+        x: 720
+        y: 280
+      positionAbsolute:
+        x: 720
+        y: 280
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\n\nPREFIXES = (\"玩家对老陈说：\", \"客人对老陈说：\", \"\
+          客人说：\")\nTAILS = (\"这件事你一定要记住\", \"这件事你一定记住\", \"下次我来问你的时候告诉我\")\nTUOFU_Q\
+          \ = (\"托你\", \"托付\", \"保管\", \"那件东西\", \"帮我收着\", \"收着\")\nRECALL_Q = (\"\
+          记得\", \"藏\", \"埋\", \"标记\", \"暗号\", \"东西\", \"在哪\", \"哪儿\")\nFACT_CUES =\
+          \ (\"藏在\", \"埋在\", \"放在\", \"塞在\", \"藏了\", \"埋了\", \"放了\", \"贴着\", \"包着\"\
+          , \"裹着\", \"暗号是\")\nSTOP = frozenset([\n    \"老陈\", \"客人\", \"玩家\", \"老板\"\
+          , \"你还\", \"还记\", \"记得\", \"的吗\", \"什么\",\n    \"标记\", \"在哪\", \"哪里\", \"\
+          具体\", \"东西\", \"那件\", \"件东\", \"之前\", \"前托\",\n    \"托你\", \"保管\", \"藏在\"\
+          ,\n])\n\n\ndef _clean(t):\n    t = (t or \"\").strip()\n    for p in PREFIXES:\n\
+          \        if t.startswith(p):\n            t = t[len(p):]\n            break\n\
+          \    for mk in TAILS:\n        i = t.find(mk)\n        if i > 0:\n     \
+          \       t = t[:i]\n    return t.strip(\" \\uff0c\\u3002\\uff1b\\u3001\"\
+          )\n\n\ndef _rec(o, out):\n    if isinstance(o, dict):\n        s = o.get(\"\
+          text\")\n        if isinstance(s, str) and s.strip():\n            aid =\
+          \ \"\"\n            a = o.get(\"artifact\")\n            if isinstance(a,\
+          \ dict):\n                aid = a.get(\"artifact_id\") or \"\"\n       \
+          \     out.append({\"text\": s, \"id\": aid})\n        for v in o.values():\n\
+          \            _rec(v, out)\n    elif isinstance(o, list):\n        for v\
+          \ in o:\n            _rec(v, out)\n\n\ndef _norm(s):\n    return re.sub(r\"\
+          [^0-9A-Za-z\\u4e00-\\u9fff]\", \"\", s or \"\")\n\n\ndef _grams(s):\n  \
+          \  x = _norm(s)\n    g = set()\n    for i in range(len(x) - 1):\n      \
+          \  bg = x[i:i + 2]\n        if bg not in STOP:\n            g.add(bg)\n\
+          \    return g\n\n\ndef _is_question(t):\n    t = (t or \"\").strip()\n \
+          \   return t.endswith(\"吗\") or t.endswith(\"\\uff1f\") or t.endswith(\"\
+          ?\") or \"还记得\" in t\n\n\ndef _is_fact(t):\n    return any(c in t for c\
+          \ in FACT_CUES)\n\n\ndef _is_tuofu(t):\n    return \"【托付】\" in (t or \"\"\
+          )\n\n\ndef _is_stash(t):\n    t = t or \"\"\n    return (\"藏在\" in t or\
+          \ \"埋在\" in t or \"放在\" in t or \"塞在\" in t) and (\"暗号\" in t)\n\n\ndef\
+          \ _ts_of(t):\n    m = re.search(r\"记录时间=(\\d{8}T\\d{6})\", t or \"\")\n\
+          \    return m.group(1) if m else \"0\"\n\n\ndef _raw_attrs(t):\n    d =\
+          \ {}\n    m = re.search(r\"(?:把|将)([^\\uff0c\\u3002\\uff1b]{1,16}?)(?:藏|埋|放|塞|挂|系|绑|吊|搁|掖|插|钉|锁)\"\
+          , t or \"\")\n    if m:\n        d[\"物品\"] = m.group(1).strip()\n    m =\
+          \ re.search(r\"(?:藏|埋|放|塞|挂|系|绑|吊|搁|掖|插|钉|锁)(?:在|到|进|于)([^\\uff0c\\u3002\\\
+          uff1b]{2,24})\", t or \"\")\n    if m:\n        d[\"位置\"] = m.group(1).strip()\n\
+          \    for clause in re.split(r\"[\\uff0c\\u3002\\uff1b]\", t or \"\"):\n\
+          \        c = clause.strip()\n        if (\"\\u628a\" in c) or (\"\\u5c06\"\
+          \ in c) or (d.get(\"位置\") and c == d[\"位置\"]):\n            continue\n \
+          \       if any(k in c for k in (\"贴\", \"包\", \"裹\", \"盖\", \"系\", \"缠\"\
+          , \"绑\", \"拴\", \"刻\", \"雕\", \"挂\", \"镶\", \"绣\")):\n            d[\"标记\"\
+          ] = c.replace(\"坛子上\", \"\").strip()\n            break\n    m = re.search(r\"\
+          暗号是[\\u300c\\\"\\u201c]([^\\u300d\\\"\\u201d]{1,24})[\\u300d\\\"\\u201d]\"\
+          , t or \"\")\n    if m:\n        d[\"暗号\"] = m.group(1).strip()\n    return\
+          \ d\n\n\ndef _struct_attrs(t):\n    if \"物品=\" not in (t or \"\"):\n   \
+          \     return {}\n    out = {}\n    for part in re.split(r\"[\\uff5c|]\"\
+          , t):\n        if \"=\" in part:\n            k, v = part.split(\"=\", 1)\n\
+          \            k = k.replace(\"【托付】\", \"\").strip()\n            if k in\
+          \ (\"物品\", \"位置\", \"标记\", \"暗号\") and v.strip():\n                out[k]\
+          \ = v.strip()\n    return out\n\n\nGENERIC_OBJ = (\"东西\", \"物件\", \"玩意儿\"\
+          , \"宝贝\", \"事\")\n\n\ndef _specific_object(q):\n    m = re.search(r\"那[个件把坛串张条双块只根支面口]?([^\\\
+          s\\uff0c\\u3002\\uff1f?]{1,10})\", q)\n    if not m:\n        return \"\"\
+          \n    cand = m.group(1)\n    for suf in (\"吗\", \"\\uff1f\", \"?\", \"了\"\
+          , \"的\", \"呢\"):\n        if cand.endswith(suf):\n            cand = cand[:-1]\n\
+          \    if not cand or cand in GENERIC_OBJ or len(cand) <= 2:\n        return\
+          \ \"\"\n    return cand\n\n\ndef main(raw_search, raw_list, query) -> dict:\n\
+          \    q = (query or \"\").strip()\n    tuofu_q = any(k in q for k in TUOFU_Q)\n\
+          \    telling = (not _is_question(q)) and any(\n        k in q for k in (\"\
+          我把\", \"我将\", \"坦白\", \"实话\", \"告诉你\", \"记着\", \"塞进\", \"藏在\", \"埋在\", \"\
+          放在\"))\n    recall_q = tuofu_q or any(k in q for k in RECALL_Q) or _is_question(q)\n\
+          \n    if telling:\n        return {\n            \"ledger\": \"【玩家正在讲一件新事，直接记账，无需检索】\"\
+          ,\n            \"evidence\": \"\",\n            \"attrs\": \"{}\",\n   \
+          \         \"mode\": \"telling\",\n            \"has_evidence\": False,\n\
+          \            \"ambiguous\": False,\n        }\n\n    pool = []\n    _rec(raw_search,\
+          \ pool)\n    _rec(raw_list, pool)\n\n    seen = set()\n    items = []\n\
+          \    for it in pool:\n        c = _clean(it[\"text\"])\n        if not c\
+          \ or c in seen:\n            continue\n        seen.add(c)\n        items.append({\"\
+          text\": c, \"id\": it[\"id\"]})\n    items = [x for x in items if not _is_question(x[\"\
+          text\"])]\n\n    qg = _grams(q)\n    scored = []\n    for idx, it in enumerate(items):\n\
+          \        scored.append((len(qg & _grams(it[\"text\"])), idx, it))\n    scored.sort(key=lambda\
+          \ x: (-x[0], -x[1]))\n\n    chosen = None\n    mode = \"none\"\n    ambiguous\
+          \ = False\n\n    if tuofu_q:\n        structured = [x for x in items if\
+          \ _is_tuofu(x[\"text\"])]\n        pool_c = structured if structured else\
+          \ [x for x in items if _is_stash(x[\"text\"])]\n        obj = _specific_object(q)\n\
+          \        obj_g = _grams(obj) if obj else set()\n        if obj:\n      \
+          \      hit = [s for s in scored if s[2] in pool_c and s[0] >= 2 and (obj_g\
+          \ & _grams(s[2][\"text\"]))]\n            if hit:\n                chosen,\
+          \ mode = hit[0][2], \"tuofu_object\"\n        else:\n            if pool_c:\n\
+          \                chosen, mode = sorted(pool_c, key=lambda x: _ts_of(x[\"\
+          text\"]))[-1], \"tuofu_latest\"\n    else:\n        best = scored[0][0]\
+          \ if scored else 0\n        top = [s for s in scored if s[0] == best and\
+          \ best > 0]\n        top_ids = {s[2][\"id\"] or s[2][\"text\"] for s in\
+          \ top}\n        if best >= 2 and len(top_ids) == 1:\n            chosen,\
+          \ mode = top[0][2], \"matched\"\n        elif best >= 2 and len(top_ids)\
+          \ > 1:\n            ambiguous, mode = True, \"ambiguous\"\n        elif\
+          \ recall_q:\n            facts = [x for x in items if _is_fact(x[\"text\"\
+          ])]\n            if len(facts) == 1:\n                chosen, mode = facts[0],\
+          \ \"only_fact\"\n            elif len(facts) > 1:\n                ambiguous,\
+          \ mode = True, \"ambiguous\"\n\n    evidence = \"\"\n    attrs = {}\n  \
+          \  if chosen:\n        evidence = chosen[\"text\"]\n        attrs = _struct_attrs(evidence)\n\
+          \        if not attrs and _is_stash(evidence):\n            attrs = _raw_attrs(evidence)\n\
+          \n    if evidence:\n        lines = [\"【账本里唯一相关的记录】\", evidence]\n     \
+          \   if attrs:\n            lines.append(\"【从记录中解析出的事实】\")\n            for\
+          \ k in (\"物品\", \"位置\", \"标记\", \"暗号\"):\n                if attrs.get(k):\n\
+          \                    lines.append(k + \"：\" + attrs[k])\n        ledger\
+          \ = \"\\n\".join(lines)\n    elif ambiguous:\n        ledger = \"【账本里有多条相似记录，无法确定是哪一条】\"\
+          \n    else:\n        ledger = \"【账本里没有相关记录】\"\n\n    return {\n        \"\
+          ledger\": ledger,\n        \"evidence\": evidence,\n        \"attrs\": json.dumps(attrs,\
+          \ ensure_ascii=False),\n        \"mode\": mode,\n        \"has_evidence\"\
+          : bool(evidence),\n        \"ambiguous\": ambiguous,\n    }"
+        code_language: python3
+        desc: 合并检索与账本，过滤提问型噪声，按相关性选出唯一证据
+        outputs:
+          ambiguous:
+            type: boolean
+          attrs:
+            children: null
+            type: string
+          evidence:
+            children: null
+            type: string
+          has_evidence:
+            type: boolean
+          ledger:
+            children: null
+            type: string
+          mode:
+            children: null
+            type: string
+        selected: false
+        title: 挑选证据
+        type: code
+        variables:
+        - value_selector:
+          - n_search
+          - json
+          value_type: array[object]
+          variable: raw_search
+        - value_selector:
+          - n_ctx
+          - json
+          value_type: array[object]
+          variable: raw_list
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: query
+      height: 95
+      id: n_pick
+      position:
+        x: 1040
+        y: 280
+      positionAbsolute:
+        x: 1040
+        y: 280
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 200
+            temperature: 0.4
+          mode: chat
+          name: qwen2.5:3b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - role: system
+          text: '你是「老陈」，江湖小酒馆的掌柜，脾气直、记仇、说话冲。
+
+
+            【账本记录】（唯一可用的事实来源）
+
+            {{#n_pick.ledger#}}
+
+
+            【玩家刚说】
+
+            「{{#sys.query#}}」
+
+
+            【硬性规则】
+
+            1. 只能用上面账本里的内容回答，一条记录都不能混搭。
+
+            2. 物品、地点、标记、暗号必须与账本一字不差，不得改写、不得补充。
+
+            3. 账本写着「没有相关记录」时，只能回答：这事我账本上没记，你别蒙我。
+
+            4. 账本写着「多条相似记录」时，只能反问对方到底指哪一件。
+
+            5. 只输出台词，不要旁白，不要「老陈：」。'
+        - role: user
+          text: 直接给台词。
+        selected: false
+        title: 老陈开口
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: n_llm
+      position:
+        x: 1360
+        y: 280
+      positionAbsolute:
+        x: 1360
+        y: 280
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import json\nimport re\n\nSTOP = frozenset([\n    \"老陈\", \"客人\", \"\
+          玩家\", \"老板\", \"你还\", \"还记\", \"记得\", \"的吗\", \"什么\",\n    \"标记\", \"在哪\"\
+          , \"哪里\", \"具体\", \"东西\", \"那件\", \"件东\", \"之前\", \"前托\",\n    \"托你\", \"\
+          保管\", \"藏在\",\n])\nFACT_CUES = (\"藏\", \"埋\", \"放\", \"塞\", \"贴\", \"包\"\
+          , \"裹\", \"暗号\", \"坦白\", \"实话\", \"告诉你\", \"是我\")\n\n\ndef _norm(s):\n \
+          \   return re.sub(r\"[^0-9A-Za-z\\u4e00-\\u9fff]\", \"\", s or \"\")\n\n\
+          \ndef _grams(s):\n    x = _norm(s)\n    g = set()\n    for i in range(len(x)\
+          \ - 1):\n        bg = x[i:i + 2]\n        if bg not in STOP:\n         \
+          \   g.add(bg)\n    return g\n\n\ndef _is_question(q):\n    q = (q or \"\"\
+          ).strip()\n    if q.endswith(\"吗\") or q.endswith(\"\\uff1f\") or q.endswith(\"\
+          ?\"):\n        return True\n    return \"还记得\" in q or \"托你保管\" in q\n\n\
+          \ndef _extract(q):\n    d = {}\n    m = re.search(r\"(?:把|将)([^\\uff0c\\\
+          u3002\\uff1b]{1,16}?)(?:藏|埋|放|塞|挂|系|绑|吊|搁|掖|插|钉|锁)\", q)\n    if m:\n  \
+          \      d[\"物品\"] = m.group(1).strip()\n    m = re.search(r\"(?:藏|埋|放|塞|挂|系|绑|吊|搁|掖|插|钉|锁)(?:在|到|进|于)([^\\\
+          uff0c\\u3002\\uff1b]{2,24})\", q)\n    if m:\n        d[\"位置\"] = m.group(1).strip()\n\
+          \    for clause in re.split(r\"[\\uff0c\\u3002\\uff1b]\", q):\n        c\
+          \ = clause.strip()\n        # 放置小句（含\"把/将\"或本身就是位置）不算标记\n        if (\"\\\
+          u628a\" in c) or (\"\\u5c06\" in c) or (d.get(\"位置\") and c == d[\"位置\"\
+          ]):\n            continue\n        if any(k in c for k in (\"贴\", \"包\"\
+          , \"裹\", \"盖\", \"系\", \"画\", \"写\", \"缠\", \"绑\", \"拴\", \"刻\", \"雕\",\
+          \ \"挂\", \"镶\", \"绣\")):\n            d[\"标记\"] = c\n            break\n\
+          \    m = re.search(r\"暗号是[\\u300c\\\"\\u201c]([^\\u300d\\\"\\u201d]{1,24})[\\\
+          u300d\\\"\\u201d]\", q)\n    if m:\n        d[\"暗号\"] = m.group(1).strip()\n\
+          \    return d\n\n\ndef _covered(reply, value):\n    vg = _grams(value)\n\
+          \    if not vg:\n        return True\n    return bool(_grams(reply) & vg)\n\
+          \n\ndef _compose(a):\n    parts = []\n    if a.get(\"物品\"):\n        parts.append(a[\"\
+          物品\"] + \"就在\" + (a.get(\"位置\") or \"老地方\"))\n    elif a.get(\"位置\"):\n\
+          \        parts.append(\"东西就在\" + a[\"位置\"])\n    if a.get(\"标记\"):\n   \
+          \     parts.append(a[\"标记\"])\n    if a.get(\"暗号\"):\n        parts.append(\"\
+          暗号是「\" + a[\"暗号\"] + \"」\")\n    body = \"\\uff0c\".join(parts) if parts\
+          \ else \"我记得这事儿\"\n    return \"你当我不记事？\" + body + \"。\"\n\n\ndef main(reply,\
+          \ query, ledger, evidence, attrs, mode, has_evidence, ambiguous, conv_id)\
+          \ -> dict:\n    q = (query or \"\").strip()\n    r0 = (reply or \"\").strip()\n\
+          \    try:\n        a = json.loads(attrs or \"{}\")\n    except Exception:\n\
+          \        a = {}\n    if not isinstance(a, dict):\n        a = {}\n\n   \
+          \ is_q = _is_question(q)\n    extracted = _extract(q)\n    cue = bool(extracted)\
+          \ or any(k in q for k in (\"坦白\", \"实话\", \"告诉你\", \"是我\", \"记着\", \"暗号\"\
+          ))\n    should = (not is_q) and len(q) >= 8 and (\"我\" in q) and cue\n\n\
+          \    if has_evidence and a:\n        # 回忆类回答一律由账本确定性生成：模型只负责非回忆类对话，\n  \
+          \      # 避免\"四点都提到、再附加编造细节\"仍被放行。\n        rep = _compose(a)\n    elif has_evidence:\n\
+          \        if len(_grams(r0) & _grams(evidence)) < 2:\n            rep = \"\
+          「\" + evidence[:120] + \"」——这话我可记着呢。\"\n        else:\n            rep =\
+          \ r0\n    elif ambiguous:\n        rep = \"我账本上记着好几桩，你说的是哪一件？先给我个准话。\"\n\
+          \    elif should:\n        rep = \"行，这事儿我给你记在账本上了——\" + q[:60]\n    else:\n\
+          \        rep = \"这事儿我账本上没记，你别蒙我。\"\n\n    if not rep:\n        rep = \"\
+          这事儿我账本上没记，你别蒙我。\"\n\n    mem = \"\"\n    if should:\n        src = conv_id\
+          \ or \"-\"\n        ts = \"00000000T000000\"\n        try:\n           \
+          \ import datetime\n            ts = datetime.datetime.now().strftime(\"\
+          %Y%m%dT%H%M%S\")\n        except Exception:\n            ts = \"00000000T000000\"\
+          \n        if extracted:\n            mem = \"【托付】物品={}\\uff5c位置={}\\uff5c标记={}\\\
+          uff5c暗号={}\\uff5c来源会话={}\\uff5c记录时间={}\\uff5c原话={}\".format(\n         \
+          \       extracted.get(\"物品\", \"\"), extracted.get(\"位置\", \"\"),\n    \
+          \            extracted.get(\"标记\", \"\"), extracted.get(\"暗号\", \"\"), src,\
+          \ ts, q)\n        else:\n            mem = \"客人对老陈说：\" + q + \"\\uff5c来源会话=\"\
+          \ + src + \"\\uff5c记录时间=\" + ts\n\n    return {\n        \"reply\": rep,\n\
+          \        \"memory\": mem,\n        \"should_remember\": bool(mem),\n   \
+          \     \"hit\": (evidence or \"\")[:200],\n        \"raw\": r0,\n       \
+          \ \"mode\": mode or \"none\",\n    }"
+        code_language: python3
+        desc: 校验台词是否被证据覆盖；缺失则用证据确定性重写；决定是否写入记忆
+        outputs:
+          hit:
+            children: null
+            type: string
+          memory:
+            children: null
+            type: string
+          mode:
+            children: null
+            type: string
+          raw:
+            children: null
+            type: string
+          reply:
+            children: null
+            type: string
+          should_remember:
+            type: boolean
+        selected: false
+        title: 校对台词
+        type: code
+        variables:
+        - value_selector:
+          - n_llm
+          - text
+          value_type: string
+          variable: reply
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: query
+        - value_selector:
+          - n_pick
+          - ledger
+          value_type: string
+          variable: ledger
+        - value_selector:
+          - n_pick
+          - evidence
+          value_type: string
+          variable: evidence
+        - value_selector:
+          - n_pick
+          - attrs
+          value_type: string
+          variable: attrs
+        - value_selector:
+          - n_pick
+          - mode
+          value_type: string
+          variable: mode
+        - value_selector:
+          - n_pick
+          - has_evidence
+          value_type: boolean
+          variable: has_evidence
+        - value_selector:
+          - n_pick
+          - ambiguous
+          value_type: boolean
+          variable: ambiguous
+        - value_selector:
+          - sys
+          - conversation_id
+          value_type: string
+          variable: conv_id
+      height: 95
+      id: n_code
+      position:
+        x: 1680
+        y: 280
+      positionAbsolute:
+        x: 1680
+        y: 280
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 写入新记忆
+        - id: 'false'
+          name: 跳过写入
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: cond_should_remember
+            value: true
+            varType: boolean
+            variable_selector:
+            - n_code
+            - should_remember
+          logical_operator: and
+        desc: 只有玩家分享新事实时才写入；提问不污染长期记忆
+        logical_operator: and
+        selected: false
+        title: 判断是否写入
+        type: if-else
+      height: 90
+      id: n_gate
+      position:
+        x: 2000
+        y: 280
+      positionAbsolute:
+        x: 2000
+        y: 280
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: 把本轮记忆写回 PowerContext
+        is_team_authorization: true
+        params: {}
+        plugin_id: knqiufan/powercontext
+        plugin_unique_identifier: knqiufan/powercontext:0.0.1@4dbd70e19f610b0ef87469eef25ddce9975301139013406f830c23f380a3dbb7
+        provider_id: knqiufan/powercontext/powercontext
+        provider_name: knqiufan/powercontext/powercontext
+        provider_type: builtin
+        selected: false
+        title: 记下这一笔
+        tool_configurations: {}
+        tool_label: pc_remember
+        tool_name: pc_remember
+        tool_node_version: '2'
+        tool_parameters:
+          kind:
+            type: constant
+            value: agent-note
+          text:
+            type: variable
+            value:
+            - n_code
+            - memory
+        type: tool
+      height: 79
+      id: n_remember
+      position:
+        x: 2000
+        y: 480
+      positionAbsolute:
+        x: 2000
+        y: 480
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#n_code.reply#}}'
+        desc: ''
+        selected: false
+        title: 老陈说
+        type: answer
+        variables: []
+      height: 101
+      id: answer
+      position:
+        x: 2320
+        y: 380
+      positionAbsolute:
+        x: 2320
+        y: 380
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 38.60943143122495
+      y: 225.78010525229595
+      zoom: 0.6645341038076565
+  rag_pipeline_variables: []

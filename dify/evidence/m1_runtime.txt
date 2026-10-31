@@ -1,0 +1,30 @@
+# M1 runtime evidence  2026-10-30T21:12:55+08:00
+## dify containers
+dify-agent_backend-1|Up 16 minutes
+dify-agent_ssrf_proxy-1|Up 16 minutes
+dify-api-1|Up 16 minutes (healthy)
+dify-api_websocket-1|Up 16 minutes
+dify-db_postgres-1|Up 16 minutes (healthy)
+dify-local_sandbox-1|Up 16 minutes (healthy)
+dify-nginx-1|Up 16 minutes
+dify-plugin_daemon-1|Up 8 minutes
+dify-redis-1|Up 16 minutes (healthy)
+dify-sandbox-1|Up 16 minutes (healthy)
+dify-ssrf_proxy-1|Up 16 minutes
+dify-weaviate-1|Up 16 minutes
+dify-web-1|Up 16 minutes
+dify-worker-1|Up 16 minutes
+dify-worker_beat-1|Up 16 minutes
+
+## http checks
+GET /            -> 307 (307 to /install)
+GET /install     -> 200
+GET /console/api/setup -> {"step":"finished","setup_at":"2026-10-30T12:59:32"}
+## listening ports
+127.0.0.1:18000
+0.0.0.0:8088
+0.0.0.0:8448
+0.0.0.0:5003
+[::]:8088
+[::]:8448
+[::]:5003

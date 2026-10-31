@@ -1,0 +1,500 @@
+app:
+  description: 酒馆老板「老陈」会记住每一位客人做过的恶作剧，并在下一次见面时算账。记忆由 PowerContext 跨会话保存。
+  icon: 🍶
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 老陈的酒馆
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: knqiufan/powercontext:0.0.1@4dbd70e19f610b0ef87469eef25ddce9975301139013406f830c23f380a3dbb7
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/ollama:1.0.3@1086758302d98263d5b7881de8ba95fc219351fdf97831d18a7807378674d203
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types: []
+      allowed_file_upload_methods: []
+      enabled: false
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: （老陈头也不抬，拿抹布擦着杯子）喝点什么？
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - 老板，我上次是不是把你这儿的椅子换了？
+    - 来壶茶，记账上。
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: e_search_clean
+      source: n_search
+      sourceHandle: source
+      target: n_clean
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: e2b
+      source: n_clean
+      sourceHandle: source
+      target: n_llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: e3
+      source: n_llm
+      sourceHandle: source
+      target: n_code
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: answer
+      id: e5
+      source: n_remember
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: e_start_search
+      source: n_start
+      sourceHandle: source
+      target: n_search
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: e_code_gate
+      source: n_code
+      sourceHandle: source
+      target: n_gate
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: e_gate_remember
+      source: n_gate
+      sourceHandle: 'true'
+      target: n_remember
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: e_gate_skip
+      source: n_gate
+      sourceHandle: 'false'
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 玩家发言
+        type: start
+        variables: []
+      height: 72
+      id: n_start
+      position:
+        x: 30
+        y: 258
+      positionAbsolute:
+        x: 30
+        y: 258
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: 按当前话题检索相关记忆
+        is_team_authorization: true
+        params: {}
+        plugin_id: knqiufan/powercontext
+        plugin_unique_identifier: knqiufan/powercontext:0.0.1@4dbd70e19f610b0ef87469eef25ddce9975301139013406f830c23f380a3dbb7
+        provider_id: knqiufan/powercontext/powercontext
+        provider_name: knqiufan/powercontext/powercontext
+        provider_type: builtin
+        selected: false
+        title: 按话题检索
+        tool_configurations: {}
+        tool_label: pc_search
+        tool_name: pc_search
+        tool_node_version: '2'
+        tool_parameters:
+          limit:
+            type: constant
+            value: 6
+          query:
+            type: variable
+            value:
+            - sys
+            - query
+        type: tool
+      height: 79
+      id: n_search
+      position:
+        x: 620
+        y: 60
+      positionAbsolute:
+        x: 620
+        y: 60
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\ndef _walk(o, out):\n    if isinstance(o, dict):\n        m = o.get(\"\
+          memory\")\n        if isinstance(m, dict) and isinstance(m.get(\"text\"\
+          ), str):\n            out.append(m[\"text\"])\n        for v in o.values():\n\
+          \            _walk(v, out)\n    elif isinstance(o, list):\n        for v\
+          \ in o:\n            _walk(v, out)\n\ndef _tidy(t):\n    t = (t or \"\"\
+          ).strip()\n    for p in (\"玩家对老陈说：\", \"客人对老陈说：\", \"客人说：\"):\n        if\
+          \ t.startswith(p):\n            t = t[len(p):]\n            break\n    for\
+          \ marker in (\"这件事你一定要记住\", \"这件事你一定记住\", \"下次我来问你的时候告诉我\"):\n        i\
+          \ = t.find(marker)\n        if i >= 0:\n            t = t[:i]\n    return\
+          \ t.strip(\" ，。；\")\n\ndef main(raw_search, query) -> dict:\n    found =\
+          \ []\n    _walk(raw_search, found)\n    seen, lines = set(), []\n    for\
+          \ text in found:\n        text = _tidy(text)\n        if not text or text\
+          \ in seen:\n            continue\n        seen.add(text)\n        lines.append(\"\
+          - \" + text[:260])\n    if not lines:\n        lines = [\"- （未检索到相关旧账）\"\
+          ]\n    return {\"ledger\": \"\\n\".join(lines[:5])}\n"
+        code_language: python3
+        desc: 把记忆清洗成账本清单
+        outputs:
+          ledger:
+            children: null
+            type: string
+        selected: false
+        title: 整理账本
+        type: code
+        variables:
+        - value_selector:
+          - n_search
+          - json
+          value_type: array[object]
+          variable: raw_search
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: query
+      height: 79
+      id: n_clean
+      position:
+        x: 900
+        y: 60
+      positionAbsolute:
+        x: 900
+        y: 60
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            max_tokens: 200
+            temperature: 0.4
+          mode: chat
+          name: qwen2.5:3b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - role: system
+          text: '你是「老陈」，江湖小酒馆的掌柜。脾气直，记仇，说话冲。
+
+
+            【唯一可用的历史证据】
+
+            {{#n_clean.ledger#}}
+
+
+            【玩家刚说】
+
+            「{{#sys.query#}}」
+
+
+            【严格规则】
+
+            1. 只能依据上面的检索证据回忆，不得使用其他旧账补全。
+
+            2. 不得编造物品、地点、标记、时间、数量或人物。
+
+            3. 如果有相关证据，围绕证据回应；不要把不同记忆拼在一起。
+
+            4. 如果没有检索到证据，只能说「这事我一时想不起来，你再给我个线索。」
+
+            5. 保持老陈直爽、记仇的口吻，只写台词，不写旁白，不写「老陈：」。'
+        - role: user
+          text: 直接给出台词。
+        selected: false
+        title: 老陈开口
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: n_llm
+      position:
+        x: 638
+        y: 258
+      positionAbsolute:
+        x: 638
+        y: 258
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "\nimport re\n\ndef _walk(o, out):\n    if isinstance(o, dict):\n  \
+          \      m = o.get(\"memory\")\n        if isinstance(m, dict) and isinstance(m.get(\"\
+          text\"), str):\n            out.append(m[\"text\"])\n        for v in o.values():\n\
+          \            _walk(v, out)\n    elif isinstance(o, list):\n        for v\
+          \ in o:\n            _walk(v, out)\n\ndef _tidy(t):\n    t = (t or \"\"\
+          ).strip()\n    for p in (\"玩家对老陈说：\", \"客人对老陈说：\", \"客人说：\"):\n        if\
+          \ t.startswith(p):\n            t = t[len(p):]\n            break\n    for\
+          \ marker in (\"这件事你一定要记住\", \"这件事你一定记住\", \"下次我来问你的时候告诉我\"):\n        i\
+          \ = t.find(marker)\n        if i >= 0:\n            t = t[:i]\n    return\
+          \ t.strip(\" ，。；\")\n\ndef _norm(s):\n    return re.sub(r\"[^一-龥A-Za-z0-9]\"\
+          , \"\", s or \"\")\n\ndef _grams(s, n=3):\n    x = _norm(s)\n    return\
+          \ {x[i:i+n] for i in range(max(0, len(x)-n+1))}\n\ndef _is_question(q):\n\
+          \    if any(c in q for c in (\"？\", \"?\")):\n        return True\n    markers\
+          \ = (\"吗\", \"么\", \"在哪里\", \"哪儿\", \"什么\", \"怎么\", \"为什么\",\n         \
+          \      \"多少\", \"谁\", \"有没有\", \"能不能\", \"是不是\", \"还记得\",\n            \
+          \   \"还在吗\", \"在哪\", \"要不要\", \"可不可以\", \"行不行\")\n    return any(m in q\
+          \ for m in markers)\n\ndef main(reply, query, ledger, raw_search) -> dict:\n\
+          \    q = (query or \"\").strip()\n    r0 = (reply or \"\").strip()\n   \
+          \ hits = []\n    _walk(raw_search, hits)\n    hits = [_tidy(x) for x in\
+          \ hits]\n    hits = [x for x in hits if x]\n    evidence = hits[0] if hits\
+          \ else \"\"\n\n    if not evidence:\n        r = \"这事我一时想不起来，你再给我个线索。\"\n\
+          \    else:\n        overlap = len(_grams(r0) & _grams(evidence))\n     \
+          \   if overlap < 1:\n            r = \"「\" + evidence[:180] + \"」——这话我可记着呢，别装傻。\"\
+          \n        else:\n            r = r0\n\n    should_remember = bool(q) and\
+          \ len(q) >= 8 and (\"我\" in q) and not _is_question(q)\n    memory = (\"\
+          客人对老陈说：\" + q) if should_remember else \"\"\n    return {\n        \"reply\"\
+          : r,\n        \"memory\": memory,\n        \"raw\": r0,\n        \"hit\"\
+          : evidence[:180],\n        \"should_remember\": should_remember\n    }\n"
+        code_language: python3
+        desc: 校验模型台词；若复读或未点到旧账，用确定性台词兜底
+        outputs:
+          hit:
+            type: string
+          memory:
+            type: string
+          raw:
+            type: string
+          reply:
+            type: string
+          should_remember:
+            type: boolean
+        selected: false
+        title: 校对台词
+        type: code
+        variables:
+        - value_selector:
+          - n_llm
+          - text
+          value_type: string
+          variable: reply
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: query
+        - value_selector:
+          - n_clean
+          - ledger
+          value_type: string
+          variable: ledger
+        - value_selector:
+          - n_search
+          - json
+          value_type: array[object]
+          variable: raw_search
+      height: 95
+      id: n_code
+      position:
+        x: 942
+        y: 258
+      positionAbsolute:
+        x: 942
+        y: 258
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: 把本轮记忆写回 PowerContext
+        is_team_authorization: true
+        params: {}
+        plugin_id: knqiufan/powercontext
+        plugin_unique_identifier: knqiufan/powercontext:0.0.1@4dbd70e19f610b0ef87469eef25ddce9975301139013406f830c23f380a3dbb7
+        provider_id: knqiufan/powercontext/powercontext
+        provider_name: knqiufan/powercontext/powercontext
+        provider_type: builtin
+        selected: false
+        title: 记下这一笔
+        tool_configurations: {}
+        tool_label: pc_remember
+        tool_name: pc_remember
+        tool_node_version: '2'
+        tool_parameters:
+          kind:
+            type: constant
+            value: agent-note
+          text:
+            type: variable
+            value:
+            - n_code
+            - memory
+        type: tool
+      height: 79
+      id: n_remember
+      position:
+        x: 1550
+        y: 258
+      positionAbsolute:
+        x: 1550
+        y: 258
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#n_code.reply#}}'
+        desc: ''
+        selected: false
+        title: 老陈说
+        type: answer
+        variables: []
+      height: 101
+      id: answer
+      position:
+        x: 1854
+        y: 258
+      positionAbsolute:
+        x: 1854
+        y: 258
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        _targetBranches:
+        - id: 'true'
+          name: 写入新记忆
+        - id: 'false'
+          name: 跳过写入
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: cond_should_remember
+            value: true
+            varType: boolean
+            variable_selector:
+            - n_code
+            - should_remember
+          logical_operator: and
+        desc: 只有玩家分享新事实时才写入；提问不污染长期记忆
+        logical_operator: and
+        selected: false
+        title: 判断是否写入
+        type: if-else
+      height: 90
+      id: n_gate
+      position:
+        x: 1246
+        y: 258
+      positionAbsolute:
+        x: 1246
+        y: 258
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 38.60943143122495
+      y: 225.78010525229595
+      zoom: 0.6645341038076565
+  rag_pipeline_variables: []

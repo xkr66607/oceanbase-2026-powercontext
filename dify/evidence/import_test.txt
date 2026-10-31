@@ -1,0 +1,76 @@
+DSL 全新导入验证（回应独立审核意见 I2）
+================================================================================
+目的：证明交付文件 dify/dsl/npc-tavern.yml 在「一个全新应用」里原样导入、发布、运行，
+      而不是只在开发用的那个应用上改出来的。
+
+时间：2026-10-31 12:13–12:15 (Asia/Shanghai)
+接口：POST /console/api/apps/imports   (mode=yaml-content)
+      POST /console/api/apps/<id>/workflows/publish
+      POST /console/api/apps/<id>/api-keys
+      POST /v1/chat-messages
+
+================================================================================
+一、导入结果
+
+  源文件：dify/dsl/npc-tavern.yml
+          29,123 字节  md5=d5037255975cea776612d30da0c61595
+          （来源：主应用 v10-grounded 的 export?include_secret=false 原样导出）
+
+  请求：{"mode":"yaml-content","yaml_content":"<上述文件全文>"}
+  HTTP：200
+  返回：{
+    "id": "d1c9a300-…",
+    "status": "completed",
+    "app_id": "e5ed5b2a-7028-45ed-8e13-32dbdf921d34",
+    "app_mode": "advanced-chat",
+    "imported_dsl_version": "0.7.0",
+    "current_dsl_version": "0.7.0",
+    "error": "",
+    "warnings": []
+  }
+
+  判定：status=completed、warnings 为空、error 为空 ✅
+  导入后应用与原应用同名（老陈的酒馆），已重命名为 IMPORT-TEST-dsl-v10 便于区分。
+
+二、发布与运行
+
+  publish HTTP=200
+  api-key HTTP=201（28 字符，仅存 VM /tmp，未落库、未输出）
+
+  第 1 轮（写入，conversation_id=""）
+    HTTP=200  conversation_id=86ecd696-c9d5-4e21-89f2-d41821e2f03d
+    答：行，这事儿我给你记在账本上了——老陈，我把一只赤铜香炉搁在你账房北窗的窗台上，炉身上刻着一枝寒梅，暗号是「断桥残雪」。
+    落库：art_10b0f5af5ba04ad6a245a21da9bb46f7
+          【托付】物品=一只赤铜香炉｜位置=你账房北窗的窗台上｜标记=炉身上刻着一枝寒梅｜暗号=断桥残雪｜来源会话=86ecd696-…｜记录时间=20261031T041351｜原话=…
+
+  第 2 轮（全新会话，泛问，conversation_id=""）
+    HTTP=200  conversation_id=8baaf97e-7bfe-489b-a797-4d1b2502a073
+    答：你当我不记事？一只赤铜香炉就在你账房北窗的窗台上，炉身上刻着一枝寒梅，暗号是「断桥残雪」。
+    四项整串命中：物品 ✅ 位置 ✅ 标记 ✅ 暗号 ✅
+
+  判定：交付 DSL 原样导入后可发布、可运行、跨会话记忆功能完整 ✅
+
+三、附带发现（已修）
+
+  第一次导入用的是修复前的 v8 版 DSL（md5 6f3ae970…）。导入同样 status=completed，
+  但运行时第二件素材「赤铜香炉 + 搁」只答出标记与暗号：
+
+      art_843651ac47b449bc93e5091d5dfa60ec
+      【托付】物品=｜位置=｜标记=炉身上刻着一枝寒梅｜暗号=断桥残雪｜…
+
+  根因：放置动词表只有 藏/埋/放/塞，没有 挂/系/搁/…，导致 物品、位置 抽取为空。
+  该缺陷由本导入验证意外暴露，随后在 v10 修复（动词表扩展 + 标记抽取排除放置小句），
+  修复后用同一份素材重跑，四要素齐全。
+
+  这条记录保留，因为它同时说明：交付 DSL 的导入是"真导入"，能跑出与主应用一致的行为，
+  连缺陷都一致。
+
+四、环境说明
+
+  导入验证新增了 2 个应用（原有 23 个不变，现共 25 个）：
+    - IMPORT-TEST-dsl-v8   app_id 3bb2a186-c701-4bde-bf6f-5d758531f39d（v8 版，保留作为对照）
+    - IMPORT-TEST-dsl-v10  app_id e5ed5b2a-7028-45ed-8e13-32dbdf921d34（交付版）
+  按环境约束未删除任何应用；两个测试应用都已改名，不影响正式演示应用「老陈的酒馆」。
+
+  两个测试应用与主应用共用同一个 PowerContext scope，因此也往账本里写了 2 条测试记忆
+  （赤铜香炉，现共 4 条含"赤铜香炉"的条目）。这是已知的演示噪声，正式演示前建议换新 scope 或新素材。

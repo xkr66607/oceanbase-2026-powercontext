@@ -1,0 +1,73 @@
+# M3/M4 运行证据 — 老陈的酒馆（Dify × PowerContext 跨会话记忆）
+
+- 记录时间：2026-10-30 22:11:10（VM 本地时间）
+- Dify 应用 ID：84eca85c-30b5-4416-9e99-a6eca7a5ba4f
+- 应用模式：advanced-chat（Chatflow），8 个节点
+- LLM：langgenius/ollama/ollama / qwen2.5:3b（本地离线、CPU 推理）
+- 记忆服务：PowerContext 1.4.0 + 插件 knqiufan/powercontext:0.0.1
+- scope：scp_11jkzk20vg44thgpwz16hywjrc（该 scope 内另有历史测试记忆，此处只列本次素材）
+- 成品 DSL 往返导入：status=completed warnings=[] dsl=0.7.0
+
+## 会话 A（独立会话 1，conversation_id 传空串新建）
+
+- conversation_id：23a684cc-c5d0-4932-a2ea-9ffba672d4e2
+- 玩家：老陈，你后院那口米缸，我舀了两升米喂鸡。
+- 老陈：你个记仇的，这回轮到我记了。
+
+## 会话 B（独立会话 2，全新 conversation，不带任何历史消息）
+
+- conversation_id：3c7632d9-1abc-454b-9b90-2459c43cdcbc
+- 玩家：老陈，你后院那口米缸还满着吗？
+- 老陈：「老陈，你后院那口米缸，我舀了两升米喂鸡。」——这话我可记着呢，别装傻。
+
+## 判定
+
+- 两次会话 conversation_id 不同：True
+- 会话 B 的提问不含「喂鸡」「舀」等记忆特征词，只有「米缸」这个引子；
+- 老陈在会话 B 引用的整句话（含「舀了两升米喂鸡」）只存在于会话 A 写入的记忆；
+- 会话 B 是全新 conversation_id，Dify 未携带任何会话历史，该回忆只能来自 PowerContext。
+
+## 原始终端输出
+
+```text
+== 会话 A（新建会话）==
+玩家：老陈，你后院那口米缸，我舀了两升米喂鸡。
+老陈：你个记仇的，这回轮到我记了。
+conversation_id：23a684cc-c5d0-4932-a2ea-9ffba672d4e2
+
+== 会话 B（另一个全新会话，无任何历史消息）==
+玩家：老陈，你后院那口米缸还满着吗？
+老陈：「老陈，你后院那口米缸，我舀了两升米喂鸡。」——这话我可记着呢，别装傻。
+conversation_id：3c7632d9-1abc-454b-9b90-2459c43cdcbc
+
+== 判定 ==
+✅ 两次会话的 conversation_id 不同（确为两个独立会话）
+✅ 会话 B 的回答包含「喂鸡」——该信息只出现在会话 A，说明跨会话记忆生效
+
+== PowerContext 侧对账 ==
+scope 内共有 33 条记忆
+  - [agent-note] 玩家对老陈说：老陈，跟你说个事——我在你门口那盏灯笼上画了只乌龟，画得还挺像。  (artifact=art_0f2e8130ce454a10b7c4dc1eb1d9d125)
+  - [agent-note] 客人对老陈说：老陈，我坦白——你门口那盏灯笼上的乌龟，是我上周三晚上画的。  (artifact=art_19655dda48dc4591b9f9a6303e54f257)
+  - [agent-note] 客人对老陈说：老陈，你门口那盏灯笼还亮着吗？  (artifact=art_3eab5b4e2084480fa1ab7203acb69142)
+  - [agent-note] 客人对老陈说：老陈，你门口那盏灯笼还亮着吗？  (artifact=art_51493b3af0d44d0e847a1d22089588f4)
+  - [agent-note] 客人对老陈说：老陈，你门口那盏灯笼还亮着吗？  (artifact=art_6b107d21c03a4aaeae4a2e655e3e87c7)
+
+✅ 验收通过：跨会话记忆可复用
+```
+
+## PowerContext 记忆条目（本次素材相关）
+
+scope 内共 33 条，与本次演示相关的 2 条：
+
+- [agent-note] 客人对老陈说：老陈，你后院那口米缸，我舀了两升米喂鸡。  (artifact=art_8c803af51c69443e9168021eb02471d8)
+- [agent-note] 客人对老陈说：老陈，你后院那口米缸还满着吗？  (artifact=art_a90e5acfae014a6895483b0777f49b0d)
+
+## 复现命令
+
+```bash
+bash examples/verify-cross-session.sh
+# 自定义素材：
+PRANK="老陈，你后院那口米缸，我舀了两升米喂鸡。" \
+FOLLOWUP="老陈，你后院那口米缸还满着吗？" \
+EXPECT_KEYWORD="喂鸡" bash examples/verify-cross-session.sh
+```

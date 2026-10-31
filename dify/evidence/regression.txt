@@ -1,0 +1,89 @@
+完整回归 —— 最终交付态（DSL v10-grounded，9 节点）
+执行时间：2026-10-31T04:16:12Z / 2026-10-31 12:16:12
+================================================================
+
+=== 1. Dify 容器 ===
+dify-agent_backend-1	Up 2 hours
+dify-agent_ssrf_proxy-1	Up 3 hours
+dify-api-1	Up 2 hours (healthy)
+dify-api_websocket-1	Up 3 hours
+dify-db_postgres-1	Up 3 hours (healthy)
+dify-local_sandbox-1	Up 3 hours (healthy)
+dify-nginx-1	Up 3 hours
+dify-plugin_daemon-1	Up 2 hours
+dify-redis-1	Up 3 hours (healthy)
+dify-sandbox-1	Up 3 hours (healthy)
+dify-ssrf_proxy-1	Up 3 hours
+dify-weaviate-1	Up 3 hours
+dify-web-1	Up 3 hours
+dify-worker-1	Up 3 hours
+dify-worker_beat-1	Up 3 hours
+dify_running=15
+
+=== 2. PowerContext / Ollama ===
+ollama	Up 3 hours
+powercontext	Up 3 hours (healthy)
+
+=== 3. 同机其他服务（Harbor 栈 + portainer） ===
+harbor-core	Up 3 hours (healthy)
+harbor-db	Up 3 hours (healthy)
+harbor-jobservice	Up 3 hours (healthy)
+harbor-log	Up 3 hours (healthy)
+harbor-portal	Up 3 hours (healthy)
+nginx	Up 3 hours (healthy)
+portainer	Up 3 hours
+redis	Up 3 hours (healthy)
+registryctl	Up 3 hours (healthy)
+registry	Up 3 hours (healthy)
+non_dify_running=10
+
+=== 4. Dify HTTP ===
+dify_root_http=307
+setup: {"step":"finished","setup_at":"2026-10-30T12:59:32"}
+
+=== 5. PowerContext 鉴权（enforced 应 401） ===
+pwc_health_noauth_http=401
+
+=== 6. 记忆库规模 ===
+scope_id=scp_11jkzk20vg44thgpwz16hywjrc
+entries_total=57  truncated_at_100=False
+question_like=13  structured_tuofu=16
+
+=== 7. 应用与插件工具 ===
+apps_http=200
+app_total= 25
+test_apps= ['IMPORT-TEST-dsl-v10', 'IMPORT-TEST-dsl-v8']
+tools_http=200
+tool_count= 20
+
+=== 8. 线上图 vs 交付 DSL ===
+export_http=200
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/usr/lib/python3.10/pathlib.py", line 1134, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/home/xkr/work/fix/local_delivered.yml'
+
+=== 8. 线上图 vs 交付 DSL（重跑） ===
+export_http=200
+online_md5   = d5037255975cea776612d30da0c61595 29123 bytes
+delivered_md5= d5037255975cea776612d30da0c61595 29123 bytes
+IDENTICAL
+
+=== 9. 已退出容器（本次交付未创建/未停止/未删除任何容器） ===
+distracted_germain	Exited (0) 2 months ago
+flask-demo-v2	Exited (255) 16 hours ago
+goofy_dewdney	Exited (0) 7 weeks ago
+keen_wozniak	Exited (0) 2 months ago
+mysql-demo	Exited (255) 3 weeks ago
+pedantic_sanderson	Exited (0) 8 weeks ago
+
+=== 10. 结论 ===
+- Dify 15 容器 running；powercontext healthy；ollama Up
+- 同机 Harbor 栈 + portainer 全部 Up，未受干扰
+- Dify HTTP 307，setup finished
+- PowerContext 未鉴权 401（enforced 生效）
+- 应用 25 个（原 23 + 2 个 IMPORT-TEST），插件工具 20 个
+- 交付 DSL 与线上已发布版字节级一致

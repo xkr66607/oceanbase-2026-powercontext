@@ -307,12 +307,13 @@ Dify 控制台 → 工作室 → 创建空白应用 → **导入 DSL 文件** �
 **在 VMware Ubuntu VM 内执行**。PowerContext 的 18000 端口仅绑定 VM 的 `127.0.0.1`，从 Windows 直接运行时 `127.0.0.1` 会指向 Windows 本机。
 
 ```bash
-export DIFY_HOST=http://127.0.0.1:8088
-export DIFY_APP_KEY=app-xxxxxxxxxxxxxxxx
-export PWC_HOST=http://127.0.0.1:18000
-export PWC_TOKEN="$(sed -n 's/^POWERCONTEXT_SERVER_AUTH_TOKEN=//p' "$HOME/services/powercontext-runtime/powercontext.env")"
-export PWC_SCOPE_ID=scp_xxxxxxxxxxxxxxxxxxxxxxxx
-bash "$DELIVERY_DIR/examples/verify-cross-session.sh"
+# 推荐：一条命令完成完整提测验收。脚本会隐藏输入 Dify App API Key，
+# 从现有 PowerContext 环境文件读取 token，生成唯一测试素材并核验落库。
+bash "$DELIVERY_DIR/examples/pretest.sh"
+
+# 如需手工执行，PowerContext token 文件默认位置为：
+# $HOME/services/powercontext/powercontext.env
+# 可通过 PWC_ENV_FILE 覆盖；scope 默认使用本次已验收的 scope。
 ```
 
 完整验收必须设置 `DIFY_APP_KEY`、`PWC_TOKEN` 和 `PWC_SCOPE_ID`。脚本检查两次 HTTP 200、两个不同的 `conversation_id`、B 轮回答包含 A 轮独有关键词，以及 PowerContext 中存在本轮 A 输入的完整文本；缺少任何一项均失败，不会静默跳过落库对账。
@@ -480,6 +481,7 @@ dify/
 │   └── npc-tavern.yml              # Chatflow DSL，可直接导入 Dify 1.17
 ├── examples/
 │   ├── verify-cross-session.sh     # 跨会话记忆自动验收脚本
+│   ├── pretest.sh                   # 隐藏输入 App Key 的一键提测入口
 │   └── expected-output.md          # 期望输出与判定说明
 └── evidence/
     ├── m1_runtime.txt              # M1：Dify 容器/端口/HTTP 自检
@@ -509,4 +511,4 @@ dify/
   以及**换一组全新素材**后跨会话记忆仍可复现（`REPEAT_EXIT=0`）。
 - `harbor_check.txt`：同机 Harbor 的 9 个容器状态，用于说明本交付未干扰既有服务。
 - `final_runtime_recheck.txt`：2026-10-31 再次核验 Dify install HTTP 200、setup finished、15 个 Dify 容器、PowerContext healthy、enforced 未授权请求返回 401、Harbor 9 个容器及 Docker 网络网段。
-- `delivery_static_checks.txt`：修订后脚本的 bash 语法与缺少凭据时 fail-closed 测试，以及 DSL 8 节点 / 7 条边类型一致性检查。修订后脚本尚未进行新一轮完整在线 E2E；历史完整 E2E 见 `regression.txt`。
+- `delivery_static_checks.txt`：修订后脚本的 bash 语法与缺少凭据时 fail-closed 测试，以及 DSL 8 节点 / 7 条边类型一致性检查。完整在线 E2E 使用 `examples/pretest.sh` 执行；新版本实测结果应追加记录在此目录。

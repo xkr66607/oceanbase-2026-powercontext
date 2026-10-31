@@ -1,0 +1,20 @@
+COMMAND=node --test tests/forecast-cost.test.mjs
+CWD=D:\OceanBase-2026\powercontext-minimax\minimax\examples\target_project
+EXIT=0
+--- STDOUT ---
+✔ forecastCost is implemented (0.726ms)
+✔ complete coverage produces one exact planned-call estimate (0.3693ms)
+✔ incomplete coverage is partial and never an exact value (0.1529ms)
+✔ no observed usage is NOT VERIFIED rather than a fabricated number (0.179ms)
+✔ planned calls below observed calls are rejected as invalid (0.1679ms)
+✔ tariff/model mismatch is NOT VERIFIED even with valid usage (0.1092ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.5447
+
+--- STDERR ---

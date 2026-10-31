@@ -1,0 +1,18 @@
+REPO=D:\OceanBase-2026\powercontext-minimax
+TARGET=minimax/examples/target_project/src/metrics.mjs
+TARGET_SHA_BEFORE=cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d
+TARGET_BYTES_BEFORE=10873
+
+HEAD_EXIT=0 HEAD=52f5f60f08cf7eeda54abcb63cd60d0ca14a2816
+BRANCH_EXIT=0 BRANCH=minimax/sdd-context
+REVERSE_CHECK_EXIT=0
+REVERSE_CHECK_STDOUT=
+REVERSE_CHECK_STDERR=Checking patch minimax/examples/target_project/src/metrics.mjs...
+REVERSE_STAT_EXIT=0
+REVERSE_STAT_STDOUT=minimax/examples/target_project/src/metrics.mjs |  139 +++--------------------
+ 1 file changed, 18 insertions(+), 121 deletions(-)
+REVERSE_STAT_STDERR=
+TARGET_SHA_AFTER=cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d
+TARGET_UNCHANGED=True
+TARGET_BYTES_AFTER=10873
+NOTE=--check/--stat only; no source file was modified.

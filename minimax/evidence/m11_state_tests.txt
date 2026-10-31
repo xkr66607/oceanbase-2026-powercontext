@@ -1,0 +1,18 @@
+COMMAND: .venv-seekdb\\Scripts\\python.exe -B -m unittest tests.unit.test_m7_state_recovery -v
+EXIT=0
+test_artifact_id_mismatch_fails_recovery (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_artifact_id_mismatch_fails_recovery) ... ok
+test_changed_files_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_changed_files_mismatch_fails) ... ok
+test_completed_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_completed_mismatch_fails) ... ok
+test_context_snapshot_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_context_snapshot_mismatch_fails) ... ok
+test_expected_and_fetched_are_independent_and_equal (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_expected_and_fetched_are_independent_and_equal) ... ok
+test_objective_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_objective_mismatch_fails) ... ok
+test_same_source_corruption_is_rejected_by_independent_record (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_same_source_corruption_is_rejected_by_independent_record) ... ok
+test_status_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_status_mismatch_fails) ... ok
+test_task_id_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_task_id_mismatch_fails) ... ok
+test_todo_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_todo_mismatch_fails) ... ok
+test_verification_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_verification_mismatch_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.007s
+
+OK

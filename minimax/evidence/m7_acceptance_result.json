@@ -1,0 +1,402 @@
+{
+  "schema": "minimax.m3.acceptance.v1",
+  "generated_at": "2026-10-31T11:26:44+00:00",
+  "git_head": "52f5f60f08cf7eeda54abcb63cd60d0ca14a2816",
+  "python": {
+    "python": "3.12.9",
+    "platform": "win32",
+    "node": "v24.15.0",
+    "pylibseekdb": "1.4.0.post2",
+    "pymysql": "1.2.3"
+  },
+  "evidence": {
+    "hashes": {
+      "metrics.mjs": "cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d",
+      "forecast-cost.test.mjs": "094cc34ac86d191f54f25796b2b9e2057754244b1d79d7716ae614ff707eeb45",
+      "metrics.test.mjs": "910f6ed7eeecfe380ad171c4decd59c81be9ff9cf93149dca6e7701cdaa68b43",
+      "spec-v1": "1f9e2fe2d8019b655f2e696619b09a61ba2af8a50a422c644171295ec639fa0a",
+      "spec-v2": "25aed103375a1664d0f811906537681cb1f556a096009c33b27fe8a1a85630b6"
+    },
+    "session_id": "mvs_2dca9aea83b6443cb0c3a8d72f2253ab",
+    "messages": 45
+  },
+  "demo": {
+    "db_version": "5.7.25-OceanBase seekdb-v1.4.0.0",
+    "active_version": 2,
+    "chunk_count": 11,
+    "trace_count": 2,
+    "v1_rows": 3,
+    "v2_rows": 3
+  },
+  "tests": {
+    "python": {
+      "exit": 0,
+      "tail": [
+        "test_updated_content_is_used_not_the_old_content (tests.unit.test_spec_versions.SpecVersionTest.test_updated_content_is_used_not_the_old_content) ... ok",
+        "test_v1_and_v2_share_the_same_source_id (tests.unit.test_spec_versions.SpecVersionTest.test_v1_and_v2_share_the_same_source_id) ... ok",
+        "test_v2_replaces_v1_as_active_and_keeps_v1_auditable (tests.unit.test_spec_versions.SpecVersionTest.test_v2_replaces_v1_as_active_and_keeps_v1_auditable) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 60 tests in 1.086s",
+        "",
+        "OK"
+      ]
+    },
+    "node": {
+      "full": {
+        "exit": 0,
+        "pass": 10,
+        "fail": 0
+      },
+      "target": {
+        "exit": 0,
+        "pass": 6,
+        "fail": 0
+      },
+      "regression": {
+        "exit": 0,
+        "pass": 4,
+        "fail": 0
+      }
+    }
+  },
+  "static": {
+    "static_counts": {
+      "skip": 0,
+      "only": 0,
+      "todo": 0,
+      "assert_ok_true": 0,
+      "assert_true_true": 0
+    },
+    "node_checks": [
+      [
+        "metrics.mjs",
+        true,
+        ""
+      ],
+      [
+        "forecast-cost.test.mjs",
+        true,
+        ""
+      ],
+      [
+        "metrics.test.mjs",
+        true,
+        ""
+      ]
+    ],
+    "python_compile": 0
+  },
+  "powercontext": {
+    "configured": false,
+    "status": "NOT VERIFIED"
+  },
+  "matrix": [
+    {
+      "id": 1,
+      "name": "能够运行",
+      "status": "PASS",
+      "evidence": "scripts/setup.ps1 + demo_cli.py + tests"
+    },
+    {
+      "id": 2,
+      "name": "MiniMax 实际参与",
+      "status": "PASS",
+      "evidence": "evidence/minimax_session + M2_MINIMAX_CODE_SESSION.md"
+    },
+    {
+      "id": 3,
+      "name": "上下文正确",
+      "status": "PASS",
+      "evidence": "context/v2-bundle + m2c_context_bundle.json"
+    },
+    {
+      "id": 4,
+      "name": "数据库实际参与",
+      "status": "PASS",
+      "evidence": "real SeekDB distance query + traces"
+    },
+    {
+      "id": 5,
+      "name": "状态能够复用",
+      "status": "NOT VERIFIED",
+      "evidence": "M3 PowerContext 3-process round trip"
+    },
+    {
+      "id": 6,
+      "name": "代码修改有效",
+      "status": "PASS",
+      "evidence": "target + regression tests and M2 red baseline"
+    }
+  ],
+  "checks": [
+    {
+      "name": "environment/python-3.12",
+      "status": "PASS",
+      "detail": "Python 3.12.9",
+      "data": {
+        "python": "3.12.9",
+        "platform": "win32",
+        "node": "v24.15.0",
+        "pylibseekdb": "1.4.0.post2",
+        "pymysql": "1.2.3"
+      }
+    },
+    {
+      "name": "environment/node-version",
+      "status": "PASS",
+      "detail": "v24.15.0 (major 24; require >= 20)",
+      "data": {
+        "python": "3.12.9",
+        "platform": "win32",
+        "node": "v24.15.0",
+        "pylibseekdb": "1.4.0.post2",
+        "pymysql": "1.2.3"
+      }
+    },
+    {
+      "name": "dependency/imports",
+      "status": "PASS",
+      "detail": "pylibseekdb=1.4.0.post2; PyMySQL=1.2.3; imports ok",
+      "data": {
+        "python": "3.12.9",
+        "platform": "win32",
+        "node": "v24.15.0",
+        "pylibseekdb": "1.4.0.post2",
+        "pymysql": "1.2.3"
+      }
+    },
+    {
+      "name": "dependency/pip-check",
+      "status": "PASS",
+      "detail": "No broken requirements found.",
+      "data": {}
+    },
+    {
+      "name": "evidence/required-files",
+      "status": "PASS",
+      "detail": "all required files present",
+      "data": {}
+    },
+    {
+      "name": "evidence/minimax-session-id",
+      "status": "PASS",
+      "detail": "mvs_2dca9aea83b6443cb0c3a8d72f2253ab",
+      "data": {}
+    },
+    {
+      "name": "evidence/minimax-model",
+      "status": "PASS",
+      "detail": "models=['MiniMax-M3.1-Flash'] providers=['minimax']",
+      "data": {}
+    },
+    {
+      "name": "evidence/minimax-messages",
+      "status": "PASS",
+      "detail": "45 messages",
+      "data": {}
+    },
+    {
+      "name": "evidence/minimax-tool-calls",
+      "status": "PASS",
+      "detail": "45 messages; 18 tool turns; 25 parts; {'bash': 15, 'edit': 3, 'glob': 1, 'read': 5, 'write': 1}; edits target=2 temporary=1",
+      "data": {
+        "messages": 45,
+        "assistant_tool_turns": 18,
+        "tool_call_parts": 25,
+        "by_name": {
+          "bash": 15,
+          "edit": 3,
+          "glob": 1,
+          "read": 5,
+          "write": 1
+        },
+        "edit_targets": [
+          {
+            "path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\examples\\target_project\\src\\metrics.mjs",
+            "target": true
+          },
+          {
+            "path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\examples\\target_project\\src\\metrics.mjs",
+            "target": true
+          },
+          {
+            "path": "C:\\Users\\谢开然\\.minimax\\sessions\\mvs_2dca9aea83b6443cb0c3a8d72f2253ab\\workspace\\_spec_spotcheck.mjs",
+            "target": false
+          }
+        ],
+        "target_edits": 2,
+        "temporary_edits": 1
+      }
+    },
+    {
+      "name": "evidence/minimax-task-input",
+      "status": "PASS",
+      "detail": "7199 chars",
+      "data": {}
+    },
+    {
+      "name": "evidence/target-hash",
+      "status": "PASS",
+      "detail": "cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d",
+      "data": {}
+    },
+    {
+      "name": "evidence/target-test-hash",
+      "status": "PASS",
+      "detail": "094cc34ac86d191f54f25796b2b9e2057754244b1d79d7716ae614ff707eeb45",
+      "data": {}
+    },
+    {
+      "name": "evidence/regression-test-hash",
+      "status": "PASS",
+      "detail": "910f6ed7eeecfe380ad171c4decd59c81be9ff9cf93149dca6e7701cdaa68b43",
+      "data": {}
+    },
+    {
+      "name": "evidence/spec-hashes",
+      "status": "PASS",
+      "detail": "v1/v2 hashes match",
+      "data": {}
+    },
+    {
+      "name": "evidence/no-test-weakening",
+      "status": "PASS",
+      "detail": "weak markers=0; files=['target', 'regression']",
+      "data": {}
+    },
+    {
+      "name": "evidence/red-baseline",
+      "status": "PASS",
+      "detail": "6 failed / exit 1",
+      "data": {}
+    },
+    {
+      "name": "evidence/green-result",
+      "status": "PASS",
+      "detail": "10 passed / exit 0",
+      "data": {}
+    },
+    {
+      "name": "evidence/real-diff",
+      "status": "PASS",
+      "detail": "6755 bytes; checks={'diff_exists': True, 'diff_utf8': True, 'diff_non_empty': True, 'single_file': True, 'target_file': True, 'hunks_parse': True, 'has_changes': True, 'forecast_added': True, 'non_trivial_diff': True, 'new_side_matches_target': True, 'after_hash': True, 'before_hash': True, 'after_bytes': True, 'before_bytes': True}",
+      "data": {
+        "parse_error": null,
+        "hunks": 1,
+        "plus_paths": [
+          "b/D:/OceanBase-2026/powercontext-minimax/minimax/examples/target_project/src/metrics.mjs"
+        ],
+        "minus_paths": [
+          "a/D:/AI-Fitness/scripts/agent-eval/metrics.mjs"
+        ],
+        "diff_bytes": 6755,
+        "added_lines": 121,
+        "removed_lines": 18,
+        "before_sha256": "23fa4a7e007630a597a099827fcf51bed54c8c4395928fc9b4c228ad732584f9",
+        "after_sha256": "cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d",
+        "before_bytes": 7303,
+        "after_bytes": 10873,
+        "hunk_target_matches": true,
+        "diff_path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\evidence\\m2c_metrics.diff"
+      }
+    },
+    {
+      "name": "evidence/m2-pass-verdict",
+      "status": "PASS",
+      "detail": "M2 report and six-item matrix present",
+      "data": {}
+    },
+    {
+      "name": "evidence/m3-repro-verdict",
+      "status": "PASS",
+      "detail": "isolated repro overall=PASS checks=34",
+      "data": {}
+    },
+    {
+      "name": "seekdb/v1-v2-demo",
+      "status": "PASS",
+      "detail": "{\"v1_available\": true, \"v1_context_uses_v1\": true, \"v2_imported\": true, \"v2_only_retrieval\": true, \"v2_context_uses_v2\": true, \"v1_superseded\": true, \"code_evidence_present\": true, \"test_evidence_present\": true}",
+      "data": {}
+    },
+    {
+      "name": "seekdb/v2-only-retrieval",
+      "status": "PASS",
+      "detail": "3 rows",
+      "data": {}
+    },
+    {
+      "name": "context/v2-bundle",
+      "status": "PASS",
+      "detail": "v2 + code + tests",
+      "data": {}
+    },
+    {
+      "name": "seekdb/actual-query",
+      "status": "PASS",
+      "detail": "distances=[0.487053, 0.501316, 0.508576]",
+      "data": {}
+    },
+    {
+      "name": "tests/python-unit",
+      "status": "PASS",
+      "detail": "exit 0; OK",
+      "data": {}
+    },
+    {
+      "name": "tests/node-full",
+      "status": "PASS",
+      "detail": "exit 0; pass 10; fail 0",
+      "data": {}
+    },
+    {
+      "name": "tests/node-target",
+      "status": "PASS",
+      "detail": "exit 0; pass 6; fail 0",
+      "data": {}
+    },
+    {
+      "name": "tests/node-regression",
+      "status": "PASS",
+      "detail": "exit 0; pass 4; fail 0",
+      "data": {}
+    },
+    {
+      "name": "static/no-weakened-tests",
+      "status": "PASS",
+      "detail": "{\"skip\": 0, \"only\": 0, \"todo\": 0, \"assert_ok_true\": 0, \"assert_true_true\": 0}",
+      "data": {}
+    },
+    {
+      "name": "format/node-syntax",
+      "status": "PASS",
+      "detail": "metrics.mjs:ok; forecast-cost.test.mjs:ok; metrics.test.mjs:ok",
+      "data": {}
+    },
+    {
+      "name": "format/python-compile",
+      "status": "PASS",
+      "detail": "compileall ok",
+      "data": {}
+    },
+    {
+      "name": "format/utf8",
+      "status": "PASS",
+      "detail": "17/17 UTF-8 files",
+      "data": {}
+    },
+    {
+      "name": "powercontext/live-roundtrip",
+      "status": "NOT VERIFIED",
+      "detail": "POWERCONTEXT_BASE_URL/ACCESS_TOKEN not configured; live state reuse NOT VERIFIED",
+      "data": {}
+    }
+  ],
+  "overall": "PARTIAL",
+  "exit_code": 2,
+  "notes": [
+    "M2 evidence is historical; this run re-executes the current tree.",
+    "PowerContext is an external service; it is never started by this script.",
+    "PASS requires all six matrix items PASS; unconfigured PowerContext yields PARTIAL."
+  ]
+}

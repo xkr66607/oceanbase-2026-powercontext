@@ -1,0 +1,13 @@
+{
+  "name": "ai-fitness-metrics-fixture",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal extracted AI-Fitness agent-evaluation metrics fixture for MiniMax SDD validation.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

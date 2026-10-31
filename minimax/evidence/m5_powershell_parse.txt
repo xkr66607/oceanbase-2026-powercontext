@@ -1,0 +1,4 @@
+﻿scripts\setup.ps1 : OK
+scripts\run-demo.ps1 : OK
+scripts\verify-all.ps1 : OK
+scripts\reset-demo.ps1 : OK

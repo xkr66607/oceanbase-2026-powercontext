@@ -1,0 +1,24 @@
+COMMAND: .venv-seekdb\\Scripts\\python.exe -B -m unittest tests.unit.test_m7_artifact_readback -v
+EXIT=0
+test_non_object_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_non_object_fails) ... ok
+test_original_save_content_has_expected_digest (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_original_save_content_has_expected_digest) ... ok
+test_positive_path_passes_with_independent_save_content (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_positive_path_passes_with_independent_save_content) ... ok
+test_same_wrong_digest_on_save_and_get_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_same_wrong_digest_on_save_and_get_fails) ... ok
+test_save_and_get_are_independent_objects (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_save_and_get_are_independent_objects) ... ok
+test_save_content_correct_get_content_wrong_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_save_content_correct_get_content_wrong_fails) ... ok
+test_save_content_wrong_get_content_correct_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_save_content_wrong_get_content_correct_fails) ... ok
+test_save_correct_get_digest_wrong_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_save_correct_get_digest_wrong_fails) ... ok
+test_save_digest_wrong_get_digest_correct_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_save_digest_wrong_get_digest_correct_fails) ... ok
+test_wrong_artifact_id_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_artifact_id_fails) ... ok
+test_wrong_content_digest_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_content_digest_fails) ... ok
+test_wrong_content_payload_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_content_payload_fails) ... ok
+test_wrong_content_text_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_content_text_fails) ... ok
+test_wrong_family_does_not_hide_other_identity_checks (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_family_does_not_hide_other_identity_checks) ... ok
+test_wrong_family_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_family_fails) ... ok
+test_wrong_revision_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_revision_fails) ... ok
+test_wrong_scope_id_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_scope_id_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.010s
+
+OK

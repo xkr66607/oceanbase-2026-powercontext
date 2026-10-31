@@ -1,0 +1,55 @@
+{
+    "schema":  "minimax.m3.demo-script.v1",
+    "generated_at":  "2026-10-31T05:14:57Z",
+    "db_path":  ".data\\m3ps-demo",
+    "server":  {
+                   "health":  {
+                                  "status":  "ok",
+                                  "contract_version":  "minimax-context-v1",
+                                  "storage":  {
+                                                  "spec_evidence":  "seekdb",
+                                                  "task_state":  "memory"
+                                              },
+                                  "seekdb_path":  ".data\\m3ps-demo",
+                                  "database":  "minimax_m3",
+                                  "active_spec_version":  2,
+                                  "powercontext_configured":  false
+                              },
+                   "context":  {
+                                   "spec_version":  2,
+                                   "code_count":  1,
+                                   "test_count":  2,
+                                   "state_loaded":  true,
+                                   "active_spec_version":  2
+                               },
+                   "assertions":  {
+                                      "health_ok":  true,
+                                      "uses_v2":  true,
+                                      "has_code":  true,
+                                      "has_tests":  true
+                                  }
+               },
+    "powercontext":  {
+                         "requested":  true,
+                         "status":  "PASS",
+                         "assertions":  {
+                                            "second_task_loaded":  true,
+                                            "artifact_get_matches":  true,
+                                            "completed_preserved":  true,
+                                            "todo_preserved":  true,
+                                            "verification_preserved":  true,
+                                            "context_ready":  true,
+                                            "context_contains_task_one":  true,
+                                            "context_contains_task_two":  true
+                                        },
+                         "process_ids":  [
+                                             13272,
+                                             17800,
+                                             36920
+                                         ]
+                     },
+    "logs":  {
+                 "stderr":  "evidence/m3_server_stderr.log",
+                 "stdout":  "evidence/m3_server_stdout.log"
+             }
+}

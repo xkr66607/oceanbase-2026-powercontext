@@ -1,0 +1,61 @@
+[
+  {
+    "argv": [
+      "git",
+      "apply",
+      "--reverse",
+      "--check",
+      "--unsafe-paths",
+      "--",
+      "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\evidence\\m2c_metrics.diff"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "apply",
+      "--reverse",
+      "--check",
+      "--verbose",
+      "--unsafe-paths",
+      "--",
+      "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\evidence\\m2c_metrics.diff"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "Skipped patch 'D:/OceanBase-2026/powercontext-minimax/minimax/examples/target_project/src/metrics.mjs'.\n"
+  },
+  {
+    "argv": [
+      "git",
+      "apply",
+      "--reverse",
+      "--check",
+      "--stat",
+      "--unsafe-paths",
+      "--",
+      "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\evidence\\m2c_metrics.diff"
+    ],
+    "exit": 0,
+    "stdout": " 0 files changed\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "apply",
+      "--reverse",
+      "--check",
+      "--unsafe-paths",
+      "-p0",
+      "--",
+      "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\evidence\\m2c_metrics.diff"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: minimax/b/D:/OceanBase-2026/powercontext-minimax/minimax/examples/target_project/src/metrics.mjs: No such file or directory\n"
+  }
+]

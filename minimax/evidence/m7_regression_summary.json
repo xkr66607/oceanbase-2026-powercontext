@@ -1,0 +1,51 @@
+{
+  "exit_codes": {
+    "python": 0,
+    "node_full": 0,
+    "node_target": 0,
+    "node_regression": 0,
+    "verify_all": 2,
+    "patch": 0,
+    "e1": 0,
+    "link_check": 0,
+    "compile": 0,
+    "e2_no_token": 1
+  },
+  "python_tests": 60,
+  "python_test_last_lines": [
+    "Ran 60 tests in 1.093s",
+    "OK"
+  ],
+  "node_pass_lines": {
+    "full": ["ℹ pass 10", "ℹ fail 0"],
+    "target": ["ℹ pass 6", "ℹ fail 0"],
+    "regression": ["ℹ pass 4", "ℹ fail 0"]
+  },
+  "patch_ok": true,
+  "patch_forward_sha256": "cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d",
+  "patch_reverse_sha256": "23fa4a7e007630a597a099827fcf51bed54c8c4395928fc9b4c228ad732584f9",
+  "patch_changed_files": 1,
+  "patch_checks": 16,
+  "patch_skipped": false,
+  "e1_ok": true,
+  "e1_checks": 26,
+  "e1_pids_distinct": true,
+  "e1_e2_verified": false,
+  "e1_real_powercontext_api": false,
+  "e2_status": "NOT_VERIFIED",
+  "e2_reason": "POWERCONTEXT_ACCESS_TOKEN is required",
+  "verify_all_overall": "PARTIAL",
+  "verify_all_checks": 33,
+  "verify_all_pass": 32,
+  "verify_all_not_verified": 1,
+  "matrix": "5 PASS + item 5 NOT VERIFIED",
+  "static_files": 12,
+  "static_weak_total": 0,
+  "static_doc_secret_hits": 0,
+  "static_doc_placeholder_assignments": 2,
+  "link_markdown": 36,
+  "link_broken": 0,
+  "hash_ok": true,
+  "protected_hashes_matched": 9,
+  "overall": "PARTIAL"
+}

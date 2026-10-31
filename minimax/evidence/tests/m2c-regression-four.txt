@@ -1,0 +1,15 @@
+$ node --test tests/metrics.test.mjs
+✔ nearest-rank excludes unobserved data and keeps real zero (1.0486ms)
+✔ usage gaps stay missing, reasoning is not added to output, and fixture is not accuracy (0.4628ms)
+✔ old incompatible evidence and new failures cannot become claimed improvement (0.9386ms)
+✔ nominal cost respects Beijing hours, missing usage, and no duplicate reasoning charge (0.2158ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.8403
+
+[exit code: 0]

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.env
+data/
+.data/
+.venv/
+.venv-seekdb/
+.pytest_cache/
+.ruff_cache/

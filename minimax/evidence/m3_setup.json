@@ -1,0 +1,54 @@
+{
+  "command": "init",
+  "db_path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\.data\\m3setup-db",
+  "database": "minimax_m3",
+  "init": {
+    "action": "kept_existing",
+    "active_version": 1
+  },
+  "evidence": [
+    {
+      "source_id": "code:metrics",
+      "source_type": "code",
+      "path": "minimax/examples/target_project/src/metrics.mjs",
+      "version": "cfe12e3a4745",
+      "bytes": 10873
+    },
+    {
+      "source_id": "test:forecast-cost",
+      "source_type": "test",
+      "path": "minimax/examples/target_project/tests/forecast-cost.test.mjs",
+      "version": "094cc34ac86d",
+      "bytes": 2834
+    },
+    {
+      "source_id": "test:metrics-existing",
+      "source_type": "test",
+      "path": "minimax/examples/target_project/tests/metrics.test.mjs",
+      "version": "910f6ed7eeec",
+      "bytes": 2853
+    }
+  ],
+  "status": {
+    "database_version": "5.7.25-OceanBase seekdb-v1.4.0.0",
+    "active_version": 1,
+    "versions": [
+      {
+        "source_id": "spec:forecast-cost",
+        "version": 1,
+        "status": "active",
+        "content_hash": "9adb628d05af383fa4403d972a219f741b1bdf326be6b8764af6a051ec6a526a",
+        "path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\specs\\v1\\forecast-cost.md",
+        "commit": ""
+      }
+    ],
+    "evidence_count": 3,
+    "spec_chunk_count": 5,
+    "trace_count": 0
+  },
+  "assertions": {
+    "active_version_present": true,
+    "v1_available": true,
+    "code_evidence_present": true
+  }
+}

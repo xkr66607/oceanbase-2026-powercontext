@@ -1,0 +1,332 @@
+{
+  "schema": "minimax.m3.demo.v1",
+  "started_at": "2026-10-31T05:21:05+00:00",
+  "finished_at": "2026-10-31T05:21:05+00:00",
+  "db_path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\.data\\m3-repro\\worktree\\.data\\seekdb",
+  "database": "minimax_m3",
+  "init": {
+    "action": "kept_existing",
+    "active_version": 1
+  },
+  "evidence": [
+    {
+      "source_id": "code:metrics",
+      "source_type": "code",
+      "path": "minimax/examples/target_project/src/metrics.mjs",
+      "version": "cfe12e3a4745",
+      "bytes": 10873
+    },
+    {
+      "source_id": "test:forecast-cost",
+      "source_type": "test",
+      "path": "minimax/examples/target_project/tests/forecast-cost.test.mjs",
+      "version": "094cc34ac86d",
+      "bytes": 2834
+    },
+    {
+      "source_id": "test:metrics-existing",
+      "source_type": "test",
+      "path": "minimax/examples/target_project/tests/metrics.test.mjs",
+      "version": "910f6ed7eeec",
+      "bytes": 2853
+    }
+  ],
+  "v1_status": {
+    "database_version": "5.7.25-OceanBase seekdb-v1.4.0.0",
+    "active_version": 1,
+    "versions": [
+      {
+        "source_id": "spec:forecast-cost",
+        "version": 1,
+        "status": "active",
+        "content_hash": "9adb628d05af383fa4403d972a219f741b1bdf326be6b8764af6a051ec6a526a",
+        "path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\.data\\m3-repro\\worktree\\specs\\v1\\forecast-cost.md",
+        "commit": ""
+      }
+    ],
+    "evidence_count": 3,
+    "spec_chunk_count": 5,
+    "trace_count": 0
+  },
+  "v1_retrieval": [
+    {
+      "chunk_id": "spec:forecast-cost:v1:c02",
+      "source_id": "spec:forecast-cost",
+      "version": 1,
+      "heading": "Requirements",
+      "is_current": 1,
+      "distance": 0.7209247898228623
+    },
+    {
+      "chunk_id": "spec:forecast-cost:v1:c04",
+      "source_id": "spec:forecast-cost",
+      "version": 1,
+      "heading": "Acceptance examples",
+      "is_current": 1,
+      "distance": 0.7427183159635944
+    },
+    {
+      "chunk_id": "spec:forecast-cost:v1:c00",
+      "source_id": "spec:forecast-cost",
+      "version": 1,
+      "heading": "Overview",
+      "is_current": 1,
+      "distance": 0.7534431668188075
+    }
+  ],
+  "v1_context": {
+    "contract_version": "minimax-context-v1",
+    "task_id": "m3-demo-v1",
+    "spec_source_id": "spec:forecast-cost",
+    "spec_version": 1,
+    "specs": [
+      {
+        "source_id": "spec:forecast-cost",
+        "source_type": "spec",
+        "path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\.data\\m3-repro\\worktree\\specs\\v1\\forecast-cost.md",
+        "title": "Forecast agent-call cost for planned calls",
+        "excerpt": "# Forecast agent-call cost for planned calls (v1) ## Context AI-Fitness evaluates agent runs with observed token usage and a nominal tariff. A planning question is: if the same workload is repeated for a larger number of agent calls, what will it nominally cost? ## Requirements - **R1 — Observed usage only.** A provider row is usable only when it has a valid `startedAt` and non-negative safe-integer `usage.input_tokens` and `usage.output_tokens`. - **R2 — Tariff identity.** If the tariff is absent or `tariff.model` does not equal the requested model, the result is `NOT VERIFIED`; do not guess. - **R3 — Cost rules.** For usable rows, apply the same Beijing busy/idle hour rules as `estimateCost`. Do not charge `reasoning_tokens` separately. - **R4 — Forecast.** If at least one row is usable, compute the observed mean cost per usable call and multiply by `plannedCalls`. When some rows have missing usage, return `PARTIAL` but still return the numeric estimate in `value`. - **R5 — Input.** `plannedCalls` must be a positive safe integer. ## Out of scope - Actual provider billing, taxes, discounts, and currency conversion. - Predicting token counts for future tasks. - Model/provider failover or retry cost. ## Acceptance examples | Case | Expected | |---|---| | Two usable calls, planned 10 | `ESTIMATE` with a numeric `value` | | One usable + one missing, planned 10 | `PARTIAL` with a numeric `value` | | No usable calls | `NOT VERIFIED` | | Tariff/model mismatch | `NOT VERIFIED` |",
+        "line_start": null,
+        "line_end": null,
+        "version": "1",
+        "commit": null,
+        "score": null
+      }
+    ],
+    "code": [
+      {
+        "source_id": "code:metrics",
+        "source_type": "code",
+        "path": "minimax/examples/target_project/src/metrics.mjs",
+        "title": "metrics.mjs (current implementation, including forecastCost)",
+        "excerpt": "export const metricVersion = 'fitness-agent-metrics-v1'; export function distribution(values) { const sorted = values .filter((v) => typeof v === 'number' && Number.isFinite(v) && v >= 0) .sort((a, b) => a - b); const n = sorted.length; return { samples: n, mean: n ? sorted.reduce((a, b) => a + b, 0) / n : null, p50: n ? sorted[Math.ceil(0.5 * n) - 1] : null, p95: n ? sorted[Math.ceil(0.95 * n) - 1] : null, method: 'nearest-rank', }; } // R1 — a row is usable only with a valid startedAt and non-negative safe-integer // input_tokens / output_tokens. Missing or malformed usage is never read as zero. function usableUsage(p) { const input = p.usage?.input_tokens, output = p.usage?.output_tokens; const at = Date.parse(p.startedAt); if ( !Number.isSafeInteger(input) || input < 0 || !Number.isSafeInteger(output) || output < 0 || !Number.isFinite(at) ) return null; return { input, output, at }; } // R3 — one row cost under the same Beijing busy/idle hour rules as estimateCost. // reasoning_tokens is never charged separately. function rowCost({ input, output, at }, tariff) { const hour = new Date(at + 8 * 3600000).getUTCHours(); const busy = hour >= tariff.busyHoursBeijing[0] && hour < tar…",
+        "line_start": 1,
+        "line_end": 279,
+        "version": "cfe12e3a4745",
+        "commit": "52f5f60f08cf7eeda54abcb63cd60d0ca14a2816",
+        "score": 0.7717479577515165
+      }
+    ],
+    "tests": [
+      {
+        "source_id": "test:forecast-cost",
+        "source_type": "test",
+        "path": "minimax/examples/target_project/tests/forecast-cost.test.mjs",
+        "title": "forecast-cost.test.mjs (six target tests; unchanged)",
+        "excerpt": "import test from 'node:test'; import assert from 'node:assert/strict'; import * as metrics from '../src/metrics.mjs'; const tariff = { model: 'm', currency: 'CNY', busyHoursBeijing: [8, 22], busyInputPerMillion: 2, busyOutputPerMillion: 8, idleInputPerMillion: 1, idleOutputPerMillion: 4, version: 'test-tariff-v1', limitations: ['nominal estimate, not an actual bill'], }; const busy = { startedAt: '2026-10-26T00:00:00.000Z', usage: { input_tokens: 100, output_tokens: 10 }, }; const idle = { startedAt: '2026-10-26T14:00:00.000Z', usage: { input_tokens: 100, output_tokens: 10 }, }; test('forecastCost is implemented', () => { assert.equal( typeof metrics.forecastCost, 'function', 'forecastCost must be implemented to unlock the target tests', ); }); test('complete coverage produces one exact planned-call estimate', () => { const result = metrics.forecastCost([busy, idle], tariff, 'm', 10); assert.equal(result.state, 'ESTIMATE'); assert.equal(result.value, 0.0021); assert.equal(result.lowerBound, 0.0021); assert.equal(result.observedCalls, 2); assert.equal(result.missingCalls, 0); assert.equal(result.plannedCalls, 10); assert.equal(result.coverage, 1); assert.equal(result.actualBill, 'N…",
+        "line_start": 1,
+        "line_end": 81,
+        "version": "094cc34ac86d",
+        "commit": "52f5f60f08cf7eeda54abcb63cd60d0ca14a2816",
+        "score": 0.7800410521005954
+      },
+      {
+        "source_id": "test:metrics-existing",
+        "source_type": "test",
+        "path": "minimax/examples/target_project/tests/metrics.test.mjs",
+        "title": "metrics.test.mjs (four regression tests; unchanged)",
+        "excerpt": "import test from 'node:test'; import assert from 'node:assert/strict'; import { distribution, summarize, compareRuns, estimateCost } from '../src/metrics.mjs'; test('nearest-rank excludes unobserved data and keeps real zero', () => { assert.deepEqual(distribution([null, 0, 10, 20, 30]), { samples: 4, mean: 15, p50: 10, p95: 30, method: 'nearest-rank', }); assert.equal(distribution([]).p95, null); }); test('usage gaps stay missing, reasoning is not added to output, and fixture is not accuracy', () => { const run = { layer: 'deterministic', results: [ { passed: true, checks: [], tools: [], executions: [], provider: [ { usage: null }, { usage: { input_tokens: 0, output_tokens: 2, reasoning_tokens: 1, total_tokens: 2 } }, ], totalMs: 1, }, ], }; const m = summarize(run); assert.equal(m.tokens.input_tokens.observedSum, 0); assert.equal(m.tokens.input_tokens.missingCalls, 1); assert.equal(m.tokens.output_tokens.observedSum, 2); assert.equal(m.toolSelection.rate, null); }); test('old incompatible evidence and new failures cannot become claimed improvement', () => { const a = { fixtureVersion: 'v1', promptSha256: 'p', schemaSha256: 's', model: 'm', effort: 'none', sampling: {}, caseSetSha…",
+        "line_start": 1,
+        "line_end": 92,
+        "version": "910f6ed7eeec",
+        "commit": "52f5f60f08cf7eeda54abcb63cd60d0ca14a2816",
+        "score": 0.9252564788017557
+      }
+    ],
+    "completed": [
+      "Engineering evidence indexed in SeekDB"
+    ],
+    "todo": [
+      "Inspect the active spec",
+      "Implement forecastCost",
+      "Run tests"
+    ],
+    "verification": [
+      {
+        "name": "selected spec version",
+        "status": "PASS",
+        "command": "scripts/demo_cli.py context",
+        "output_excerpt": "selected_version=1",
+        "recorded_at": "2026-10-31T05:21:05+00:00"
+      }
+    ],
+    "trace": {
+      "task_state_loaded": true,
+      "requested_spec_version": 1,
+      "state_spec_version": 1,
+      "selected_spec_version": 1,
+      "active_spec_version": 1,
+      "spec_status": "active",
+      "code_candidates": 1,
+      "test_candidates": 2,
+      "verification_count": 1,
+      "boundary": "SeekDB=spec/code/test evidence; PowerContext=task state"
+    }
+  },
+  "upgrade": {
+    "action": "ingested",
+    "active_version": 2,
+    "result": {
+      "source_id": "spec:forecast-cost",
+      "version": 2,
+      "status": "active",
+      "content_hash": "b9aa583d4d9d203c06ccd78aec86f51278d18a0c15ed78444a752565769abf86",
+      "path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\.data\\m3-repro\\worktree\\specs\\v2\\forecast-cost.md",
+      "commit": ""
+    },
+    "v1_step": {
+      "action": "not_needed"
+    }
+  },
+  "v2_retrieval": [
+    {
+      "chunk_id": "spec:forecast-cost:v2:c01",
+      "source_id": "spec:forecast-cost",
+      "version": 2,
+      "heading": "Change from v1",
+      "is_current": 1,
+      "distance": 0.48705268060533036
+    },
+    {
+      "chunk_id": "spec:forecast-cost:v2:c02",
+      "source_id": "spec:forecast-cost",
+      "version": 2,
+      "heading": "Requirements",
+      "is_current": 1,
+      "distance": 0.5013161005158402
+    },
+    {
+      "chunk_id": "spec:forecast-cost:v2:c04",
+      "source_id": "spec:forecast-cost",
+      "version": 2,
+      "heading": "Acceptance examples",
+      "is_current": 1,
+      "distance": 0.5085761850223574
+    }
+  ],
+  "v2_context": {
+    "contract_version": "minimax-context-v1",
+    "task_id": "m3-demo-v2",
+    "spec_source_id": "spec:forecast-cost",
+    "spec_version": 2,
+    "specs": [
+      {
+        "source_id": "spec:forecast-cost",
+        "source_type": "spec",
+        "path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\.data\\m3-repro\\worktree\\specs\\v2\\forecast-cost.md",
+        "title": "Forecast agent-call cost for planned calls",
+        "excerpt": "# Forecast agent-call cost for planned calls (v2) ## Change from v1 v1 allowed a `PARTIAL` result to carry a single numeric `value` computed from only the observed rows. That makes incomplete coverage look like an exact forecast. v2 forbids that: incomplete coverage returns `value: null` and a `lowerBound` only. v2 also rejects a planned-call count below the number of already observed calls. This v2 is the authoritative specification. v1 is retained only for traceability and must not be used as the active specification after v2 is imported. ## Requirements - **R1 — Observed usage only.** A provider row is usable only when it has a valid `startedAt` and non-negative safe-integer `usage.input_tokens` and `usage.output_tokens`. Missing or malformed usage must not be treated as zero. - **R2 — Tariff identity.** If the tariff is absent or `tariff.model` does not equal the requested model, return `NOT VERIFIED`, `value: null`, `lowerBound: null`, `observedCalls: 0`, and `reason: \"TARIFF_MODEL_MISMATCH\"`. - **R3 — Cost rules.** For usable rows, apply the same Beijing busy/idle hour rules as `estimateCost`. Do not charge `reasoning_tokens` separately. Round monetary values to 9 decimal places. - **R4 — No usable rows.** Return `NOT VERIFIED`, `value: null`, `lowerBound: null`, `observedCalls: 0`, `coverage: 0`, and `reason: \"NO_OBSERVED_USAGE\"`. - **R5 — Planned calls.** `plannedCalls` must be a safe integer greater than or equal to the number of observed calls. Otherwise return `INVALID`, `value: null`, `lowerBound: null`, and `reason: \"INVALID_PLANNED_CALLS\"`. - **R6 — Complete…",
+        "line_start": null,
+        "line_end": null,
+        "version": "2",
+        "commit": null,
+        "score": null
+      }
+    ],
+    "code": [
+      {
+        "source_id": "code:metrics",
+        "source_type": "code",
+        "path": "minimax/examples/target_project/src/metrics.mjs",
+        "title": "metrics.mjs (current implementation, including forecastCost)",
+        "excerpt": "export const metricVersion = 'fitness-agent-metrics-v1'; export function distribution(values) { const sorted = values .filter((v) => typeof v === 'number' && Number.isFinite(v) && v >= 0) .sort((a, b) => a - b); const n = sorted.length; return { samples: n, mean: n ? sorted.reduce((a, b) => a + b, 0) / n : null, p50: n ? sorted[Math.ceil(0.5 * n) - 1] : null, p95: n ? sorted[Math.ceil(0.95 * n) - 1] : null, method: 'nearest-rank', }; } // R1 — a row is usable only with a valid startedAt and non-negative safe-integer // input_tokens / output_tokens. Missing or malformed usage is never read as zero. function usableUsage(p) { const input = p.usage?.input_tokens, output = p.usage?.output_tokens; const at = Date.parse(p.startedAt); if ( !Number.isSafeInteger(input) || input < 0 || !Number.isSafeInteger(output) || output < 0 || !Number.isFinite(at) ) return null; return { input, output, at }; } // R3 — one row cost under the same Beijing busy/idle hour rules as estimateCost. // reasoning_tokens is never charged separately. function rowCost({ input, output, at }, tariff) { const hour = new Date(at + 8 * 3600000).getUTCHours(); const busy = hour >= tariff.busyHoursBeijing[0] && hour < tar…",
+        "line_start": 1,
+        "line_end": 279,
+        "version": "cfe12e3a4745",
+        "commit": "52f5f60f08cf7eeda54abcb63cd60d0ca14a2816",
+        "score": 0.7717479577515165
+      }
+    ],
+    "tests": [
+      {
+        "source_id": "test:forecast-cost",
+        "source_type": "test",
+        "path": "minimax/examples/target_project/tests/forecast-cost.test.mjs",
+        "title": "forecast-cost.test.mjs (six target tests; unchanged)",
+        "excerpt": "import test from 'node:test'; import assert from 'node:assert/strict'; import * as metrics from '../src/metrics.mjs'; const tariff = { model: 'm', currency: 'CNY', busyHoursBeijing: [8, 22], busyInputPerMillion: 2, busyOutputPerMillion: 8, idleInputPerMillion: 1, idleOutputPerMillion: 4, version: 'test-tariff-v1', limitations: ['nominal estimate, not an actual bill'], }; const busy = { startedAt: '2026-10-26T00:00:00.000Z', usage: { input_tokens: 100, output_tokens: 10 }, }; const idle = { startedAt: '2026-10-26T14:00:00.000Z', usage: { input_tokens: 100, output_tokens: 10 }, }; test('forecastCost is implemented', () => { assert.equal( typeof metrics.forecastCost, 'function', 'forecastCost must be implemented to unlock the target tests', ); }); test('complete coverage produces one exact planned-call estimate', () => { const result = metrics.forecastCost([busy, idle], tariff, 'm', 10); assert.equal(result.state, 'ESTIMATE'); assert.equal(result.value, 0.0021); assert.equal(result.lowerBound, 0.0021); assert.equal(result.observedCalls, 2); assert.equal(result.missingCalls, 0); assert.equal(result.plannedCalls, 10); assert.equal(result.coverage, 1); assert.equal(result.actualBill, 'N…",
+        "line_start": 1,
+        "line_end": 81,
+        "version": "094cc34ac86d",
+        "commit": "52f5f60f08cf7eeda54abcb63cd60d0ca14a2816",
+        "score": 0.7800410521005954
+      },
+      {
+        "source_id": "test:metrics-existing",
+        "source_type": "test",
+        "path": "minimax/examples/target_project/tests/metrics.test.mjs",
+        "title": "metrics.test.mjs (four regression tests; unchanged)",
+        "excerpt": "import test from 'node:test'; import assert from 'node:assert/strict'; import { distribution, summarize, compareRuns, estimateCost } from '../src/metrics.mjs'; test('nearest-rank excludes unobserved data and keeps real zero', () => { assert.deepEqual(distribution([null, 0, 10, 20, 30]), { samples: 4, mean: 15, p50: 10, p95: 30, method: 'nearest-rank', }); assert.equal(distribution([]).p95, null); }); test('usage gaps stay missing, reasoning is not added to output, and fixture is not accuracy', () => { const run = { layer: 'deterministic', results: [ { passed: true, checks: [], tools: [], executions: [], provider: [ { usage: null }, { usage: { input_tokens: 0, output_tokens: 2, reasoning_tokens: 1, total_tokens: 2 } }, ], totalMs: 1, }, ], }; const m = summarize(run); assert.equal(m.tokens.input_tokens.observedSum, 0); assert.equal(m.tokens.input_tokens.missingCalls, 1); assert.equal(m.tokens.output_tokens.observedSum, 2); assert.equal(m.toolSelection.rate, null); }); test('old incompatible evidence and new failures cannot become claimed improvement', () => { const a = { fixtureVersion: 'v1', promptSha256: 'p', schemaSha256: 's', model: 'm', effort: 'none', sampling: {}, caseSetSha…",
+        "line_start": 1,
+        "line_end": 92,
+        "version": "910f6ed7eeec",
+        "commit": "52f5f60f08cf7eeda54abcb63cd60d0ca14a2816",
+        "score": 0.9252564788017557
+      }
+    ],
+    "completed": [
+      "Engineering evidence indexed in SeekDB"
+    ],
+    "todo": [
+      "Inspect the active spec",
+      "Implement forecastCost",
+      "Run tests"
+    ],
+    "verification": [
+      {
+        "name": "selected spec version",
+        "status": "PASS",
+        "command": "scripts/demo_cli.py context",
+        "output_excerpt": "selected_version=2",
+        "recorded_at": "2026-10-31T05:21:05+00:00"
+      }
+    ],
+    "trace": {
+      "task_state_loaded": true,
+      "requested_spec_version": 2,
+      "state_spec_version": 2,
+      "selected_spec_version": 2,
+      "active_spec_version": 2,
+      "spec_status": "active",
+      "code_candidates": 1,
+      "test_candidates": 2,
+      "verification_count": 1,
+      "boundary": "SeekDB=spec/code/test evidence; PowerContext=task state"
+    }
+  },
+  "final_status": {
+    "database_version": "5.7.25-OceanBase seekdb-v1.4.0.0",
+    "active_version": 2,
+    "versions": [
+      {
+        "source_id": "spec:forecast-cost",
+        "version": 2,
+        "status": "active",
+        "content_hash": "b9aa583d4d9d203c06ccd78aec86f51278d18a0c15ed78444a752565769abf86",
+        "path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\.data\\m3-repro\\worktree\\specs\\v2\\forecast-cost.md",
+        "commit": ""
+      },
+      {
+        "source_id": "spec:forecast-cost",
+        "version": 1,
+        "status": "superseded",
+        "content_hash": "9adb628d05af383fa4403d972a219f741b1bdf326be6b8764af6a051ec6a526a",
+        "path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\.data\\m3-repro\\worktree\\specs\\v1\\forecast-cost.md",
+        "commit": ""
+      }
+    ],
+    "evidence_count": 3,
+    "spec_chunk_count": 11,
+    "trace_count": 2
+  },
+  "assertions": {
+    "v1_available": true,
+    "v1_context_uses_v1": true,
+    "v2_imported": true,
+    "v2_only_retrieval": true,
+    "v2_context_uses_v2": true,
+    "v1_superseded": true,
+    "code_evidence_present": true,
+    "test_evidence_present": true
+  },
+  "command": "demo"
+}

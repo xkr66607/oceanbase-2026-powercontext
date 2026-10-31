@@ -1,0 +1,12 @@
+✔ nearest-rank excludes unobserved data and keeps real zero (1.444ms)
+✔ usage gaps stay missing, reasoning is not added to output, and fixture is not accuracy (1.0394ms)
+✔ old incompatible evidence and new failures cannot become claimed improvement (1.4814ms)
+✔ nominal cost respects Beijing hours, missing usage, and no duplicate reasoning charge (0.2729ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.3227

@@ -1,0 +1,203 @@
+{
+  "schema": "minimax.m2c.estimate-equivalence.v1",
+  "cases": [
+    {
+      "name": "empty",
+      "old": {
+        "value": null,
+        "currency": "CNY",
+        "state": "NOMINAL ESTIMATE",
+        "observedCalls": 0,
+        "missingCalls": 0,
+        "tariffVersion": "test-tariff-v1",
+        "actualBill": "NOT VERIFIED",
+        "limitations": [
+          "nominal estimate, not an actual bill"
+        ]
+      },
+      "new": {
+        "value": null,
+        "currency": "CNY",
+        "state": "NOMINAL ESTIMATE",
+        "observedCalls": 0,
+        "missingCalls": 0,
+        "tariffVersion": "test-tariff-v1",
+        "actualBill": "NOT VERIFIED",
+        "limitations": [
+          "nominal estimate, not an actual bill"
+        ]
+      },
+      "equal": true
+    },
+    {
+      "name": "busy+idle",
+      "old": {
+        "value": 0.00042,
+        "currency": "CNY",
+        "state": "NOMINAL ESTIMATE",
+        "observedCalls": 2,
+        "missingCalls": 0,
+        "tariffVersion": "test-tariff-v1",
+        "actualBill": "NOT VERIFIED",
+        "limitations": [
+          "nominal estimate, not an actual bill"
+        ]
+      },
+      "new": {
+        "value": 0.00042,
+        "currency": "CNY",
+        "state": "NOMINAL ESTIMATE",
+        "observedCalls": 2,
+        "missingCalls": 0,
+        "tariffVersion": "test-tariff-v1",
+        "actualBill": "NOT VERIFIED",
+        "limitations": [
+          "nominal estimate, not an actual bill"
+        ]
+      },
+      "equal": true
+    },
+    {
+      "name": "missing usage",
+      "old": {
+        "value": 0.00028,
+        "currency": "CNY",
+        "state": "NOMINAL ESTIMATE",
+        "observedCalls": 1,
+        "missingCalls": 1,
+        "tariffVersion": "test-tariff-v1",
+        "actualBill": "NOT VERIFIED",
+        "limitations": [
+          "nominal estimate, not an actual bill"
+        ]
+      },
+      "new": {
+        "value": 0.00028,
+        "currency": "CNY",
+        "state": "NOMINAL ESTIMATE",
+        "observedCalls": 1,
+        "missingCalls": 1,
+        "tariffVersion": "test-tariff-v1",
+        "actualBill": "NOT VERIFIED",
+        "limitations": [
+          "nominal estimate, not an actual bill"
+        ]
+      },
+      "equal": true
+    },
+    {
+      "name": "invalid startedAt",
+      "old": {
+        "value": null,
+        "currency": "CNY",
+        "state": "NOMINAL ESTIMATE",
+        "observedCalls": 0,
+        "missingCalls": 1,
+        "tariffVersion": "test-tariff-v1",
+        "actualBill": "NOT VERIFIED",
+        "limitations": [
+          "nominal estimate, not an actual bill"
+        ]
+      },
+      "new": {
+        "value": null,
+        "currency": "CNY",
+        "state": "NOMINAL ESTIMATE",
+        "observedCalls": 0,
+        "missingCalls": 1,
+        "tariffVersion": "test-tariff-v1",
+        "actualBill": "NOT VERIFIED",
+        "limitations": [
+          "nominal estimate, not an actual bill"
+        ]
+      },
+      "equal": true
+    },
+    {
+      "name": "negative tokens",
+      "old": {
+        "value": null,
+        "currency": "CNY",
+        "state": "NOMINAL ESTIMATE",
+        "observedCalls": 0,
+        "missingCalls": 1,
+        "tariffVersion": "test-tariff-v1",
+        "actualBill": "NOT VERIFIED",
+        "limitations": [
+          "nominal estimate, not an actual bill"
+        ]
+      },
+      "new": {
+        "value": null,
+        "currency": "CNY",
+        "state": "NOMINAL ESTIMATE",
+        "observedCalls": 0,
+        "missingCalls": 1,
+        "tariffVersion": "test-tariff-v1",
+        "actualBill": "NOT VERIFIED",
+        "limitations": [
+          "nominal estimate, not an actual bill"
+        ]
+      },
+      "equal": true
+    },
+    {
+      "name": "reasoning tokens",
+      "old": {
+        "value": 0.00028,
+        "currency": "CNY",
+        "state": "NOMINAL ESTIMATE",
+        "observedCalls": 1,
+        "missingCalls": 0,
+        "tariffVersion": "test-tariff-v1",
+        "actualBill": "NOT VERIFIED",
+        "limitations": [
+          "nominal estimate, not an actual bill"
+        ]
+      },
+      "new": {
+        "value": 0.00028,
+        "currency": "CNY",
+        "state": "NOMINAL ESTIMATE",
+        "observedCalls": 1,
+        "missingCalls": 0,
+        "tariffVersion": "test-tariff-v1",
+        "actualBill": "NOT VERIFIED",
+        "limitations": [
+          "nominal estimate, not an actual bill"
+        ]
+      },
+      "equal": true
+    },
+    {
+      "name": "model mismatch",
+      "old": {
+        "value": null,
+        "state": "NOT VERIFIED",
+        "observedCalls": 0
+      },
+      "new": {
+        "value": null,
+        "state": "NOT VERIFIED",
+        "observedCalls": 0
+      },
+      "equal": true
+    },
+    {
+      "name": "no tariff",
+      "old": {
+        "value": null,
+        "state": "NOT VERIFIED",
+        "observedCalls": 0
+      },
+      "new": {
+        "value": null,
+        "state": "NOT VERIFIED",
+        "observedCalls": 0
+      },
+      "equal": true
+    }
+  ],
+  "all_equal": true,
+  "compared": 8
+}

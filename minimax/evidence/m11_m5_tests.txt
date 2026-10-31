@@ -1,0 +1,33 @@
+COMMAND: .venv-seekdb\\Scripts\\python.exe -B -m unittest tests.unit.test_m5_evidence_guards -v
+EXIT=0
+test_missing_content_digest_when_expected_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_missing_content_digest_when_expected_fails) ... ok
+test_missing_digest_falls_back_to_exact_content (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_missing_digest_falls_back_to_exact_content) ... ok
+test_non_object_artifact_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_non_object_artifact_fails) ... ok
+test_real_artifact_readback_passes (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_real_artifact_readback_passes) ... ok
+test_wrong_artifact_id_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_wrong_artifact_id_fails) ... ok
+test_wrong_content_digest_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_wrong_content_digest_fails) ... ok
+test_wrong_content_payload_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_wrong_content_payload_fails) ... ok
+test_wrong_content_text_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_wrong_content_text_fails) ... ok
+test_wrong_revision_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_wrong_revision_fails) ... ok
+test_wrong_scope_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_wrong_scope_fails) ... ok
+test_empty_diff_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_empty_diff_fails) ... ok
+test_real_diff_passes (tests.unit.test_m5_evidence_guards.RealDiffTests.test_real_diff_passes) ... ok
+test_string_only_diff_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_string_only_diff_fails) ... ok
+test_tampered_added_line_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_tampered_added_line_fails) ... ok
+test_truncated_diff_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_truncated_diff_fails) ... ok
+test_wrong_after_hash_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_wrong_after_hash_fails) ... ok
+test_wrong_before_hash_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_wrong_before_hash_fails) ... ok
+test_wrong_target_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_wrong_target_fails) ... ok
+test_completed_change_fails (tests.unit.test_m5_evidence_guards.TaskStateTests.test_completed_change_fails) ... ok
+test_context_prior_state_positive_and_negative (tests.unit.test_m5_evidence_guards.TaskStateTests.test_context_prior_state_positive_and_negative) ... ok
+test_real_state_compares_equal (tests.unit.test_m5_evidence_guards.TaskStateTests.test_real_state_compares_equal) ... ok
+test_task_id_change_fails (tests.unit.test_m5_evidence_guards.TaskStateTests.test_task_id_change_fails) ... ok
+test_todo_change_fails (tests.unit.test_m5_evidence_guards.TaskStateTests.test_todo_change_fails) ... ok
+test_verification_change_fails (tests.unit.test_m5_evidence_guards.TaskStateTests.test_verification_change_fails) ... ok
+test_malformed_jsonl_fails (tests.unit.test_m5_evidence_guards.ToolCallTests.test_malformed_jsonl_fails) ... ok
+test_real_messages_counts (tests.unit.test_m5_evidence_guards.ToolCallTests.test_real_messages_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.025s
+
+OK

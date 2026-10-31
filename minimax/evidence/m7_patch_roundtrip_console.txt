@@ -1,0 +1,109 @@
+﻿EXIT=0
+--- STDOUT ---
+{
+  "ok": true,
+  "checks": {
+    "original_diff_unchanged": true,
+    "original_guard_ok": true,
+    "before_bytes": true,
+    "before_sha256": true,
+    "after_bytes": true,
+    "after_sha256": true,
+    "new_patch_written": true,
+    "new_patch_guard_ok": true,
+    "forward_ok": true,
+    "forward_actual_matches_target": true,
+    "reverse_ok": true,
+    "reverse_source_is_forward_result": true,
+    "forward_changed_files_one": true,
+    "reverse_changed_files_one": true,
+    "forward_no_skipped_patch": true,
+    "reverse_no_skipped_patch": true
+  },
+  "target": "examples/target_project/src/metrics.mjs",
+  "original_diff": {
+    "bytes": 6755,
+    "sha256": "daafaa9f8214ed65f4abacba1c6fe00d9554cc51117270b94b77cdca746fc724",
+    "guard_ok": true,
+    "guard_details": {
+      "parse_error": null,
+      "hunks": 1,
+      "plus_paths": [
+        "b/D:/OceanBase-2026/powercontext-minimax/minimax/examples/target_project/src/metrics.mjs"
+      ],
+      "minus_paths": [
+        "a/D:/AI-Fitness/scripts/agent-eval/metrics.mjs"
+      ],
+      "diff_bytes": 6755,
+      "added_lines": 121,
+      "removed_lines": 18,
+      "before_sha256": "23fa4a7e007630a597a099827fcf51bed54c8c4395928fc9b4c228ad732584f9",
+      "after_sha256": "cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d",
+      "before_bytes": 7303,
+      "after_bytes": 10873,
+      "hunk_target_matches": true,
+      "diff_path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\evidence\\m2c_metrics.diff"
+    }
+  },
+  "new_patch": {
+    "bytes": 6440,
+    "sha256": "417084b4f1a990ade73adf0a1bea350372bd5777e85a32747a1223a26369e079",
+    "guard_ok": true,
+    "guard_details": {
+      "parse_error": null,
+      "hunks": 1,
+      "plus_paths": [
+        "b/examples/target_project/src/metrics.mjs"
+      ],
+      "minus_paths": [
+        "a/examples/target_project/src/metrics.mjs"
+      ],
+      "diff_bytes": 6440,
+      "added_lines": 121,
+      "removed_lines": 18,
+      "before_sha256": "23fa4a7e007630a597a099827fcf51bed54c8c4395928fc9b4c228ad732584f9",
+      "after_sha256": "cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d",
+      "before_bytes": 7303,
+      "after_bytes": 10873,
+      "hunk_target_matches": true,
+      "diff_path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\evidence\\m7_metrics_roundtrip.diff"
+    }
+  },
+  "forward": {
+    "ok": true,
+    "stage": "applied",
+    "mode": "forward",
+    "source_bytes": 7303,
+    "source_sha256": "23fa4a7e007630a597a099827fcf51bed54c8c4395928fc9b4c228ad732584f9",
+    "check_exit": 0,
+    "stat_exit": 0,
+    "numstat_exit": 0,
+    "numstat": "121\t18\texamples/target_project/src/metrics.mjs",
+    "changed_files": 1,
+    "no_skipped_patch": true,
+    "stat_output": "examples/target_project/src/metrics.mjs |  139 +++++++++++++++++++++++++++----\n 1 file changed, 121 insertions(+), 18 deletions(-)",
+    "check_output": "",
+    "actual_bytes": 10873,
+    "actual_sha256": "cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d",
+    "expected_sha256": "cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d"
+  },
+  "reverse": {
+    "ok": true,
+    "stage": "applied",
+    "mode": "reverse",
+    "source_bytes": 10873,
+    "source_sha256": "cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d",
+    "check_exit": 0,
+    "stat_exit": 0,
+    "numstat_exit": 0,
+    "numstat": "18\t121\texamples/target_project/src/metrics.mjs",
+    "changed_files": 1,
+    "no_skipped_patch": true,
+    "stat_output": "examples/target_project/src/metrics.mjs |  139 ++++---------------------------\n 1 file changed, 18 insertions(+), 121 deletions(-)",
+    "check_output": "",
+    "actual_bytes": 7303,
+    "actual_sha256": "23fa4a7e007630a597a099827fcf51bed54c8c4395928fc9b4c228ad732584f9",
+    "expected_sha256": "23fa4a7e007630a597a099827fcf51bed54c8c4395928fc9b4c228ad732584f9"
+  }
+}
+--- STDERR ---

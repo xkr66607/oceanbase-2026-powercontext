@@ -1,0 +1,178 @@
+﻿diff --git "a/D:\\AI-Fitness\\scripts\\agent-eval\\metrics.mjs" "b/D:\\OceanBase-2026\\powercontext-minimax\\minimax\\examples\\target_project\\src\\metrics.mjs"
+index 33202e7c..db9fd762 100644
+--- "a/D:\\AI-Fitness\\scripts\\agent-eval\\metrics.mjs"
++++ "b/D:\\OceanBase-2026\\powercontext-minimax\\minimax\\examples\\target_project\\src\\metrics.mjs"
+@@ -7,52 +7,155 @@ export function distribution(values) {
+   return {
+     samples: n,
+     mean: n ? sorted.reduce((a, b) => a + b, 0) / n : null,
+     p50: n ? sorted[Math.ceil(0.5 * n) - 1] : null,
+     p95: n ? sorted[Math.ceil(0.95 * n) - 1] : null,
+     method: 'nearest-rank',
+   };
+ }
++// R1 — a row is usable only with a valid startedAt and non-negative safe-integer
++// input_tokens / output_tokens. Missing or malformed usage is never read as zero.
++function usableUsage(p) {
++  const input = p.usage?.input_tokens,
++    output = p.usage?.output_tokens;
++  const at = Date.parse(p.startedAt);
++  if (
++    !Number.isSafeInteger(input) ||
++    input < 0 ||
++    !Number.isSafeInteger(output) ||
++    output < 0 ||
++    !Number.isFinite(at)
++  )
++    return null;
++  return { input, output, at };
++}
++// R3 — one row cost under the same Beijing busy/idle hour rules as estimateCost.
++// reasoning_tokens is never charged separately.
++function rowCost({ input, output, at }, tariff) {
++  const hour = new Date(at + 8 * 3600000).getUTCHours();
++  const busy = hour >= tariff.busyHoursBeijing[0] && hour < tariff.busyHoursBeijing[1];
++  return (
++    (input * (busy ? tariff.busyInputPerMillion : tariff.idleInputPerMillion) +
++      output * (busy ? tariff.busyOutputPerMillion : tariff.idleOutputPerMillion)) /
++    1e6
++  );
++}
++// R3 — monetary values are rounded to 9 decimal places.
++function roundMoney(value) {
++  return Math.round(value * 1e9) / 1e9;
++}
+ export function estimateCost(providers, tariff, model) {
+   if (!tariff || tariff.model !== model)
+     return { value: null, state: 'NOT VERIFIED', observedCalls: 0 };
+   let value = 0,
+     observedCalls = 0;
+   for (const p of providers) {
+-    const input = p.usage?.input_tokens,
+-      output = p.usage?.output_tokens;
+-    const at = Date.parse(p.startedAt);
+-    if (
+-      !Number.isSafeInteger(input) ||
+-      input < 0 ||
+-      !Number.isSafeInteger(output) ||
+-      output < 0 ||
+-      !Number.isFinite(at)
+-    )
+-      continue;
+-    const hour = new Date(at + 8 * 3600000).getUTCHours();
+-    const busy = hour >= tariff.busyHoursBeijing[0] && hour < tariff.busyHoursBeijing[1];
+-    value +=
+-      (input * (busy ? tariff.busyInputPerMillion : tariff.idleInputPerMillion) +
+-        output * (busy ? tariff.busyOutputPerMillion : tariff.idleOutputPerMillion)) /
+-      1e6;
++    const usage = usableUsage(p);
++    if (!usage) continue;
++    value += rowCost(usage, tariff);
+     observedCalls++;
+   }
+   return {
+-    value: observedCalls ? Math.round(value * 1e9) / 1e9 : null,
++    value: observedCalls ? roundMoney(value) : null,
+     currency: tariff.currency,
+     state: 'NOMINAL ESTIMATE',
+     observedCalls,
+     missingCalls: providers.length - observedCalls,
+     tariffVersion: tariff.version,
+     actualBill: 'NOT VERIFIED',
+     limitations: tariff.limitations,
+   };
+ }
++// Forecast agent-call cost for planned calls (spec:forecast-cost v2).
++// A forecast is never a bill: actualBill is always "NOT VERIFIED", and missing
++// usage is never imputed from another row.
++export function forecastCost(providers, tariff, model, plannedCalls) {
++  const rows = Array.isArray(providers) ? providers : [];
++  // R2 — tariff identity. Without a matching tariff there is no forecast at all.
++  if (!tariff || tariff.model !== model) {
++    return {
++      state: 'NOT VERIFIED',
++      value: null,
++      lowerBound: null,
++      currency: null,
++      observedCalls: 0,
++      missingCalls: 0,
++      plannedCalls: null,
++      coverage: null,
++      reason: 'TARIFF_MODEL_MISMATCH',
++      tariffVersion: null,
++      limitations: null,
++      actualBill: 'NOT VERIFIED',
++    };
++  }
++  const usable = [];
++  for (const p of rows) {
++    const usage = usableUsage(p);
++    if (usage) usable.push(usage);
++  }
++  const observedCalls = usable.length;
++  const missingCalls = rows.length - observedCalls;
++  const coverage = rows.length ? observedCalls / rows.length : 0;
++  // R5 — the plan must be a safe integer and must cover every observed call.
++  if (!Number.isSafeInteger(plannedCalls) || plannedCalls < observedCalls) {
++    return {
++      state: 'INVALID',
++      value: null,
++      lowerBound: null,
++      currency: tariff.currency ?? null,
++      observedCalls,
++      missingCalls,
++      plannedCalls: null,
++      coverage,
++      reason: 'INVALID_PLANNED_CALLS',
++      tariffVersion: tariff.version ?? null,
++      limitations: tariff.limitations ?? null,
++      actualBill: 'NOT VERIFIED',
++    };
++  }
++  // R4 — nothing observed means no number at all, not a zero.
++  if (observedCalls === 0) {
++    return {
++      state: 'NOT VERIFIED',
++      value: null,
++      lowerBound: null,
++      currency: tariff.currency ?? null,
++      observedCalls: 0,
++      missingCalls,
++      plannedCalls: null,
++      coverage: 0,
++      reason: 'NO_OBSERVED_USAGE',
++      tariffVersion: tariff.version ?? null,
++      limitations: tariff.limitations ?? null,
++      actualBill: 'NOT VERIFIED',
++    };
++  }
++  // R3 — mean observed cost per usable call, projected over the planned calls.
++  const observedTotal = usable.reduce((sum, usage) => sum + rowCost(usage, tariff), 0);
++  const meanPerCall = observedTotal / observedCalls;
++  const forecast = roundMoney(meanPerCall * plannedCalls);
++  const complete = missingCalls === 0;
++  return {
++    // R6 — full coverage gives an exact projection; R7 — partial coverage never
++    // does, it only carries a lower bound.
++    state: complete ? 'ESTIMATE' : 'PARTIAL',
++    value: complete ? forecast : null,
++    lowerBound: forecast,
++    currency: tariff.currency ?? null,
++    observedCalls,
++    missingCalls,
++    plannedCalls,
++    coverage: complete ? 1 : coverage,
++    ...(complete ? {} : { reason: 'MISSING_USAGE' }),
++    tariffVersion: tariff.version ?? null,
++    limitations: tariff.limitations ?? null,
++    actualBill: 'NOT VERIFIED',
++  };
++}
+ function rate(values) {
+   const observed = values.filter((v) => typeof v === 'boolean');
+   const passed = observed.filter(Boolean).length;
+   return {
+     numerator: passed,
+     denominator: observed.length,
+     rate: observed.length ? passed / observed.length : null,
+   };

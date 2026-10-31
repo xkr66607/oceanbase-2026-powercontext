@@ -1,0 +1,15 @@
+[project]
+name = "minimax-sdd-context"
+version = "0.1.0"
+description = "MiniMax SDD context module: versioned specs, evidence retrieval, task-state assembly"
+requires-python = ">=3.12"
+dependencies = [
+    "pylibseekdb==1.4.0.post2",
+    "PyMySQL==1.2.3",
+]
+
+[tool.minimax]
+# SeekDB is embedded (pylibseekdb, not a service). PowerContext is reached
+# through its HTTP API and is an external dependency, not installed here.
+architecture = "scheme-b"
+spec_source_id = "spec:forecast-cost"

@@ -1,0 +1,38 @@
+=== M3 verification ===
+[PASS] environment/python-3.12: Python 3.12.9
+[PASS] environment/node-version: v24.15.0
+[PASS] dependency/imports: pylibseekdb + pymysql import successfully
+[PASS] dependency/pip-check: No broken requirements found.
+[PASS] evidence/required-files: all required files present
+[PASS] evidence/minimax-session-id: mvs_2dca9aea83b6443cb0c3a8d72f2253ab
+[PASS] evidence/minimax-model: models=['MiniMax-M3.1-Flash'] providers=['minimax']
+[PASS] evidence/minimax-messages: 45 messages
+[PASS] evidence/minimax-task-input: 7199 chars
+[PASS] evidence/target-hash: cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d
+[PASS] evidence/target-test-hash: 094cc34ac86d191f54f25796b2b9e2057754244b1d79d7716ae614ff707eeb45
+[PASS] evidence/regression-test-hash: 910f6ed7eeecfe380ad171c4decd59c81be9ff9cf93149dca6e7701cdaa68b43
+[PASS] evidence/spec-hashes: v1/v2 hashes match
+[PASS] evidence/no-test-weakening: weak markers=0; files=['target', 'regression']
+[PASS] evidence/red-baseline: 6 failed / exit 1
+[PASS] evidence/green-result: 10 passed / exit 0
+[PASS] evidence/real-diff: 6557 bytes
+[PASS] evidence/m2-pass-verdict: M2 report and six-item matrix present
+[PASS] seekdb/v1-v2-demo: {"v1_available": true, "v1_context_uses_v1": true, "v2_imported": true, "v2_only_retrieval": true, "v2_context_uses_v2": true, "v1_superseded": true, "code_evidence_present": true, "test_evidence_present": true}
+[PASS] seekdb/v2-only-retrieval: 3 rows
+[PASS] context/v2-bundle: v2 + code + tests
+[PASS] seekdb/actual-query: distances=[0.487053, 0.501316, 0.508576]
+[PASS] tests/python-unit: exit 0; OK
+[PASS] tests/node-full: exit 0; pass 10; fail 0
+[PASS] tests/node-target: exit 0; pass 6; fail 0
+[PASS] tests/node-regression: exit 0; pass 4; fail 0
+[PASS] static/no-weakened-tests: {"skip": 0, "only": 0, "todo": 0, "assert_ok_true": 0, "assert_true_true": 0}
+[PASS] format/node-syntax: metrics.mjs:ok; forecast-cost.test.mjs:ok; metrics.test.mjs:ok
+[PASS] format/python-compile: compileall ok
+[PASS] format/utf8: 10/10 UTF-8 files
+[PASS] powercontext/init: exit 0
+[PASS] powercontext/resume: exit 0
+[PASS] powercontext/verify: exit 0
+[PASS] powercontext/state-reused: {"second_task_loaded": true, "artifact_get_matches": true, "completed_preserved": true, "todo_preserved": true, "verification_preserved": true, "context_ready": true, "context_contains_task_one": true, "context_contains_task_two": true}
+OVERALL=PASS EXIT=0
+RESULT=evidence\m3_acceptance_result.json
+VERIFY EXIT=0

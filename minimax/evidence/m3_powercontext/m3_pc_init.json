@@ -1,0 +1,106 @@
+{
+  "mode": "init",
+  "action": "created_scope",
+  "scope": {
+    "scope_id": "scp_245h3ynqgtc8cv5przp3pt7rnm",
+    "title": "MiniMax M3 live task state",
+    "summary": "M3 fresh-scope round trip: SeekDB owns specs; PowerContext owns task state.",
+    "parent_scope_id": null,
+    "context_references": [],
+    "external_references": [],
+    "version": 1
+  },
+  "artifact_id": "art_87e618efa5bc45a39fdf516a62bf133f",
+  "revision": 1,
+  "sequence": 1,
+  "task_id": "m3-task-001",
+  "process": {
+    "mode": "init",
+    "pid": 13272,
+    "python": "3.12.9",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "started_at": "2026-10-31T05:14:56+00:00",
+    "state_file": ".data\\m3_powercontext.json",
+    "out_dir": "evidence\\m3_powercontext"
+  },
+  "requests": [
+    {
+      "started_at": "2026-10-31T05:14:56+00:00",
+      "finished_at": "2026-10-31T05:14:56+00:00",
+      "method": "POST",
+      "path": "/v1/scopes",
+      "status": 201,
+      "request_id": "abc70540bb1f4dfb",
+      "etag": null,
+      "request_body": {
+        "idempotency_key": "minimax-m3-scope-2026-10-31T05:14:56+00:00",
+        "title": "MiniMax M3 live task state",
+        "summary": "M3 fresh-scope round trip: SeekDB owns specs; PowerContext owns task state."
+      },
+      "response": {
+        "scope_id": "scp_245h3ynqgtc8cv5przp3pt7rnm",
+        "title": "MiniMax M3 live task state",
+        "summary": "M3 fresh-scope round trip: SeekDB owns specs; PowerContext owns task state.",
+        "parent_scope_id": null,
+        "context_references": [],
+        "external_references": [],
+        "version": 1
+      },
+      "response_bytes": 254
+    },
+    {
+      "started_at": "2026-10-31T05:14:56+00:00",
+      "finished_at": "2026-10-31T05:14:56+00:00",
+      "method": "POST",
+      "path": "/v1/atomic-memory/list",
+      "status": 200,
+      "request_id": "8bbefe3673aa1447",
+      "etag": null,
+      "request_body": {
+        "scope_id": "scp_245h3ynqgtc8cv5przp3pt7rnm",
+        "kind": "minimax.task-state.v1",
+        "limit": 100
+      },
+      "response": {
+        "items": [],
+        "next_cursor": null
+      },
+      "response_bytes": 31
+    },
+    {
+      "started_at": "2026-10-31T05:14:56+00:00",
+      "finished_at": "2026-10-31T05:14:56+00:00",
+      "method": "POST",
+      "path": "/v1/scopes/scp_245h3ynqgtc8cv5przp3pt7rnm/artifacts",
+      "status": 201,
+      "request_id": "bc9e9d21cbedcaae",
+      "etag": "\"revision:1\"",
+      "request_body": {
+        "family": "atomic-memory",
+        "content": {
+          "schema": "powercontext.atomic-memory.v1",
+          "kind": "minimax.task-state.v1",
+          "text": "{\"schema\":\"minimax.task-state.v1\",\"task_id\":\"m3-task-001\",\"objective\":\"Prove M3 task state survives a context-module restart and is reused\",\"status\":\"in_progress\",\"spec_source_id\":\"spec:forecast-cost\",\"spec_version\":2,\"completed\":[\"environment checked: isolated Python and SeekDB\",\"SeekDB v1/v2 evidence imported\"],\"todos\":[\"restart the context module process\",\"reload task state through PowerContext\",\"use it in the next task\"],\"verification\":[{\"name\":\"seekdb-v2-active\",\"status\":\"PASS\",\"command\":\"scripts/demo_cli.py upgrade\",\"output_excerpt\":\"active_version=2\",\"recorded_at\":\"2026-10-31T05:14:56+00:00\"}],\"changed_files\":[],\"context_snapshot\":{\"seekdb\":\"m3-demo\",\"active_spec_version\":2},\"sequence\":1,\"previous_artifact_id\":null,\"updated_at\":\"2026-10-31T05:14:56+00:00\"}"
+        }
+      },
+      "response": {
+        "scope_id": "scp_245h3ynqgtc8cv5przp3pt7rnm",
+        "family": "atomic-memory",
+        "artifact_id": "art_87e618efa5bc45a39fdf516a62bf133f",
+        "revision": 1,
+        "sources": [
+          {
+            "source_type": "content",
+            "source_id": "src_6afa784a7cd94b778e611271db759986"
+          }
+        ],
+        "artifacts": []
+      },
+      "response_bytes": 240
+    }
+  ],
+  "assertions": {
+    "scope_created": true,
+    "artifact_created": true
+  }
+}

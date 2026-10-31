@@ -1,0 +1,3 @@
+﻿python -B -m compileall -q context_module scripts tests
+EXIT=0
+(no output on success)

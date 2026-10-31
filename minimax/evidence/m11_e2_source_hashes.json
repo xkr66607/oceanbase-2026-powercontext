@@ -1,0 +1,174 @@
+{
+  "schema": "minimax.m11.e2_source_hashes.v1",
+  "generated_at": "2026-10-31T12:41:39+00:00",
+  "git_head": "52f5f60f08cf7eeda54abcb63cd60d0ca14a2816",
+  "disclaimer": "Post-hoc source snapshot generated after the M9 E2 run; these hashes were not embedded in or recorded by the original E2 execution and must not be described as runtime attestation.",
+  "runtime_evidence_is_historical": true,
+  "source_files": [
+    {
+      "path": "scripts/m3_powercontext_roundtrip.py",
+      "bytes": 15970,
+      "sha256": "f80a51e8bc5588d1ecbcd4c0d995b67492642199acaed0b9679245aaa46d6e3b",
+      "role": "e2_entry"
+    },
+    {
+      "path": "scripts/evidence_guards.py",
+      "bytes": 18350,
+      "sha256": "0897841510ad16ebdde9f5ad1d9922d5892859eeefafffafef2f53585911f483",
+      "role": "e2_guard_dependency"
+    },
+    {
+      "path": "context_module/__init__.py",
+      "bytes": 251,
+      "sha256": "18ef6dab52ade9dea513bd3171cfa1718af0c1e84fd9499f2d497c67edd1154d",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/adapters/__init__.py",
+      "bytes": 211,
+      "sha256": "6405e22fa1715e09c032b5feb79b3261fb60ba81c4c05bcbaac7f5090776a30c",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/adapters/powercontext/__init__.py",
+      "bytes": 184,
+      "sha256": "7f252a3578421b9b0a5350a0d68549ec8c7381bd14515f0f5625e863abce21b0",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/adapters/powercontext/adapter.py",
+      "bytes": 13128,
+      "sha256": "96741d9c0ae824a820f325e7281f2048c5db7978079a865d9b976ac022b8cbfa",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/adapters/powercontext/in_memory.py",
+      "bytes": 686,
+      "sha256": "ddfc7b96e11fa1728c410ea5befc19209bb8d7452f642080b9954b67649a617a",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/adapters/seekdb/__init__.py",
+      "bytes": 200,
+      "sha256": "a0d22a381e57b997b9b7f47af02dfae6d4f174dfc494147b7d4afef7f46db89e",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/adapters/seekdb/adapter.py",
+      "bytes": 22879,
+      "sha256": "de263dba9d3da2cf07c89b0d3ada7cf705835b4dabb332cc119e93ccc58a85d3",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/adapters/seekdb/in_memory.py",
+      "bytes": 3636,
+      "sha256": "e14963a653143112099bf3d8038c43fad9a4e95fa1f34f8ac802e1b622e194cb",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/api/__init__.py",
+      "bytes": 581,
+      "sha256": "2c321f5b0b4a0427fbd46926898247a7b71ecf7693a627a855b2a86a4c43e79a",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/api/contract.py",
+      "bytes": 1638,
+      "sha256": "de4b8d4680583e8c6ad6e281ed87c384c6e7ce40ccfd3cae0ee89b355aa3bb18",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/api/endpoints.py",
+      "bytes": 2141,
+      "sha256": "b82c2838eb6a3d806ae131a44fa2d3540afa6400a0fbb525987dbd3f6f990e37",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/core/__init__.py",
+      "bytes": 686,
+      "sha256": "f408de114b993584a0f7481b5bde0ad5ab74da5c7f890c8671a4816fce6a562c",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/core/errors.py",
+      "bytes": 841,
+      "sha256": "bdbea89e529b0cadc0171e043c4d9434eceaff5529213eae4646b18ec5f302cf",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/core/models.py",
+      "bytes": 3412,
+      "sha256": "198205d5d5683a0b8cac6d1f795afd12dc17a39439c67582fa67412891c2b722",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/core/ports.py",
+      "bytes": 2146,
+      "sha256": "1e465854aec53b9413ea337488d31053a15921380a27455b3e47e740c5f05de3",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/ingestion/__init__.py",
+      "bytes": 208,
+      "sha256": "a9c2cc3421f2e4777790616d21ea346688b9c97fb43435483937f24c5a890ebc",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/ingestion/service.py",
+      "bytes": 1392,
+      "sha256": "57061eb1e77c14fd3a59e530f060135473697cb6dcabe0bb45e2fe52cf817302",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/ingestion/spec_parser.py",
+      "bytes": 2452,
+      "sha256": "bd590a836c97f892df43cfc277eb35111a7310a37a7274f099fdd8593df3aaca",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/retrieval/__init__.py",
+      "bytes": 112,
+      "sha256": "02302d065670daf7c7590becbe1f6208d993df3f4e4169a460443d5db6705f89",
+      "role": "e2_context_module"
+    },
+    {
+      "path": "context_module/retrieval/context_builder.py",
+      "bytes": 5795,
+      "sha256": "79ff99f33b82fd5cfaa99a55668922f6fc938776d908098a7e711133556b64b5",
+      "role": "e2_context_module"
+    }
+  ],
+  "source_file_count": 22,
+  "e2_evidence": [
+    {
+      "path": "evidence/m9_e2_three_process.json",
+      "bytes": 4129,
+      "sha256": "21b00f92693d83889c311a966c00726b61cb930cb8a30903a6426ce370821804",
+      "role": "m9_e2_raw_evidence"
+    },
+    {
+      "path": "evidence/m9_e2/m3_pc_init.json",
+      "bytes": 6602,
+      "sha256": "afa2e66d29461b2e63fb44bc202d2f18d0cd4ba24bbeac47e0f8d7a86184487f",
+      "role": "m9_e2_raw_evidence"
+    },
+    {
+      "path": "evidence/m9_e2/m3_pc_resume.json",
+      "bytes": 14551,
+      "sha256": "1571ee2a18f71db35ed712b2b53ea23d0d14624902187b23073b17a03d957f54",
+      "role": "m9_e2_raw_evidence"
+    },
+    {
+      "path": "evidence/m9_e2/m3_pc_verify.json",
+      "bytes": 19327,
+      "sha256": "0e81e0d6064084d515945a12bc0e7edcc27945c0446823565620735c34cb9142",
+      "role": "m9_e2_raw_evidence"
+    }
+  ],
+  "e2_evidence_count": 4,
+  "checks": {
+    "all_source_files_hashed": true,
+    "e2_evidence_present": true
+  },
+  "ok": true
+}

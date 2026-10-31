@@ -1,0 +1,18 @@
+test_reimported_v2_is_the_only_context_spec (tests.integration.test_spec_update_flow.SpecUpdateFlowTest.test_reimported_v2_is_the_only_context_spec) ... ok
+test_endpoint_table_covers_the_m1_contract (tests.unit.test_api_contract.ApiContractTest.test_endpoint_table_covers_the_m1_contract) ... ok
+test_health_and_ingest_shapes_are_serializable (tests.unit.test_api_contract.ApiContractTest.test_health_and_ingest_shapes_are_serializable) ... ok
+test_task_save_request_carries_state_without_a_db_dependency (tests.unit.test_api_contract.ApiContractTest.test_task_save_request_carries_state_without_a_db_dependency) ... ok
+test_bundle_contains_spec_code_test_and_task_state (tests.unit.test_context_builder.ContextBuilderTest.test_bundle_contains_spec_code_test_and_task_state) ... ok
+test_missing_code_or_test_is_a_hard_error (tests.unit.test_context_builder.ContextBuilderTest.test_missing_code_or_test_is_a_hard_error) ... ok
+test_response_contract_is_json_ready (tests.unit.test_context_builder.ContextBuilderTest.test_response_contract_is_json_ready) ... ok
+test_task_bound_to_another_spec_is_rejected (tests.unit.test_context_builder.ContextBuilderTest.test_task_bound_to_another_spec_is_rejected) ... ok
+test_history_can_be_inspected_but_is_not_active (tests.unit.test_spec_versions.SpecVersionTest.test_history_can_be_inspected_but_is_not_active) ... ok
+test_reimporting_an_old_version_is_rejected (tests.unit.test_spec_versions.SpecVersionTest.test_reimporting_an_old_version_is_rejected) ... ok
+test_updated_content_is_used_not_the_old_content (tests.unit.test_spec_versions.SpecVersionTest.test_updated_content_is_used_not_the_old_content) ... ok
+test_v1_and_v2_share_the_same_source_id (tests.unit.test_spec_versions.SpecVersionTest.test_v1_and_v2_share_the_same_source_id) ... ok
+test_v2_replaces_v1_as_active_and_keeps_v1_auditable (tests.unit.test_spec_versions.SpecVersionTest.test_v2_replaces_v1_as_active_and_keeps_v1_auditable) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.012s
+
+OK

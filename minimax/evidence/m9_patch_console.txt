@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "checks": {
+    "original_diff_unchanged": true,
+    "original_guard_ok": true,
+    "m7_patch_preserved": true,
+    "real_repo_root_has_target": true,
+    "real_target_path_from_git": true,
+    "temp_copy_matches_real_layout": true,
+    "before_bytes": true,
+    "before_sha256": true,
+    "after_bytes": true,
+    "after_sha256": true,
+    "new_patch_written": true,
+    "new_patch_guard_ok": true,
+    "new_patch_uses_repo_path": true,
+    "forward_ok": true,
+    "forward_check_exit_zero": true,
+    "forward_changed_files_one": true,
+    "forward_stat_one_file": true,
+    "forward_no_skipped_patch": true,
+    "forward_actual_matches_target": true,
+    "forward_after_bytes": true,
+    "reverse_ok": true,
+    "reverse_check_exit_zero": true,
+    "reverse_changed_files_one": true,
+    "reverse_stat_one_file": true,
+    "reverse_no_skipped_patch": true,
+    "reverse_restored_source": true,
+    "reverse_restored_bytes": true,
+    "copy_seeded_before": true,
+    "forward_wrote_copy": true,
+    "reverse_restored_copy": true
+  },
+  "repo_root": "D:\\OceanBase-2026\\powercontext-minimax",
+  "target_rel": "minimax/examples/target_project/src/metrics.mjs",
+  "target_real_path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\examples\\target_project\\src\\metrics.mjs",
+  "original_diff": {
+    "bytes": 6755,
+    "sha256": "daafaa9f8214ed65f4abacba1c6fe00d9554cc51117270b94b77cdca746fc724",
+    "guard_ok": true
+  },
+  "new_patch": {
+    "bytes": 6472,
+    "sha256": "3bc964d0859dc2dde8b6813338d85ab728d5cd648ba20299a6269dd52de2f3a5",
+    "guard_ok": true
+  },
+  "m7_patch": {
+    "bytes": 6440,
+    "sha256": "417084b4f1a990ade73adf0a1bea350372bd5777e85a32747a1223a26369e079"
+  },
+  "forward": {
+    "ok": true,
+    "stage": "applied",
+    "mode": "forward",
+    "check_exit": 0,
+    "stat_exit": 0,
+    "numstat_exit": 0,
+    "numstat": "121\t18\tminimax/examples/target_project/src/metrics.mjs",
+    "stat": "minimax/examples/target_project/src/metrics.mjs |  139 ++++++++++++++++++++---\n 1 file changed, 121 insertions(+), 18 deletions(-)",
+    "changed_files": 1,
+    "stat_one_file": true,
+    "no_skipped_patch": true,
+    "actual_bytes": 10873,
+    "actual_sha256": "cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d"
+  },
+  "reverse": {
+    "ok": true,
+    "stage": "applied",
+    "mode": "reverse",
+    "check_exit": 0,
+    "stat_exit": 0,
+    "numstat_exit": 0,
+    "numstat": "18\t121\tminimax/examples/target_project/src/metrics.mjs",
+    "stat": "minimax/examples/target_project/src/metrics.mjs |  139 +++--------------------\n 1 file changed, 18 insertions(+), 121 deletions(-)",
+    "changed_files": 1,
+    "stat_one_file": true,
+    "no_skipped_patch": true,
+    "actual_bytes": 7303,
+    "actual_sha256": "23fa4a7e007630a597a099827fcf51bed54c8c4395928fc9b4c228ad732584f9"
+  }
+}

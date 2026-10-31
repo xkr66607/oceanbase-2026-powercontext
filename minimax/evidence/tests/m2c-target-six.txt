@@ -1,0 +1,17 @@
+$ node --test tests/forecast-cost.test.mjs
+✔ forecastCost is implemented (0.4908ms)
+✔ complete coverage produces one exact planned-call estimate (0.2544ms)
+✔ incomplete coverage is partial and never an exact value (0.0963ms)
+✔ no observed usage is NOT VERIFIED rather than a fabricated number (0.1259ms)
+✔ planned calls below observed calls are rejected as invalid (0.1116ms)
+✔ tariff/model mismatch is NOT VERIFIED even with valid usage (0.0771ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.0143
+
+[exit code: 0]

@@ -1,0 +1,7 @@
+$ D:\OceanBase-2026\powercontext-minimax\minimax\.venv-seekdb\Scripts\python.exe -B scripts/m3_powercontext_roundtrip.py init --state-file D:\tmp\m7-e2-no-token-state.json --out-dir D:\tmp\m7-e2-no-token-out --prefix m7_e2
+EXIT=1
+--- STDOUT ---
+
+--- STDERR ---
+POWERCONTEXT_ACCESS_TOKEN is required
+

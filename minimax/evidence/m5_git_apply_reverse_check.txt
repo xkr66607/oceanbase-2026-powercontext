@@ -1,0 +1,3 @@
+﻿git apply --reverse --check --unsafe-paths -- evidence/m2c_metrics.diff
+EXIT=0
+(no output on success)

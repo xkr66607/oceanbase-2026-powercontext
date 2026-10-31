@@ -1,0 +1,18 @@
+✔ forecastCost is implemented (0.8313ms)
+✔ complete coverage produces one exact planned-call estimate (0.4247ms)
+✔ incomplete coverage is partial and never an exact value (0.1617ms)
+✔ no observed usage is NOT VERIFIED rather than a fabricated number (0.2016ms)
+✔ planned calls below observed calls are rejected as invalid (0.182ms)
+✔ tariff/model mismatch is NOT VERIFIED even with valid usage (0.1195ms)
+✔ nearest-rank excludes unobserved data and keeps real zero (2.4826ms)
+✔ usage gaps stay missing, reasoning is not added to output, and fixture is not accuracy (1.071ms)
+✔ old incompatible evidence and new failures cannot become claimed improvement (2.2039ms)
+✔ nominal cost respects Beijing hours, missing usage, and no duplicate reasoning charge (0.5095ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.2817

@@ -1,0 +1,24 @@
+COMMAND=node --test
+CWD=D:\OceanBase-2026\powercontext-minimax\minimax\examples\target_project
+EXIT=0
+--- STDOUT ---
+✔ forecastCost is implemented (1.0165ms)
+✔ complete coverage produces one exact planned-call estimate (0.3988ms)
+✔ incomplete coverage is partial and never an exact value (0.147ms)
+✔ no observed usage is NOT VERIFIED rather than a fabricated number (0.2015ms)
+✔ planned calls below observed calls are rejected as invalid (0.1681ms)
+✔ tariff/model mismatch is NOT VERIFIED even with valid usage (0.1114ms)
+✔ nearest-rank excludes unobserved data and keeps real zero (2.3297ms)
+✔ usage gaps stay missing, reasoning is not added to output, and fixture is not accuracy (0.6338ms)
+✔ old incompatible evidence and new failures cannot become claimed improvement (1.3321ms)
+✔ nominal cost respects Beijing hours, missing usage, and no duplicate reasoning charge (0.2802ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.2971
+
+--- STDERR ---

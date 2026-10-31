@@ -1,0 +1,18 @@
+COMMAND=node --test tests/metrics.test.mjs
+CWD=D:\OceanBase-2026\powercontext-minimax\minimax\examples\target_project
+EXIT=0
+--- STDOUT ---
+✔ nearest-rank excludes unobserved data and keeps real zero (1.2324ms)
+✔ usage gaps stay missing, reasoning is not added to output, and fixture is not accuracy (0.5489ms)
+✔ old incompatible evidence and new failures cannot become claimed improvement (1.2114ms)
+✔ nominal cost respects Beijing hours, missing usage, and no duplicate reasoning charge (0.2832ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.6241
+
+--- STDERR ---

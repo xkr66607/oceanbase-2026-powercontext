@@ -1,0 +1,21 @@
+$ node --test
+✔ forecastCost is implemented (0.4791ms)
+✔ complete coverage produces one exact planned-call estimate (0.2734ms)
+✔ incomplete coverage is partial and never an exact value (0.093ms)
+✔ no observed usage is NOT VERIFIED rather than a fabricated number (0.1492ms)
+✔ planned calls below observed calls are rejected as invalid (0.1233ms)
+✔ tariff/model mismatch is NOT VERIFIED even with valid usage (0.0851ms)
+✔ nearest-rank excludes unobserved data and keeps real zero (0.882ms)
+✔ usage gaps stay missing, reasoning is not added to output, and fixture is not accuracy (0.419ms)
+✔ old incompatible evidence and new failures cannot become claimed improvement (1.1771ms)
+✔ nominal cost respects Beijing hours, missing usage, and no duplicate reasoning charge (0.2227ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.466
+
+[exit code: 0]

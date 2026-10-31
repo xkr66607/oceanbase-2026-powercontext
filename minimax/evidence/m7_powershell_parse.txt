@@ -1,0 +1,7 @@
+﻿PS1_FILES=5
+OK D:\OceanBase-2026\powercontext-minimax\minimax\.venv-seekdb\Scripts\Activate.ps1
+OK D:\OceanBase-2026\powercontext-minimax\minimax\scripts\reset-demo.ps1
+OK D:\OceanBase-2026\powercontext-minimax\minimax\scripts\run-demo.ps1
+OK D:\OceanBase-2026\powercontext-minimax\minimax\scripts\setup.ps1
+OK D:\OceanBase-2026\powercontext-minimax\minimax\scripts\verify-all.ps1
+FAIL_COUNT=0

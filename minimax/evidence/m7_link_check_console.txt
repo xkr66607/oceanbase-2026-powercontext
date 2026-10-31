@@ -1,0 +1,8 @@
+$ D:\OceanBase-2026\powercontext-minimax\minimax\.venv-seekdb\Scripts\python.exe -B scripts/check_evidence_links.py
+EXIT=0
+--- STDOUT ---
+CHECKED_MARKDOWN=36
+BROKEN_LINKS=0
+
+--- STDERR ---
+

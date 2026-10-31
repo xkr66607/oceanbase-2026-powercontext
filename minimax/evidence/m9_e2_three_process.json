@@ -1,0 +1,137 @@
+{
+  "ok": true,
+  "layer": "E2",
+  "real_powercontext_api": true,
+  "mock_service": false,
+  "transport": "VM-local 127.0.0.1:18000; repository code copied to VM /tmp; SSH transport; no token in command line or evidence",
+  "ssh_local_forwarding": "administratively prohibited; not used",
+  "vm": {
+    "host": "xkr@192.168.253.128",
+    "health_http": 200,
+    "python": "3.10.12"
+  },
+  "credential_source": "VM ~/services/powercontext/powercontext.env (value never persisted)",
+  "stages": {
+    "init": {
+      "exit": 0,
+      "stdout_bytes": 6446,
+      "stderr_bytes": 0
+    },
+    "resume": {
+      "exit": 0,
+      "stdout_bytes": 14256,
+      "stderr_bytes": 0
+    },
+    "verify": {
+      "exit": 0,
+      "stdout_bytes": 18948,
+      "stderr_bytes": 0
+    }
+  },
+  "pids": [
+    36568,
+    36621,
+    36680
+  ],
+  "distinct_pids": 3,
+  "scope_id": "scp_78kcsbcpg6ypfjpz7ebfasvcn5",
+  "artifact_one": "art_0eee3a29d3454ce6b9b316a961696377",
+  "artifact_two": "art_8f78cf8034f74d32917c3e1607526490",
+  "revision_one": 1,
+  "revision_two": 1,
+  "init_assertions": {
+    "scope_created": true,
+    "artifact_created": true,
+    "artifact_readback_matches": true
+  },
+  "resume_assertions": {
+    "prior_loaded": true,
+    "prior_state_matches_expected": true,
+    "prior_artifact_known": true,
+    "context_ready": true,
+    "context_contains_prior_artifact": true,
+    "next_artifact_created": true,
+    "artifact_readback_matches": true
+  },
+  "verify_assertions": {
+    "second_task_loaded": true,
+    "artifact_get_matches": true,
+    "state_structurally_preserved": true,
+    "completed_preserved": true,
+    "todo_preserved": true,
+    "verification_preserved": true,
+    "task_id_preserved": true,
+    "context_snapshot_preserved": true,
+    "context_uses_prior_state": true,
+    "context_ready": true,
+    "context_contains_task_one": true,
+    "context_contains_task_two": true
+  },
+  "state_checks": {
+    "task_id": true,
+    "objective": true,
+    "status": true,
+    "spec_source_id": true,
+    "spec_version": true,
+    "completed": true,
+    "todo": true,
+    "verification": true,
+    "changed_files": true,
+    "context_snapshot": true
+  },
+  "artifact_checks": {
+    "fetched_object": true,
+    "artifact_id": true,
+    "scope_id": true,
+    "family": true,
+    "revision": true,
+    "content": true,
+    "content_payload": true,
+    "content_digest_matches_content": true,
+    "content_digest": true
+  },
+  "artifact_check_details": {
+    "artifact_id": {
+      "expected": "art_8f78cf8034f74d32917c3e1607526490",
+      "actual": "art_8f78cf8034f74d32917c3e1607526490"
+    },
+    "scope_id": {
+      "expected": "scp_78kcsbcpg6ypfjpz7ebfasvcn5",
+      "actual": "scp_78kcsbcpg6ypfjpz7ebfasvcn5"
+    },
+    "family": {
+      "expected": "atomic-memory",
+      "actual": "atomic-memory"
+    },
+    "revision": {
+      "expected": 1,
+      "actual": 1
+    },
+    "content": {
+      "expected_bytes": 1033,
+      "actual_bytes": 1033
+    },
+    "content_digest": {
+      "expected": "sha256:641d9cb5fc1ee186d94509e9681888925e9311760e5d945f06c27096f252733d",
+      "actual": "sha256:641d9cb5fc1ee186d94509e9681888925e9311760e5d945f06c27096f252733d",
+      "computed_from_content": "sha256:641d9cb5fc1ee186d94509e9681888925e9311760e5d945f06c27096f252733d",
+      "digest_error": null
+    }
+  },
+  "artifact_get_identity": {
+    "scope_id": "scp_78kcsbcpg6ypfjpz7ebfasvcn5",
+    "family": "atomic-memory",
+    "artifact_id": "art_8f78cf8034f74d32917c3e1607526490",
+    "revision": 1,
+    "content_digest": "sha256:641d9cb5fc1ee186d94509e9681888925e9311760e5d945f06c27096f252733d"
+  },
+  "expected_content_digest": "sha256:641d9cb5fc1ee186d94509e9681888925e9311760e5d945f06c27096f252733d",
+  "digest_matches_independent": true,
+  "artifact_content_text_sha256": "e5238fc178717ac9325ce4459dd96acdcde3f68bfdfa098b6d711efd748947f9",
+  "prepare": {
+    "status": "ready",
+    "request_id": "58f4162a6c536cd6",
+    "contains_task_one": true,
+    "contains_task_two": true
+  }
+}

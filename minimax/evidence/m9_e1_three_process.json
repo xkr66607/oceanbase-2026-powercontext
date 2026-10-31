@@ -1,0 +1,126 @@
+{
+  "ok": true,
+  "layer": "E1",
+  "label": "CLI/protocol integration test with mock HTTP service",
+  "mock_http_service": true,
+  "real_powercontext_api": false,
+  "e2_verified": false,
+  "checks": {
+    "server_started": true,
+    "init_exit_zero": true,
+    "resume_exit_zero": true,
+    "verify_exit_zero": true,
+    "all_init_assertions": true,
+    "all_resume_assertions": true,
+    "all_verify_assertions": true,
+    "three_separate_os_processes": true,
+    "three_modes": true,
+    "state_file_exists": true,
+    "state_has_two_artifacts": true,
+    "artifact_ids_persisted": true,
+    "init_scope_and_artifact": true,
+    "resume_loaded_prior_task": true,
+    "resume_loaded_prior_artifact": true,
+    "resume_prior_state_matches": true,
+    "resume_context_used_prior_state": true,
+    "verify_loaded_second_task": true,
+    "verify_state_checks_all_true": true,
+    "verify_artifact_checks_all_true": true,
+    "second_state_context_points_to_first": true,
+    "second_state_completed_prior_work": true,
+    "verify_references_second_artifact": true,
+    "verify_context_contains_both_tasks": true,
+    "mock_store_has_two_artifacts": true,
+    "mock_service_not_real_powercontext": true
+  },
+  "pids": [
+    7548,
+    33652,
+    1864
+  ],
+  "scope_id": "scp_m7_e1_001",
+  "artifact_one": "art_m7_e1_0001",
+  "artifact_two": "art_m7_e1_0002",
+  "state": {
+    "task_one": "m3-task-001",
+    "task_two": "m3-task-002",
+    "artifact_one": "art_m7_e1_0001",
+    "artifact_two": "art_m7_e1_0002"
+  },
+  "clients": [
+    {
+      "mode": "init",
+      "exit_code": 0,
+      "process": {
+        "mode": "init",
+        "pid": 7548,
+        "python": "3.12.9",
+        "platform": "Windows-11-10.0.22621-SP0",
+        "started_at": "2026-10-31T11:59:30+00:00",
+        "state_file": "D:\\tmp\\m7-e1-85kubur9\\state.json",
+        "out_dir": "D:\\tmp\\m7-e1-85kubur9\\out"
+      },
+      "assertions": {
+        "scope_created": true,
+        "artifact_created": true,
+        "artifact_readback_matches": true
+      },
+      "stdout_tail": "       \"created_at\": \"2026-10-31T11:59:30+00:00\"\n      },\n      \"response_bytes\": 201\n    },\n    {\n      \"started_at\": \"2026-10-31T11:59:30+00:00\",\n      \"finished_at\": \"2026-10-31T11:59:30+00:00\",\n      \"method\": \"POST\",\n      \"path\": \"/v1/atomic-memory/list\",\n      \"status\": 200,\n      \"request_id\": \"mock-27f89faa690\",\n      \"etag\": null,\n      \"request_body\": {\n        \"scope_id\": \"scp_m7_e1_001\",\n        \"kind\": \"minimax.task-state.v1\",\n        \"limit\": 100\n      },\n      \"response\": {\n        \"items\": [],\n        \"next_cursor\": null\n      },\n      \"response_bytes\": 34\n    },\n    {\n      \"started_at\": \"2026-10-31T11:59:30+00:00\",\n      \"finished_at\": \"2026-10-31T11:59:30+00:00\",\n      \"method\": \"POST\",\n      \"path\": \"/v1/scopes/scp_m7_e1_001/artifacts\",\n      \"status\": 201,\n      \"request_id\": \"mock-27f89faa690\",\n      \"etag\": null,\n      \"request_body\": {\n        \"family\": \"atomic-memory\",\n        \"content\": {\n          \"schema\": \"powercontext.atomic-memory.v1\",\n          \"kind\": \"minimax.task-state.v1\",\n          \"text\": \"{\\\"schema\\\":\\\"minimax.task-state.v1\\\",\\\"task_id\\\":\\\"m3-task-001\\\",\\\"objective\\\":\\\"Prove M3 task state survives a context-module restart and is reused\\\",\\\"status\\\":\\\"in_progress\\\",\\\"spec_source_id\\\":\\\"spec:forecast-cost\\\",\\\"spec_version\\\":2,\\\"completed\\\":[\\\"environment checked: isolated Python and SeekDB\\\",\\\"SeekDB v1/v2 evidence imported\\\"],\\\"todos\\\":[\\\"restart the context module process\\\",\\\"reload task state through PowerContext\\\",\\\"use it in the next task\\\"],\\\"verification\\\":[{\\\"name\\\":\\\"seekdb-v2-active\\\",\\\"status\\\":\\\"PASS\\\",\\\"command\\\":\\\"scripts/demo_cli.py upgrade\\\",\\\"output_excerpt\\\":\\\"active_version=2\\\",\\\"recorded_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"}],\\\"changed_files\\\":[],\\\"context_snapshot\\\":{\\\"seekdb\\\":\\\"m3-demo\\\",\\\"active_spec_version\\\":2},\\\"sequence\\\":1,\\\"previous_artifact_id\\\":null,\\\"updated_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"}\"\n        }\n      },\n      \"response\": {\n        \"scope_id\": \"scp_m7_e1_001\",\n        \"family\": \"atomic-memory\",\n        \"artifact_id\": \"art_m7_e1_0001\",\n        \"revision\": 1,\n        \"sources\": [],\n        \"artifacts\": []\n      },\n      \"response_bytes\": 136\n    },\n    {\n      \"started_at\": \"2026-10-31T11:59:30+00:00\",\n      \"finished_at\": \"2026-10-31T11:59:30+00:00\",\n      \"method\": \"GET\",\n      \"path\": \"/v1/scopes/scp_m7_e1_001/artifacts/atomic-memory/art_m7_e1_0001\",\n      \"status\": 200,\n      \"request_id\": \"mock-27f89faa690\",\n      \"etag\": null,\n      \"request_body\": null,\n      \"response\": {\n        \"scope_id\": \"scp_m7_e1_001\",\n        \"family\": \"atomic-memory\",\n        \"artifact_id\": \"art_m7_e1_0001\",\n        \"revision\": 1,\n        \"content\": {\n          \"schema\": \"powercontext.atomic-memory.v1\",\n          \"kind\": \"minimax.task-state.v1\",\n          \"text\": \"{\\\"schema\\\":\\\"minimax.task-state.v1\\\",\\\"task_id\\\":\\\"m3-task-001\\\",\\\"objective\\\":\\\"Prove M3 task state survives a context-module restart and is reused\\\",\\\"status\\\":\\\"in_progress\\\",\\\"spec_source_id\\\":\\\"spec:forecast-cost\\\",\\\"spec_version\\\":2,\\\"completed\\\":[\\\"environment checked: isolated Python and SeekDB\\\",\\\"SeekDB v1/v2 evidence imported\\\"],\\\"todos\\\":[\\\"restart the context module process\\\",\\\"reload task state through PowerContext\\\",\\\"use it in the next task\\\"],\\\"verification\\\":[{\\\"name\\\":\\\"seekdb-v2-active\\\",\\\"status\\\":\\\"PASS\\\",\\\"command\\\":\\\"scripts/demo_cli.py upgrade\\\",\\\"output_excerpt\\\":\\\"active_version=2\\\",\\\"recorded_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"}],\\\"changed_files\\\":[],\\\"context_snapshot\\\":{\\\"seekdb\\\":\\\"m3-demo\\\",\\\"active_spec_version\\\":2},\\\"sequence\\\":1,\\\"previous_artifact_id\\\":null,\\\"updated_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"}\"\n        },\n        \"content_digest\": \"sha256:623a67b11fffab8202b0b2378b1678637f174541d30bea11b42a180cfc14ec3a\",\n        \"created_at\": \"2026-10-31T11:59:30+00:00\",\n        \"sources\": [],\n        \"artifacts\": []\n      },\n      \"response_bytes\": 1222\n    }\n  ],\n  \"assertions\": {\n    \"scope_created\": true,\n    \"artifact_created\": true,\n    \"artifact_readback_matches\": true\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "mode": "resume",
+      "exit_code": 0,
+      "process": {
+        "mode": "resume",
+        "pid": 33652,
+        "python": "3.12.9",
+        "platform": "Windows-11-10.0.22621-SP0",
+        "started_at": "2026-10-31T11:59:31+00:00",
+        "state_file": "D:\\tmp\\m7-e1-85kubur9\\state.json",
+        "out_dir": "D:\\tmp\\m7-e1-85kubur9\\out"
+      },
+      "assertions": {
+        "prior_loaded": true,
+        "prior_state_matches_expected": true,
+        "prior_artifact_known": true,
+        "context_ready": true,
+        "context_contains_prior_artifact": true,
+        "next_artifact_created": true,
+        "artifact_readback_matches": true
+      },
+      "stdout_tail": "1:59:30+00:00\",\n      \"method\": \"POST\",\n      \"path\": \"/v1/scopes/scp_m7_e1_001/artifacts\",\n      \"status\": 201,\n      \"request_id\": \"mock-27f89faa690\",\n      \"etag\": null,\n      \"request_body\": {\n        \"family\": \"atomic-memory\",\n        \"content\": {\n          \"schema\": \"powercontext.atomic-memory.v1\",\n          \"kind\": \"minimax.task-state.v1\",\n          \"text\": \"{\\\"schema\\\":\\\"minimax.task-state.v1\\\",\\\"task_id\\\":\\\"m3-task-002\\\",\\\"objective\\\":\\\"Use the reloaded M3 state to produce the next task context\\\",\\\"status\\\":\\\"in_progress\\\",\\\"spec_source_id\\\":\\\"spec:forecast-cost\\\",\\\"spec_version\\\":2,\\\"completed\\\":[\\\"environment checked: isolated Python and SeekDB\\\",\\\"SeekDB v1/v2 evidence imported\\\",\\\"Reloaded prior state in a new Python process\\\"],\\\"todos\\\":[\\\"Use the reloaded state in the next task context\\\",\\\"Record the next artifact id\\\"],\\\"verification\\\":[{\\\"name\\\":\\\"seekdb-v2-active\\\",\\\"status\\\":\\\"PASS\\\",\\\"command\\\":\\\"scripts/demo_cli.py upgrade\\\",\\\"output_excerpt\\\":\\\"active_version=2\\\",\\\"recorded_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"},{\\\"name\\\":\\\"prior-state-reloaded\\\",\\\"status\\\":\\\"PASS\\\",\\\"command\\\":\\\"m3_powercontext_roundtrip.py resume\\\",\\\"output_excerpt\\\":\\\"prior_task=m3-task-001\\\",\\\"recorded_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"}],\\\"changed_files\\\":[],\\\"context_snapshot\\\":{\\\"prior_task_id\\\":\\\"m3-task-001\\\",\\\"prior_artifact_id\\\":\\\"art_m7_e1_0001\\\",\\\"context_used\\\":true},\\\"sequence\\\":1,\\\"previous_artifact_id\\\":null,\\\"updated_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"}\"\n        }\n      },\n      \"response\": {\n        \"scope_id\": \"scp_m7_e1_001\",\n        \"family\": \"atomic-memory\",\n        \"artifact_id\": \"art_m7_e1_0002\",\n        \"revision\": 1,\n        \"sources\": [],\n        \"artifacts\": []\n      },\n      \"response_bytes\": 136\n    },\n    {\n      \"started_at\": \"2026-10-31T11:59:30+00:00\",\n      \"finished_at\": \"2026-10-31T11:59:30+00:00\",\n      \"method\": \"GET\",\n      \"path\": \"/v1/scopes/scp_m7_e1_001/artifacts/atomic-memory/art_m7_e1_0002\",\n      \"status\": 200,\n      \"request_id\": \"mock-27f89faa690\",\n      \"etag\": null,\n      \"request_body\": null,\n      \"response\": {\n        \"scope_id\": \"scp_m7_e1_001\",\n        \"family\": \"atomic-memory\",\n        \"artifact_id\": \"art_m7_e1_0002\",\n        \"revision\": 1,\n        \"content\": {\n          \"schema\": \"powercontext.atomic-memory.v1\",\n          \"kind\": \"minimax.task-state.v1\",\n          \"text\": \"{\\\"schema\\\":\\\"minimax.task-state.v1\\\",\\\"task_id\\\":\\\"m3-task-002\\\",\\\"objective\\\":\\\"Use the reloaded M3 state to produce the next task context\\\",\\\"status\\\":\\\"in_progress\\\",\\\"spec_source_id\\\":\\\"spec:forecast-cost\\\",\\\"spec_version\\\":2,\\\"completed\\\":[\\\"environment checked: isolated Python and SeekDB\\\",\\\"SeekDB v1/v2 evidence imported\\\",\\\"Reloaded prior state in a new Python process\\\"],\\\"todos\\\":[\\\"Use the reloaded state in the next task context\\\",\\\"Record the next artifact id\\\"],\\\"verification\\\":[{\\\"name\\\":\\\"seekdb-v2-active\\\",\\\"status\\\":\\\"PASS\\\",\\\"command\\\":\\\"scripts/demo_cli.py upgrade\\\",\\\"output_excerpt\\\":\\\"active_version=2\\\",\\\"recorded_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"},{\\\"name\\\":\\\"prior-state-reloaded\\\",\\\"status\\\":\\\"PASS\\\",\\\"command\\\":\\\"m3_powercontext_roundtrip.py resume\\\",\\\"output_excerpt\\\":\\\"prior_task=m3-task-001\\\",\\\"recorded_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"}],\\\"changed_files\\\":[],\\\"context_snapshot\\\":{\\\"prior_task_id\\\":\\\"m3-task-001\\\",\\\"prior_artifact_id\\\":\\\"art_m7_e1_0001\\\",\\\"context_used\\\":true},\\\"sequence\\\":1,\\\"previous_artifact_id\\\":null,\\\"updated_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"}\"\n        },\n        \"content_digest\": \"sha256:ffbf415a56048067f4206f91676145049bbce4870325a595a47fbb68edab2c66\",\n        \"created_at\": \"2026-10-31T11:59:30+00:00\",\n        \"sources\": [],\n        \"artifacts\": []\n      },\n      \"response_bytes\": 1484\n    }\n  ],\n  \"assertions\": {\n    \"prior_loaded\": true,\n    \"prior_state_matches_expected\": true,\n    \"prior_artifact_known\": true,\n    \"context_ready\": true,\n    \"context_contains_prior_artifact\": true,\n    \"next_artifact_created\": true,\n    \"artifact_readback_matches\": true\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "mode": "verify",
+      "exit_code": 0,
+      "process": {
+        "mode": "verify",
+        "pid": 1864,
+        "python": "3.12.9",
+        "platform": "Windows-11-10.0.22621-SP0",
+        "started_at": "2026-10-31T11:59:31+00:00",
+        "state_file": "D:\\tmp\\m7-e1-85kubur9\\state.json",
+        "out_dir": "D:\\tmp\\m7-e1-85kubur9\\out"
+      },
+      "assertions": {
+        "second_task_loaded": true,
+        "artifact_get_matches": true,
+        "state_structurally_preserved": true,
+        "completed_preserved": true,
+        "todo_preserved": true,
+        "verification_preserved": true,
+        "task_id_preserved": true,
+        "context_snapshot_preserved": true,
+        "context_uses_prior_state": true,
+        "context_ready": true,
+        "context_contains_task_one": true,
+        "context_contains_task_two": true
+      },
+      "stdout_tail": "ame\\\":\\\"seekdb-v2-active\\\",\\\"status\\\":\\\"PASS\\\",\\\"command\\\":\\\"scripts/demo_cli.py upgrade\\\",\\\"output_excerpt\\\":\\\"active_version=2\\\",\\\"recorded_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"},{\\\"name\\\":\\\"prior-state-reloaded\\\",\\\"status\\\":\\\"PASS\\\",\\\"command\\\":\\\"m3_powercontext_roundtrip.py resume\\\",\\\"output_excerpt\\\":\\\"prior_task=m3-task-001\\\",\\\"recorded_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"}],\\\"changed_files\\\":[],\\\"context_snapshot\\\":{\\\"prior_task_id\\\":\\\"m3-task-001\\\",\\\"prior_artifact_id\\\":\\\"art_m7_e1_0001\\\",\\\"context_used\\\":true},\\\"sequence\\\":1,\\\"previous_artifact_id\\\":null,\\\"updated_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"}\"\n            }\n          }\n        ],\n        \"next_cursor\": null\n      },\n      \"response_bytes\": 4360\n    },\n    {\n      \"started_at\": \"2026-10-31T11:59:31+00:00\",\n      \"finished_at\": \"2026-10-31T11:59:31+00:00\",\n      \"method\": \"GET\",\n      \"path\": \"/v1/scopes/scp_m7_e1_001/artifacts/atomic-memory/art_m7_e1_0002\",\n      \"status\": 200,\n      \"request_id\": \"mock-27f89faa690\",\n      \"etag\": null,\n      \"request_body\": null,\n      \"response\": {\n        \"scope_id\": \"scp_m7_e1_001\",\n        \"family\": \"atomic-memory\",\n        \"artifact_id\": \"art_m7_e1_0002\",\n        \"revision\": 1,\n        \"content\": {\n          \"schema\": \"powercontext.atomic-memory.v1\",\n          \"kind\": \"minimax.task-state.v1\",\n          \"text\": \"{\\\"schema\\\":\\\"minimax.task-state.v1\\\",\\\"task_id\\\":\\\"m3-task-002\\\",\\\"objective\\\":\\\"Use the reloaded M3 state to produce the next task context\\\",\\\"status\\\":\\\"in_progress\\\",\\\"spec_source_id\\\":\\\"spec:forecast-cost\\\",\\\"spec_version\\\":2,\\\"completed\\\":[\\\"environment checked: isolated Python and SeekDB\\\",\\\"SeekDB v1/v2 evidence imported\\\",\\\"Reloaded prior state in a new Python process\\\"],\\\"todos\\\":[\\\"Use the reloaded state in the next task context\\\",\\\"Record the next artifact id\\\"],\\\"verification\\\":[{\\\"name\\\":\\\"seekdb-v2-active\\\",\\\"status\\\":\\\"PASS\\\",\\\"command\\\":\\\"scripts/demo_cli.py upgrade\\\",\\\"output_excerpt\\\":\\\"active_version=2\\\",\\\"recorded_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"},{\\\"name\\\":\\\"prior-state-reloaded\\\",\\\"status\\\":\\\"PASS\\\",\\\"command\\\":\\\"m3_powercontext_roundtrip.py resume\\\",\\\"output_excerpt\\\":\\\"prior_task=m3-task-001\\\",\\\"recorded_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"}],\\\"changed_files\\\":[],\\\"context_snapshot\\\":{\\\"prior_task_id\\\":\\\"m3-task-001\\\",\\\"prior_artifact_id\\\":\\\"art_m7_e1_0001\\\",\\\"context_used\\\":true},\\\"sequence\\\":1,\\\"previous_artifact_id\\\":null,\\\"updated_at\\\":\\\"2026-10-31T11:59:30+00:00\\\"}\"\n        },\n        \"content_digest\": \"sha256:ffbf415a56048067f4206f91676145049bbce4870325a595a47fbb68edab2c66\",\n        \"created_at\": \"2026-10-31T11:59:30+00:00\",\n        \"sources\": [],\n        \"artifacts\": []\n      },\n      \"response_bytes\": 1484\n    },\n    {\n      \"started_at\": \"2026-10-31T11:59:31+00:00\",\n      \"finished_at\": \"2026-10-31T11:59:31+00:00\",\n      \"method\": \"POST\",\n      \"path\": \"/v1/context/prepare\",\n      \"status\": 200,\n      \"request_id\": \"mock-27f89faa690\",\n      \"etag\": null,\n      \"request_body\": {\n        \"scope_id\": \"scp_m7_e1_001\",\n        \"query\": \"Verify reloaded M3 task state and next task context\",\n        \"max_bytes\": 16000\n      },\n      \"response\": {\n        \"schema\": \"powercontext.prepared-context.v1\",\n        \"status\": \"ready\",\n        \"content\": \"task_id=m3-task-001 artifact_id=art_m7_e1_0001 objective=Prove M3 task state survives a context-module restart and is reused\\ntask_id=m3-task-002 artifact_id=art_m7_e1_0002 objective=Use the reloaded M3 state to produce the next task context\",\n        \"content_bytes\": 240\n      },\n      \"response_bytes\": 343\n    }\n  ],\n  \"assertions\": {\n    \"second_task_loaded\": true,\n    \"artifact_get_matches\": true,\n    \"state_structurally_preserved\": true,\n    \"completed_preserved\": true,\n    \"todo_preserved\": true,\n    \"verification_preserved\": true,\n    \"task_id_preserved\": true,\n    \"context_snapshot_preserved\": true,\n    \"context_uses_prior_state\": true,\n    \"context_ready\": true,\n    \"context_contains_task_one\": true,\n    \"context_contains_task_two\": true\n  }\n}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "server_log_tail": "MOCK_READY port=51205\nMOCK \"POST /v1/scopes HTTP/1.1\" 201 -\nMOCK \"POST /v1/atomic-memory/list HTTP/1.1\" 200 -\nMOCK \"POST /v1/scopes/scp_m7_e1_001/artifacts HTTP/1.1\" 201 -\nMOCK \"GET /v1/scopes/scp_m7_e1_001/artifacts/atomic-memory/art_m7_e1_0001 HTTP/1.1\" 200 -\nMOCK \"POST /v1/atomic-memory/list HTTP/1.1\" 200 -\nMOCK \"POST /v1/context/prepare HTTP/1.1\" 200 -\nMOCK \"POST /v1/atomic-memory/list HTTP/1.1\" 200 -\nMOCK \"POST /v1/scopes/scp_m7_e1_001/artifacts HTTP/1.1\" 201 -\nMOCK \"GET /v1/scopes/scp_m7_e1_001/artifacts/atomic-memory/art_m7_e1_0002 HTTP/1.1\" 200 -\nMOCK \"POST /v1/atomic-memory/list HTTP/1.1\" 200 -\nMOCK \"GET /v1/scopes/scp_m7_e1_001/artifacts/atomic-memory/art_m7_e1_0002 HTTP/1.1\" 200 -\nMOCK \"POST /v1/context/prepare HTTP/1.1\" 200 -\n"
+}

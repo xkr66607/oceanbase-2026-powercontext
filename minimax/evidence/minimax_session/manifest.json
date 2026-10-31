@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sessionId": "mvs_2dca9aea83b6443cb0c3a8d72f2253ab",
+  "createdAtMs": 1793421149810,
+  "updatedAtMs": 1793421149810,
+  "source": "local-runtime",
+  "layout": "v2-final-dated-session",
+  "paths": {
+    "sessionDir": "C:\\Users\\谢开然\\.minimax\\v2\\sessions\\2026\\10\\31\\04-32-29-810-session_bXZzXzJkY2E5YWVhODNiNjQ0M2NiMGMzYThkNzJmMjI1M2Fi",
+    "ledger": "C:\\Users\\谢开然\\.minimax\\v2\\sessions\\2026\\10\\31\\04-32-29-810-session_bXZzXzJkY2E5YWVhODNiNjQ0M2NiMGMzYThkNzJmMjI1M2Fi\\ledger.jsonl",
+    "display": "C:\\Users\\谢开然\\.minimax\\v2\\sessions\\2026\\10\\31\\04-32-29-810-session_bXZzXzJkY2E5YWVhODNiNjQ0M2NiMGMzYThkNzJmMjI1M2Fi\\display.jsonl",
+    "snapshot": "C:\\Users\\谢开然\\.minimax\\v2\\sessions\\2026\\10\\31\\04-32-29-810-session_bXZzXzJkY2E5YWVhODNiNjQ0M2NiMGMzYThkNzJmMjI1M2Fi\\snapshot.json",
+    "reports": "C:\\Users\\谢开然\\.minimax\\v2\\sessions\\2026\\10\\31\\04-32-29-810-session_bXZzXzJkY2E5YWVhODNiNjQ0M2NiMGMzYThkNzJmMjI1M2Fi\\reports",
+    "messages": "C:\\Users\\谢开然\\.minimax\\v2\\sessions\\2026\\10\\31\\04-32-29-810-session_bXZzXzJkY2E5YWVhODNiNjQ0M2NiMGMzYThkNzJmMjI1M2Fi\\messages.jsonl"
+  }
+}

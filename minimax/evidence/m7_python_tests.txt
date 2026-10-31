@@ -1,0 +1,70 @@
+EXIT=0
+--- STDOUT ---
+
+--- STDERR ---
+test_e1_three_real_os_processes (tests.integration.test_m7_three_process.ThreeProcessIntegrationTests.test_e1_three_real_os_processes) ... ok
+test_reimported_v2_is_the_only_context_spec (tests.integration.test_spec_update_flow.SpecUpdateFlowTest.test_reimported_v2_is_the_only_context_spec) ... ok
+test_endpoint_table_covers_the_m1_contract (tests.unit.test_api_contract.ApiContractTest.test_endpoint_table_covers_the_m1_contract) ... ok
+test_health_and_ingest_shapes_are_serializable (tests.unit.test_api_contract.ApiContractTest.test_health_and_ingest_shapes_are_serializable) ... ok
+test_task_save_request_carries_state_without_a_db_dependency (tests.unit.test_api_contract.ApiContractTest.test_task_save_request_carries_state_without_a_db_dependency) ... ok
+test_bundle_contains_spec_code_test_and_task_state (tests.unit.test_context_builder.ContextBuilderTest.test_bundle_contains_spec_code_test_and_task_state) ... ok
+test_missing_code_or_test_is_a_hard_error (tests.unit.test_context_builder.ContextBuilderTest.test_missing_code_or_test_is_a_hard_error) ... ok
+test_response_contract_is_json_ready (tests.unit.test_context_builder.ContextBuilderTest.test_response_contract_is_json_ready) ... ok
+test_task_bound_to_another_spec_is_rejected (tests.unit.test_context_builder.ContextBuilderTest.test_task_bound_to_another_spec_is_rejected) ... ok
+test_missing_content_digest_when_expected_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_missing_content_digest_when_expected_fails) ... ok
+test_missing_digest_falls_back_to_exact_content (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_missing_digest_falls_back_to_exact_content) ... ok
+test_non_object_artifact_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_non_object_artifact_fails) ... ok
+test_real_artifact_readback_passes (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_real_artifact_readback_passes) ... ok
+test_wrong_artifact_id_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_wrong_artifact_id_fails) ... ok
+test_wrong_content_digest_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_wrong_content_digest_fails) ... ok
+test_wrong_content_payload_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_wrong_content_payload_fails) ... ok
+test_wrong_content_text_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_wrong_content_text_fails) ... ok
+test_wrong_revision_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_wrong_revision_fails) ... ok
+test_wrong_scope_fails (tests.unit.test_m5_evidence_guards.ArtifactReadbackTests.test_wrong_scope_fails) ... ok
+test_empty_diff_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_empty_diff_fails) ... ok
+test_real_diff_passes (tests.unit.test_m5_evidence_guards.RealDiffTests.test_real_diff_passes) ... ok
+test_string_only_diff_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_string_only_diff_fails) ... ok
+test_tampered_added_line_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_tampered_added_line_fails) ... ok
+test_truncated_diff_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_truncated_diff_fails) ... ok
+test_wrong_after_hash_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_wrong_after_hash_fails) ... ok
+test_wrong_before_hash_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_wrong_before_hash_fails) ... ok
+test_wrong_target_fails (tests.unit.test_m5_evidence_guards.RealDiffTests.test_wrong_target_fails) ... ok
+test_completed_change_fails (tests.unit.test_m5_evidence_guards.TaskStateTests.test_completed_change_fails) ... ok
+test_context_prior_state_positive_and_negative (tests.unit.test_m5_evidence_guards.TaskStateTests.test_context_prior_state_positive_and_negative) ... ok
+test_real_state_compares_equal (tests.unit.test_m5_evidence_guards.TaskStateTests.test_real_state_compares_equal) ... ok
+test_task_id_change_fails (tests.unit.test_m5_evidence_guards.TaskStateTests.test_task_id_change_fails) ... ok
+test_todo_change_fails (tests.unit.test_m5_evidence_guards.TaskStateTests.test_todo_change_fails) ... ok
+test_verification_change_fails (tests.unit.test_m5_evidence_guards.TaskStateTests.test_verification_change_fails) ... ok
+test_malformed_jsonl_fails (tests.unit.test_m5_evidence_guards.ToolCallTests.test_malformed_jsonl_fails) ... ok
+test_real_messages_counts (tests.unit.test_m5_evidence_guards.ToolCallTests.test_real_messages_counts) ... ok
+test_independent_responses_pass_positive_path (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_independent_responses_pass_positive_path) ... ok
+test_non_object_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_non_object_fails) ... ok
+test_save_and_get_are_independent_objects (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_save_and_get_are_independent_objects) ... ok
+test_wrong_artifact_id_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_artifact_id_fails) ... ok
+test_wrong_content_digest_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_content_digest_fails) ... ok
+test_wrong_content_payload_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_content_payload_fails) ... ok
+test_wrong_content_text_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_content_text_fails) ... ok
+test_wrong_family_does_not_hide_other_identity_checks (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_family_does_not_hide_other_identity_checks) ... ok
+test_wrong_family_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_family_fails) ... ok
+test_wrong_revision_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_revision_fails) ... ok
+test_wrong_scope_id_fails (tests.unit.test_m7_artifact_readback.IndependentArtifactReadbackTests.test_wrong_scope_id_fails) ... ok
+test_artifact_id_mismatch_fails_recovery (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_artifact_id_mismatch_fails_recovery) ... ok
+test_completed_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_completed_mismatch_fails) ... ok
+test_context_snapshot_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_context_snapshot_mismatch_fails) ... ok
+test_expected_and_fetched_are_independent_and_equal (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_expected_and_fetched_are_independent_and_equal) ... ok
+test_objective_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_objective_mismatch_fails) ... ok
+test_status_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_status_mismatch_fails) ... ok
+test_task_id_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_task_id_mismatch_fails) ... ok
+test_todo_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_todo_mismatch_fails) ... ok
+test_verification_mismatch_fails (tests.unit.test_m7_state_recovery.StateRecoveryTests.test_verification_mismatch_fails) ... ok
+test_history_can_be_inspected_but_is_not_active (tests.unit.test_spec_versions.SpecVersionTest.test_history_can_be_inspected_but_is_not_active) ... ok
+test_reimporting_an_old_version_is_rejected (tests.unit.test_spec_versions.SpecVersionTest.test_reimporting_an_old_version_is_rejected) ... ok
+test_updated_content_is_used_not_the_old_content (tests.unit.test_spec_versions.SpecVersionTest.test_updated_content_is_used_not_the_old_content) ... ok
+test_v1_and_v2_share_the_same_source_id (tests.unit.test_spec_versions.SpecVersionTest.test_v1_and_v2_share_the_same_source_id) ... ok
+test_v2_replaces_v1_as_active_and_keeps_v1_auditable (tests.unit.test_spec_versions.SpecVersionTest.test_v2_replaces_v1_as_active_and_keeps_v1_auditable) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 1.090s
+
+OK
+

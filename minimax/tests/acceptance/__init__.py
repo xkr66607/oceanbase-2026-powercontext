@@ -1,0 +1,1 @@
+"""Acceptance fixtures and documentation."""

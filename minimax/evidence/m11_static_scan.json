@@ -1,0 +1,243 @@
+{
+  "schema": "minimax.m11.static_scan.v1",
+  "generated_at": "2026-10-31T12:48:11+00:00",
+  "test_files": 12,
+  "weak_total": 0,
+  "files_without_assertions": [
+    "tests\\__init__.py",
+    "tests\\acceptance\\__init__.py",
+    "tests\\integration\\__init__.py",
+    "tests\\unit\\__init__.py"
+  ],
+  "doc_files": 20,
+  "doc_secret_hits": 0,
+  "doc_placeholder_assignments": 2,
+  "additional_doc_files": [
+    "evidence\\M10_FINAL_INDEPENDENT_REVIEW.md",
+    "evidence\\M11_COMPLETION_REPORT.md",
+    "evidence\\M11_EXECUTION_LOG.md",
+    "evidence\\M11_REVIEW_START_HERE.md",
+    "evidence\\M11_TEST_MATRIX.md"
+  ],
+  "per_file": {
+    "tests\\__init__.py": {
+      "skip": 0,
+      "only": 0,
+      "todo": 0,
+      "unittest_skip": 0,
+      "assert_true_true": 0,
+      "assert_calls": 0
+    },
+    "tests\\acceptance\\__init__.py": {
+      "skip": 0,
+      "only": 0,
+      "todo": 0,
+      "unittest_skip": 0,
+      "assert_true_true": 0,
+      "assert_calls": 0
+    },
+    "tests\\integration\\__init__.py": {
+      "skip": 0,
+      "only": 0,
+      "todo": 0,
+      "unittest_skip": 0,
+      "assert_true_true": 0,
+      "assert_calls": 0
+    },
+    "tests\\integration\\test_m7_three_process.py": {
+      "skip": 0,
+      "only": 0,
+      "todo": 0,
+      "unittest_skip": 0,
+      "assert_true_true": 0,
+      "assert_calls": 17
+    },
+    "tests\\integration\\test_spec_update_flow.py": {
+      "skip": 0,
+      "only": 0,
+      "todo": 0,
+      "unittest_skip": 0,
+      "assert_true_true": 0,
+      "assert_calls": 6
+    },
+    "tests\\unit\\__init__.py": {
+      "skip": 0,
+      "only": 0,
+      "todo": 0,
+      "unittest_skip": 0,
+      "assert_true_true": 0,
+      "assert_calls": 0
+    },
+    "tests\\unit\\test_api_contract.py": {
+      "skip": 0,
+      "only": 0,
+      "todo": 0,
+      "unittest_skip": 0,
+      "assert_true_true": 0,
+      "assert_calls": 11
+    },
+    "tests\\unit\\test_context_builder.py": {
+      "skip": 0,
+      "only": 0,
+      "todo": 0,
+      "unittest_skip": 0,
+      "assert_true_true": 0,
+      "assert_calls": 16
+    },
+    "tests\\unit\\test_m5_evidence_guards.py": {
+      "skip": 0,
+      "only": 0,
+      "todo": 0,
+      "unittest_skip": 0,
+      "assert_true_true": 0,
+      "assert_calls": 63
+    },
+    "tests\\unit\\test_m7_artifact_readback.py": {
+      "skip": 0,
+      "only": 0,
+      "todo": 0,
+      "unittest_skip": 0,
+      "assert_true_true": 0,
+      "assert_calls": 51
+    },
+    "tests\\unit\\test_m7_state_recovery.py": {
+      "skip": 0,
+      "only": 0,
+      "todo": 0,
+      "unittest_skip": 0,
+      "assert_true_true": 0,
+      "assert_calls": 20
+    },
+    "tests\\unit\\test_spec_versions.py": {
+      "skip": 0,
+      "only": 0,
+      "todo": 0,
+      "unittest_skip": 0,
+      "assert_true_true": 0,
+      "assert_calls": 18
+    }
+  },
+  "docs": {
+    "evidence\\M9_COMPLETION_REPORT.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M9_EXECUTION_LOG.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M9_REVIEW_START_HERE.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M9_TEST_MATRIX.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M8_FINAL_INDEPENDENT_REVIEW.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M7_COMPLETION_REPORT.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M7_EXECUTION_LOG.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M7_REVIEW_START_HERE.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M7_TEST_MATRIX.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M5_COMPLETION_REPORT.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M5_EXECUTION_LOG.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M5_REVIEW_START_HERE.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 1,
+      "sk_like": 0
+    },
+    "evidence\\M5_TEST_MATRIX.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "README.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 1,
+      "sk_like": 0
+    },
+    "evidence\\FINAL_EVIDENCE_INDEX.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M10_FINAL_INDEPENDENT_REVIEW.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M11_COMPLETION_REPORT.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M11_EXECUTION_LOG.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M11_REVIEW_START_HERE.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    },
+    "evidence\\M11_TEST_MATRIX.md": {
+      "bearer_token": 0,
+      "access_token_assignment": 0,
+      "access_token_placeholder": 0,
+      "sk_like": 0
+    }
+  },
+  "ok": true
+}

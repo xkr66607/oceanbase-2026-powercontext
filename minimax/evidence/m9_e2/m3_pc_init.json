@@ -1,0 +1,156 @@
+{
+  "mode": "init",
+  "action": "created_scope",
+  "scope": {
+    "scope_id": "scp_78kcsbcpg6ypfjpz7ebfasvcn5",
+    "title": "MiniMax M3 live task state",
+    "summary": "M3 fresh-scope round trip: SeekDB owns specs; PowerContext owns task state.",
+    "parent_scope_id": null,
+    "context_references": [],
+    "external_references": [],
+    "version": 1
+  },
+  "artifact_id": "art_0eee3a29d3454ce6b9b316a961696377",
+  "revision": 1,
+  "sequence": 1,
+  "task_id": "m3-task-001",
+  "artifact_readback": {
+    "checks": {
+      "fetched_object": true,
+      "artifact_id": true,
+      "scope_id": true,
+      "family": true,
+      "revision": true,
+      "content": true,
+      "content_payload": true,
+      "content_digest_matches_content": true,
+      "content_digest": true
+    },
+    "ok": true
+  },
+  "process": {
+    "mode": "init",
+    "pid": 36568,
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "started_at": "2026-10-31T11:59:22+00:00",
+    "state_file": "/tmp/m9-e2-run/state.json",
+    "out_dir": "/tmp/m9-e2-run/out"
+  },
+  "requests": [
+    {
+      "started_at": "2026-10-31T11:59:22+00:00",
+      "finished_at": "2026-10-31T11:59:22+00:00",
+      "method": "POST",
+      "path": "/v1/scopes",
+      "status": 201,
+      "request_id": "7a0b5e20d7afd33f",
+      "etag": null,
+      "request_body": {
+        "idempotency_key": "minimax-m3-scope-2026-10-31T11:59:22+00:00",
+        "title": "MiniMax M3 live task state",
+        "summary": "M3 fresh-scope round trip: SeekDB owns specs; PowerContext owns task state."
+      },
+      "response": {
+        "scope_id": "scp_78kcsbcpg6ypfjpz7ebfasvcn5",
+        "title": "MiniMax M3 live task state",
+        "summary": "M3 fresh-scope round trip: SeekDB owns specs; PowerContext owns task state.",
+        "parent_scope_id": null,
+        "context_references": [],
+        "external_references": [],
+        "version": 1
+      },
+      "response_bytes": 254
+    },
+    {
+      "started_at": "2026-10-31T11:59:22+00:00",
+      "finished_at": "2026-10-31T11:59:22+00:00",
+      "method": "POST",
+      "path": "/v1/atomic-memory/list",
+      "status": 200,
+      "request_id": "6c2630902167f208",
+      "etag": null,
+      "request_body": {
+        "scope_id": "scp_78kcsbcpg6ypfjpz7ebfasvcn5",
+        "kind": "minimax.task-state.v1",
+        "limit": 100
+      },
+      "response": {
+        "items": [],
+        "next_cursor": null
+      },
+      "response_bytes": 31
+    },
+    {
+      "started_at": "2026-10-31T11:59:22+00:00",
+      "finished_at": "2026-10-31T11:59:22+00:00",
+      "method": "POST",
+      "path": "/v1/scopes/scp_78kcsbcpg6ypfjpz7ebfasvcn5/artifacts",
+      "status": 201,
+      "request_id": "f8d461a537ed79ab",
+      "etag": "\"revision:1\"",
+      "request_body": {
+        "family": "atomic-memory",
+        "content": {
+          "schema": "powercontext.atomic-memory.v1",
+          "kind": "minimax.task-state.v1",
+          "text": "{\"schema\":\"minimax.task-state.v1\",\"task_id\":\"m3-task-001\",\"objective\":\"Prove M3 task state survives a context-module restart and is reused\",\"status\":\"in_progress\",\"spec_source_id\":\"spec:forecast-cost\",\"spec_version\":2,\"completed\":[\"environment checked: isolated Python and SeekDB\",\"SeekDB v1/v2 evidence imported\"],\"todos\":[\"restart the context module process\",\"reload task state through PowerContext\",\"use it in the next task\"],\"verification\":[{\"name\":\"seekdb-v2-active\",\"status\":\"PASS\",\"command\":\"scripts/demo_cli.py upgrade\",\"output_excerpt\":\"active_version=2\",\"recorded_at\":\"2026-10-31T11:59:22+00:00\"}],\"changed_files\":[],\"context_snapshot\":{\"seekdb\":\"m3-demo\",\"active_spec_version\":2},\"sequence\":1,\"previous_artifact_id\":null,\"updated_at\":\"2026-10-31T11:59:22+00:00\"}"
+        }
+      },
+      "response": {
+        "scope_id": "scp_78kcsbcpg6ypfjpz7ebfasvcn5",
+        "family": "atomic-memory",
+        "artifact_id": "art_0eee3a29d3454ce6b9b316a961696377",
+        "revision": 1,
+        "sources": [
+          {
+            "source_type": "content",
+            "source_id": "src_2caa3484a28e4373965bad5361310757"
+          }
+        ],
+        "artifacts": []
+      },
+      "response_bytes": 240
+    },
+    {
+      "started_at": "2026-10-31T11:59:22+00:00",
+      "finished_at": "2026-10-31T11:59:22+00:00",
+      "method": "GET",
+      "path": "/v1/scopes/scp_78kcsbcpg6ypfjpz7ebfasvcn5/artifacts/atomic-memory/art_0eee3a29d3454ce6b9b316a961696377",
+      "status": 200,
+      "request_id": "17c8f01fd05c8d04",
+      "etag": "\"revision:1\"",
+      "request_body": null,
+      "response": {
+        "scope_id": "scp_78kcsbcpg6ypfjpz7ebfasvcn5",
+        "family": "atomic-memory",
+        "artifact_id": "art_0eee3a29d3454ce6b9b316a961696377",
+        "revision": 1,
+        "content": {
+          "schema": "powercontext.atomic-memory.v1",
+          "kind": "minimax.task-state.v1",
+          "text": "{\"schema\":\"minimax.task-state.v1\",\"task_id\":\"m3-task-001\",\"objective\":\"Prove M3 task state survives a context-module restart and is reused\",\"status\":\"in_progress\",\"spec_source_id\":\"spec:forecast-cost\",\"spec_version\":2,\"completed\":[\"environment checked: isolated Python and SeekDB\",\"SeekDB v1/v2 evidence imported\"],\"todos\":[\"restart the context module process\",\"reload task state through PowerContext\",\"use it in the next task\"],\"verification\":[{\"name\":\"seekdb-v2-active\",\"status\":\"PASS\",\"command\":\"scripts/demo_cli.py upgrade\",\"output_excerpt\":\"active_version=2\",\"recorded_at\":\"2026-10-31T11:59:22+00:00\"}],\"changed_files\":[],\"context_snapshot\":{\"seekdb\":\"m3-demo\",\"active_spec_version\":2},\"sequence\":1,\"previous_artifact_id\":null,\"updated_at\":\"2026-10-31T11:59:22+00:00\"}",
+          "creation": null
+        },
+        "sources": [
+          {
+            "source_type": "content",
+            "source_id": "src_2caa3484a28e4373965bad5361310757"
+          }
+        ],
+        "artifacts": [],
+        "content_digest": "sha256:df15be160be7bc2c2fc2a1c5bcbab92b6295a4b25beb6c72d6b884327e127851",
+        "created_at": "2026-10-31T11:59:22.651083Z",
+        "created_by": null,
+        "restored_from_revision": null,
+        "reason": null
+      },
+      "response_bytes": 1395
+    }
+  ],
+  "assertions": {
+    "scope_created": true,
+    "artifact_created": true,
+    "artifact_readback_matches": true
+  }
+}

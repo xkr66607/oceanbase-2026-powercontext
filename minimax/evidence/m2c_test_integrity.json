@@ -1,0 +1,52 @@
+{
+  "schema": "minimax.m2c.test-integrity.v1",
+  "files": {
+    "target_code": {
+      "path": "examples\\target_project\\src\\metrics.mjs",
+      "bytes": 10873,
+      "sha256": "cfe12e3a4745165a191bca54c5dd98da6f711956a92ac721fb5a3fe8adab8c8d"
+    },
+    "target_tests": {
+      "path": "examples\\target_project\\tests\\forecast-cost.test.mjs",
+      "bytes": 2834,
+      "sha256": "094cc34ac86d191f54f25796b2b9e2057754244b1d79d7716ae614ff707eeb45"
+    },
+    "regression_tests": {
+      "path": "examples\\target_project\\tests\\metrics.test.mjs",
+      "bytes": 2853,
+      "sha256": "910f6ed7eeecfe380ad171c4decd59c81be9ff9cf93149dca6e7701cdaa68b43"
+    },
+    "spec_v1": {
+      "path": "specs\\v1\\forecast-cost.md",
+      "bytes": 1716,
+      "sha256": "1f9e2fe2d8019b655f2e696619b09a61ba2af8a50a422c644171295ec639fa0a"
+    },
+    "spec_v2": {
+      "path": "specs\\v2\\forecast-cost.md",
+      "bytes": 3834,
+      "sha256": "25aed103375a1664d0f811906537681cb1f556a096009c33b27fe8a1a85630b6"
+    }
+  },
+  "scan": {
+    "target": {
+      "file": "forecast-cost.test.mjs",
+      "test_declarations": 6,
+      "assert_calls": 30,
+      "test_or_describe_skip": 0,
+      "test_or_describe_only": 0,
+      "todo": 0,
+      "assert_ok_true": 0,
+      "assert_equal_true_true": 0
+    },
+    "regression": {
+      "file": "metrics.test.mjs",
+      "test_declarations": 4,
+      "assert_calls": 13,
+      "test_or_describe_skip": 0,
+      "test_or_describe_only": 0,
+      "todo": 0,
+      "assert_ok_true": 0,
+      "assert_equal_true_true": 0
+    }
+  }
+}

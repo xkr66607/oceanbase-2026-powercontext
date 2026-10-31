@@ -1,0 +1,76 @@
+{
+  "contract_version": "minimax-context-v1",
+  "task_id": "task-smoke-001",
+  "spec_source_id": "spec:forecast-cost",
+  "spec_version": 2,
+  "specs": [
+    {
+      "source_id": "spec:forecast-cost",
+      "source_type": "spec",
+      "path": "D:\\OceanBase-2026\\powercontext-minimax\\minimax\\specs\\v2\\forecast-cost.md",
+      "title": "Forecast agent-call cost for planned calls",
+      "excerpt": "# Forecast agent-call cost for planned calls (v2) ## Change from v1 v1 allowed a `PARTIAL` result to carry a single numeric `value` computed from only the observed rows. That makes incomplete coverage look like an exact forecast. v2 forbids that: incomplete coverage returns `value: null` and a `lowerBound` only. v2 also rejects a planned-call count below the number of already observed calls. This v2 is the authoritative specification. v1 is retained only for traceability and must not be used as the active specification after v2 is imported. ## Requirements - **R1 — Observed usage only.** A provider row is usable only when it has a valid `startedAt` and non-negative safe-integer `usage.input_tokens` and `usage.output_tokens`. Missing or malformed usage must not be treated as zero. - **R2 — Tariff identity.** If the tariff is absent or `tariff.model` does not equal the requested model, return `NOT VERIFIED`, `value: null`, `lowerBound: null`, `observedCalls: 0`, and `reason: \"TARIFF_MODEL_MISMATCH\"`. - **R3 — Cost rules.** For usable rows, apply the same Beijing busy/idle hour rules as `estimateCost`. Do not charge `reasoning_tokens` separately. Round monetary values to 9 decimal places. - **R4 — No usable rows.** Return `NOT VERIFIED`, `value: null`, `lowerBound: null`, `observedCalls: 0`, `coverage: 0`, and `reason: \"NO_OBSERVED_USAGE\"`. - **R5 — Planned calls.** `plannedCalls` must be a safe integer greater than or equal to the number of observed calls. Otherwise return `INVALID`, `value: null`, `lowerBound: null`, and `reason: \"INVALID_PLANNED_CALLS\"`. - **R6 — Complete…",
+      "line_start": null,
+      "line_end": null,
+      "version": "2",
+      "commit": null,
+      "score": null
+    }
+  ],
+  "code": [
+    {
+      "source_id": "code:metrics",
+      "source_type": "code",
+      "path": "examples/target_project/src/metrics.mjs",
+      "title": "Agent evaluation metrics",
+      "excerpt": "agent evaluation metrics: estimateCost, summarize, planned-call forecast target",
+      "line_start": 1,
+      "line_end": 173,
+      "version": null,
+      "commit": "fixture",
+      "score": null
+    }
+  ],
+  "tests": [
+    {
+      "source_id": "test:forecast-cost",
+      "source_type": "test",
+      "path": "examples/target_project/tests/forecast-cost.test.mjs",
+      "title": "Forecast cost target tests",
+      "excerpt": "forecastCost plannedCalls PARTIAL lowerBound MISSING_USAGE",
+      "line_start": 1,
+      "line_end": 88,
+      "version": null,
+      "commit": "fixture",
+      "score": null
+    }
+  ],
+  "completed": [
+    "Preserve existing metrics tests"
+  ],
+  "todo": [
+    "Implement forecastCost",
+    "Run target and regression tests"
+  ],
+  "verification": [
+    {
+      "name": "preserved metrics baseline",
+      "status": "PASS",
+      "command": "node --test tests/metrics.test.mjs",
+      "output_excerpt": "4 passed",
+      "recorded_at": "2026-10-31T00:00:00+08:00"
+    }
+  ],
+  "trace": {
+    "task_state_loaded": true,
+    "requested_spec_version": null,
+    "state_spec_version": 2,
+    "selected_spec_version": 2,
+    "active_spec_version": 2,
+    "spec_status": "active",
+    "code_candidates": 1,
+    "test_candidates": 1,
+    "verification_count": 1,
+    "boundary": "SeekDB=spec/code/test evidence; PowerContext=task state"
+  }
+}

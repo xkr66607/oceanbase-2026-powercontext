@@ -1,0 +1,92 @@
+✖ forecastCost is implemented (1.5768ms)
+✖ complete coverage produces one exact planned-call estimate (0.1742ms)
+✖ incomplete coverage is partial and never an exact value (0.1064ms)
+✖ no observed usage is NOT VERIFIED rather than a fabricated number (0.0942ms)
+✖ planned calls below observed calls are rejected as invalid (0.9905ms)
+✖ tariff/model mismatch is NOT VERIFIED even with valid usage (0.1612ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 92.9733
+
+✖ failing tests:
+
+test at tests\forecast-cost.test.mjs:26:1
+✖ forecastCost is implemented (1.5768ms)
+  AssertionError [ERR_ASSERTION]: forecastCost must be implemented to unlock the target tests
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///D:/OceanBase-2026/powercontext-minimax/minimax/examples/target_project/tests/forecast-cost.test.mjs:27:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.start (node:internal/test_runner/test:1096:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\forecast-cost.test.mjs:34:1
+✖ complete coverage produces one exact planned-call estimate (0.1742ms)
+  TypeError: metrics.forecastCost is not a function
+      at TestContext.<anonymous> (file:///D:/OceanBase-2026/powercontext-minimax/minimax/examples/target_project/tests/forecast-cost.test.mjs:35:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at tests\forecast-cost.test.mjs:46:1
+✖ incomplete coverage is partial and never an exact value (0.1064ms)
+  TypeError: metrics.forecastCost is not a function
+      at TestContext.<anonymous> (file:///D:/OceanBase-2026/powercontext-minimax/minimax/examples/target_project/tests/forecast-cost.test.mjs:47:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests\forecast-cost.test.mjs:57:1
+✖ no observed usage is NOT VERIFIED rather than a fabricated number (0.0942ms)
+  TypeError: metrics.forecastCost is not a function
+      at TestContext.<anonymous> (file:///D:/OceanBase-2026/powercontext-minimax/minimax/examples/target_project/tests/forecast-cost.test.mjs:58:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests\forecast-cost.test.mjs:67:1
+✖ planned calls below observed calls are rejected as invalid (0.9905ms)
+  TypeError: metrics.forecastCost is not a function
+      at TestContext.<anonymous> (file:///D:/OceanBase-2026/powercontext-minimax/minimax/examples/target_project/tests/forecast-cost.test.mjs:68:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+
+test at tests\forecast-cost.test.mjs:75:1
+✖ tariff/model mismatch is NOT VERIFIED even with valid usage (0.1612ms)
+  TypeError: metrics.forecastCost is not a function
+      at TestContext.<anonymous> (file:///D:/OceanBase-2026/powercontext-minimax/minimax/examples/target_project/tests/forecast-cost.test.mjs:76:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7)

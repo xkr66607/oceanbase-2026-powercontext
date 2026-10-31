@@ -1,0 +1,15 @@
+{
+  "test_files": 12,
+  "weak_total": 0,
+  "doc_files": 20,
+  "doc_secret_hits": 0,
+  "doc_placeholder_assignments": 2,
+  "additional_doc_files": [
+    "evidence\\M10_FINAL_INDEPENDENT_REVIEW.md",
+    "evidence\\M11_COMPLETION_REPORT.md",
+    "evidence\\M11_EXECUTION_LOG.md",
+    "evidence\\M11_REVIEW_START_HERE.md",
+    "evidence\\M11_TEST_MATRIX.md"
+  ],
+  "ok": true
+}

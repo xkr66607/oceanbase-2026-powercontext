@@ -1,0 +1,3 @@
+metrics.mjs EXIT=0
+forecast-cost.test.mjs EXIT=0
+metrics.test.mjs EXIT=0

@@ -1,0 +1,7 @@
+{
+  "candidate_exit": 1,
+  "baseline_exit": 1,
+  "diagnostics": 237,
+  "diagnostic_messages_equal": true,
+  "scope": "isolated Windows full-repository prek; target lint/format passed; full ty has identical baseline diagnostics; Linux changed-file ty final check passed"
+}

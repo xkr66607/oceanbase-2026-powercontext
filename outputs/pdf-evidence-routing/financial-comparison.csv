@@ -1,0 +1,17 @@
+question,target,before_rank,after_rank
+"What was 3M's consolidated income for the year ended December 31, 2022?","['3M_2022_10K', 48]",4,4
+"What were 3M's total assets as of December 31, 2022?","['3M_2022_10K', 50]",1,1
+How much cash did 3M generate from operating activities in 2022?,"['3M_2022_10K', 52]",7,7
+How did 3M's sales and operating results vary across its business segments in 2022?,"['3M_2022_10K', 25]",4,4
+"What were Adobe's total assets as of December 2, 2022?","['ADOBE_2022_10K', 53]",2,2
+What were Adobe's revenue and net income in fiscal 2022?,"['ADOBE_2022_10K', 54]",2,2
+How much net cash did Adobe generate from operating activities in fiscal 2022?,"['ADOBE_2022_10K', 57]",3,3
+How much subscription revenue did Adobe report for Digital Media in fiscal 2022?,"['ADOBE_2022_10K', 41]",6,6
+"What were AES's total assets at December 31, 2022?","['AES_2022_10K', 130]",2,2
+What was AES's revenue from regulated operations in 2022?,"['AES_2022_10K', 132]",1,1
+How much net cash was provided by AES's operating activities in 2022?,"['AES_2022_10K', 135]",7,7
+How did AES report total revenue and capital expenditures by geographic area in 2022?,"['AES_2022_10K', 183]",,
+What were Amazon's net product sales in 2022?,"['AMAZON_2022_10K', 37]",2,2
+"What were Amazon's total assets at December 31, 2022?","['AMAZON_2022_10K', 39]",1,1
+How much net cash did Amazon generate from operating activities in 2022?,"['AMAZON_2022_10K', 36]",1,1
+What share of Amazon's consolidated revenue came from its International segment in 2022?,"['AMAZON_2022_10K', 32]",7,7

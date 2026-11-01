@@ -1,0 +1,15 @@
+{
+  "commit": "9ce9617601042b29dcce1ba52a3fa4a159988586",
+  "files": {
+    "competition/challenges/source-02-pi-history/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "competition/challenges/source-02-pi-history/acceptance/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "competition/challenges/source-02-pi-history/acceptance/checks.py": "449c898f6b32630df22bf721e884202e181d41c6019de6605fd0f27e777a0457",
+    "competition/challenges/source-02-pi-history/acceptance/evidence_store.py": "65b80ad055d02b0467c2374121829dc6d345db1954801792d90196da502ac192",
+    "competition/challenges/source-02-pi-history/acceptance/test_pi.py": "35d95475bd9583e1206e15dd469be197a1e4667baf6922a11bec04931b2a8525",
+    "competition/challenges/source-02-pi-history/acceptance/test_pi_incremental.py": "e73309232e540ddc8822ab54497f7068b456cae12b7b9fe2e04fc0f6da8b92f9",
+    "competition/challenges/source-02-pi-history/instruction.md": "ad5aa60f5646de399f155e501670d57414a9f8569053207de489a8e63e975efa",
+    "competition/challenges/source-02-pi-history/workload/public/README.md": "36f4808a9ba7fa1f3d4e67f46c58c5aeed8b4ab75436d6a331e66c960a5df23f",
+    "competition/challenges/source-02-pi-history/workload/public/cases.json": "20efc3285e4f1f5e5b7c95a8fd361ae4c14690045913d5ddf956d73cd5b69d4b",
+    "competition/challenges/source-02-pi-history/workload/public/converted-pi.jsonl": "381ed5d1e98494ae33bae23c6d8dade8487182a2734c60aa325b9cbbd1f629a5"
+  }
+}

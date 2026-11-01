@@ -1,0 +1,336 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_requested_sections_are_not_displaced_by_longer_narrative_pages[income-1] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1182/test_requested_sections_are_no0')
+documents = 1, section = 'income'
+
+    @pytest.mark.parametrize("documents", [1, 2])
+    @pytest.mark.parametrize("section", ["income", "legal"])
+    def test_requested_sections_are_not_displaced_by_longer_narrative_pages(tmp_path, documents, section):
+        if section == "income":
+            question = "Are restructuring costs explicitly and directly outlined in the income statements?"
+            evidence = "Consolidated Statement of Income\nRevenue 1200\nCost of sales 500\nOperating profit 700"
+            # A column label inside a narrative is not a statement's page heading.
+            noise = (
+                "Operational Review\n"
+                + "Operational context and procedures remain unchanged.\n" * 12
+                + "Income Statement\n"
+                + "Restructuring costs are explicitly and directly outlined in this operational review, "
+                "which references income statements but does not reproduce the statements.\n" * 4
+            )
+        else:
+            question = "Have any materially important ongoing legal battles been reported in recent years?"
+            evidence = (
+                "Item 2. Properties.\n"
+                + "Our properties are suitable for their intended purposes.\n" * 12
+                + "Item 7. Legal Proceedings.\n"
+                "We are party to litigation and claims. No material adverse effect is expected."
+            )
+            noise = (
+                "Controls and Procedures\n"
+                "Materially important ongoing changes have been reported in recent years. "
+                "The legal team reviews process controls; this is not the pending litigation disclosure.\n" * 4
+            )
+    
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                docs = [(f"issuer-{i}", [evidence]) for i in range(documents)]
+                memory = await _store(runtime, [*docs, ("commentary", [noise] * 45)], "section-evidence")
+                other = await _store(runtime, [("private", [evidence])], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                assert len(citations) == 20
+                records = [(await memory.get(GetMemoryEntryRequest(citation=c))).entry for c in citations]
+                sources = [entry.sources[0].source_id for entry in records]
+                assert len(set(sources)) == 20
+                for i in range(documents):
+                    assert any(source.startswith(f"pdf:issuer-{i}:") for source in sources)
+                assert all("pdf:private:" not in source for source in sources)
+                assert await search_pdf_pages(memory, "unmatched-quartz-marker", 20) == ()
+                assert await search_pdf_pages(other, "unmatched-quartz-marker", 20) == ()
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_section_evidence.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            docs = [(f"issuer-{i}", [evidence]) for i in range(documents)]
+            memory = await _store(runtime, [*docs, ("commentary", [noise] * 45)], "section-evidence")
+            other = await _store(runtime, [("private", [evidence])], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            assert len(citations) == 20
+            records = [(await memory.get(GetMemoryEntryRequest(citation=c))).entry for c in citations]
+            sources = [entry.sources[0].source_id for entry in records]
+            assert len(set(sources)) == 20
+            for i in range(documents):
+>               assert any(source.startswith(f"pdf:issuer-{i}:") for source in sources)
+E               assert False
+E                +  where False = any(<generator object test_requested_sections_are_not_displaced_by_longer_narrative_pages.<locals>.scenario.<locals>.<genexpr> at 0x7f3eecdffe20>)
+
+tests/e2e/test_pdf_section_evidence.py:54: AssertionError
+_ test_requested_sections_are_not_displaced_by_longer_narrative_pages[income-2] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1182/test_requested_sections_are_no1')
+documents = 2, section = 'income'
+
+    @pytest.mark.parametrize("documents", [1, 2])
+    @pytest.mark.parametrize("section", ["income", "legal"])
+    def test_requested_sections_are_not_displaced_by_longer_narrative_pages(tmp_path, documents, section):
+        if section == "income":
+            question = "Are restructuring costs explicitly and directly outlined in the income statements?"
+            evidence = "Consolidated Statement of Income\nRevenue 1200\nCost of sales 500\nOperating profit 700"
+            # A column label inside a narrative is not a statement's page heading.
+            noise = (
+                "Operational Review\n"
+                + "Operational context and procedures remain unchanged.\n" * 12
+                + "Income Statement\n"
+                + "Restructuring costs are explicitly and directly outlined in this operational review, "
+                "which references income statements but does not reproduce the statements.\n" * 4
+            )
+        else:
+            question = "Have any materially important ongoing legal battles been reported in recent years?"
+            evidence = (
+                "Item 2. Properties.\n"
+                + "Our properties are suitable for their intended purposes.\n" * 12
+                + "Item 7. Legal Proceedings.\n"
+                "We are party to litigation and claims. No material adverse effect is expected."
+            )
+            noise = (
+                "Controls and Procedures\n"
+                "Materially important ongoing changes have been reported in recent years. "
+                "The legal team reviews process controls; this is not the pending litigation disclosure.\n" * 4
+            )
+    
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                docs = [(f"issuer-{i}", [evidence]) for i in range(documents)]
+                memory = await _store(runtime, [*docs, ("commentary", [noise] * 45)], "section-evidence")
+                other = await _store(runtime, [("private", [evidence])], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                assert len(citations) == 20
+                records = [(await memory.get(GetMemoryEntryRequest(citation=c))).entry for c in citations]
+                sources = [entry.sources[0].source_id for entry in records]
+                assert len(set(sources)) == 20
+                for i in range(documents):
+                    assert any(source.startswith(f"pdf:issuer-{i}:") for source in sources)
+                assert all("pdf:private:" not in source for source in sources)
+                assert await search_pdf_pages(memory, "unmatched-quartz-marker", 20) == ()
+                assert await search_pdf_pages(other, "unmatched-quartz-marker", 20) == ()
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_section_evidence.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            docs = [(f"issuer-{i}", [evidence]) for i in range(documents)]
+            memory = await _store(runtime, [*docs, ("commentary", [noise] * 45)], "section-evidence")
+            other = await _store(runtime, [("private", [evidence])], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            assert len(citations) == 20
+            records = [(await memory.get(GetMemoryEntryRequest(citation=c))).entry for c in citations]
+            sources = [entry.sources[0].source_id for entry in records]
+            assert len(set(sources)) == 20
+            for i in range(documents):
+>               assert any(source.startswith(f"pdf:issuer-{i}:") for source in sources)
+E               assert False
+E                +  where False = any(<generator object test_requested_sections_are_not_displaced_by_longer_narrative_pages.<locals>.scenario.<locals>.<genexpr> at 0x7f3eeceb58a0>)
+
+tests/e2e/test_pdf_section_evidence.py:54: AssertionError
+_ test_requested_sections_are_not_displaced_by_longer_narrative_pages[legal-1] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1182/test_requested_sections_are_no2')
+documents = 1, section = 'legal'
+
+    @pytest.mark.parametrize("documents", [1, 2])
+    @pytest.mark.parametrize("section", ["income", "legal"])
+    def test_requested_sections_are_not_displaced_by_longer_narrative_pages(tmp_path, documents, section):
+        if section == "income":
+            question = "Are restructuring costs explicitly and directly outlined in the income statements?"
+            evidence = "Consolidated Statement of Income\nRevenue 1200\nCost of sales 500\nOperating profit 700"
+            # A column label inside a narrative is not a statement's page heading.
+            noise = (
+                "Operational Review\n"
+                + "Operational context and procedures remain unchanged.\n" * 12
+                + "Income Statement\n"
+                + "Restructuring costs are explicitly and directly outlined in this operational review, "
+                "which references income statements but does not reproduce the statements.\n" * 4
+            )
+        else:
+            question = "Have any materially important ongoing legal battles been reported in recent years?"
+            evidence = (
+                "Item 2. Properties.\n"
+                + "Our properties are suitable for their intended purposes.\n" * 12
+                + "Item 7. Legal Proceedings.\n"
+                "We are party to litigation and claims. No material adverse effect is expected."
+            )
+            noise = (
+                "Controls and Procedures\n"
+                "Materially important ongoing changes have been reported in recent years. "
+                "The legal team reviews process controls; this is not the pending litigation disclosure.\n" * 4
+            )
+    
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                docs = [(f"issuer-{i}", [evidence]) for i in range(documents)]
+                memory = await _store(runtime, [*docs, ("commentary", [noise] * 45)], "section-evidence")
+                other = await _store(runtime, [("private", [evidence])], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                assert len(citations) == 20
+                records = [(await memory.get(GetMemoryEntryRequest(citation=c))).entry for c in citations]
+                sources = [entry.sources[0].source_id for entry in records]
+                assert len(set(sources)) == 20
+                for i in range(documents):
+                    assert any(source.startswith(f"pdf:issuer-{i}:") for source in sources)
+                assert all("pdf:private:" not in source for source in sources)
+                assert await search_pdf_pages(memory, "unmatched-quartz-marker", 20) == ()
+                assert await search_pdf_pages(other, "unmatched-quartz-marker", 20) == ()
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_section_evidence.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            docs = [(f"issuer-{i}", [evidence]) for i in range(documents)]
+            memory = await _store(runtime, [*docs, ("commentary", [noise] * 45)], "section-evidence")
+            other = await _store(runtime, [("private", [evidence])], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            assert len(citations) == 20
+            records = [(await memory.get(GetMemoryEntryRequest(citation=c))).entry for c in citations]
+            sources = [entry.sources[0].source_id for entry in records]
+            assert len(set(sources)) == 20
+            for i in range(documents):
+>               assert any(source.startswith(f"pdf:issuer-{i}:") for source in sources)
+E               assert False
+E                +  where False = any(<generator object test_requested_sections_are_not_displaced_by_longer_narrative_pages.<locals>.scenario.<locals>.<genexpr> at 0x7f3eeceb7c40>)
+
+tests/e2e/test_pdf_section_evidence.py:54: AssertionError
+_ test_requested_sections_are_not_displaced_by_longer_narrative_pages[legal-2] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1182/test_requested_sections_are_no3')
+documents = 2, section = 'legal'
+
+    @pytest.mark.parametrize("documents", [1, 2])
+    @pytest.mark.parametrize("section", ["income", "legal"])
+    def test_requested_sections_are_not_displaced_by_longer_narrative_pages(tmp_path, documents, section):
+        if section == "income":
+            question = "Are restructuring costs explicitly and directly outlined in the income statements?"
+            evidence = "Consolidated Statement of Income\nRevenue 1200\nCost of sales 500\nOperating profit 700"
+            # A column label inside a narrative is not a statement's page heading.
+            noise = (
+                "Operational Review\n"
+                + "Operational context and procedures remain unchanged.\n" * 12
+                + "Income Statement\n"
+                + "Restructuring costs are explicitly and directly outlined in this operational review, "
+                "which references income statements but does not reproduce the statements.\n" * 4
+            )
+        else:
+            question = "Have any materially important ongoing legal battles been reported in recent years?"
+            evidence = (
+                "Item 2. Properties.\n"
+                + "Our properties are suitable for their intended purposes.\n" * 12
+                + "Item 7. Legal Proceedings.\n"
+                "We are party to litigation and claims. No material adverse effect is expected."
+            )
+            noise = (
+                "Controls and Procedures\n"
+                "Materially important ongoing changes have been reported in recent years. "
+                "The legal team reviews process controls; this is not the pending litigation disclosure.\n" * 4
+            )
+    
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                docs = [(f"issuer-{i}", [evidence]) for i in range(documents)]
+                memory = await _store(runtime, [*docs, ("commentary", [noise] * 45)], "section-evidence")
+                other = await _store(runtime, [("private", [evidence])], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                assert len(citations) == 20
+                records = [(await memory.get(GetMemoryEntryRequest(citation=c))).entry for c in citations]
+                sources = [entry.sources[0].source_id for entry in records]
+                assert len(set(sources)) == 20
+                for i in range(documents):
+                    assert any(source.startswith(f"pdf:issuer-{i}:") for source in sources)
+                assert all("pdf:private:" not in source for source in sources)
+                assert await search_pdf_pages(memory, "unmatched-quartz-marker", 20) == ()
+                assert await search_pdf_pages(other, "unmatched-quartz-marker", 20) == ()
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_section_evidence.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            docs = [(f"issuer-{i}", [evidence]) for i in range(documents)]
+            memory = await _store(runtime, [*docs, ("commentary", [noise] * 45)], "section-evidence")
+            other = await _store(runtime, [("private", [evidence])], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            assert len(citations) == 20
+            records = [(await memory.get(GetMemoryEntryRequest(citation=c))).entry for c in citations]
+            sources = [entry.sources[0].source_id for entry in records]
+            assert len(set(sources)) == 20
+            for i in range(documents):
+>               assert any(source.startswith(f"pdf:issuer-{i}:") for source in sources)
+E               assert False
+E                +  where False = any(<generator object test_requested_sections_are_not_displaced_by_longer_narrative_pages.<locals>.scenario.<locals>.<genexpr> at 0x7f3eeccf1a80>)
+
+tests/e2e/test_pdf_section_evidence.py:54: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_pdf_section_evidence.py::test_requested_sections_are_not_displaced_by_longer_narrative_pages[income-1]
+FAILED tests/e2e/test_pdf_section_evidence.py::test_requested_sections_are_not_displaced_by_longer_narrative_pages[income-2]
+FAILED tests/e2e/test_pdf_section_evidence.py::test_requested_sections_are_not_displaced_by_longer_narrative_pages[legal-1]
+FAILED tests/e2e/test_pdf_section_evidence.py::test_requested_sections_are_not_displaced_by_longer_narrative_pages[legal-2]
+4 failed in 37.93s

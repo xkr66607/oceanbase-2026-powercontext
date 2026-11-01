@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-evidence-routing/public503.py"
+  ],
+  "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+  "environment": {
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "exit_code": 0,
+  "seconds": 114.635336099,
+  "python": "3.12.16",
+  "pypdf": "6.19.0",
+  "source_sha256": "f434ef061f5fbbaa8ad18a0d8f21069aa84614e3e3a8989170c39d4c3c00c05f",
+  "log": "public503.log"
+}

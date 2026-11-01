@@ -1,0 +1,40 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_pdf_pages.py",
+    "tests/test_pdf_structure.py",
+    "tests/test_verify_pdf_pages.py",
+    "tests/test_pdf_query_edges.py",
+    "tests/test_pdf_final_closure.py",
+    "tests/test_pdf_page_tree_indirection.py",
+    "tests/test_pdf_section_headings.py",
+    "tests/test_pdf_header_syntax.py",
+    "tests/e2e/test_pdf_roundtrip.py",
+    "tests/e2e/test_pdf_pages_evidence.py",
+    "tests/e2e/test_pdf_retrieval_quality.py",
+    "tests/e2e/test_pdf_query_edges_runtime.py",
+    "tests/e2e/test_pdf_final_closure_runtime.py",
+    "tests/e2e/test_pdf_indirect_page_tree_roundtrip.py",
+    "tests/e2e/test_pdf_section_evidence.py",
+    "tests/e2e/test_pdf_semantic_evidence.py"
+  ],
+  "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+  "environment": {
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-semantic-repair/pypdf621:/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "exit_code": 0,
+  "seconds": 115.313195683,
+  "python": "3.12.16",
+  "pypdf": "6.21.3",
+  "pypdf_module": "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-semantic-repair/pypdf621/pypdf/__init__.py",
+  "source_sha256": "efb4da3f64bb70998a40eddfe9c252077553cd325f20302233eec04b8dc73cb0",
+  "log": "pdf-621.log"
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "c5f670d497eaa1e497165c9ae4bf376e41cfd943",
+  "branch": "competition/source-03-pdf",
+  "code": [
+    {
+      "path": "src/powercontext/sources/pdf_pages.py",
+      "tested_worktree_sha256": "4bd7b6b30e5b11c0e21435ecabd1e44d1be1699ba71579a4291f2c56e237c3ce",
+      "git_blob_oid": "c3c623a694e7a35f12632779e720230b73916709",
+      "normalized_sha256": "e6ef48bea7c19e4d2c3c8c1d022d0a60d39f4fc7b32be719f82ce81b36e75ed6"
+    },
+    {
+      "path": "tests/e2e/test_pdf_semantic_evidence.py",
+      "tested_worktree_sha256": "70ccc64eccaad9e704efe5ac1b13938e19ffdfeae8e471306542c849583443e1",
+      "git_blob_oid": "776c60968d1e432d19dfbf495af7afcc17191885",
+      "normalized_sha256": "70ccc64eccaad9e704efe5ac1b13938e19ffdfeae8e471306542c849583443e1"
+    },
+    {
+      "path": "tests/test_pdf_header_syntax.py",
+      "tested_worktree_sha256": "4bd1e3bd5b414901c3e145a975656d3613de3864c7b6dd5e5f2db7b211d233c6",
+      "git_blob_oid": "c390dc69983acf7377fab7415618974d0859a35c",
+      "normalized_sha256": "4bd1e3bd5b414901c3e145a975656d3613de3864c7b6dd5e5f2db7b211d233c6"
+    }
+  ],
+  "note": "All final validation commands match tested source hash. Git newline normalization is separately checked against staged blobs. No network/push."
+}

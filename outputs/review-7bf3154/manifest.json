@@ -1,0 +1,26 @@
+{
+  "baseline_commit": "7bf3154a06eead29c455f3ef1e73796a147e7776",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "source_sha256": "9fb6aee1bcd2a6fc6fe7c8c7eec4f805ac62aa7fe1edffa77df39b581244f090",
+  "baseline_source_sha256": "ecd1daa247c0613ae2d8b622a0f5526e498763da5b662194200e0a8a804499a4",
+  "probe_script_sha256": "d7614271d5d8b932aab6d557eea970e41c4263cbe7a9d2e7b341d00254b12422",
+  "warning": "Raw probe source_commit is a hardcoded legacy value; actual source paths and hashes are recorded here. Probe native PDFs match scanned originals by SHA256.",
+  "snapshot": "/tmp/pc-pdf-review-NmrWIb",
+  "canonical_boundary": {
+    "8192": "accepted",
+    "8193": "_CanonicalValueError: memory entry text must not exceed 8192 UTF-8 bytes"
+  },
+  "exit_codes": {
+    "corrupt_before": 1,
+    "retrieval_before": 1,
+    "controlled_before": 1,
+    "pdf_final": 0,
+    "official_pdf": 0,
+    "official_final_crlf_fixture": 1,
+    "official_lf_final": 0,
+    "scan": 0,
+    "probe_before": 0,
+    "probe_after": 0,
+    "regression": 0
+  }
+}

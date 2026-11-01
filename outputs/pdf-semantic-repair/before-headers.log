@@ -1,0 +1,334 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+________ test_numeric_object_headers_preserve_exact_identity[007 0 obj] ________
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...000373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n630\n%%EOF\n'
+
+    def _extract_pages(content: bytes) -> list[str]:
+        """Extract every physical page of one PDF document, or fail atomically."""
+    
+        reader = _open_reader(content)
+        pages = _read_pages(reader)
+        if not pages:
+            raise ValueError("PDF document must contain at least one page")  # noqa: TRY003
+    
+        texts: list[str] = []
+        for number, page in enumerate(pages, start=1):
+            try:
+>               _validate_page_contents(page)
+
+src/powercontext/sources/pdf_pages.py:1185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:1205: in _validate_page_contents
+    contents = page.raw_get("/Contents").get_object()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/generic/_base.py:391: in get_object
+    obj: Optional[PdfObject] = self.pdf.get_object(self)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:1633: in get_object
+    self._validate_object_offset(indirect_reference)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7f1d6a3a2600>
+indirect_reference = IndirectObject(7, 0, 139764312974848), offset = 535
+
+    def _validate_object_offset(self, indirect_reference: IndirectObject, offset: int | None = None) -> None:
+        if offset is None:
+            offset = self.xref[indirect_reference.generation][indirect_reference.idnum]
+        stream = self._xref_input
+        position = stream.tell()
+        try:
+            if offset > 0:
+                stream.seek(offset - 1)
+                if stream.read(1) not in b"\x00\t\n\x0c\r ()<>[]{}/%":
+                    raise PdfReadError("Object xref offset is not at a token boundary")  # noqa: TRY003
+            stream.seek(offset)
+            header = stream.read(80)
+        finally:
+            stream.seek(position)
+        expected = (
+            rb"\s*"
+            + str(indirect_reference.idnum).encode()
+            + rb"\s+"
+            + str(indirect_reference.generation).encode()
+            + rb"\s+obj\b"
+        )
+        if not re.match(expected, header):
+>           raise PdfReadError("Cross-reference offset does not identify the advertised object")  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pypdf.errors.PdfReadError: Cross-reference offset does not identify the advertised object
+
+src/powercontext/sources/pdf_pages.py:1611: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+header = b'007 0 obj'
+
+    @pytest.mark.parametrize("header", [b"007 0 obj", b"7 000 obj", b"7\x000\x00obj"])
+    def test_numeric_object_headers_preserve_exact_identity(header):
+        data = bytearray(b"%PDF-1.7\n")
+        offsets = {}
+        for number, value in _objects().items():
+            offsets[number] = len(data)
+            data += (header if number == 7 else f"{number} 0 obj".encode()) + b"\n" + value + b"\nendobj\n"
+        xref = len(data)
+        data += b"xref\n0 8\n0000000000 65535 f \n"
+        for number in range(1, 8):
+            data += f"{offsets[number]:010d} 00000 n \n".encode()
+        data += f"trailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+        native = PdfReader(io.BytesIO(data), strict=True)
+        expected = [page.extract_text() for page in native.pages]
+>       pages = parse_pdf_document(PDFDocumentInput(document_id="header", content=bytes(data)))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_header_syntax.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:496: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...000373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n630\n%%EOF\n'
+
+    def _extract_pages(content: bytes) -> list[str]:
+        """Extract every physical page of one PDF document, or fail atomically."""
+    
+        reader = _open_reader(content)
+        pages = _read_pages(reader)
+        if not pages:
+            raise ValueError("PDF document must contain at least one page")  # noqa: TRY003
+    
+        texts: list[str] = []
+        for number, page in enumerate(pages, start=1):
+            try:
+                _validate_page_contents(page)
+                text = page.extract_text() or ""
+            except Exception as error:
+>               raise ValueError(f"PDF page {number} could not be parsed: {type(error).__name__}") from error  # noqa: TRY003
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               ValueError: PDF page 2 could not be parsed: PdfReadError
+
+src/powercontext/sources/pdf_pages.py:1188: ValueError
+________ test_numeric_object_headers_preserve_exact_identity[7 000 obj] ________
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...000373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n630\n%%EOF\n'
+
+    def _extract_pages(content: bytes) -> list[str]:
+        """Extract every physical page of one PDF document, or fail atomically."""
+    
+        reader = _open_reader(content)
+        pages = _read_pages(reader)
+        if not pages:
+            raise ValueError("PDF document must contain at least one page")  # noqa: TRY003
+    
+        texts: list[str] = []
+        for number, page in enumerate(pages, start=1):
+            try:
+>               _validate_page_contents(page)
+
+src/powercontext/sources/pdf_pages.py:1185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:1205: in _validate_page_contents
+    contents = page.raw_get("/Contents").get_object()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/generic/_base.py:391: in get_object
+    obj: Optional[PdfObject] = self.pdf.get_object(self)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:1633: in get_object
+    self._validate_object_offset(indirect_reference)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7f1d69abf350>
+indirect_reference = IndirectObject(7, 0, 139764303655760), offset = 535
+
+    def _validate_object_offset(self, indirect_reference: IndirectObject, offset: int | None = None) -> None:
+        if offset is None:
+            offset = self.xref[indirect_reference.generation][indirect_reference.idnum]
+        stream = self._xref_input
+        position = stream.tell()
+        try:
+            if offset > 0:
+                stream.seek(offset - 1)
+                if stream.read(1) not in b"\x00\t\n\x0c\r ()<>[]{}/%":
+                    raise PdfReadError("Object xref offset is not at a token boundary")  # noqa: TRY003
+            stream.seek(offset)
+            header = stream.read(80)
+        finally:
+            stream.seek(position)
+        expected = (
+            rb"\s*"
+            + str(indirect_reference.idnum).encode()
+            + rb"\s+"
+            + str(indirect_reference.generation).encode()
+            + rb"\s+obj\b"
+        )
+        if not re.match(expected, header):
+>           raise PdfReadError("Cross-reference offset does not identify the advertised object")  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pypdf.errors.PdfReadError: Cross-reference offset does not identify the advertised object
+
+src/powercontext/sources/pdf_pages.py:1611: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+header = b'7 000 obj'
+
+    @pytest.mark.parametrize("header", [b"007 0 obj", b"7 000 obj", b"7\x000\x00obj"])
+    def test_numeric_object_headers_preserve_exact_identity(header):
+        data = bytearray(b"%PDF-1.7\n")
+        offsets = {}
+        for number, value in _objects().items():
+            offsets[number] = len(data)
+            data += (header if number == 7 else f"{number} 0 obj".encode()) + b"\n" + value + b"\nendobj\n"
+        xref = len(data)
+        data += b"xref\n0 8\n0000000000 65535 f \n"
+        for number in range(1, 8):
+            data += f"{offsets[number]:010d} 00000 n \n".encode()
+        data += f"trailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+        native = PdfReader(io.BytesIO(data), strict=True)
+        expected = [page.extract_text() for page in native.pages]
+>       pages = parse_pdf_document(PDFDocumentInput(document_id="header", content=bytes(data)))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_header_syntax.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:496: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...000373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n630\n%%EOF\n'
+
+    def _extract_pages(content: bytes) -> list[str]:
+        """Extract every physical page of one PDF document, or fail atomically."""
+    
+        reader = _open_reader(content)
+        pages = _read_pages(reader)
+        if not pages:
+            raise ValueError("PDF document must contain at least one page")  # noqa: TRY003
+    
+        texts: list[str] = []
+        for number, page in enumerate(pages, start=1):
+            try:
+                _validate_page_contents(page)
+                text = page.extract_text() or ""
+            except Exception as error:
+>               raise ValueError(f"PDF page {number} could not be parsed: {type(error).__name__}") from error  # noqa: TRY003
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               ValueError: PDF page 2 could not be parsed: PdfReadError
+
+src/powercontext/sources/pdf_pages.py:1188: ValueError
+______ test_numeric_object_headers_preserve_exact_identity[7\x000\x00obj] ______
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...000373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n628\n%%EOF\n'
+
+    def _extract_pages(content: bytes) -> list[str]:
+        """Extract every physical page of one PDF document, or fail atomically."""
+    
+        reader = _open_reader(content)
+        pages = _read_pages(reader)
+        if not pages:
+            raise ValueError("PDF document must contain at least one page")  # noqa: TRY003
+    
+        texts: list[str] = []
+        for number, page in enumerate(pages, start=1):
+            try:
+>               _validate_page_contents(page)
+
+src/powercontext/sources/pdf_pages.py:1185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:1205: in _validate_page_contents
+    contents = page.raw_get("/Contents").get_object()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/generic/_base.py:391: in get_object
+    obj: Optional[PdfObject] = self.pdf.get_object(self)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:1633: in get_object
+    self._validate_object_offset(indirect_reference)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7f1d69abdbb0>
+indirect_reference = IndirectObject(7, 0, 139764303649712), offset = 535
+
+    def _validate_object_offset(self, indirect_reference: IndirectObject, offset: int | None = None) -> None:
+        if offset is None:
+            offset = self.xref[indirect_reference.generation][indirect_reference.idnum]
+        stream = self._xref_input
+        position = stream.tell()
+        try:
+            if offset > 0:
+                stream.seek(offset - 1)
+                if stream.read(1) not in b"\x00\t\n\x0c\r ()<>[]{}/%":
+                    raise PdfReadError("Object xref offset is not at a token boundary")  # noqa: TRY003
+            stream.seek(offset)
+            header = stream.read(80)
+        finally:
+            stream.seek(position)
+        expected = (
+            rb"\s*"
+            + str(indirect_reference.idnum).encode()
+            + rb"\s+"
+            + str(indirect_reference.generation).encode()
+            + rb"\s+obj\b"
+        )
+        if not re.match(expected, header):
+>           raise PdfReadError("Cross-reference offset does not identify the advertised object")  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pypdf.errors.PdfReadError: Cross-reference offset does not identify the advertised object
+
+src/powercontext/sources/pdf_pages.py:1611: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+header = b'7\x000\x00obj'
+
+    @pytest.mark.parametrize("header", [b"007 0 obj", b"7 000 obj", b"7\x000\x00obj"])
+    def test_numeric_object_headers_preserve_exact_identity(header):
+        data = bytearray(b"%PDF-1.7\n")
+        offsets = {}
+        for number, value in _objects().items():
+            offsets[number] = len(data)
+            data += (header if number == 7 else f"{number} 0 obj".encode()) + b"\n" + value + b"\nendobj\n"
+        xref = len(data)
+        data += b"xref\n0 8\n0000000000 65535 f \n"
+        for number in range(1, 8):
+            data += f"{offsets[number]:010d} 00000 n \n".encode()
+        data += f"trailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+        native = PdfReader(io.BytesIO(data), strict=True)
+        expected = [page.extract_text() for page in native.pages]
+>       pages = parse_pdf_document(PDFDocumentInput(document_id="header", content=bytes(data)))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_header_syntax.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/powercontext/sources/pdf_pages.py:496: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...000373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n628\n%%EOF\n'
+
+    def _extract_pages(content: bytes) -> list[str]:
+        """Extract every physical page of one PDF document, or fail atomically."""
+    
+        reader = _open_reader(content)
+        pages = _read_pages(reader)
+        if not pages:
+            raise ValueError("PDF document must contain at least one page")  # noqa: TRY003
+    
+        texts: list[str] = []
+        for number, page in enumerate(pages, start=1):
+            try:
+                _validate_page_contents(page)
+                text = page.extract_text() or ""
+            except Exception as error:
+>               raise ValueError(f"PDF page {number} could not be parsed: {type(error).__name__}") from error  # noqa: TRY003
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               ValueError: PDF page 2 could not be parsed: PdfReadError
+
+src/powercontext/sources/pdf_pages.py:1188: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_pdf_header_syntax.py::test_numeric_object_headers_preserve_exact_identity[007 0 obj]
+FAILED tests/test_pdf_header_syntax.py::test_numeric_object_headers_preserve_exact_identity[7 000 obj]
+FAILED tests/test_pdf_header_syntax.py::test_numeric_object_headers_preserve_exact_identity[7\x000\x00obj]
+3 failed in 3.65s

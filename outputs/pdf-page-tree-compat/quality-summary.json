@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "query81": {
+      "hits": 101,
+      "targets": 101,
+      "recall20": 1.0,
+      "mrr20": 1.0,
+      "non_target_returns": 679,
+      "negative_returns": 0,
+      "mean_candidates": 14.506172839506172,
+      "mean_calls": 4.827160493827161,
+      "max_calls": 12,
+      "mean_query_median_seconds": 0.30193251485185457
+    },
+    "financial16": {
+      "hits": 15,
+      "recall20": 0.9375,
+      "mrr20": 0.4642857142857143,
+      "non_target_returns": 305,
+      "mean_seconds": 5.468695276375023
+    }
+  },
+  "current": {
+    "query81": {
+      "hits": 101,
+      "targets": 101,
+      "recall20": 1.0,
+      "mrr20": 1.0,
+      "non_target_returns": 679,
+      "negative_returns": 0,
+      "mean_candidates": 14.530864197530864,
+      "mean_calls": 4.827160493827161,
+      "max_calls": 12,
+      "mean_query_median_seconds": 0.2968219883209885
+    },
+    "financial16": {
+      "hits": 15,
+      "recall20": 0.9375,
+      "mrr20": 0.4642857142857143,
+      "non_target_returns": 305,
+      "mean_seconds": 5.496387431437508
+    }
+  },
+  "regressions": [],
+  "non_target_increases": []
+}

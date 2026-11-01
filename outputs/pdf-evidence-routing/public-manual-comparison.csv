@@ -1,0 +1,9 @@
+query_id,page,in_pool_before,lexical_rank_before,conceptual_rank_before,final_rank_before,final_rank_after
+financebench_id_01009,5,True,11,4,8,8
+financebench_id_01009,6,True,9,1,1,1
+financebench_id_00735,26,True,28,39,,11
+financebench_id_01328,62,True,30,41,,11
+financebench_id_03620,62,True,9,26,16,11
+financebench_id_03620,64,True,1,1,1,1
+financebench_id_04481,62,True,19,43,,11
+financebench_id_04481,64,True,2,2,3,3

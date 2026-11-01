@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-evidence-routing/financial.py",
+    "candidate"
+  ],
+  "exit_code": 0,
+  "seconds": 131.84924904099998,
+  "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+  "source_sha256": "f434ef061f5fbbaa8ad18a0d8f21069aa84614e3e3a8989170c39d4c3c00c05f"
+}

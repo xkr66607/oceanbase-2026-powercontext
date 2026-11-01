@@ -1,0 +1,64 @@
+import asyncio,ast,json,sys,time,tempfile
+from pathlib import Path
+sys.path[:0]=[str(Path.cwd()/'src'),str(Path.cwd()/'competition')]
+from selftest_support.source_acceptance import persist
+from powercontext.sources import SourceDefinitionRegistry,project_source_for_transport
+from powercontext.sources.pdf_pages import PDFDocumentInput,PDF_PAGE_SOURCE_DEFINITION,parse_pdf_document
+from powercontext.sources.projections import TEXT_EVIDENCE_PROJECTION_KEY
+import powercontext.sources.pdf_pages as pdf
+from powercontext.builtin.runtime import open_builtin_runtime,GetMemoryEntryRequest
+from powercontext.artifacts import MemoryCitation
+probe=ast.parse(Path('/mnt/d/OceanBase-2026/wsl-tmp/bench/cross_doc_probe.py').read_text(encoding='utf-8-sig'))
+DOCS=next(ast.literal_eval(n.value) for n in probe.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='DOCS' for t in n.targets))
+ROOT=Path('/mnt/d/OceanBase-2026/powercontext-pdf/competition/challenges/source-03-pdf-retrieval/workload/public')
+case=json.loads((ROOT/'cases.json').read_text())['cases'][0]
+class Trace:
+ def __init__(self,m): self.m=m;self.hits={};self.calls=0
+ async def search(self,req,/):
+  self.calls+=1;p=await self.m.search(req)
+  for h in p.hits:self.hits[(h.entry_id,h.entry_version_id)]=h
+  return p
+ async def get(self,req,/):return await self.m.get(req)
+async def main():
+ reg=SourceDefinitionRegistry((PDF_PAGE_SOURCE_DEFINITION,));observations=[];locations={};scan=[]
+ files=list(Path('/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs').glob('*.pdf'))+[ROOT/case['file']]
+ pepsi=[]
+ for f in files:
+  pages=pdf.parse_pdf_document(PDFDocumentInput(document_id=f.stem,content=f.read_bytes()))
+  for p in pages:
+   obs=project_source_for_transport(reg,await reg.resolve(p));observations.append(obs);locations[obs.name]=(p.document_id,p.page_number)
+   if f.name.startswith('PEPSICO'):pepsi.append(obs)
+  scan.append({'document':f.stem,'pages':len(pages)})
+ results=[]
+ for mode,obs,depths in [('public-only',pepsi,[40]),('shared-five-stress',observations,[40,80,120])]:
+  directory=Path(tempfile.mkdtemp(prefix='r3-retrieval-',dir=str(Path.cwd())) )
+  cfg,scope,stored=await persist(directory,PDF_PAGE_SOURCE_DEFINITION,obs)
+  questions=[(case['document_id'],q['question'],None,q['financebench_id']) for q in case['questions']]
+  if mode=='shared-five-stress':
+   questions +=[(Path(f).stem,q,p,'self-authored') for f,qs in DOCS.items() for q,p in qs]
+  async with open_builtin_runtime(cfg) as rt:
+   m=rt.memory.for_scope(scope);cached={}
+   async def locate(c):
+    key=(c.entry_id,c.entry_version_id)
+    if key not in cached:
+     rec=await m.get(GetMemoryEntryRequest(citation=c));cached[key]=[locations[s.source_id] for s in rec.entry.sources]
+    return cached[key]
+   for depth in depths:
+    pdf._CANDIDATES_PER_TERM=depth
+    for doc,q,target,qid in questions:
+     trace=Trace(m);start=time.perf_counter();citations=await pdf.search_pdf_pages(trace,q,limit=20)
+     ranks=[];details=[]
+     for c in citations:
+      loc=await locate(c);ranks.extend(loc);details.append({'citation':c.model_dump(mode='json'),'locations':loc})
+     elapsed=time.perf_counter()-start
+     pool=set()
+     for h in trace.hits.values():
+      c=MemoryCitation(memory_ref=h.memory_ref,entry_id=h.entry_id,entry_version_id=h.entry_version_id)
+      pool.update(await locate(c))
+     pair=(doc,target)
+     row={'mode':mode,'depth':depth,'query_id':qid,'question':q,'target':pair if target else None,'returned':len(citations),'search_calls':trace.calls,'pool_pages':len(pool),'target_in_pool':pair in pool if target else None,'proxy_rank':ranks.index(pair)+1 if pair in ranks else None,'seconds':round(elapsed,4)}
+     if qid!='self-authored':row['citations']=details
+     results.append(row);print(json.dumps({k:v for k,v in row.items() if k!='citations'}),flush=True)
+     Path('outputs/retrieval.json').write_text(json.dumps({'documents':scan,'results':results},ensure_ascii=False,indent=2))
+ print('COMPLETE',len(results),flush=True)
+asyncio.run(main())

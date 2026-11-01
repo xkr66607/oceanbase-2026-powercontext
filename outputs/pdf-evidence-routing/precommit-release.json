@@ -1,0 +1,7 @@
+{
+  "candidate_exit": 1,
+  "baseline_exit": 1,
+  "diagnostic_messages_equal": true,
+  "diagnostics": 237,
+  "note": "Isolated Windows full-repository prek: lint/format passed; ty fails identically on baseline and candidate. Linux changed-file ty passed in final-ty.log."
+}

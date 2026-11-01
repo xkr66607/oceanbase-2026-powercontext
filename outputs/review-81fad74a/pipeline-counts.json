@@ -1,0 +1,16 @@
+[
+  {
+    "database": "/tmp/pc-pdf-r3-zhQeuG/r3-retrieval-dn2rjk9p/sources.db",
+    "counts": {
+      "pc_memory_entry_heads": 503,
+      "pc_memory_entry_versions": 503
+    }
+  },
+  {
+    "database": "/tmp/pc-pdf-r3-zhQeuG/r3-retrieval-xebby8bz/sources.db",
+    "counts": {
+      "pc_memory_entry_heads": 1192,
+      "pc_memory_entry_versions": 1192
+    }
+  }
+]

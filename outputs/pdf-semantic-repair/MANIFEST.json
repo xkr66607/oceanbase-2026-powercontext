@@ -1,0 +1,547 @@
+{
+  "head": "c5f670d497eaa1e497165c9ae4bf376e41cfd943",
+  "status": "LOCAL_FIX_COMPLETE_OFFICIAL_QUALITY_NOT_VERIFIED",
+  "source_sha256": "4bd7b6b30e5b11c0e21435ecabd1e44d1be1699ba71579a4291f2c56e237c3ce",
+  "changed_code_files": [
+    "src/powercontext/sources/pdf_pages.py",
+    "tests/e2e/test_pdf_semantic_evidence.py",
+    "tests/test_pdf_header_syntax.py"
+  ],
+  "files": [
+    {
+      "path": "outputs/pdf-semantic-repair/acceptance-621-command.json",
+      "bytes": 1176,
+      "sha256": "3d59086984ad26e5c2994d9d8b975697ac788106499e22cef47a01ba611ca7bf"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/acceptance-621.log",
+      "bytes": 444,
+      "sha256": "f802144e8bc93eaedd759a3de141c779ed36dbb19f6a1d45ddb185c5f10b5462"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/acceptance-final-command.json",
+      "bytes": 987,
+      "sha256": "0be69616cb5fde1dd0e0a8f9d9b9f5718e442b70a49d36b5a1ef03a2829c9a4b"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/acceptance-final.log",
+      "bytes": 444,
+      "sha256": "78ae8126eff65b62c35f0992b8ef4e9ca39e69ce867d19cf2f4f68b063a3ca38"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/acceptance-release-621-command.json",
+      "bytes": 1183,
+      "sha256": "70c3c7c24231b292e5840d4d435c17b8a78339fd891597cff94465d686705436"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/acceptance-release-621.log",
+      "bytes": 444,
+      "sha256": "8a7e169e358c431ed8ad39246ce3b2c74876564d25cd3654810ba54a07d63630"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/acceptance-release-command.json",
+      "bytes": 1086,
+      "sha256": "93cc7846b0a03cf138edb8cea8de804f9185d64f107a9f0a9bc56106c64d06db"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/acceptance-release.log",
+      "bytes": 444,
+      "sha256": "cfccc747d2913100dd3df9f0cb86438273af9afdb666d96afeb7e1dd41397915"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/acceptance-verified-621-command.json",
+      "bytes": 1185,
+      "sha256": "476d16407afc261c83f860482221ea5dd48eb64302e0303934d61ab4b05227ae"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/acceptance-verified-621.log",
+      "bytes": 444,
+      "sha256": "65eab8198dc63c84386c880c9f2ddd8690e0a4a770b8cbd6b6c7e56fe2152a52"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/acceptance-verified-command.json",
+      "bytes": 1087,
+      "sha256": "e7579c19aea33ba95750412e9dafbf89ad9e7d7c182478171f895ae22063abcb"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/acceptance-verified.log",
+      "bytes": 444,
+      "sha256": "47a2a85f75ecb5e06e4ce911c6a445acaebd2b2f57a0ca0b340a37dbbdc4aa2d"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/after-first-command.json",
+      "bytes": 860,
+      "sha256": "21d964dc9a0e559ece24e640b2370f87def791c4dc6bc3f18f911772aa7ffd1e"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/after-first.log",
+      "bytes": 110,
+      "sha256": "66648f3bafbeafaa842e6bd3b1641ae85de4300995a5d972828882f50b2050a8"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/before-decimal-command.json",
+      "bytes": 842,
+      "sha256": "62e8f0a21066256099b513bca499ef8ea8a399b483829c50426f83e86538e557"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/before-decimal-selected-command.json",
+      "bytes": 850,
+      "sha256": "151a200055bc5c3e4c811af801b3d8a6c28102638975ff7f11cb785ccc09d749"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/before-decimal-selected.log",
+      "bytes": 5417,
+      "sha256": "bc0730a44f3a5e834385f4580a1c7e7ffbd3558af05767b4ab2adbb7216b8895"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/before-decimal.log",
+      "bytes": 116,
+      "sha256": "75b942851faa5f6d132dd31b2104aefc9e94639b639e1aa2368d955fb0621679"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/before-headers-command.json",
+      "bytes": 717,
+      "sha256": "0b683f17dea172a987b52f394fd7d77febf5f5b8e7b7c1a429f8c04e05bf6ff0"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/before-headers.log",
+      "bytes": 17329,
+      "sha256": "e0758270763b023db072d8953ef4e979e671acb118e024718588d5e8fe4533b4"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/before-semantic-command.json",
+      "bytes": 726,
+      "sha256": "5018cd5a1ace640998b133f4fae16316204602364df6c37e602ef50833dce09f"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/before-semantic.log",
+      "bytes": 54838,
+      "sha256": "384581cad00d93c81f9160316b2832e04eb328f24e5fd61e228ee25c39444827"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/candidate-source.zip",
+      "bytes": 21714,
+      "sha256": "f7c1e9c739b93a186dca7a1b4d047b4fe036370e65e11d98587f475e7901120f"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/candidate.patch",
+      "bytes": 15406,
+      "sha256": "8dd21bc7dcb2a012359aa1801346856f85ba6fa747d3b9d8cada712adc252f4a"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/decimal-fixed-command.json",
+      "bytes": 839,
+      "sha256": "16e6c56d6e739aec88bd5ec98d884f8668af10f7fa6a97b328c354a8cd0e6a2e"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/decimal-fixed.log",
+      "bytes": 114,
+      "sha256": "7d58cc852ca651cf130838dd6194287dffbe44e83b08c7c32b1c28e76d6b7aac"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/entity-ablation-command.json",
+      "bytes": 730,
+      "sha256": "01010b9d21ad0566ac425d962ccc68e0a94b2b1f366958de56d94252bff80963"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/entity-ablation.log",
+      "bytes": 1934,
+      "sha256": "9573914d629553c5a430836862a6a518ac38ff18fcd61e88c897168d9e7395be"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/final/holdout.json",
+      "bytes": 368198,
+      "sha256": "d89949a3ef06d037b9d8fff4848e48e780ba083ab8859ed64a09b489526c68f8"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/final/old27.json",
+      "bytes": 778851,
+      "sha256": "3d5583484133758e27f09f1ae7bddd8b76dbf89f30cc3ec2347e4b461d15e98f"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/final/positions.json",
+      "bytes": 133078,
+      "sha256": "f242c30e6bb3b3d6c729c0dd8be38a32e62bd60ec6f757900a796fe1fffc771b"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/final-81-holdout-command.json",
+      "bytes": 463,
+      "sha256": "c364665232b16f6238495c0d30e5a2b19dc2c53dcd04274006a63862d5c40eb4"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/final-81-holdout.log",
+      "bytes": 1284,
+      "sha256": "8780899a18ebb477a9970cb195624cb1812958e0d28a7312ab3a6bd29f58012b"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/final-81-old27-command.json",
+      "bytes": 461,
+      "sha256": "fcebc10280abece6498c89eb16987cc0f2cf6c3ea6fe47ee5bbb58a19e9e48ca"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/final-81-old27.log",
+      "bytes": 848,
+      "sha256": "d7fd3db0aa936fb317744c6a5c80bbef420e14a48ee3835678667022e3551513"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/final-81-positions-command.json",
+      "bytes": 466,
+      "sha256": "2ebc831d3ed470dc8fc4f8a0b50361d9038da6d2fde9d560676a73ea8b4df7bf"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/final-81-positions.log",
+      "bytes": 110,
+      "sha256": "328ce06f2d0fe02bcafb6abbe4a16c6e783edf1aa6defdd51e0ed1609771d609"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/final-financial.json",
+      "bytes": 120315,
+      "sha256": "0e65ad2856505c7e8364923f974fffd3c5cb74ea7cb0634be55aa44fb5f4000c"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/final-format.log",
+      "bytes": 26,
+      "sha256": "eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/final-ruff.log",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/final-ty.log",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/FINAL_REPORT.md",
+      "bytes": 6701,
+      "sha256": "f4a95ed97cb8322135a0c674e4a5ca5fd148e300f201eecbdd7cbce24a4cefed"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/financial-final-command.json",
+      "bytes": 741,
+      "sha256": "65739c19fc8fdf9ceab08b20e4ebc13d2f948a47fe8e0b180afad5562726a047"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/financial-final.log",
+      "bytes": 775,
+      "sha256": "c086d1bd060f99b6db578c00b7896e6f774c108cf044b1bfa8766bb95ebf8c50"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/financial-release-command.json",
+      "bytes": 837,
+      "sha256": "949363a949f94ff8f2b0a1b0dcb6335a7b70f44ef56d1643597a9ce73ab8ecfc"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/financial-release.log",
+      "bytes": 808,
+      "sha256": "67d06560a47280e21db76139980973584aa30527dfcade9476f3b187aa35aa3f"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/financial-verified-command.json",
+      "bytes": 838,
+      "sha256": "50c26080a8a7af82ebc73653a93412031d04893fdc009f2bd7cf92cb4cde7326"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/financial-verified.log",
+      "bytes": 825,
+      "sha256": "504abc555b6f5832c835cab12be32ca6e1f386e587e3949bd3be241dedad43a4"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/five-scan-command.json",
+      "bytes": 1320,
+      "sha256": "a9ad81d7051c7087435bdd3e21a7678bd75adbf018f77fa2d8ffc042d4d6c63f"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/five-scan.json",
+      "bytes": 6183,
+      "sha256": "a7564963f625e428c47eaea63caf8f07ea284fa370ebbb7f4bcb8825191e4637"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/five-scan.log",
+      "bytes": 4788,
+      "sha256": "00bc3c7c35d74957aafd7b6e02fc1924f6a61dae70a166ed8ba9d7a0bdfadee1"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/GIT_PROTECTION.json",
+      "bytes": 1311,
+      "sha256": "af7889a40b6f33bcda5678de5ea7a8bf63d736b154c6ad4515673ce9a7746dbb"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/paired-final-command.json",
+      "bytes": 815,
+      "sha256": "ccf1471b4027ed3f550e80cd5cbefa84433aca3be834ca04373961082565b24e"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/paired-final.log",
+      "bytes": 1925,
+      "sha256": "c93e5eddd963d9e2c0ab64f8e1d484f9dd0313406467a1e178eadc96c9898e9d"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/paired-timing-final.json",
+      "bytes": 52869,
+      "sha256": "e9fb5ba40558089bbb42a3b0952c8c041c77c861915f4f6aa48043226d3dfe30"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/pdf-621-command.json",
+      "bytes": 1540,
+      "sha256": "6451fd0b329b91e19b61c51d423757073cc7098eb55e3dbdf272a5609514aeed"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/pdf-621.log",
+      "bytes": 432,
+      "sha256": "3a93a08e90c0080654c12405dc99cac4bc7641871791e4715bfee1754cf3dc80"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/pdf-final-command.json",
+      "bytes": 1362,
+      "sha256": "6298528685c6df878c80b7999dcc85f0aac6f915dfcac01a08c8d4678c576f53"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/pdf-final.log",
+      "bytes": 432,
+      "sha256": "bc5f423d567c76e8fdb37f7f8f51e3e9325ab36998483f275aa9b525ceb737f9"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/production.diff",
+      "bytes": 10841,
+      "sha256": "63fed6bf484fa22b71a62dcedffac50c627e3e829fe93b36709d67242eab7eb0"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/public503-final-command.json",
+      "bytes": 756,
+      "sha256": "f0ff624a043d1f733b1fd68a5f0cb246999e7ca4ba789c777bbdbdd46ce9913e"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/public503-final.json",
+      "bytes": 104380,
+      "sha256": "a8cca4cdf47a068d62428e788488c1356c41f7b2b1dc357e2eaf0790948228d7"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/public503-final.log",
+      "bytes": 510,
+      "sha256": "0ea7471e5a44a0c969710830f173ed30e9177e7e3bf0c4a1c1ce4e7091512a4f"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/public503-release-command.json",
+      "bytes": 851,
+      "sha256": "ba23108e834aaaea49e202b28e27a4c7973d43447de6b72c1a57721bf5c667b4"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/public503-release.json",
+      "bytes": 104387,
+      "sha256": "05de7edabf98667ba725c9a538b628a3bbbcecfe16942628cfb8cdbac9fbe6d6"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/public503-release.log",
+      "bytes": 510,
+      "sha256": "d4be3f43bf2afd0cd1799b2cd1b0413d60c4ee970c0feb7b874024e9037ed203"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/public503-verified-command.json",
+      "bytes": 848,
+      "sha256": "54a1362982fb9713c40f1a507c29a3b818ed3072d0410a4a1f08c4d19662e057"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/public503-verified.json",
+      "bytes": 104387,
+      "sha256": "682898e32ad5608f286a0992e74032c97ac83efa54175e62ad3116e284ee97cd"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/public503-verified.log",
+      "bytes": 510,
+      "sha256": "0b15a3cad88b4d0d91e6f0b132a7a1dd8e87f962e8af351af7f952f3b437d2c4"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/PUBLIC_CONTRACT_PROOF.json",
+      "bytes": 512,
+      "sha256": "ba2b941ba3bc01135b82be0648d47459f95253230edbdda17a4ee604780e2f46"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/quality-checks-final.json",
+      "bytes": 1103,
+      "sha256": "a10cf5ea1043d0e068dc14179410f5fb756e158fdf0f6add898f104cb3274499"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/QUALITY_SUMMARY.json",
+      "bytes": 6943,
+      "sha256": "4bf2e79786e8187dcba7ae79a49040da14f924dcdaefea60cd2a4ee2fe7a8fd2"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/related-621-command.json",
+      "bytes": 1313,
+      "sha256": "0470afc11aa707d35f5bf0b9d46e841132ddf02e51b523ebd2183dd5f3a373d9"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/related-621.log",
+      "bytes": 1908,
+      "sha256": "66bacb1544f6476fa73435ee5bd55ec89449d31ac5c64a93d8c2029609ab7fc3"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/related-final-command.json",
+      "bytes": 1136,
+      "sha256": "c0bd6b0536766fb0c0c51264ed21e2b5452fae5495f654820412aea4ae9420c8"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/related-final.log",
+      "bytes": 1908,
+      "sha256": "19e3e691e837cd22f1fc82951def8c31b6e2de2d6e8b094af10c539a2eb8d740"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release/holdout.json",
+      "bytes": 368196,
+      "sha256": "e780fff6f9569f6a3bbb89b0895871b9e2a321fd0464f0c7f9d89e4de0af718a"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release/old27.json",
+      "bytes": 778817,
+      "sha256": "4eedf4da14be1331447d9cf3e8afcd1ded50c7a53561752538d22d2d4e40c7c8"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release/positions.json",
+      "bytes": 133063,
+      "sha256": "6581b141274f35ac835895a171d14d756bb30d0f59e53714960a462be1835d52"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release-81-holdout-command.json",
+      "bytes": 465,
+      "sha256": "c8bf8d8fe60e6ce16539550a1ba13487c9b67a013ea208bb2867e14f5a021f4a"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release-81-holdout.log",
+      "bytes": 1388,
+      "sha256": "2d2e0c82ae969769fed44b27941a5294e884900718aa24a07d4baa7fb3a24d44"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release-81-old27-command.json",
+      "bytes": 463,
+      "sha256": "b2aafdbae95076f7cfb97ec0752537a185ac24b58a0b25e110844a08296344a4"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release-81-old27.log",
+      "bytes": 904,
+      "sha256": "bac8dca1358d7682ecff8ee25b7d680faa022194c2b7c5228bc1c01ce13a8822"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release-81-positions-command.json",
+      "bytes": 467,
+      "sha256": "03b1e14c8ef5ac2efa45a5084165bf98e973823cf95a7cb9be077c72e154f4af"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release-81-positions.log",
+      "bytes": 118,
+      "sha256": "51ff221a563eebdc747f5e8940948a0d51a644cc9d7cdd5414e90c6ff7b4de19"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release-financial.json",
+      "bytes": 120316,
+      "sha256": "0c49ff3ec88bb0d055f289214ef656c5be17c921df1824f591e661d9038d71e0"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release-suite-621-command.json",
+      "bytes": 2014,
+      "sha256": "adc6f738e8f60101b3985ddfd3d863b0e19bd19569aff058ef38e125375990ad"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release-suite-621.log",
+      "bytes": 2239,
+      "sha256": "9305c8bf462266a552ee7f76a76166d33e020bc3def2ff2b7b28e5571ac8aaff"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release-suite-command.json",
+      "bytes": 1910,
+      "sha256": "5b37a917f8115ac8397b5366ab667607798a176f006f11baff56ca3fd321e413"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/release-suite.log",
+      "bytes": 2239,
+      "sha256": "e17bcafa952a16b2b09fbe941aa1bed9a06891f0e918579a4a1369852aacad75"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/reproduction-scripts.zip",
+      "bytes": 57207,
+      "sha256": "524c364c6bcbf00e172689cdcee99b34edc0dcee38890301e72082e9d59a5c76"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/REVIEW_START_HERE.md",
+      "bytes": 684,
+      "sha256": "e73d3dcc93c97f4d504452bd219f4b019a63038c28602483ba30ad0e0ff3f95c"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/TEST_MATRIX.md",
+      "bytes": 6213,
+      "sha256": "3b0c3b0cfed38c8bedf5d2daa2539762ebb2ab8e58017c1175a90521323bf6a4"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified/holdout.json",
+      "bytes": 368222,
+      "sha256": "2a6ff2addea8ae110935d548e8f152af3f6c525cac910932eacf93d84765ef37"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified/old27.json",
+      "bytes": 778792,
+      "sha256": "c237c49508d7c81be4e4662c04a65ea3750254b40054633b928af2ea5b8563a5"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified/positions.json",
+      "bytes": 133069,
+      "sha256": "d5a20336f1478ee075b7de64dab9448e515df077716e053ae34e9b7b5f0a3fec"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified-81-holdout-command.json",
+      "bytes": 467,
+      "sha256": "6310169f529cf60d3397b26b493830fbf880dd2219c496bb11908b3d7f044d72"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified-81-holdout.log",
+      "bytes": 1440,
+      "sha256": "1b395bb5684cc7d9e5d32f307f4e0519ea19a2a249aa6ff5ce354e667db4f565"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified-81-old27-command.json",
+      "bytes": 464,
+      "sha256": "9007050448a02b5849e47f40f63fd204f3319a7bf58e1e2d35557243b566db97"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified-81-old27.log",
+      "bytes": 932,
+      "sha256": "1e80c7b5ff86a57c0182e901a0f57da75dc7a95d1c4c260671f1873b90ed48c6"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified-81-positions-command.json",
+      "bytes": 469,
+      "sha256": "32a4d3f1e723dad68c93ade5dec8545f15e079a09f2bb4b5925845f5924e61d5"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified-81-positions.log",
+      "bytes": 122,
+      "sha256": "e923cfecdd85940d843b3c1cea98304bb0936dc6185ec9e180660338b459843b"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified-financial.json",
+      "bytes": 120317,
+      "sha256": "2cae9a1eca49d881bc02744863c8c566d931df8cbc260bbc921d900a231672a8"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified-suite-621-command.json",
+      "bytes": 2015,
+      "sha256": "9bf3159d3c98e4305a6cef1275221fee022e1b56ff8e659dcf6fc956aba5ff96"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified-suite-621.log",
+      "bytes": 2239,
+      "sha256": "c351dceffd0dbfa0c9c63ace1b1cfee3d38426d81b015eaa6e68fc8769e653e3"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified-suite-command.json",
+      "bytes": 1912,
+      "sha256": "e7f2a316397ecaa0648701b2edb4c75f31ac120e81b3732caf055494c2c33100"
+    },
+    {
+      "path": "outputs/pdf-semantic-repair/verified-suite.log",
+      "bytes": 2239,
+      "sha256": "ea9990b2436b9eb38f380abcccc9946709a79245f835846261738dbc36dace80"
+    }
+  ]
+}

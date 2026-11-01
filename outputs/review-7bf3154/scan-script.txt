@@ -1,0 +1,26 @@
+import asyncio,hashlib,json,sys
+from pathlib import Path
+from powercontext.sources.pdf_pages import PDFDocumentInput,parse_pdf_document,PDF_PAGE_SOURCE_DEFINITION
+from powercontext.sources import SourceDefinitionRegistry
+from powercontext.sources.projections import TEXT_EVIDENCE_PROJECTION_KEY
+from powercontext.builtin.artifacts.memory.canonical import normalize_text
+async def main():
+ root=Path('/mnt/d/OceanBase-2026')
+ files=sorted((root/'wsl-tmp/bench/pdfs').glob('*.pdf'))+[root/'powercontext-pdf/competition/challenges/source-03-pdf-retrieval/workload/public/pdfs/PEPSICO_2022_10K.pdf']
+ registry=SourceDefinitionRegistry((PDF_PAGE_SOURCE_DEFINITION,))
+ result=[]
+ for f in files:
+  raw=f.read_bytes(); pages=parse_pdf_document(PDFDocumentInput(document_id=f.stem,content=raw)); stats=[]; failures=[]
+  for p in pages:
+   source=await registry.resolve(p)
+   projection=source.projections if False else None
+   from powercontext.sources import project_source_for_transport
+   text=project_source_for_transport(registry,source).projection(TEXT_EVIDENCE_PROJECTION_KEY)['content']
+   try: canonical=normalize_text(text); canonical_size=len(canonical.encode('utf-8'))
+   except Exception as e: canonical_size=None; failures.append({'page':p.page_number,'projection_bytes':len(text.encode()),'error':str(e)})
+   stats.append({'page':p.page_number,'page_text_bytes':len(p.text.encode()),'projection_bytes':len(text.encode()),'canonical_bytes':canonical_size})
+  item={'file':str(f),'document_id':f.stem,'sha256':hashlib.sha256(raw).hexdigest(),'pages':len(pages),'cover_excerpt':pages[0].text[:180], 'max_projection':max(stats,key=lambda x:x['projection_bytes']),'max_canonical':max(stats,key=lambda x:x['canonical_bytes'] or 0),'over_limit_count':len(failures),'failures':failures}
+  result.append(item);print(json.dumps(item),flush=True)
+ out={'environment':sys.version,'total_pages':sum(x['pages'] for x in result),'official_stated_pages':1151,'documents':result}
+ Path(sys.argv[1]).write_text(json.dumps(out,ensure_ascii=False,indent=2))
+asyncio.run(main())

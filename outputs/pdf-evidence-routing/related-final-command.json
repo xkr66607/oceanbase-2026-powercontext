@@ -1,0 +1,35 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-rs",
+    "tests/builtin/artifacts/memory",
+    "tests/builtin/persistence/test_memory.py",
+    "tests/builtin/runtime/test_scope_cache.py",
+    "tests/e2e/test_builtin_runtime.py",
+    "tests/e2e/test_memory_search_concurrency.py",
+    "tests/test_csv_rows.py",
+    "tests/test_pi_session.py",
+    "tests/e2e/test_csv_row_persistence.py",
+    "tests/e2e/test_pi_session_capture.py",
+    "--doctest-modules",
+    "src/powercontext/sources/pdf_pages.py"
+  ],
+  "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+  "environment": {
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "exit_code": 0,
+  "seconds": 54.23207764600001,
+  "python": "3.12.16",
+  "pypdf": "6.19.0",
+  "source_sha256": "58a244672682c500f59a7187b70d7af9f695ef680746ffeac82db80fe9ca8a45",
+  "log": "related-final.log"
+}

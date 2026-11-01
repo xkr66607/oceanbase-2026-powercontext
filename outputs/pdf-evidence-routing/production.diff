@@ -1,0 +1,97 @@
+diff --git a/src/powercontext/sources/pdf_pages.py b/src/powercontext/sources/pdf_pages.py
+index 9d8b08b4..31a1a5ab 100644
+--- a/src/powercontext/sources/pdf_pages.py
++++ b/src/powercontext/sources/pdf_pages.py
+@@ -584,6 +584,7 @@ async def search_pdf_pages(
+     Each concept votes once; rarer concepts within this candidate pool carry
+     more weight. Full-query native rank supplies a bounded multiplier;
+     term rank and ordering signals break remaining ties.
++    Section headings supplement evidence diversity after the strongest hits.
+     Returned citations resolve to actual, distinct captured pages.
+ 
+     A question requiring more than 256 lookups raises ValueError before any
+@@ -696,6 +697,7 @@ def _rank(
+     paraphrase may omit a literal word, and a comparison may span two pages.
+     Full-query rank multiplies this evidence by 1 + 1/rank (at most two),
+     rather than unconditionally outranking a page absent from that channel.
++    A bounded section-diversity step preserves concise requested statements.
+     """
+     groups: set[frozenset[str]] = set()
+     ordering_terms = _ordering_terms(question)
+@@ -713,7 +715,75 @@ def _rank(
+         eligible, key=lambda item: (-coverage[item[0]] * (1.0 + item[1][3]), -item[1][0], -item[1][1], item[0])
+     )
+     lexical = sorted(eligible, key=lambda item: (-item[1][4], -item[1][1], item[0]))
+-    return _merge_page_rankings([item[1][2] for item in lexical], [item[1][2] for item in ordered])
++    ranked = _merge_page_rankings([item[1][2] for item in lexical], [item[1][2] for item in ordered])
++    return _retain_section_evidence(ranked, candidates, groups)
++
++
++def _retain_section_evidence(
++    ranked: Sequence[MemoryHit],
++    candidates: dict[tuple[str, str], tuple[float, float, MemoryHit, float, float]],
++    groups: set[frozenset[str]],
++) -> list[MemoryHit]:
++    """Keep a bounded set of distinct section facets in the recall window.
++
++    Whole-page coverage favors narratives over concise statements, including
++    statements that correctly omit an item asked about. Keep the first ten
++    fused hits, then admit at most four heading-supported alternatives. This
++    changes neither admission nor the two evidence routes, and never drops a
++    candidate from the complete ranking. Each heading facet contributes once
++    per document, so a comparison can keep the same statement in two filings.
++    """
++    topics = {group for group in groups if group.intersection(_FINANCE_CONCEPTS)}
++    best: dict[tuple[str, frozenset[frozenset[str]]], tuple[tuple[float, ...], MemoryHit]] = {}
++    for position, hit in enumerate(ranked):
++        key = (hit.entry_id, hit.entry_version_id)
++        document = hit.text.partition("\n")[0]
++        for profile, heading_priority in _matching_headings(hit.text, groups, topics):
++            priority = (*heading_priority, candidates[key][0], -float(position))
++            facet = (document, profile)
++            if facet not in best or priority > best[facet][0]:
++                best[facet] = (priority, hit)
++    prefix_hits = list(ranked[:10])
++    seen = {(hit.entry_id, hit.entry_version_id) for hit in prefix_hits}
++    promoted = []
++    for _priority, hit in sorted(best.values(), key=lambda item: item[0], reverse=True):
++        key = (hit.entry_id, hit.entry_version_id)
++        if key not in seen:
++            seen.add(key)
++            promoted.append(hit)
++            if len(promoted) == 4:
++                break
++    return [*prefix_hits, *promoted, *(hit for hit in ranked[10:] if (hit.entry_id, hit.entry_version_id) not in seen)]
++
++
++def _matching_headings(
++    text: str, groups: set[frozenset[str]], topics: set[frozenset[str]]
++) -> list[tuple[frozenset[frozenset[str]], tuple[float, ...]]]:
++    """Read short initial titles or explicit numbered section boundaries.
++
++    Once prose or a numeric table begins, an unnumbered phrase inside that
++    body is not a document title. Text and persisted projections stay intact.
++    """
++    headings = []
++    title_block = True
++    for line in text.splitlines()[1:]:
++        prefix = re.match(r"\s*(?:item|note)\s+[0-9]+[a-z]?\s*[.\-—:]?\s*", line, re.IGNORECASE)
++        heading = line[prefix.end() :].rstrip(".") if prefix else line.strip()
++        prose = len(heading) > 120 or (len(heading.split()) > 6 and bool(re.search(r"[.;,:]$", heading)))
++        if not prefix and (prose or len(re.findall(r"\b[0-9]+\b", heading)) > 1):
++            title_block = False
++        if (not prefix and not title_block) or re.search(r"[0-9]|[.;,]$", heading):
++            continue
++        terms = {_singular(term) for term in _query_terms(heading)}
++        if not terms or len(terms) > 12:
++            continue
++        matched = frozenset(group for group in groups if group.intersection(terms))
++        if not matched or (len(topics) == 1 and len(matched) == 1 and not matched.intersection(topics)):
++            continue
++        fraction = len(terms.intersection(set().union(*matched))) / len(terms)
++        if fraction >= 0.5:
++            headings.append((matched, (float(len(matched)), float(prefix is not None), fraction)))
++    return headings
+ 
+ 
+ def _merge_page_rankings(lexical: Sequence[MemoryHit], conceptual: Sequence[MemoryHit]) -> list[MemoryHit]:

@@ -1,0 +1,907 @@
+..............FFF.FFF.FFF..F.F.FFFFFFF..FF.............................. [ 67%]
+........................FFFF.FFFFF                                       [100%]
+=================================== FAILURES ===================================
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[table-\n] _
+
+prefix = b'\n', kind = 'table'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+        if prefix:
+>           _assert_reason(build(False), "exact offset required")
+
+tests/test_pdf_structure.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R >>\nstartxref\n628\n%%EOF\n'
+reason = 'exact offset required'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[table-\r\n] _
+
+prefix = b'\r\n', kind = 'table'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+        if prefix:
+>           _assert_reason(build(False), "exact offset required")
+
+tests/test_pdf_structure.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R >>\nstartxref\n628\n%%EOF\n'
+reason = 'exact offset required'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[table- \t\n% pointer comment\r\n] _
+
+prefix = b' \t\n% pointer comment\r\n', kind = 'table'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+        if prefix:
+>           _assert_reason(build(False), "exact offset required")
+
+tests/test_pdf_structure.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R >>\nstartxref\n628\n%%EOF\n'
+reason = 'exact offset required'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[stream-\n] _
+
+prefix = b'\n', kind = 'stream'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+        if prefix:
+>           _assert_reason(build(False), "exact offset required")
+
+tests/test_pdf_structure.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x02u\x00\x00\nendstream\nendobj\nstartxref\n628\n%%EOF\n'
+reason = 'exact offset required'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[stream-\r\n] _
+
+prefix = b'\r\n', kind = 'stream'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+        if prefix:
+>           _assert_reason(build(False), "exact offset required")
+
+tests/test_pdf_structure.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x02v\x00\x00\nendstream\nendobj\nstartxref\n628\n%%EOF\n'
+reason = 'exact offset required'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[stream- \t\n% pointer comment\r\n] _
+
+prefix = b' \t\n% pointer comment\r\n', kind = 'stream'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+        if prefix:
+>           _assert_reason(build(False), "exact offset required")
+
+tests/test_pdf_structure.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00\x02\x17\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x02\x8a\x00\x00\nendstream\nendobj\nstartxref\n628\n%%EOF\n'
+reason = 'exact offset required'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[hybrid-\n] _
+
+prefix = b'\n', kind = 'hybrid'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+        if prefix:
+>           _assert_reason(build(False), "exact offset required")
+
+tests/test_pdf_structure.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R /XRefStm 628 >>\nstartxref\n735\n%%EOF\n'
+reason = 'exact offset required'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[hybrid-\r\n] _
+
+prefix = b'\r\n', kind = 'hybrid'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+        if prefix:
+>           _assert_reason(build(False), "exact offset required")
+
+tests/test_pdf_structure.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R /XRefStm 628 >>\nstartxref\n735\n%%EOF\n'
+reason = 'exact offset required'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[hybrid- \t\n% pointer comment\r\n] _
+
+prefix = b' \t\n% pointer comment\r\n', kind = 'hybrid'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+        if prefix:
+>           _assert_reason(build(False), "exact offset required")
+
+tests/test_pdf_structure.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R /XRefStm 628 >>\nstartxref\n735\n%%EOF\n'
+reason = 'exact offset required'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+___ test_hybrid_companion_compressed_page_overrides_classic_free_placeholder ___
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7f7c83777e30>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+>           pages = list(reader.pages)
+                    ^^^^^^^^^^^^^^^^^^
+
+src/powercontext/sources/pdf_pages.py:914: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_page.py:2469: in __len__
+    return self.length_function()
+           ^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_doc_common.py:358: in get_num_pages
+    self._flatten(self._readonly)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_doc_common.py:1340: in _flatten
+    self._flatten_page_tree_node(pages, list_only, inherit, visited, depth, traversal_state)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_doc_common.py:1384: in _flatten_page_tree_node
+    obj = page.get_object()
+          ^^^^^^^^^^^^^^^^^
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/generic/_base.py:391: in get_object
+    obj: Optional[PdfObject] = self.pdf.get_object(self)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7f7c83777e30>
+indirect_reference = IndirectObject(3, 0, 140172758318640)
+
+    @override
+    def get_object(self, indirect_reference: int | IndirectObject) -> PdfObject | None:
+        if isinstance(indirect_reference, int):
+            indirect_reference = IndirectObject(indirect_reference, 0, self)
+        state = self._page_object_states.get(indirect_reference.idnum)
+        if state is None:
+            raise PdfReadError("Reference targets an absent object")  # noqa: TRY003
+        if state[0] == 0:
+>           raise PdfReadError("Reference targets a freed object")  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           pypdf.errors.PdfReadError: Reference targets a freed object
+
+src/powercontext/sources/pdf_pages.py:1041: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+    def test_hybrid_companion_compressed_page_overrides_classic_free_placeholder():
+>       pages = _parse(_hybrid_compressed_page())
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_structure.py:272: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pdf_structure.py:67: in _parse
+    return parse_pdf_document(PDFDocumentInput(document_id="structure", content=raw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:470: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+src/powercontext/sources/pdf_pages.py:856: in _extract_pages
+    pages = _read_pages(reader)
+            ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+reader = <powercontext.sources.pdf_pages._PDFReader object at 0x7f7c83777e30>
+
+    def _read_pages(reader: PdfReader) -> list[PageObject]:
+        """Read the physical pages of one opened PDF document."""
+    
+        try:
+            pages = list(reader.pages)
+            root: Any = reader.trailer["/Root"]
+            if len(pages) != int(root["/Pages"]["/Count"]):
+                raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003, TRY301
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+src/powercontext/sources/pdf_pages.py:919: ValueError
+_ test_hybrid_preserves_free_generation_and_newer_revision_authority[options1-superseded generation] _
+
+options = {'generation': 1}, reason = 'superseded generation'
+
+    @pytest.mark.parametrize(
+        ("options", "reason"),
+        [
+            ({"freed": True}, "freed object"),
+            ({"generation": 1}, "superseded generation"),
+            ({"newer_free": True}, "freed object"),
+        ],
+    )
+    def test_hybrid_preserves_free_generation_and_newer_revision_authority(options, reason):
+>       _assert_reason(_hybrid_compressed_page(**options), reason)
+
+tests/test_pdf_structure.py:286: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 1 R 4 0 R] /Count 2 ... \n0000000000 00000 f \n0000000695 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R /XRefStm 695 >>\nstartxref\n797\n%%EOF\n'
+reason = 'superseded generation'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Reference targets a freed object']
+E       assert None
+E        +  where None = <function search at 0x7f7c8d8db600>('superseded generation', 'PDF document could not be read: PdfReadError | Reference targets a freed object')
+E        +    where <function search at 0x7f7c8d8db600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Reference targets a freed object' = <built-in method join of str object at 0x7f7c8ca02130>(['PDF document could not be read: PdfReadError', 'Reference targets a freed object'])
+E        +      where <built-in method join of str object at 0x7f7c8ca02130> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_______________ test_xrefstm_cycles_fail_with_explicit_reason[1] _______________
+
+nodes = 1
+
+    @pytest.mark.parametrize("nodes", [1, 2, 3, 65])
+    def test_xrefstm_cycles_fail_with_explicit_reason(nodes):
+        raw = _classic(hybrid=True)
+        match = re.search(rb"/XRefStm (\d+)", raw)
+        assert match is not None
+        companion = int(match[1])
+        # Fixed-width placeholders preserve every object/xref offset.
+        raw = raw.replace(b"/Index [0 0]", b"/XRefStm 0000000000 /Index [0 0]")
+        main = raw.index(b"xref\n")
+        raw = re.sub(rb"startxref\n\d+", f"startxref\n{main}".encode(), raw)
+        first_target = companion if nodes == 1 else len(raw)
+        raw = raw.replace(b"/XRefStm 0000000000", f"/XRefStm {first_target:010d}".encode())
+        for i in range(nodes - 1):
+            number = 11 + i
+            attrs = b"/Type /XRef /Size 100 /Index [0 0] /W [1 4 2] /XRefStm 0000000000"
+            block = f"{number} 0 obj\n".encode() + _stream(b"", attrs) + b"\nendobj\n"
+            target = companion if i == nodes - 2 else len(raw) + len(block)
+            raw += block.replace(b"0000000000", f"{target:010d}".encode())
+>       _assert_reason(raw, "Cross-reference nesting exceeds 64" if nodes == 65 else "Circular cross-reference chain")
+
+tests/test_pdf_structure.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R /XRefStm 628 >>\nstartxref\n755\n%%EOF\n'
+reason = 'Circular cross-reference chain'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+_______________ test_xrefstm_cycles_fail_with_explicit_reason[2] _______________
+
+nodes = 2
+
+    @pytest.mark.parametrize("nodes", [1, 2, 3, 65])
+    def test_xrefstm_cycles_fail_with_explicit_reason(nodes):
+        raw = _classic(hybrid=True)
+        match = re.search(rb"/XRefStm (\d+)", raw)
+        assert match is not None
+        companion = int(match[1])
+        # Fixed-width placeholders preserve every object/xref offset.
+        raw = raw.replace(b"/Index [0 0]", b"/XRefStm 0000000000 /Index [0 0]")
+        main = raw.index(b"xref\n")
+        raw = re.sub(rb"startxref\n\d+", f"startxref\n{main}".encode(), raw)
+        first_target = companion if nodes == 1 else len(raw)
+        raw = raw.replace(b"/XRefStm 0000000000", f"/XRefStm {first_target:010d}".encode())
+        for i in range(nodes - 1):
+            number = 11 + i
+            attrs = b"/Type /XRef /Size 100 /Index [0 0] /W [1 4 2] /XRefStm 0000000000"
+            block = f"{number} 0 obj\n".encode() + _stream(b"", attrs) + b"\nendobj\n"
+            target = companion if i == nodes - 2 else len(raw) + len(block)
+            raw += block.replace(b"0000000000", f"{target:010d}".encode())
+>       _assert_reason(raw, "Cross-reference nesting exceeds 64" if nodes == 65 else "Circular cross-reference chain")
+
+tests/test_pdf_structure.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... obj\n<< /Length 0 /Type /XRef /Size 100 /Index [0 0] /W [1 4 2] /XRefStm 0000000628 >>\nstream\n\nendstream\nendobj\n'
+reason = 'Circular cross-reference chain'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+_______________ test_xrefstm_cycles_fail_with_explicit_reason[3] _______________
+
+nodes = 3
+
+    @pytest.mark.parametrize("nodes", [1, 2, 3, 65])
+    def test_xrefstm_cycles_fail_with_explicit_reason(nodes):
+        raw = _classic(hybrid=True)
+        match = re.search(rb"/XRefStm (\d+)", raw)
+        assert match is not None
+        companion = int(match[1])
+        # Fixed-width placeholders preserve every object/xref offset.
+        raw = raw.replace(b"/Index [0 0]", b"/XRefStm 0000000000 /Index [0 0]")
+        main = raw.index(b"xref\n")
+        raw = re.sub(rb"startxref\n\d+", f"startxref\n{main}".encode(), raw)
+        first_target = companion if nodes == 1 else len(raw)
+        raw = raw.replace(b"/XRefStm 0000000000", f"/XRefStm {first_target:010d}".encode())
+        for i in range(nodes - 1):
+            number = 11 + i
+            attrs = b"/Type /XRef /Size 100 /Index [0 0] /W [1 4 2] /XRefStm 0000000000"
+            block = f"{number} 0 obj\n".encode() + _stream(b"", attrs) + b"\nendobj\n"
+            target = companion if i == nodes - 2 else len(raw) + len(block)
+            raw += block.replace(b"0000000000", f"{target:010d}".encode())
+>       _assert_reason(raw, "Cross-reference nesting exceeds 64" if nodes == 65 else "Circular cross-reference chain")
+
+tests/test_pdf_structure.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... obj\n<< /Length 0 /Type /XRef /Size 100 /Index [0 0] /W [1 4 2] /XRefStm 0000000628 >>\nstream\n\nendstream\nendobj\n'
+reason = 'Circular cross-reference chain'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+______________ test_xrefstm_cycles_fail_with_explicit_reason[65] _______________
+
+nodes = 65
+
+    @pytest.mark.parametrize("nodes", [1, 2, 3, 65])
+    def test_xrefstm_cycles_fail_with_explicit_reason(nodes):
+        raw = _classic(hybrid=True)
+        match = re.search(rb"/XRefStm (\d+)", raw)
+        assert match is not None
+        companion = int(match[1])
+        # Fixed-width placeholders preserve every object/xref offset.
+        raw = raw.replace(b"/Index [0 0]", b"/XRefStm 0000000000 /Index [0 0]")
+        main = raw.index(b"xref\n")
+        raw = re.sub(rb"startxref\n\d+", f"startxref\n{main}".encode(), raw)
+        first_target = companion if nodes == 1 else len(raw)
+        raw = raw.replace(b"/XRefStm 0000000000", f"/XRefStm {first_target:010d}".encode())
+        for i in range(nodes - 1):
+            number = 11 + i
+            attrs = b"/Type /XRef /Size 100 /Index [0 0] /W [1 4 2] /XRefStm 0000000000"
+            block = f"{number} 0 obj\n".encode() + _stream(b"", attrs) + b"\nendobj\n"
+            target = companion if i == nodes - 2 else len(raw) + len(block)
+            raw += block.replace(b"0000000000", f"{target:010d}".encode())
+>       _assert_reason(raw, "Cross-reference nesting exceeds 64" if nodes == 65 else "Circular cross-reference chain")
+
+tests/test_pdf_structure.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... obj\n<< /Length 0 /Type /XRef /Size 100 /Index [0 0] /W [1 4 2] /XRefStm 0000000628 >>\nstream\n\nendstream\nendobj\n'
+reason = 'Cross-reference nesting exceeds 64'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+_________ test_prev_exact_offset_does_not_recover_an_old_revision[\n] __________
+
+prefix = b'\n'
+
+    @pytest.mark.parametrize("prefix", [b"\n", b"%wrong\n"])
+    def test_prev_exact_offset_does_not_recover_an_old_revision(prefix):
+        raw = _pdf(prefix=prefix)
+        match = re.search(rb"startxref\n(\d+)", raw)
+        assert match is not None
+        old = int(match[1])
+        update = len(raw)
+        raw += f"xref\n7 1\n0000000000 00001 f \ntrailer\n<< /Size 10 /Root 1 0 R /Prev {old} >>\nstartxref\n{update}\n%%EOF\n".encode()
+>       _assert_reason(raw, "exact offset required")
+
+tests/test_pdf_structure.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...ef\n628\n%%EOF\nxref\n7 1\n0000000000 00001 f \ntrailer\n<< /Size 10 /Root 1 0 R /Prev 628 >>\nstartxref\n813\n%%EOF\n'
+reason = 'exact offset required'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF page 2 could not be parsed: PdfReadError', 'Reference targets a freed object']
+E       assert None
+E        +  where None = <function search at 0x7f7c8d8db600>('exact offset required', 'PDF page 2 could not be parsed: PdfReadError | Reference targets a freed object')
+E        +    where <function search at 0x7f7c8d8db600> = re.search
+E        +    and   'PDF page 2 could not be parsed: PdfReadError | Reference targets a freed object' = <built-in method join of str object at 0x7f7c8ca02130>(['PDF page 2 could not be parsed: PdfReadError', 'Reference targets a freed object'])
+E        +      where <built-in method join of str object at 0x7f7c8ca02130> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:509 Xref table not zero-indexed. ID numbers for objects will be corrected.
+______ test_prev_exact_offset_does_not_recover_an_old_revision[%wrong\n] _______
+
+prefix = b'%wrong\n'
+
+    @pytest.mark.parametrize("prefix", [b"\n", b"%wrong\n"])
+    def test_prev_exact_offset_does_not_recover_an_old_revision(prefix):
+        raw = _pdf(prefix=prefix)
+        match = re.search(rb"startxref\n(\d+)", raw)
+        assert match is not None
+        old = int(match[1])
+        update = len(raw)
+        raw += f"xref\n7 1\n0000000000 00001 f \ntrailer\n<< /Size 10 /Root 1 0 R /Prev {old} >>\nstartxref\n{update}\n%%EOF\n".encode()
+>       _assert_reason(raw, "exact offset required")
+
+tests/test_pdf_structure.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...ef\n628\n%%EOF\nxref\n7 1\n0000000000 00001 f \ntrailer\n<< /Size 10 /Root 1 0 R /Prev 628 >>\nstartxref\n819\n%%EOF\n'
+reason = 'exact offset required'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF page 2 could not be parsed: PdfReadError', 'Reference targets a freed object']
+E       assert None
+E        +  where None = <function search at 0x7f7c8d8db600>('exact offset required', 'PDF page 2 could not be parsed: PdfReadError | Reference targets a freed object')
+E        +    where <function search at 0x7f7c8d8db600> = re.search
+E        +    and   'PDF page 2 could not be parsed: PdfReadError | Reference targets a freed object' = <built-in method join of str object at 0x7f7c8ca02130>(['PDF page 2 could not be parsed: PdfReadError', 'Reference targets a freed object'])
+E        +      where <built-in method join of str object at 0x7f7c8ca02130> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:509 Xref table not zero-indexed. ID numbers for objects will be corrected.
+___________ test_duplicate_kids_is_rejected_even_when_count_matches ____________
+
+    def test_duplicate_kids_is_rejected_even_when_count_matches():
+        objects = _objects()
+        objects[2] = objects[2].replace(b"4 0 R", b"3 0 R")
+>       _assert_reason(_pdf(objects), "Duplicate page object reference")
+
+tests/test_pdf_structure.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 3 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x02t\x00\x00\nendstream\nendobj\nstartxref\n628\n%%EOF\n'
+reason = 'Duplicate page object reference'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+__________________ test_hybrid_companion_offset_must_be_exact __________________
+
+    def test_hybrid_companion_offset_must_be_exact():
+        raw = _classic(hybrid=True)
+        match = re.search(rb"/XRefStm (\d+)", raw)
+        assert match is not None
+        raw = raw[: match.start(1)] + str(int(match[1]) - 1).encode() + raw[match.end(1) :]
+>       _assert_reason(raw, "exact offset required")
+
+tests/test_pdf_structure.py:350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R /XRefStm 627 >>\nstartxref\n735\n%%EOF\n'
+reason = 'exact offset required'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+________ test_startxref_inside_an_object_number_is_not_an_exact_target _________
+
+    def test_startxref_inside_an_object_number_is_not_an_exact_target():
+        raw = _pdf()
+        match = re.search(rb"startxref\n(\d+)", raw)
+        assert match is not None
+        offset = int(match[1])
+        # Change the stream header to 19, then point into its second digit.
+        raw = raw[:offset] + b"1" + raw[offset:]
+        raw = re.sub(rb"startxref\n\d+", f"startxref\n{offset + 1}".encode(), raw)
+>       _assert_reason(raw, "exact token boundary required")
+
+tests/test_pdf_structure.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x02t\x00\x00\nendstream\nendobj\nstartxref\n629\n%%EOF\n'
+reason = 'exact token boundary required'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Broken xref table']
+E       assert None
+E        +  where None = <function search at 0x7f7c8d8db600>('exact token boundary required', 'PDF document could not be read: PdfReadError | Broken xref table')
+E        +    where <function search at 0x7f7c8d8db600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Broken xref table' = <built-in method join of str object at 0x7f7c8ca02130>(['PDF document could not be read: PdfReadError', 'Broken xref table'])
+E        +      where <built-in method join of str object at 0x7f7c8ca02130> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+_______________ test_oversized_search_response_fails_before_get ________________
+
+    def test_oversized_search_response_fails_before_get():
+        memory = _BudgetMemory(width=41)
+>       with pytest.raises(ValueError, match="candidate hit budget"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_pages.py:566: Failed
+__________________ test_candidate_total_overflow_is_explicit ___________________
+
+obj = <module 'powercontext.sources.pdf_pages' from '/tmp/pc-pdf-r5-kwkkama4/base/src/powercontext/sources/pdf_pages.py'>
+name = '_MAX_CANDIDATE_HITS', ann = 'powercontext.sources.pdf_pages'
+
+    def annotated_getattr(obj: object, name: str, ann: str) -> object:
+        try:
+>           obj = getattr(obj, name)
+                  ^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'powercontext.sources.pdf_pages' has no attribute '_MAX_CANDIDATE_HITS'
+
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/_pytest/monkeypatch.py:92: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7c837c76e0>
+
+    def test_candidate_total_overflow_is_explicit(monkeypatch):
+>       monkeypatch.setattr("powercontext.sources.pdf_pages._MAX_CANDIDATE_HITS", 40)
+
+tests/test_pdf_pages.py:572: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/_pytest/monkeypatch.py:106: in derive_importpath
+    annotated_getattr(target, attr, ann=module)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = <module 'powercontext.sources.pdf_pages' from '/tmp/pc-pdf-r5-kwkkama4/base/src/powercontext/sources/pdf_pages.py'>
+name = '_MAX_CANDIDATE_HITS', ann = 'powercontext.sources.pdf_pages'
+
+    def annotated_getattr(obj: object, name: str, ann: str) -> object:
+        try:
+            obj = getattr(obj, name)
+        except AttributeError as e:
+>           raise AttributeError(
+                f"{type(obj).__name__!r} object at {ann} has no attribute {name!r}"
+            ) from e
+E           AttributeError: 'module' object at powercontext.sources.pdf_pages has no attribute '_MAX_CANDIDATE_HITS'
+
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/_pytest/monkeypatch.py:94: AttributeError
+________________ test_get_overflow_returns_no_partial_citations ________________
+
+obj = <module 'powercontext.sources.pdf_pages' from '/tmp/pc-pdf-r5-kwkkama4/base/src/powercontext/sources/pdf_pages.py'>
+name = '_MAX_MEMORY_GETS', ann = 'powercontext.sources.pdf_pages'
+
+    def annotated_getattr(obj: object, name: str, ann: str) -> object:
+        try:
+>           obj = getattr(obj, name)
+                  ^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'powercontext.sources.pdf_pages' has no attribute '_MAX_MEMORY_GETS'
+
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/_pytest/monkeypatch.py:92: AttributeError
+
+The above exception was the direct cause of the following exception:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7c837c5d60>
+
+    def test_get_overflow_returns_no_partial_citations(monkeypatch):
+>       monkeypatch.setattr("powercontext.sources.pdf_pages._MAX_MEMORY_GETS", 2)
+
+tests/test_pdf_pages.py:580: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/_pytest/monkeypatch.py:106: in derive_importpath
+    annotated_getattr(target, attr, ann=module)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = <module 'powercontext.sources.pdf_pages' from '/tmp/pc-pdf-r5-kwkkama4/base/src/powercontext/sources/pdf_pages.py'>
+name = '_MAX_MEMORY_GETS', ann = 'powercontext.sources.pdf_pages'
+
+    def annotated_getattr(obj: object, name: str, ann: str) -> object:
+        try:
+            obj = getattr(obj, name)
+        except AttributeError as e:
+>           raise AttributeError(
+                f"{type(obj).__name__!r} object at {ann} has no attribute {name!r}"
+            ) from e
+E           AttributeError: 'module' object at powercontext.sources.pdf_pages has no attribute '_MAX_MEMORY_GETS'
+
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/_pytest/monkeypatch.py:94: AttributeError
+___________________ test_source_fanout_overflow_is_explicit ____________________
+
+    def test_source_fanout_overflow_is_explicit():
+        source = SimpleNamespace(source_type="non-page", source_id="unrelated")
+        memory = _BudgetMemory(sources=(source,) * 257)
+>       with pytest.raises(ValueError, match="source fan-out budget"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_pages.py:591: Failed
+___________ test_scan_structure_mismatch_is_a_failure[root_count-3] ____________
+
+field = 'root_count', value = 3
+
+    @pytest.mark.parametrize(
+        ("field", "value"), [("root_count", 3), ("duplicate_page_references", 1), ("product_pages", 1)]
+    )
+    def test_scan_structure_mismatch_is_a_failure(field, value):
+        result = {"root_count": 2, "native_pages": 2, "product_pages": 2, "duplicate_page_references": 0}
+>       assert scanner._structure_errors(result) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'verify_pdf_pages' has no attribute '_structure_errors'
+
+tests/test_verify_pdf_pages.py:24: AttributeError
+____ test_scan_structure_mismatch_is_a_failure[duplicate_page_references-1] ____
+
+field = 'duplicate_page_references', value = 1
+
+    @pytest.mark.parametrize(
+        ("field", "value"), [("root_count", 3), ("duplicate_page_references", 1), ("product_pages", 1)]
+    )
+    def test_scan_structure_mismatch_is_a_failure(field, value):
+        result = {"root_count": 2, "native_pages": 2, "product_pages": 2, "duplicate_page_references": 0}
+>       assert scanner._structure_errors(result) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'verify_pdf_pages' has no attribute '_structure_errors'
+
+tests/test_verify_pdf_pages.py:24: AttributeError
+__________ test_scan_structure_mismatch_is_a_failure[product_pages-1] __________
+
+field = 'product_pages', value = 1
+
+    @pytest.mark.parametrize(
+        ("field", "value"), [("root_count", 3), ("duplicate_page_references", 1), ("product_pages", 1)]
+    )
+    def test_scan_structure_mismatch_is_a_failure(field, value):
+        result = {"root_count": 2, "native_pages": 2, "product_pages": 2, "duplicate_page_references": 0}
+>       assert scanner._structure_errors(result) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'verify_pdf_pages' has no attribute '_structure_errors'
+
+tests/test_verify_pdf_pages.py:24: AttributeError
+___ test_expected_total_mismatch_fails_without_claiming_official_provenance ____
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-261/test_expected_total_mismatch_f0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7c8c9d7050>
+
+    def test_expected_total_mismatch_fails_without_claiming_official_provenance(tmp_path, monkeypatch):
+        class Completed:
+            stdout = json.dumps({"status": "PASS", "product_pages": 2})
+            stderr = ""
+            returncode = 0
+    
+        monkeypatch.setattr(scanner.subprocess, "run", lambda *a, **kw: Completed())
+        output = tmp_path / "scan.json"
+        monkeypatch.setattr(
+            sys,
+            "argv",
+            ["verify", "--pdf", str(tmp_path / "sample.pdf"), "--output", str(output), "--expected-total-pages", "1151"],
+        )
+>       assert scanner.main() == 1
+               ^^^^^^^^^^^^^^
+
+tests/test_verify_pdf_pages.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/verify_pdf_pages.py:100: in main
+    args = parser.parse_args()
+           ^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/argparse.py:1908: in parse_args
+    self.error(msg)
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='verify', usage=None, description='Scan native strict parsing and product projections, with a bounded worker per PDF.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = 'verify: error: unrecognized arguments: --expected-total-pages 1151\n'
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/argparse.py:2637: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: verify [-h] [--pdf PDF [PDF ...]] [--output OUTPUT] [--worker WORKER]
+              [--timeout TIMEOUT]
+verify: error: unrecognized arguments: --expected-total-pages 1151
+_____________ test_actual_duplicate_page_sample_cannot_report_pass _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-261/test_actual_duplicate_page_sam0')
+
+    def test_actual_duplicate_page_sample_cannot_report_pass(tmp_path):
+        # Keep the independent native reader path real, including page enumeration.
+        from pypdf import PdfWriter
+        from pypdf.generic import ArrayObject, DictionaryObject
+    
+        writer = PdfWriter()
+        writer.add_blank_page(width=100, height=100)
+        writer.add_blank_page(width=100, height=100)
+        pages = writer._root_object["/Pages"]
+        assert isinstance(pages, DictionaryObject)
+        kids = pages["/Kids"]
+        assert isinstance(kids, ArrayObject)
+        kids[1] = kids[0]
+        path = tmp_path / "duplicate.pdf"
+        with path.open("wb") as file:
+            writer.write(file)
+        result = asyncio.run(scanner.scan(path))
+        assert result["duplicate_page_references"] == 1
+>       assert result["status"] == "FAIL"
+E       AssertionError: assert 'PASS' == 'FAIL'
+E         
+E         - FAIL
+E         + PASS
+
+tests/test_verify_pdf_pages.py:67: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[table-\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[table-\r\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[table- \t\n% pointer comment\r\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[stream-\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[stream-\r\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[stream- \t\n% pointer comment\r\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[hybrid-\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[hybrid-\r\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[hybrid- \t\n% pointer comment\r\n]
+FAILED tests/test_pdf_structure.py::test_hybrid_companion_compressed_page_overrides_classic_free_placeholder
+FAILED tests/test_pdf_structure.py::test_hybrid_preserves_free_generation_and_newer_revision_authority[options1-superseded generation]
+FAILED tests/test_pdf_structure.py::test_xrefstm_cycles_fail_with_explicit_reason[1]
+FAILED tests/test_pdf_structure.py::test_xrefstm_cycles_fail_with_explicit_reason[2]
+FAILED tests/test_pdf_structure.py::test_xrefstm_cycles_fail_with_explicit_reason[3]
+FAILED tests/test_pdf_structure.py::test_xrefstm_cycles_fail_with_explicit_reason[65]
+FAILED tests/test_pdf_structure.py::test_prev_exact_offset_does_not_recover_an_old_revision[\n]
+FAILED tests/test_pdf_structure.py::test_prev_exact_offset_does_not_recover_an_old_revision[%wrong\n]
+FAILED tests/test_pdf_structure.py::test_duplicate_kids_is_rejected_even_when_count_matches
+FAILED tests/test_pdf_structure.py::test_hybrid_companion_offset_must_be_exact
+FAILED tests/test_pdf_structure.py::test_startxref_inside_an_object_number_is_not_an_exact_target
+FAILED tests/test_pdf_pages.py::test_oversized_search_response_fails_before_get
+FAILED tests/test_pdf_pages.py::test_candidate_total_overflow_is_explicit - A...
+FAILED tests/test_pdf_pages.py::test_get_overflow_returns_no_partial_citations
+FAILED tests/test_pdf_pages.py::test_source_fanout_overflow_is_explicit - Fai...
+FAILED tests/test_verify_pdf_pages.py::test_scan_structure_mismatch_is_a_failure[root_count-3]
+FAILED tests/test_verify_pdf_pages.py::test_scan_structure_mismatch_is_a_failure[duplicate_page_references-1]
+FAILED tests/test_verify_pdf_pages.py::test_scan_structure_mismatch_is_a_failure[product_pages-1]
+FAILED tests/test_verify_pdf_pages.py::test_expected_total_mismatch_fails_without_claiming_official_provenance
+FAILED tests/test_verify_pdf_pages.py::test_actual_duplicate_page_sample_cannot_report_pass
+29 failed, 77 passed in 2.66s

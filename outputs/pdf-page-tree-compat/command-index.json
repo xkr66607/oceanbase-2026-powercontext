@@ -1,0 +1,436 @@
+[
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-s",
+      "-c",
+      "competition/pytest.ini",
+      "--confcutdir=competition",
+      "competition/challenges/source-01-table-evidence/acceptance",
+      "work/pdf-page-tree-compat/lf-checkout/competition/challenges/source-02-pi-history/acceptance",
+      "competition/challenges/source-03-pdf-retrieval/acceptance"
+    ],
+    "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+    "environment": {
+      "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "seconds": 52.37036275300001,
+    "python": "3.12.16",
+    "pypdf": "6.19.0",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "log": "acceptance-all-with-pi-lf.log",
+    "record": "acceptance-all-with-pi-lf-command.json",
+    "result_summary": "38 passed in 51.12s"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_pdf_page_tree_indirection.py"
+    ],
+    "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+    "environment": {
+      "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 1,
+    "seconds": 14.678049759000002,
+    "python": "3.12.16",
+    "pypdf": "6.19.0",
+    "source_sha256": "bade44cd9a73386777d6b5641352e7162e0f453693065fe8959cbbd2d360306a",
+    "log": "baseline-indirection.log",
+    "record": "baseline-indirection-command.json",
+    "result_summary": "20 failed, 8 passed in 13.60s"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_csv_rows.py",
+      "tests/test_pi_session.py",
+      "tests/e2e/test_csv_row_persistence.py",
+      "tests/e2e/test_pi_session_capture.py",
+      "--doctest-modules",
+      "src/powercontext/sources/pdf_pages.py"
+    ],
+    "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+    "environment": {
+      "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "seconds": 25.639179013999993,
+    "python": "3.12.16",
+    "pypdf": "6.19.0",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "log": "csv-pi-regression.log",
+    "record": "csv-pi-regression-command.json",
+    "result_summary": "95 passed in 24.42s"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/e2e/test_pdf_indirect_page_tree_roundtrip.py"
+    ],
+    "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+    "environment": {
+      "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "seconds": 11.165079981,
+    "python": "3.12.16",
+    "pypdf": "6.19.0",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "log": "indirect-runtime.log",
+    "record": "indirect-runtime-command.json",
+    "result_summary": "2 passed in 10.23s"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/e2e/test_pdf_indirect_page_tree_roundtrip.py"
+    ],
+    "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+    "environment": {
+      "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "seconds": 14.607717610999998,
+    "python": "3.12.16",
+    "pypdf": "6.19.0",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "log": "indirect-runtime-final.log",
+    "record": "indirect-runtime-final-command.json",
+    "result_summary": "2 passed in 13.11s"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_pdf_page_tree_indirection.py",
+      "tests/test_pdf_structure.py",
+      "tests/test_pdf_final_closure.py"
+    ],
+    "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+    "environment": {
+      "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "seconds": 13.733081268000001,
+    "python": "3.12.16",
+    "pypdf": "6.19.0",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "log": "indirection-fixed.log",
+    "record": "indirection-fixed-command.json",
+    "result_summary": "112 passed in 12.80s"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/powercontext-dev/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/e2e/test_memory_capacity.py"
+    ],
+    "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+    "environment": {
+      "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "seconds": 24.539860263999998,
+    "python": "3.12.16",
+    "pypdf": "6.19.0",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "log": "memory-capacity.log",
+    "record": "memory-capacity-command.json",
+    "result_summary": "4 passed in 20.07s"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-rs",
+      "tests/builtin/artifacts/memory",
+      "tests/builtin/persistence/test_memory.py",
+      "tests/builtin/runtime/test_scope_cache.py",
+      "tests/e2e/test_builtin_runtime.py",
+      "tests/e2e/test_memory_search_concurrency.py"
+    ],
+    "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+    "environment": {
+      "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "seconds": 30.069171529000002,
+    "python": "3.12.16",
+    "pypdf": "6.19.0",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "log": "memory-runtime.log",
+    "record": "memory-runtime-command.json",
+    "result_summary": "80 passed, 16 skipped in 28.36s"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_pdf_pages.py",
+      "tests/test_pdf_structure.py",
+      "tests/test_verify_pdf_pages.py",
+      "tests/test_pdf_query_edges.py",
+      "tests/test_pdf_final_closure.py",
+      "tests/test_pdf_page_tree_indirection.py",
+      "tests/e2e/test_pdf_roundtrip.py",
+      "tests/e2e/test_pdf_pages_evidence.py",
+      "tests/e2e/test_pdf_retrieval_quality.py",
+      "tests/e2e/test_pdf_query_edges_runtime.py",
+      "tests/e2e/test_pdf_final_closure_runtime.py",
+      "tests/e2e/test_pdf_indirect_page_tree_roundtrip.py"
+    ],
+    "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+    "environment": {
+      "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "seconds": 115.38491219200002,
+    "python": "3.12.16",
+    "pypdf": "6.19.0",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "log": "pdf-full.log",
+    "record": "pdf-full-command.json",
+    "result_summary": "276 passed in 114.00s (0:01:54)"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-page-tree-compat/public503.py"
+    ],
+    "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+    "environment": {
+      "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "seconds": 72.10961030600001,
+    "python": "3.12.16",
+    "pypdf": "6.19.0",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "log": "public503.log",
+    "record": "public503-command.json",
+    "result_summary": "see JSON/raw output"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "scripts/verify_pdf_pages.py",
+      "--pdf",
+      "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/3M_2022_10K.pdf",
+      "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/ADOBE_2022_10K.pdf",
+      "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/AES_2022_10K.pdf",
+      "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/AMAZON_2022_10K.pdf",
+      "/mnt/d/OceanBase-2026/powercontext-pdf/competition/challenges/source-03-pdf-retrieval/workload/public/pdfs/PEPSICO_2022_10K.pdf",
+      "--output",
+      "outputs/pdf-page-tree-compat/sample-scan.json"
+    ],
+    "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+    "environment": {
+      "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TZ": "UTC"
+    },
+    "exit_code": 0,
+    "seconds": 137.902200732,
+    "python": "3.12.16",
+    "pypdf": "6.19.0",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "log": "sample-scan.log",
+    "record": "sample-scan-command.json",
+    "result_summary": "see JSON/raw output"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-page-tree-compat/quality81.py",
+      "verified",
+      "holdout"
+    ],
+    "exit_code": 0,
+    "seconds": 46.768119420999994,
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "record": "verified-81-holdout-command.json",
+    "result_summary": "DONE verified holdout 51"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-page-tree-compat/quality81.py",
+      "verified",
+      "old27"
+    ],
+    "exit_code": 0,
+    "seconds": 108.339771565,
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "record": "verified-81-old27-command.json",
+    "result_summary": "DONE verified old27 27"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-page-tree-compat/quality81.py",
+      "verified",
+      "positions"
+    ],
+    "exit_code": 0,
+    "seconds": 18.54169196099997,
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "record": "verified-81-positions-command.json",
+    "result_summary": "DONE verified positions 3"
+  },
+  {
+    "command": [
+      "/home/dev/venvs/pc-csv/bin/python",
+      "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-page-tree-compat/financial.py",
+      "verified"
+    ],
+    "exit_code": 0,
+    "seconds": 114.69491910099998,
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+    "record": "verified-financial-command.json",
+    "result_summary": "see JSON/raw output"
+  },
+  {
+    "name": "ruff",
+    "command": [
+      "/home/dev/venvs/powercontext-dev/bin/ruff",
+      "check",
+      "--no-cache",
+      "--no-fix",
+      "src/powercontext/sources/pdf_pages.py",
+      "tests/test_pdf_query_edges.py",
+      "tests/e2e/test_pdf_query_edges_runtime.py",
+      "tests/test_pdf_final_closure.py",
+      "tests/e2e/test_pdf_final_closure_runtime.py",
+      "tests/test_pdf_page_tree_indirection.py",
+      "tests/e2e/test_pdf_indirect_page_tree_roundtrip.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.1464550880000104,
+    "record": "quality-checks-closure.json",
+    "result_summary": "see closure-ruff.log"
+  },
+  {
+    "name": "format",
+    "command": [
+      "/home/dev/venvs/powercontext-dev/bin/ruff",
+      "format",
+      "--no-cache",
+      "--check",
+      "src/powercontext/sources/pdf_pages.py",
+      "tests/test_pdf_query_edges.py",
+      "tests/e2e/test_pdf_query_edges_runtime.py",
+      "tests/test_pdf_final_closure.py",
+      "tests/e2e/test_pdf_final_closure_runtime.py",
+      "tests/test_pdf_page_tree_indirection.py",
+      "tests/e2e/test_pdf_indirect_page_tree_roundtrip.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.1067003899999861,
+    "record": "quality-checks-closure.json",
+    "result_summary": "see closure-format.log"
+  },
+  {
+    "name": "ty",
+    "command": [
+      "/home/dev/venvs/powercontext-dev/bin/ty",
+      "check",
+      "--python",
+      "/home/dev/venvs/pc-csv/bin/python",
+      "--python-version",
+      "3.12",
+      "src/powercontext/sources/pdf_pages.py",
+      "tests/test_pdf_query_edges.py",
+      "tests/e2e/test_pdf_query_edges_runtime.py",
+      "tests/test_pdf_final_closure.py",
+      "tests/e2e/test_pdf_final_closure_runtime.py",
+      "tests/test_pdf_page_tree_indirection.py",
+      "tests/e2e/test_pdf_indirect_page_tree_roundtrip.py"
+    ],
+    "exit_code": 0,
+    "seconds": 1.1706565409999996,
+    "record": "quality-checks-closure.json",
+    "result_summary": "see closure-ty.log"
+  }
+]

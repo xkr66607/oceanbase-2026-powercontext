@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import asyncio
 
+import pytest
+
 from powercontext.builtin.artifacts.memory import MemoryEntryInput
 from powercontext.builtin.persistence.sqlite import SQLiteConfig
 from powercontext.builtin.runtime import (
@@ -457,5 +459,38 @@ def test_scoped_memories_keep_their_own_documents(tmp_path) -> None:
                 record = await first_memory.get(GetMemoryEntryRequest(citation=citation))
                 for reference in record.entry.sources:
                     assert reference.source_id.startswith("pdf:annual-report:")
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["dividend", " ".join(f"keyword{chr(97 + i // 26)}{chr(97 + i % 26)}" for i in range(45)) + " tailneedle"],
+)
+def test_plural_wording_and_late_keywords_reach_real_stored_pages(tmp_path, question):
+    pages = (_page("independent-report", "8" * 64, 1, "Dividends declared 123 tailneedle"),)
+    config = _config(tmp_path)
+
+    async def scenario():
+        async with open_builtin_runtime(config, candidate_pipeline=_PDFPagePipeline()) as runtime:
+            assert runtime.scopes is not None
+            scope = await runtime.scopes.create(
+                ScopeDraft(title="Evidence", summary="Independent wording", idempotency_key="wording")
+            )
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            for observation in await _observations(pages):
+                await runtime.ingestion.submit(
+                    SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
+                )
+            memory = runtime.memory.for_scope(scope.scope_id)
+            for _ in range(2):
+                if not (await memory.flush()).processed:
+                    break
+        async with open_builtin_runtime(config) as runtime:
+            memory = runtime.memory.for_scope(scope.scope_id)
+            citations = await search_pdf_pages(memory, question, limit=20)
+            assert len(citations) == 1
+            record = await memory.get(GetMemoryEntryRequest(citation=citations[0]))
+            assert record.entry.sources[0].source_id == pdf_page_source_id("independent-report", "8" * 64, 1)
 
     asyncio.run(scenario())

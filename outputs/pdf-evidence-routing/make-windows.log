@@ -1,0 +1,4 @@
+Command: make -C competition test-pdf
+Shell: Windows PowerShell
+Exit code: 1
+The term 'make' is not recognized as a name of a cmdlet, function, script file, or executable program.

@@ -1,0 +1,25 @@
+{
+  "unchanged_function_ast": {
+    "search_pdf_pages": true,
+    "_collect_candidates": true,
+    "_query_lookups": true,
+    "_rank": true,
+    "_read_xref": true,
+    "_read_standard_xref_table": true,
+    "_read_xref_subsections": true,
+    "_enter_xref": true,
+    "_read_pages": true
+  },
+  "historical_logs": {
+    "baseline-619.log": {
+      "unchanged_from_baseline": true,
+      "last_line": "29 failed, 77 passed in 2.66s",
+      "sha256_lf": "8aab67a29d8090dcb7c0b90e224b47877e15715c9c0c5727cb5ea054ea4f6ea1"
+    },
+    "baseline-final-619.log": {
+      "unchanged_from_baseline": true,
+      "last_line": "28 failed, 77 passed in 2.41s",
+      "sha256_lf": "a8fc4729d54a276c7102569b569dbba41d8ebafbfd47745dc225074d632e7870"
+    }
+  }
+}

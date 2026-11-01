@@ -1,0 +1,246 @@
+{
+  "financial_before": {
+    "hits": 15,
+    "mrr20": 0.4642857142857143
+  },
+  "financial_after": {
+    "hits": 16,
+    "mrr20": 0.49226190476190473
+  },
+  "financial_rows": [
+    {
+      "question": "What was 3M's consolidated income for the year ended December 31, 2022?",
+      "target": [
+        "3M_2022_10K",
+        48
+      ],
+      "before": 4,
+      "after": 4
+    },
+    {
+      "question": "What were 3M's total assets as of December 31, 2022?",
+      "target": [
+        "3M_2022_10K",
+        50
+      ],
+      "before": 1,
+      "after": 1
+    },
+    {
+      "question": "How much cash did 3M generate from operating activities in 2022?",
+      "target": [
+        "3M_2022_10K",
+        52
+      ],
+      "before": 7,
+      "after": 4
+    },
+    {
+      "question": "How did 3M's sales and operating results vary across its business segments in 2022?",
+      "target": [
+        "3M_2022_10K",
+        25
+      ],
+      "before": 4,
+      "after": 4
+    },
+    {
+      "question": "What were Adobe's total assets as of December 2, 2022?",
+      "target": [
+        "ADOBE_2022_10K",
+        53
+      ],
+      "before": 2,
+      "after": 2
+    },
+    {
+      "question": "What were Adobe's revenue and net income in fiscal 2022?",
+      "target": [
+        "ADOBE_2022_10K",
+        54
+      ],
+      "before": 2,
+      "after": 2
+    },
+    {
+      "question": "How much net cash did Adobe generate from operating activities in fiscal 2022?",
+      "target": [
+        "ADOBE_2022_10K",
+        57
+      ],
+      "before": 3,
+      "after": 2
+    },
+    {
+      "question": "How much subscription revenue did Adobe report for Digital Media in fiscal 2022?",
+      "target": [
+        "ADOBE_2022_10K",
+        41
+      ],
+      "before": 6,
+      "after": 6
+    },
+    {
+      "question": "What were AES's total assets at December 31, 2022?",
+      "target": [
+        "AES_2022_10K",
+        130
+      ],
+      "before": 2,
+      "after": 2
+    },
+    {
+      "question": "What was AES's revenue from regulated operations in 2022?",
+      "target": [
+        "AES_2022_10K",
+        132
+      ],
+      "before": 1,
+      "after": 1
+    },
+    {
+      "question": "How much net cash was provided by AES's operating activities in 2022?",
+      "target": [
+        "AES_2022_10K",
+        135
+      ],
+      "before": 7,
+      "after": 4
+    },
+    {
+      "question": "How did AES report total revenue and capital expenditures by geographic area in 2022?",
+      "target": [
+        "AES_2022_10K",
+        183
+      ],
+      "before": null,
+      "after": 15
+    },
+    {
+      "question": "What were Amazon's net product sales in 2022?",
+      "target": [
+        "AMAZON_2022_10K",
+        37
+      ],
+      "before": 2,
+      "after": 2
+    },
+    {
+      "question": "What were Amazon's total assets at December 31, 2022?",
+      "target": [
+        "AMAZON_2022_10K",
+        39
+      ],
+      "before": 1,
+      "after": 1
+    },
+    {
+      "question": "How much net cash did Amazon generate from operating activities in 2022?",
+      "target": [
+        "AMAZON_2022_10K",
+        36
+      ],
+      "before": 1,
+      "after": 1
+    },
+    {
+      "question": "What share of Amazon's consolidated revenue came from its International segment in 2022?",
+      "target": [
+        "AMAZON_2022_10K",
+        32
+      ],
+      "before": 7,
+      "after": 7
+    }
+  ],
+  "query81": {
+    "queries": 81,
+    "targets": 101,
+    "hits": 101.0,
+    "mrr20": 1.0,
+    "non_target_returns": 679,
+    "negative_returns": 0,
+    "regressions": []
+  },
+  "public_manual": {
+    "note": "Independent necessary-page check, not official gold; C5 baseline also covered these eight manual page-occurrences.",
+    "results": [
+      {
+        "reopening": 0,
+        "question": "What are the geographies that Pepsico primarily operates in as of FY2022?",
+        "ranks": {
+          "5": 8,
+          "6": 1
+        }
+      },
+      {
+        "reopening": 0,
+        "question": "Has Pepsico reported any materially important ongoing legal battles from FY2022 and FY2021?",
+        "ranks": {
+          "26": 11
+        }
+      },
+      {
+        "reopening": 0,
+        "question": "What is the quantity of restructuring costs directly outlined in Pepsico's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+        "ranks": {
+          "62": 11
+        }
+      },
+      {
+        "reopening": 0,
+        "question": "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.",
+        "ranks": {
+          "62": 11,
+          "64": 1
+        }
+      },
+      {
+        "reopening": 0,
+        "question": "What is the FY2022 unadjusted EBITDA % margin for PepsiCo? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement). Give a response to the question by relying on the details shown in the statement of cash flows and the P&L statement.",
+        "ranks": {
+          "62": 11,
+          "64": 4
+        }
+      },
+      {
+        "reopening": 1,
+        "question": "What are the geographies that Pepsico primarily operates in as of FY2022?",
+        "ranks": {
+          "5": 8,
+          "6": 1
+        }
+      },
+      {
+        "reopening": 1,
+        "question": "Has Pepsico reported any materially important ongoing legal battles from FY2022 and FY2021?",
+        "ranks": {
+          "26": 11
+        }
+      },
+      {
+        "reopening": 1,
+        "question": "What is the quantity of restructuring costs directly outlined in Pepsico's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+        "ranks": {
+          "62": 11
+        }
+      },
+      {
+        "reopening": 1,
+        "question": "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.",
+        "ranks": {
+          "62": 11,
+          "64": 1
+        }
+      },
+      {
+        "reopening": 1,
+        "question": "What is the FY2022 unadjusted EBITDA % margin for PepsiCo? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement). Give a response to the question by relying on the details shown in the statement of cash flows and the P&L statement.",
+        "ranks": {
+          "62": 11,
+          "64": 4
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,195 @@
+--- a/src/powercontext/sources/pdf_pages.py
++++ b/src/powercontext/sources/pdf_pages.py
+@@ -1197,16 +1197,18 @@
+         node = reference.get_object()
+         if not isinstance(node, DictionaryObject):
+             raise PdfReadError("Invalid page tree: node is not a dictionary")  # noqa: TRY003
+-        if node.get("/Type") == "/Page":
++        node_type = node.get("/Type", NullObject()).get_object()
++        if node_type == "/Page":
+             if "/Kids" in node:
+                 raise PdfReadError("Invalid page tree: leaf contains /Kids")  # noqa: TRY003
+             return 1
+-        if node.get("/Type") != "/Pages" or not isinstance(node.get("/Kids"), ArrayObject):
++        kids = node.get("/Kids", NullObject()).get_object()
++        if node_type != "/Pages" or not isinstance(kids, ArrayObject):
+             raise PdfReadError("Invalid page tree: expected /Pages or /Page")  # noqa: TRY003
+-        count = node.get("/Count")
++        count = node.get("/Count", NullObject()).get_object()
+         if not isinstance(count, NumberObject) or count < 0:
+             raise PdfReadError("Page tree count must be a nonnegative integer")  # noqa: TRY003
+-        actual = sum(walk(child, depth + 1) for child in node["/Kids"])
++        actual = sum(walk(child, depth + 1) for child in kids)
+         if actual != count:
+             raise PdfReadError("Page tree count does not match physical pages")  # noqa: TRY003
+         return actual
+--- /dev/null
++++ b/tests/test_pdf_page_tree_indirection.py
+@@ -0,0 +1,81 @@
++"""Legal PDF object indirection must survive independent page-tree validation."""
++
++import hashlib
++import io
++
++import pytest
++from pypdf import PdfReader, PdfWriter
++from pypdf.generic import ArrayObject, DictionaryObject, IndirectObject, NameObject, NullObject, NumberObject
++
++from powercontext.sources.pdf_pages import PDFDocumentInput, parse_pdf_document
++from tests.test_pdf_pages import _pdf_with_text
++from tests.test_pdf_structure import _assert_reason
++
++
++def _document(fields, encrypted=False, corruption=None):
++    writer = PdfWriter(clone_from=io.BytesIO(_pdf_with_text(["First page", "Second page", ""])))
++    root = writer.root_object["/Pages"]
++    assert isinstance(root, DictionaryObject)
++    kids = root["/Kids"]
++    assert isinstance(kids, ArrayObject)
++    if corruption == "duplicate":
++        root[NameObject("/Kids")] = ArrayObject([kids[0], kids[0], kids[2]])
++    elif corruption == "contents":
++        writer.pages[1][NameObject("/Contents")] = NumberObject(42)
++    for field in fields:
++        root[NameObject(field)] = writer._add_object(root[field])
++    if "/Type" in fields:
++        writer.pages[0][NameObject("/Type")] = writer._add_object(NameObject("/Page"))
++    if corruption in {"count-null", "count-wrong", "kids-null", "kids-number", "type"}:
++        field, value = {
++            "count-null": ("/Count", NullObject()),
++            "count-wrong": ("/Count", NumberObject(2)),
++            "kids-null": ("/Kids", NullObject()),
++            "kids-number": ("/Kids", NumberObject(3)),
++            "type": ("/Type", NameObject("/Bogus")),
++        }[corruption]
++        root[NameObject(field)] = writer._add_object(value)
++    elif corruption in {"count-absent", "kids-absent"}:
++        field = "/Count" if corruption == "count-absent" else "/Kids"
++        root[NameObject(field)] = IndirectObject(999, 0, writer)
++    if encrypted:
++        writer.encrypt("")
++    buffer = io.BytesIO()
++    writer.write(buffer)
++    return buffer.getvalue()
++
++
++@pytest.mark.parametrize("encrypted", [False, True])
++@pytest.mark.parametrize("fields", [(), ("/Count",), ("/Kids",), ("/Type",), ("/Count", "/Kids", "/Type")])
++def test_direct_and_indirect_page_tree_values_keep_all_text_and_blank_pages(fields, encrypted):
++    raw = _document(fields, encrypted)
++    native = PdfReader(io.BytesIO(raw), strict=True)
++    if encrypted:
++        assert native.decrypt("")
++    expected = [page.extract_text() or "" for page in native.pages]
++    assert len(expected) == 3
++    assert "First page" in expected[0] and "Second page" in expected[1] and not expected[2].strip()
++    pages = parse_pdf_document(PDFDocumentInput(document_id="indirect-tree", content=raw))
++    assert [p.page_number for p in pages] == [1, 2, 3]
++    assert [p.text for p in pages] == expected
++    assert all(p.document_id == "indirect-tree" and p.document_sha256 == hashlib.sha256(raw).hexdigest() for p in pages)
++
++
++@pytest.mark.parametrize("encrypted", [False, True])
++@pytest.mark.parametrize(
++    ("corruption", "reason"),
++    [
++        ("count-null", "Page tree count must be a nonnegative integer"),
++        ("count-wrong", "Page tree count does not match physical pages"),
++        ("kids-null", "Invalid page tree"),
++        ("kids-number", "Invalid page tree"),
++        ("count-absent", "Reference targets an absent object"),
++        ("kids-absent", "Reference targets an absent object"),
++        ("duplicate", "Duplicate page object reference"),
++        ("contents", "PDF page 2 could not be parsed"),
++        ("type", "Invalid page tree"),
++    ],
++)
++def test_resolving_legal_indirection_does_not_relax_atomic_failure(corruption, reason, encrypted):
++    raw = _document(("/Count", "/Kids", "/Type"), encrypted, corruption)
++    _assert_reason(raw, reason)
+--- /dev/null
++++ b/tests/e2e/test_pdf_indirect_page_tree_roundtrip.py
+@@ -0,0 +1,83 @@
++"""Indirect page-tree fields survive real ingestion, idempotency and restarts."""
++
++import asyncio
++
++import pytest
++
++from powercontext.artifacts import MemoryCitation
++from powercontext.builtin.artifacts.memory.canonical import normalize_text
++from powercontext.builtin.runtime import GetMemoryEntryRequest, SubmitSourceObservation, open_builtin_runtime
++from powercontext.builtin.scope import ScopeDraft
++from powercontext.sources import manifest_for_definition
++from powercontext.sources.pdf_pages import (
++    PDF_PAGE_SOURCE_DEFINITION,
++    PDFDocumentInput,
++    parse_pdf_document,
++    pdf_page_source_id,
++    search_pdf_pages,
++)
++from tests.e2e.test_pdf_pages_evidence import _config, _observations, _PDFPagePipeline
++from tests.test_pdf_page_tree_indirection import _document
++
++
++@pytest.mark.parametrize("encrypted", [False, True])
++def test_indirect_tree_pages_survive_duplicate_capture_and_two_restarts(tmp_path, encrypted):
++    pages = parse_pdf_document(
++        PDFDocumentInput(document_id="indirect-tree", content=_document(("/Count", "/Kids", "/Type"), encrypted))
++    )
++    expected = {
++        pdf_page_source_id(p.document_id, p.document_sha256, p.page_number): normalize_text(
++            f"{p.document_id}\n{p.text}"
++        )
++        for p in pages
++    }
++    config = _config(tmp_path)
++
++    async def scenario():
++        async with open_builtin_runtime(config, candidate_pipeline=_PDFPagePipeline()) as runtime:
++            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
++            assert runtime.scopes is not None
++            scope = await runtime.scopes.create(ScopeDraft(title="Allowed", summary="Pages", idempotency_key="allowed"))
++            other = await runtime.scopes.create(ScopeDraft(title="Other", summary="Empty", idempotency_key="other"))
++            observations = await _observations(pages)
++            for observation in observations:
++                await runtime.ingestion.submit(
++                    SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
++                )
++            memory = runtime.memory.for_scope(scope.scope_id)
++            for _ in range(len(pages) + 1):
++                if not (await memory.flush()).processed:
++                    break
++            listing = await memory.list()
++            assert len(listing.entries) == 3
++            head = listing.memory_ref
++            assert head is not None
++            for observation in observations:
++                await runtime.ingestion.submit(
++                    SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
++                )
++            assert not (await memory.flush()).processed
++            assert (await memory.list()).memory_ref == head
++
++        for _ in range(2):
++            async with open_builtin_runtime(config, candidate_pipeline=_PDFPagePipeline()) as runtime:
++                memory = runtime.memory.for_scope(scope.scope_id)
++                listing = await memory.list()
++                assert listing.memory_ref == head and len(listing.entries) == 3
++                actual = {}
++                for record in listing.entries:
++                    entry = record.entry
++                    citation = MemoryCitation(
++                        memory_ref=head, entry_id=entry.entry_id, entry_version_id=entry.entry_version_id
++                    )
++                    stored = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
++                    actual[stored.sources[0].source_id] = stored.text
++                assert actual == expected
++                citations = await search_pdf_pages(memory, "Second", 20)
++                assert len(citations) == 1
++                entry = (await memory.get(GetMemoryEntryRequest(citation=citations[0]))).entry
++                assert entry.sources[0].source_id == pdf_page_source_id("indirect-tree", pages[1].document_sha256, 2)
++                assert entry.text == expected[entry.sources[0].source_id]
++                assert await search_pdf_pages(runtime.memory.for_scope(other.scope_id), "Second", 20) == ()
++
++    asyncio.run(scenario())

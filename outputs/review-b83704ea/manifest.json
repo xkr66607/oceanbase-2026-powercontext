@@ -1,0 +1,71 @@
+{
+  "baseline": "b83704ea60299d40cba14140aa088281487877d1",
+  "branch": "competition/source-03-pdf",
+  "state": "LOCAL_FIX_COMPLETE",
+  "official_submission": "BLOCKED",
+  "source_files": [
+    "src/powercontext/sources/pdf_pages.py",
+    "scripts/verify_pdf_pages.py",
+    "tests/test_pdf_structure.py",
+    "tests/test_verify_pdf_pages.py"
+  ],
+  "historical_documentation_updates": [
+    "outputs/review-c6a5ba8d/REPORT.md",
+    "outputs/review-c6a5ba8d/artifact-index.json"
+  ],
+  "source_sha256": {
+    "src/powercontext/sources/pdf_pages.py": "f89404663ed285906dc1e8b8d90f3811d5982e843edcaf2a59a49dd1eb6feb9b",
+    "scripts/verify_pdf_pages.py": "3e45249e40735c44219b66da32208a1fddbc66d958bfce577ffd38cefb7ffb20",
+    "tests/test_pdf_structure.py": "4c02f5166d5a021259f703c82e16b8cef97968ee6ff5b52a754aaf479cf71790",
+    "tests/test_verify_pdf_pages.py": "e3a2b685c72328177b88cb6a3330d034ba4da46c58f94e468f46573ba299b6eb"
+  },
+  "source_sha256_lf": {
+    "src/powercontext/sources/pdf_pages.py": "3f443268e0e8651bee78f5fef873caaedc12ebf8975a7a8c691f250971136000",
+    "scripts/verify_pdf_pages.py": "cac2854ed562127155fa4f59c4b55121003e64c7a3b2b55bdc1bb41a91194d74",
+    "tests/test_pdf_structure.py": "e876055a481182c740a42ab02875ea97f967c787dff6daa1872d855e8965a112",
+    "tests/test_verify_pdf_pages.py": "c9a20b5b0bafd78887dfec2cf19a2bf738fceb6240ee0a46e08fe3ad1b83623e"
+  },
+  "test_matrix": {
+    "6.19.0": {
+      "python": "3.12.16",
+      "pdf": 134,
+      "acceptance": 38,
+      "regression_and_doctest": 95,
+      "sample_scan_exit": 0,
+      "sample_pages": 1192,
+      "direct_offsets_checked": 5061,
+      "ruff_check_exit": 0,
+      "ruff_format_exit": 0,
+      "ty_initial_exit": 2,
+      "ty_final_exit": 0,
+      "make_exit": 127,
+      "baseline_failed": 14,
+      "baseline_passed": 48,
+      "baseline_exit": 1
+    },
+    "6.21.3": {
+      "python": "3.12.16",
+      "pdf": 134,
+      "acceptance": 38,
+      "regression_and_doctest": 95,
+      "sample_scan_exit": 0,
+      "sample_pages": 1192,
+      "direct_offsets_checked": 5061,
+      "ruff_check_exit": 0,
+      "ruff_format_exit": 0,
+      "ty_initial_exit": 2,
+      "ty_final_exit": 0,
+      "make_exit": 127,
+      "baseline_failed": 14,
+      "baseline_passed": 48,
+      "baseline_exit": 1
+    }
+  },
+  "official_total_pages": "UNKNOWN",
+  "official_stated_pages": 1151,
+  "sample_total_pages": 1192,
+  "official_delta_unresolved": 41,
+  "official_quality_metrics": "UNVERIFIED",
+  "network_requests": 0,
+  "hash_note": "Raw bytes recorded alongside CRLF-to-LF normalized hashes for cross-platform Git verification."
+}

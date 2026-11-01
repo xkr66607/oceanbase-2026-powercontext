@@ -1,0 +1,46 @@
+[
+  {
+    "name": "ruff-check",
+    "command": [
+      "D:\\OceanBase-2026\\powercontext-pdf\\.venv\\Scripts\\ruff.exe",
+      "check",
+      "--no-fix",
+      "src/powercontext/sources/pdf_pages.py",
+      "scripts/verify_pdf_pages.py",
+      "tests/test_pdf_pages.py",
+      "tests/test_pdf_structure.py",
+      "tests/test_verify_pdf_pages.py"
+    ],
+    "cwd": "D:\\OceanBase-2026\\powercontext-pdf",
+    "exit_code": 0
+  },
+  {
+    "name": "ruff-format",
+    "command": [
+      "D:\\OceanBase-2026\\powercontext-pdf\\.venv\\Scripts\\ruff.exe",
+      "format",
+      "--check",
+      "src/powercontext/sources/pdf_pages.py",
+      "scripts/verify_pdf_pages.py",
+      "tests/test_pdf_pages.py",
+      "tests/test_pdf_structure.py",
+      "tests/test_verify_pdf_pages.py"
+    ],
+    "cwd": "D:\\OceanBase-2026\\powercontext-pdf",
+    "exit_code": 0
+  },
+  {
+    "name": "ty",
+    "command": [
+      "D:\\OceanBase-2026\\powercontext-pdf\\.venv\\Scripts\\ty.exe",
+      "check",
+      "src/powercontext/sources/pdf_pages.py",
+      "scripts/verify_pdf_pages.py",
+      "tests/test_pdf_pages.py",
+      "tests/test_pdf_structure.py",
+      "tests/test_verify_pdf_pages.py"
+    ],
+    "cwd": "D:\\OceanBase-2026\\powercontext-pdf",
+    "exit_code": 0
+  }
+]

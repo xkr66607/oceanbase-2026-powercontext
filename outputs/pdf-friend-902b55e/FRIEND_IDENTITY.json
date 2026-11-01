@@ -1,0 +1,9 @@
+{
+  "zip_sha256": "dcd7213dccc9beeb604f8ea28dbaa91436828d56b775db482e401acad72dd46a",
+  "original_pdf_sha256": "f24f6a9bd15c6387c166d2f06bf82d5453291808911962fdde00bf7e9599a04f",
+  "adapted_pdf_sha256": "060e1ab1011f5a2b74a86be02085200e5622395b088e0441967c0361fb01bf34",
+  "ranker_sha256": "ca495361c93732febc360caec205391b8fc53e548fd4cae5badaa88092e47f9e",
+  "ranking_byte_identical": true,
+  "pdf_logic_ast_identical_except_imports": true,
+  "adaptation": "MemoryCitation import is deferred to avoid circular import caused by current package-level exports; no parsing/ranking/identity/projection logic changed."
+}

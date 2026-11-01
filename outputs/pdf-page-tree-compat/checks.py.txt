@@ -1,0 +1,7 @@
+import os,json,subprocess,time,hashlib
+from pathlib import Path
+root=Path('/mnt/d/OceanBase-2026/powercontext-pdf');out=root/'outputs/pdf-page-tree-compat';files=['src/powercontext/sources/pdf_pages.py','tests/test_pdf_query_edges.py','tests/e2e/test_pdf_query_edges_runtime.py','tests/test_pdf_final_closure.py','tests/e2e/test_pdf_final_closure_runtime.py','tests/test_pdf_page_tree_indirection.py','tests/e2e/test_pdf_indirect_page_tree_roundtrip.py'];records=[]
+commands=[['/home/dev/venvs/powercontext-dev/bin/ruff','check','--no-cache','--no-fix',*files],['/home/dev/venvs/powercontext-dev/bin/ruff','format','--no-cache','--check',*files],['/home/dev/venvs/powercontext-dev/bin/ty','check','--python','/home/dev/venvs/pc-csv/bin/python','--python-version','3.12',*files]]
+for name,command in zip(['ruff','format','ty'],commands,strict=True):
+ start=time.monotonic();r=subprocess.run(command,cwd=root,capture_output=True,text=True,timeout=120);(out/('closure-'+name+'.log')).write_text(r.stdout+r.stderr);records.append(dict(name=name,command=command,exit_code=r.returncode,seconds=time.monotonic()-start));print(name,r.returncode,r.stdout,r.stderr)
+(out/'quality-checks-closure.json').write_text(json.dumps(records,indent=2))

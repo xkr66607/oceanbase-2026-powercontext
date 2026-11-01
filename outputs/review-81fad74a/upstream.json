@@ -1,0 +1,52 @@
+[
+  {
+    "file": "D:\\OceanBase-2026\\wsl-tmp\\bench\\pdfs\\3M_2022_10K.pdf",
+    "revision": "cc39aeb4afdf33909ee1412188bf89035950c2eb",
+    "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/3M_2022_10K.pdf",
+    "local_sha256": "d5cf549543a24b04228fd2af979ff2ca94cf64fb008a789340cb9117fbcfde5d",
+    "http_status": 200,
+    "upstream_sha256": "d5cf549543a24b04228fd2af979ff2ca94cf64fb008a789340cb9117fbcfde5d",
+    "upstream_bytes": 1655681,
+    "match": true
+  },
+  {
+    "file": "D:\\OceanBase-2026\\wsl-tmp\\bench\\pdfs\\ADOBE_2022_10K.pdf",
+    "revision": "cc39aeb4afdf33909ee1412188bf89035950c2eb",
+    "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/ADOBE_2022_10K.pdf",
+    "local_sha256": "ce8c716abac26bfa38ae6b71d703112852c8591a4bb19f7c1177beb1dfc87ad2",
+    "http_status": 200,
+    "upstream_sha256": "ce8c716abac26bfa38ae6b71d703112852c8591a4bb19f7c1177beb1dfc87ad2",
+    "upstream_bytes": 620288,
+    "match": true
+  },
+  {
+    "file": "D:\\OceanBase-2026\\wsl-tmp\\bench\\pdfs\\AES_2022_10K.pdf",
+    "revision": "cc39aeb4afdf33909ee1412188bf89035950c2eb",
+    "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AES_2022_10K.pdf",
+    "local_sha256": "9c5de2227534c4d6bf3d805f635bad5d82eddf8e4183a85a3d1311b48b50291d",
+    "http_status": 200,
+    "upstream_sha256": "9c5de2227534c4d6bf3d805f635bad5d82eddf8e4183a85a3d1311b48b50291d",
+    "upstream_bytes": 4479324,
+    "match": true
+  },
+  {
+    "file": "D:\\OceanBase-2026\\wsl-tmp\\bench\\pdfs\\AMAZON_2022_10K.pdf",
+    "revision": "cc39aeb4afdf33909ee1412188bf89035950c2eb",
+    "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMAZON_2022_10K.pdf",
+    "local_sha256": "084ef3d6031c4b57169b32ae6a878a86ebbcbc7bb868030e3170d04392b4096e",
+    "http_status": 200,
+    "upstream_sha256": "084ef3d6031c4b57169b32ae6a878a86ebbcbc7bb868030e3170d04392b4096e",
+    "upstream_bytes": 712683,
+    "match": true
+  },
+  {
+    "file": "D:\\OceanBase-2026\\powercontext-pdf\\competition\\challenges\\source-03-pdf-retrieval\\workload\\public\\pdfs\\PEPSICO_2022_10K.pdf",
+    "revision": "cc39aeb4afdf33909ee1412188bf89035950c2eb",
+    "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/PEPSICO_2022_10K.pdf",
+    "local_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+    "http_status": 200,
+    "upstream_sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+    "upstream_bytes": 2993516,
+    "match": true
+  }
+]

@@ -1,0 +1,751 @@
+.FFF.FFF.FFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[table-\n] _
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R >>\nstartxref\n628\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+>           reader = _PDFReader(io.BytesIO(content), strict=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+base/src/powercontext/sources/pdf_pages.py:887: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+base/src/powercontext/sources/pdf_pages.py:925: in __init__
+    super().__init__(*args, **kwargs)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:151: in __init__
+    self._initialize_stream(stream)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:175: in _initialize_stream
+    self.read(stream)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7fb47ae19d30>
+stream = <_io.BytesIO object at 0x7fb47aea8540>
+
+    def read(self, stream: StreamType) -> None:
+        """
+        Read and process the PDF stream, extracting necessary data.
+    
+        Args:
+            stream: The PDF file stream.
+    
+        """
+        self._basic_validation(stream)
+        self._find_eof_marker(stream)
+        startxref = self._find_startxref_pos(stream)
+        self._startxref = startxref
+    
+        # check and eventually correct the startxref only if not strict
+        xref_issue_nr = self._get_xref_issues(stream, startxref)
+        if xref_issue_nr != 0:
+            if self.strict and xref_issue_nr:
+>               raise PdfReadError("Broken xref table")
+E               pypdf.errors.PdfReadError: Broken xref table
+
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:697: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+prefix = b'\n', kind = 'table'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+>       pages = _parse(build(False))
+                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_structure.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pdf_structure.py:67: in _parse
+    return parse_pdf_document(PDFDocumentInput(document_id="structure", content=raw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:468: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:846: in _extract_pages
+    reader = _open_reader(content)
+             ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R >>\nstartxref\n628\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+            reader = _PDFReader(io.BytesIO(content), strict=True)
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+base/src/powercontext/sources/pdf_pages.py:889: ValueError
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[table-\r\n] _
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R >>\nstartxref\n628\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+>           reader = _PDFReader(io.BytesIO(content), strict=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+base/src/powercontext/sources/pdf_pages.py:887: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+base/src/powercontext/sources/pdf_pages.py:925: in __init__
+    super().__init__(*args, **kwargs)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:151: in __init__
+    self._initialize_stream(stream)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:175: in _initialize_stream
+    self.read(stream)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7fb47ae1b530>
+stream = <_io.BytesIO object at 0x7fb47ad30c20>
+
+    def read(self, stream: StreamType) -> None:
+        """
+        Read and process the PDF stream, extracting necessary data.
+    
+        Args:
+            stream: The PDF file stream.
+    
+        """
+        self._basic_validation(stream)
+        self._find_eof_marker(stream)
+        startxref = self._find_startxref_pos(stream)
+        self._startxref = startxref
+    
+        # check and eventually correct the startxref only if not strict
+        xref_issue_nr = self._get_xref_issues(stream, startxref)
+        if xref_issue_nr != 0:
+            if self.strict and xref_issue_nr:
+>               raise PdfReadError("Broken xref table")
+E               pypdf.errors.PdfReadError: Broken xref table
+
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:697: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+prefix = b'\r\n', kind = 'table'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+>       pages = _parse(build(False))
+                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_structure.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pdf_structure.py:67: in _parse
+    return parse_pdf_document(PDFDocumentInput(document_id="structure", content=raw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:468: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:846: in _extract_pages
+    reader = _open_reader(content)
+             ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R >>\nstartxref\n628\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+            reader = _PDFReader(io.BytesIO(content), strict=True)
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+base/src/powercontext/sources/pdf_pages.py:889: ValueError
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[table- \t\n% pointer comment\r\n] _
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R >>\nstartxref\n628\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+>           reader = _PDFReader(io.BytesIO(content), strict=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+base/src/powercontext/sources/pdf_pages.py:887: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+base/src/powercontext/sources/pdf_pages.py:925: in __init__
+    super().__init__(*args, **kwargs)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:151: in __init__
+    self._initialize_stream(stream)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:175: in _initialize_stream
+    self.read(stream)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7fb47ae1a930>
+stream = <_io.BytesIO object at 0x7fb47aeaa070>
+
+    def read(self, stream: StreamType) -> None:
+        """
+        Read and process the PDF stream, extracting necessary data.
+    
+        Args:
+            stream: The PDF file stream.
+    
+        """
+        self._basic_validation(stream)
+        self._find_eof_marker(stream)
+        startxref = self._find_startxref_pos(stream)
+        self._startxref = startxref
+    
+        # check and eventually correct the startxref only if not strict
+        xref_issue_nr = self._get_xref_issues(stream, startxref)
+        if xref_issue_nr != 0:
+            if self.strict and xref_issue_nr:
+>               raise PdfReadError("Broken xref table")
+E               pypdf.errors.PdfReadError: Broken xref table
+
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:697: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+prefix = b' \t\n% pointer comment\r\n', kind = 'table'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+>       pages = _parse(build(False))
+                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_structure.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pdf_structure.py:67: in _parse
+    return parse_pdf_document(PDFDocumentInput(document_id="structure", content=raw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:468: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:846: in _extract_pages
+    reader = _open_reader(content)
+             ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00373 00000 n \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R >>\nstartxref\n628\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+            reader = _PDFReader(io.BytesIO(content), strict=True)
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+base/src/powercontext/sources/pdf_pages.py:889: ValueError
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[stream-\n] _
+
+prefix = b'\n', kind = 'stream'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+        pages = _parse(build(False))
+        assert len(pages) == 2 and "Second page" in pages[1].text
+>       _assert_reason(build(True), "Circular cross-reference chain")
+
+tests/test_pdf_structure.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x02u\x00\x00\nendstream\nendobj\nstartxref\n628\n%%EOF\n'
+reason = 'Circular cross-reference chain'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:504 Circular xref chain detected at offset 628, stopping
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[stream-\r\n] _
+
+prefix = b'\r\n', kind = 'stream'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+        pages = _parse(build(False))
+        assert len(pages) == 2 and "Second page" in pages[1].text
+>       _assert_reason(build(True), "Circular cross-reference chain")
+
+tests/test_pdf_structure.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...0\x00\x02\x17\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x02v\x00\x00\nendstream\nendobj\nstartxref\n628\n%%EOF\n'
+reason = 'Circular cross-reference chain'
+
+    def _assert_reason(raw, reason):
+>       with pytest.raises(ValueError) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_structure.py:56: Failed
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:504 Circular xref chain detected at offset 628, stopping
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[stream- \t\n% pointer comment\r\n] _
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00\x02\x17\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x02\x8a\x00\x00\nendstream\nendobj\nstartxref\n628\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+>           reader = _PDFReader(io.BytesIO(content), strict=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+base/src/powercontext/sources/pdf_pages.py:887: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+base/src/powercontext/sources/pdf_pages.py:925: in __init__
+    super().__init__(*args, **kwargs)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:151: in __init__
+    self._initialize_stream(stream)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:175: in _initialize_stream
+    self.read(stream)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7fb47ae1a000>
+stream = <_io.BytesIO object at 0x7fb47ac5b010>
+
+    def read(self, stream: StreamType) -> None:
+        """
+        Read and process the PDF stream, extracting necessary data.
+    
+        Args:
+            stream: The PDF file stream.
+    
+        """
+        self._basic_validation(stream)
+        self._find_eof_marker(stream)
+        startxref = self._find_startxref_pos(stream)
+        self._startxref = startxref
+    
+        # check and eventually correct the startxref only if not strict
+        xref_issue_nr = self._get_xref_issues(stream, startxref)
+        if xref_issue_nr != 0:
+            if self.strict and xref_issue_nr:
+>               raise PdfReadError("Broken xref table")
+E               pypdf.errors.PdfReadError: Broken xref table
+
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:697: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+prefix = b' \t\n% pointer comment\r\n', kind = 'stream'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+>       pages = _parse(build(False))
+                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_structure.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pdf_structure.py:67: in _parse
+    return parse_pdf_document(PDFDocumentInput(document_id="structure", content=raw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:468: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:846: in _extract_pages
+    reader = _open_reader(content)
+             ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ...00\x02\x17\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x02\x8a\x00\x00\nendstream\nendobj\nstartxref\n628\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+            reader = _PDFReader(io.BytesIO(content), strict=True)
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+base/src/powercontext/sources/pdf_pages.py:889: ValueError
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[hybrid-\n] _
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R /XRefStm 628 >>\nstartxref\n735\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+>           reader = _PDFReader(io.BytesIO(content), strict=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+base/src/powercontext/sources/pdf_pages.py:887: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+base/src/powercontext/sources/pdf_pages.py:925: in __init__
+    super().__init__(*args, **kwargs)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:151: in __init__
+    self._initialize_stream(stream)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:175: in _initialize_stream
+    self.read(stream)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7fb47ae1eb40>
+stream = <_io.BytesIO object at 0x7fb47ac5bf10>
+
+    def read(self, stream: StreamType) -> None:
+        """
+        Read and process the PDF stream, extracting necessary data.
+    
+        Args:
+            stream: The PDF file stream.
+    
+        """
+        self._basic_validation(stream)
+        self._find_eof_marker(stream)
+        startxref = self._find_startxref_pos(stream)
+        self._startxref = startxref
+    
+        # check and eventually correct the startxref only if not strict
+        xref_issue_nr = self._get_xref_issues(stream, startxref)
+        if xref_issue_nr != 0:
+            if self.strict and xref_issue_nr:
+>               raise PdfReadError("Broken xref table")
+E               pypdf.errors.PdfReadError: Broken xref table
+
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:697: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+prefix = b'\n', kind = 'hybrid'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+>       pages = _parse(build(False))
+                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_structure.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pdf_structure.py:67: in _parse
+    return parse_pdf_document(PDFDocumentInput(document_id="structure", content=raw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:468: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:846: in _extract_pages
+    reader = _open_reader(content)
+             ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R /XRefStm 628 >>\nstartxref\n735\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+            reader = _PDFReader(io.BytesIO(content), strict=True)
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+base/src/powercontext/sources/pdf_pages.py:889: ValueError
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[hybrid-\r\n] _
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R /XRefStm 628 >>\nstartxref\n735\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+>           reader = _PDFReader(io.BytesIO(content), strict=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+base/src/powercontext/sources/pdf_pages.py:887: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+base/src/powercontext/sources/pdf_pages.py:925: in __init__
+    super().__init__(*args, **kwargs)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:151: in __init__
+    self._initialize_stream(stream)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:175: in _initialize_stream
+    self.read(stream)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7fb47ae1d790>
+stream = <_io.BytesIO object at 0x7fb47ac5ba60>
+
+    def read(self, stream: StreamType) -> None:
+        """
+        Read and process the PDF stream, extracting necessary data.
+    
+        Args:
+            stream: The PDF file stream.
+    
+        """
+        self._basic_validation(stream)
+        self._find_eof_marker(stream)
+        startxref = self._find_startxref_pos(stream)
+        self._startxref = startxref
+    
+        # check and eventually correct the startxref only if not strict
+        xref_issue_nr = self._get_xref_issues(stream, startxref)
+        if xref_issue_nr != 0:
+            if self.strict and xref_issue_nr:
+>               raise PdfReadError("Broken xref table")
+E               pypdf.errors.PdfReadError: Broken xref table
+
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:697: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+prefix = b'\r\n', kind = 'hybrid'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+>       pages = _parse(build(False))
+                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_structure.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pdf_structure.py:67: in _parse
+    return parse_pdf_document(PDFDocumentInput(document_id="structure", content=raw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:468: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:846: in _extract_pages
+    reader = _open_reader(content)
+             ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R /XRefStm 628 >>\nstartxref\n735\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+            reader = _PDFReader(io.BytesIO(content), strict=True)
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+base/src/powercontext/sources/pdf_pages.py:889: ValueError
+_ test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[hybrid- \t\n% pointer comment\r\n] _
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R /XRefStm 628 >>\nstartxref\n735\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+>           reader = _PDFReader(io.BytesIO(content), strict=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+base/src/powercontext/sources/pdf_pages.py:887: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+base/src/powercontext/sources/pdf_pages.py:925: in __init__
+    super().__init__(*args, **kwargs)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:151: in __init__
+    self._initialize_stream(stream)
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:175: in _initialize_stream
+    self.read(stream)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <powercontext.sources.pdf_pages._PDFReader object at 0x7fb47ae1fda0>
+stream = <_io.BytesIO object at 0x7fb47ae33d80>
+
+    def read(self, stream: StreamType) -> None:
+        """
+        Read and process the PDF stream, extracting necessary data.
+    
+        Args:
+            stream: The PDF file stream.
+    
+        """
+        self._basic_validation(stream)
+        self._find_eof_marker(stream)
+        startxref = self._find_startxref_pos(stream)
+        self._startxref = startxref
+    
+        # check and eventually correct the startxref only if not strict
+        xref_issue_nr = self._get_xref_issues(stream, startxref)
+        if xref_issue_nr != 0:
+            if self.strict and xref_issue_nr:
+>               raise PdfReadError("Broken xref table")
+E               pypdf.errors.PdfReadError: Broken xref table
+
+/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/_reader.py:697: PdfReadError
+
+The above exception was the direct cause of the following exception:
+
+prefix = b' \t\n% pointer comment\r\n', kind = 'hybrid'
+
+    @pytest.mark.parametrize("prefix", [b"", b"\n", b"\r\n", b" \t\n% pointer comment\r\n"])
+    @pytest.mark.parametrize("kind", ["table", "stream", "hybrid"])
+    def test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles(prefix, kind):
+        build = (
+            (lambda cycle: _pdf(prefix=prefix, cycle=cycle))
+            if kind == "stream"
+            else (lambda cycle: _classic(prefix, cycle, kind == "hybrid"))
+        )
+>       pages = _parse(build(False))
+                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pdf_structure.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pdf_structure.py:67: in _parse
+    return parse_pdf_document(PDFDocumentInput(document_id="structure", content=raw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:468: in parse_pdf_document
+    texts = _extract_pages(content)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+base/src/powercontext/sources/pdf_pages.py:846: in _extract_pages
+    reader = _open_reader(content)
+             ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+content = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R /XRefStm 628 >>\nstartxref\n735\n%%EOF\n'
+
+    def _open_reader(content: bytes) -> PdfReader:
+        """Open one PDF document, unlocking it when it only needs an empty password."""
+    
+        try:
+            reader = _PDFReader(io.BytesIO(content), strict=True)
+        except Exception as error:
+>           raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: PDF document could not be read: PdfReadError
+
+base/src/powercontext/sources/pdf_pages.py:889: ValueError
+___ test_verified_cached_object_avoids_header_io_but_still_checks_authority ____
+
+    def test_verified_cached_object_avoids_header_io_but_still_checks_authority():
+        class MeteredStream(io.BytesIO):
+            operations = 0
+    
+            def read(self, *args):
+                self.operations += 1
+                return super().read(*args)
+    
+            def seek(self, *args):
+                self.operations += 1
+                return super().seek(*args)
+    
+        stream = MeteredStream(_pdf())
+        reader = _PDFReader(stream, strict=True)
+        ref = IndirectObject(7, 0, reader)
+        first = reader.get_object(ref)
+        before = stream.operations
+        assert reader.get_object(ref) is first
+>       assert stream.operations == before
+E       assert 235 == 232
+E        +  where 235 = <tests.test_pdf_structure.test_verified_cached_object_avoids_header_io_but_still_checks_authority.<locals>.MeteredStream object at 0x7fb47ac5a070>.operations
+
+tests/test_pdf_structure.py:224: AssertionError
+____ test_unreadable_nested_xref_stream_preserves_the_actual_failure_reason ____
+
+    def test_unreadable_nested_xref_stream_preserves_the_actual_failure_reason():
+        raw = _classic(hybrid=True).replace(b"/Type /XRef", b"/Type /Nope")
+>       _assert_reason(raw, "Unexpected type")
+
+tests/test_pdf_structure.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 ... \n0000000465 00000 n \n0000000535 00000 n \ntrailer\n<< /Size 11 /Root 1 0 R /XRefStm 628 >>\nstartxref\n735\n%%EOF\n'
+reason = 'Unexpected type'
+
+    def _assert_reason(raw, reason):
+        with pytest.raises(ValueError) as caught:
+            _parse(raw)
+        error = caught.value
+        messages = []
+        while error is not None:
+            messages.append(str(error))
+            error = error.__cause__
+>       assert re.search(reason, " | ".join(messages)), messages
+E       AssertionError: ['PDF document could not be read: PdfReadError', 'Circular cross-reference chain']
+E       assert None
+E        +  where None = <function search at 0x7fb4b48ef600>('Unexpected type', 'PDF document could not be read: PdfReadError | Circular cross-reference chain')
+E        +    where <function search at 0x7fb4b48ef600> = re.search
+E        +    and   'PDF document could not be read: PdfReadError | Circular cross-reference chain' = <built-in method join of str object at 0x7fb4b39f2a90>(['PDF document could not be read: PdfReadError', 'Circular cross-reference chain'])
+E        +      where <built-in method join of str object at 0x7fb4b39f2a90> = ' | '.join
+
+tests/test_pdf_structure.py:63: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  pypdf._reader:_utils.py:504 XRef object at 628 can not be read, some object may be missing
+___________ test_over_budget_question_fails_before_any_memory_search ___________
+
+    def test_over_budget_question_fails_before_any_memory_search():
+        words = [f"word{chr(97 + i // 26)}{chr(97 + i % 26)}" for i in range(257)]
+        memory = _RecordingMemory()
+>       with pytest.raises(ValueError, match="requires 257 searches; limit is 256"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_pdf_pages.py:489: Failed
+=========================== short test summary info ============================
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[table-\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[table-\r\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[table- \t\n% pointer comment\r\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[stream-\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[stream-\r\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[stream- \t\n% pointer comment\r\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[hybrid-\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[hybrid-\r\n]
+FAILED tests/test_pdf_structure.py::test_canonical_xref_offsets_accept_valid_variants_and_reject_cycles[hybrid- \t\n% pointer comment\r\n]
+FAILED tests/test_pdf_structure.py::test_verified_cached_object_avoids_header_io_but_still_checks_authority
+FAILED tests/test_pdf_structure.py::test_unreadable_nested_xref_stream_preserves_the_actual_failure_reason
+FAILED tests/test_pdf_pages.py::test_over_budget_question_fails_before_any_memory_search
+12 failed, 3 passed, 64 deselected in 1.96s

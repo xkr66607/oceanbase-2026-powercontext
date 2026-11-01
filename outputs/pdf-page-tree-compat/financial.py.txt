@@ -1,0 +1,29 @@
+import asyncio,json,sqlite3,time,sys,platform,hashlib
+from pathlib import Path
+from urllib.parse import unquote
+from powercontext.builtin.runtime import BuiltinConfig,open_builtin_runtime,GetMemoryEntryRequest
+from powercontext.builtin.persistence.sqlite import SQLiteConfig
+import powercontext.sources.pdf_pages as pdf
+root=Path('/mnt/d/OceanBase-2026/powercontext-pdf');out=root/'outputs/pdf-page-tree-compat';phase=sys.argv[1];db=root/'work/pdf-page-tree-compat/financial-collection.db';original=root/'work/pdf-retrieval-final/r3-retrieval-n8nwnam7/sources.db'
+if not db.exists():
+ with sqlite3.connect(f'file:{original}?mode=ro',uri=True) as a,sqlite3.connect(db) as b:a.backup(b)
+with sqlite3.connect(f'file:{db}?mode=ro',uri=True) as c:scope=c.execute("select scope_id from pc_scopes where title='Sources'").fetchone()[0]
+class Trace:
+ def __init__(self,m):self.m=m;self.calls=[]
+ async def search(self,r,/):
+  p=await self.m.search(r);self.calls.append((r,p));return p
+ async def get(self,r,/):return await self.m.get(r)
+async def main():
+ rows=[]
+ async with open_builtin_runtime(BuiltinConfig(database=SQLiteConfig(url=f'sqlite+aiosqlite:///{db}'))) as rt:
+  m=rt.memory.for_scope(scope);listing=await m.list();head=listing.memory_ref;assert len(listing.entries)==1192
+  for q in json.loads((root/'outputs/pdf-retrieval-final/financial-probe.json').read_text())['results']:
+   if not q['target']:continue
+   trace=Trace(m);start=time.perf_counter();citations=await pdf.search_pdf_pages(trace,q['question'],20);elapsed=time.perf_counter()-start;ranks=[]
+   for citation in citations:
+    entry=(await m.get(GetMemoryEntryRequest(citation=citation))).entry;s=entry.sources[0].source_id.split(':');ranks.append([unquote(s[1]),int(s[-1])])
+   assert len(set(map(tuple,ranks)))==len(ranks)
+   row=dict(question=q['question'],target=q['target'],rank=ranks.index(q['target'])+1 if q['target'] in ranks else None,returned=len(citations),false_positives=sum(x!=q['target'] for x in ranks),candidates=len({(h.entry_id,h.entry_version_id) for _,p in trace.calls for h in p.hits}),search_calls=len(trace.calls),locations=ranks,citations=[c.model_dump(mode='json') for c in citations],seconds=elapsed);rows.append(row);print(phase,q['target'],row['rank'],elapsed,flush=True)
+  assert (await m.list()).memory_ref==head
+ (out/(phase+'-financial.json')).write_text(json.dumps(dict(rows=rows,python=platform.python_version(),source=str(pdf.__file__),source_sha256=hashlib.sha256(Path(pdf.__file__).read_bytes()).hexdigest(),memory_ref=head.model_dump(mode='json'),entries=1192),indent=2))
+asyncio.run(main())

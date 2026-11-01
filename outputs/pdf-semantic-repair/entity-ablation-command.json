@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-semantic-repair/paired-ablation.py"
+  ],
+  "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+  "environment": {
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "exit_code": 0,
+  "seconds": 170.485659133,
+  "python": "3.12.16",
+  "pypdf": "6.19.0",
+  "source_sha256": "f4918ef2ee02dfd86ca7f80f229cc8241232da42c721fdfb281ced488b197b47",
+  "log": "entity-ablation.log"
+}

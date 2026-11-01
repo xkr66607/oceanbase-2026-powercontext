@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "scripts/verify_pdf_pages.py",
+    "--pdf",
+    "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/3M_2022_10K.pdf",
+    "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/ADOBE_2022_10K.pdf",
+    "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/AES_2022_10K.pdf",
+    "/mnt/d/OceanBase-2026/wsl-tmp/bench/pdfs/AMAZON_2022_10K.pdf",
+    "/mnt/d/OceanBase-2026/powercontext-pdf/competition/challenges/source-03-pdf-retrieval/workload/public/pdfs/PEPSICO_2022_10K.pdf",
+    "--output",
+    "outputs/pdf-page-tree-compat/sample-scan.json"
+  ],
+  "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+  "environment": {
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "exit_code": 0,
+  "seconds": 137.902200732,
+  "python": "3.12.16",
+  "pypdf": "6.19.0",
+  "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+  "log": "sample-scan.log"
+}

@@ -12,378 +12,52 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Page-level capture and evidence retrieval for offline PDF documents.
-
-A PDF document is read once and exposed as one captured Source per physical
-page. Every page keeps its document identity, the digest of the whole input
-file and its 1-based physical page number, so a retrieval citation resolves
-back to an exact page of an exact document revision. Empty pages are kept as
-pages with empty text, because a physical page that carries no extractable
-text is still a physical page of the document.
-
-The retrieval side answers a natural-language question with the pages that
-support it. It searches the scoped Memory that already holds the captured
-pages, so every returned citation is a real Memory entry that can be read
-back through the public Memory API.
-"""
+"""Whole-document PDF capture with page-level identity and evidence retrieval."""
 
 from __future__ import annotations
 
 import hashlib
 import io
-import json
-import re
-from collections.abc import Sequence
-from typing import TYPE_CHECKING, NamedTuple, Protocol
+from itertools import combinations
+from typing import TYPE_CHECKING, Any
 from urllib.parse import quote
 
 from pydantic import BaseModel
-from pypdf import PageObject, PdfReader
 
 from powercontext.limits import MAX_SOURCE_ID_LENGTH
-from powercontext.sources.definitions import AdapterSourceDefinition, SourceDefinition
-from powercontext.sources.models import Source, SourceMaterialization, SourceRef
+from powercontext.sources import pdf_ranking
+from powercontext.sources.definitions import AdapterSourceDefinition
+from powercontext.sources.models import Source, SourceMaterialization
 from powercontext.sources.projections import TEXT_EVIDENCE_PROJECTION_KEY, TextEvidence
 
 if TYPE_CHECKING:
     from powercontext.artifacts import MemoryCitation
-    from powercontext.builtin.artifacts.memory.models import MemoryHit
-    from powercontext.builtin.runtime import (
-        GetMemoryEntryRequest,
-        MemoryEntryRecord,
-        MemorySearchPage,
-        SearchMemoryRequest,
-    )
 
 PDF_PAGE_SOURCE_NAME = "pdf-page"
 PDF_PAGE_SOURCE_VERSION = "1"
+PDF_PAGE_IDENTITY_PREFIX = "pdf"
 
-_IDENTITY_PREFIX = "pdf:"
-_HASHED_IDENTITY_PREFIX = "pdf-h:"
-_IDENTITY_SEPARATOR = ":"
-
-_TOKEN = re.compile(r"[a-z0-9]+")
-_ALNUM_PARTS = re.compile(r"[a-z]+|[0-9]+")
-
-# Question-frame words carry no evidence signal for a financial report. A rare
-# but useless term would otherwise dominate an inverse-document-weighted
-# score, because rarity is exactly what such a term looks like.
-_QUERY_STOP_WORDS = frozenset({
-    "a",
-    "about",
-    "above",
-    "after",
-    "again",
-    "all",
-    "also",
-    "am",
-    "an",
-    "and",
-    "any",
-    "are",
-    "as",
-    "at",
-    "be",
-    "because",
-    "been",
-    "before",
-    "being",
-    "below",
-    "between",
-    "both",
-    "but",
-    "by",
-    "can",
-    "could",
-    "did",
-    "do",
-    "does",
-    "doing",
-    "don",
-    "down",
-    "during",
-    "each",
-    "few",
-    "for",
-    "from",
-    "further",
-    "had",
-    "has",
-    "have",
-    "having",
-    "he",
-    "her",
-    "here",
-    "hers",
-    "herself",
-    "him",
-    "himself",
-    "his",
-    "how",
-    "i",
-    "if",
-    "in",
-    "into",
-    "is",
-    "it",
-    "its",
-    "itself",
-    "just",
-    "me",
-    "more",
-    "most",
-    "my",
-    "myself",
-    "no",
-    "nor",
-    "not",
-    "now",
-    "of",
-    "off",
-    "on",
-    "once",
-    "only",
-    "or",
-    "other",
-    "ought",
-    "our",
-    "ours",
-    "ourselves",
-    "out",
-    "over",
-    "own",
-    "same",
-    "she",
-    "should",
-    "so",
-    "some",
-    "such",
-    "than",
-    "that",
-    "the",
-    "their",
-    "theirs",
-    "them",
-    "themselves",
-    "then",
-    "there",
-    "these",
-    "they",
-    "this",
-    "those",
-    "through",
-    "to",
-    "too",
-    "under",
-    "until",
-    "up",
-    "very",
-    "was",
-    "we",
-    "were",
-    "what",
-    "when",
-    "where",
-    "which",
-    "while",
-    "who",
-    "whom",
-    "why",
-    "will",
-    "with",
-    "would",
-    "you",
-    "your",
-    "yours",
-    "yourself",
-    "yourselves",
-    # question frame
-    "answer",
-    "calculate",
-    "defining",
-    "details",
-    "given",
-    "give",
-    "mean",
-    "means",
-    "perspective",
-    "provide",
-    "question",
-    "questions",
-    "report",
-    "respond",
-    "response",
-    "shown",
-    "show",
-    "state",
-    "use",
-    "used",
-    "using",
-    "within",
-    # question frame of a retrieval request
-    "according",
-    "based",
-    "contained",
-    "contains",
-    "describe",
-    "described",
-    "describes",
-    "explain",
-    "explained",
-    "explains",
-    "include",
-    "included",
-    "includes",
-    "including",
-    "know",
-    "list",
-    "listed",
-    "lists",
-    "many",
-    "may",
-    "might",
-    "much",
-    "must",
-    "please",
-    "refer",
-    "referred",
-    "tell",
-    "want",
-})
-
-_MAX_QUERY_TERMS = 20
-_MAX_ALIAS_LOOKUPS = 6
-_MAX_VARIANT_LOOKUPS = 6
-_MAX_CONCEPT_LOOKUPS = 10
-_MAX_LOOKUPS = 40
-_CANDIDATES_PER_TERM = 40
-
-# An ordering lookup only has to separate the pages that the evidence leaves
-# equal, and it never decides the answer on its own. It therefore asks for
-# fewer candidates than a decisive lookup, which keeps the cost of a year or
-# an abbreviation small.
-_CANDIDATES_PER_ORDERING = 10
-
-# How much a lookup weighs in the fused score, and whether it decides the
-# evidence or only orders the pages the evidence cannot tell apart.
-#
-# The words of the question decide the evidence. The other wordings of the
-# financial concepts the question names decide it as well, because a report
-# documents a concept in its own words. A year and the wording an abbreviation
-# stands for only order the pages: a year appears on most pages of a report and
-# an abbreviation is a guess about a wording, so neither of them may outrank
-# the words of the question.
-_WEIGHT_TERM = 1.0
-_WEIGHT_YEAR = 0.25
-_WEIGHT_ALIAS = 0.5
-_WEIGHT_VARIANT = 1.0
-_WEIGHT_CONCEPT = 1.0
-
-# Financial concepts and the surface forms a report uses for them. Each group
-# holds one concept and the wordings that mean the same thing, so a question
-# that names a concept in the vocabulary of an analyst can still reach the page
-# that documents it in the vocabulary of the filing.
-_FINANCE_CONCEPT_GROUPS: tuple[tuple[str, ...], ...] = (
-    ("revenue", "revenues", "sales"),
-    ("income", "profit", "earnings"),
-    ("ebitda", "depreciation", "amortization"),
-    ("capex", "capital", "spending"),
-    ("restructuring", "impairment", "severance"),
-    ("pension", "retirement", "benefits"),
-    ("tax", "taxes"),
-    ("debt", "borrowings"),
-    ("equity", "stockholders"),
-    ("segment", "segments", "division", "divisions"),
-    ("geography", "geographies", "geographic", "region", "regions"),
-    ("competition", "competitors", "competitive"),
-    ("legal", "litigation", "claim", "claims", "dispute", "disputes", "proceedings"),
-    ("property", "properties", "facility", "facilities"),
-    ("employee", "employees", "workforce"),
-    ("share", "shares", "stock"),
-    ("dividend", "dividends"),
-    ("lease", "leases"),
-    ("goodwill",),
-    ("inventory", "inventories"),
-    ("receivable", "receivables"),
-    ("payable", "payables"),
-    ("acquisition", "acquisitions"),
-    ("divestiture", "divestitures"),
-    ("commodity", "commodities"),
-    ("currency", "currencies"),
-    ("insurance",),
-    ("compensation",),
-    ("compliance",),
-)
-
-# Abbreviations an analyst uses for a financial concept, with the wordings a
-# report uses for it. The list stays generic: it names no document, no page
-# and no question.
-_FINANCIAL_ABBREVIATIONS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("d&a", ("depreciation", "amortization")),
-    ("p&l", ("profit", "loss", "income")),
-)
-
-_ABBREVIATION_PATTERN = re.compile(r"(?<![a-z0-9])(d\s*&\s*a|p\s*&\s*l)(?![a-z0-9])")
-
-
-def _singular(term: str) -> str:
-    """Reduce one term to its singular form for concept lookup."""
-
-    if len(term) > 4 and term.endswith("ies"):
-        return term[:-3] + "y"
-    if len(term) > 4 and term.endswith("sses"):
-        return term[:-2]
-    if len(term) > 3 and term.endswith("s") and not term.endswith(("ss", "us", "is")):
-        return term[:-1]
-    return term
-
-
-def _finance_concepts() -> dict[str, tuple[str, ...]]:
-    """Index every surface form of every financial concept by its variants."""
-
-    index: dict[str, tuple[str, ...]] = {}
-    for group in _FINANCE_CONCEPT_GROUPS:
-        for member in group:
-            index[_singular(member)] = tuple(form for form in group if form != member)
-    return index
-
-
-_FINANCE_CONCEPTS = _finance_concepts()
-
-
-def _finance_related(term: str) -> tuple[str, ...]:
-    """Return the other surface forms of the financial concept of one term."""
-
-    for key in (_singular(term), term):
-        related = _FINANCE_CONCEPTS.get(key)
-        if related:
-            return related
-    return ()
-
-
-class _Lookup(NamedTuple):
-    """One lookup of one question and the role its hits play in the ranking.
-
-    A decisive lookup carries the evidence of the question. An ordering lookup
-    only breaks the tie between pages that the decisive lookups cannot tell
-    apart, so a word that appears on most pages of a report cannot push the
-    pages that answer the question out of the answer.
-    """
-
-    query: str
-    weight: float
-    decisive: bool = True
+# Retrieval budget. A question is expanded into a handful of lexical queries so the
+# Memory backend sees each distinctive question term on its own, and every query is
+# read deep enough that the candidate pool covers the whole document. The returned
+# pages are then re-ranked offline by :mod:`powercontext.sources.pdf_ranking`, which
+# is what turns a flat lexical pool into page-accurate evidence.
+_SEARCH_FETCH_LIMIT = 200
+_MAX_QUERY_TERMS = 10
+_MAX_PAIR_QUERIES = 12
+_MAX_EXPANSION_QUERIES = 6
+_CANDIDATE_MULTIPLIER = 2
 
 
 class PDFDocumentInput(BaseModel):
-    """One offline PDF document offered for page-level capture."""
+    """One complete original PDF document addressed by a caller-stable identity."""
 
     document_id: str
     content: bytes
 
 
 class PDFPageInput(BaseModel):
-    """One physical page of an offline PDF document."""
+    """One physical page of a PDF document with its whole-document digest."""
 
     document_id: str
     document_sha256: str
@@ -392,9 +66,8 @@ class PDFPageInput(BaseModel):
 
 
 class PDFPageSource(Source):
-    """A captured physical page that keeps its complete document identity."""
+    """Captured PDF page that can be used as Artifact evidence."""
 
-    source_id: str
     document_id: str
     document_sha256: str
     page_number: int
@@ -402,79 +75,56 @@ class PDFPageSource(Source):
 
 
 def pdf_page_source_id(document_id: str, document_sha256: str, page_number: int) -> str:
-    """Build the stable, delimiter-safe identity of one physical PDF page.
+    """Return the stable identity of one page inside one document revision.
 
-    The identity is determined by the document id, the digest of the whole
-    input file and the physical page number, so a revised file produces new
-    identities while old citations keep pointing at the original revision.
-    Both components are percent-encoded, which keeps the ``:`` separator from
-    becoming ambiguous.
-
-    >>> pdf_page_source_id("report", "0" * 64, 3)
-    'pdf:report:0000000000000000000000000000000000000000000000000000000000000000:3'
+    The identity is derived from ``(document_id, document_sha256, page_number)``,
+    so a revised PDF yields a new identity while references to the previous
+    revision keep resolving to it. The document id is percent-encoded so the
+    separator can never collide with document content; an over-long document id
+    falls back to its digest, which keeps the identity bounded and collision-free.
     """
 
-    identity = (
-        f"{_IDENTITY_PREFIX}{quote(document_id, safe='')}{_IDENTITY_SEPARATOR}"
-        f"{document_sha256}{_IDENTITY_SEPARATOR}{page_number}"
-    )
+    _require_document_id(document_id)
+    if page_number < 1:
+        raise ValueError("PDF page number must be positive")  # noqa: TRY003
+    identity = f"{PDF_PAGE_IDENTITY_PREFIX}:{quote(document_id, safe='')}:{document_sha256}:{page_number}"
     if len(identity) <= MAX_SOURCE_ID_LENGTH:
         return identity
-    return f"{_HASHED_IDENTITY_PREFIX}{_identity_digest(document_id, document_sha256, page_number)}"
-
-
-def _identity_digest(document_id: str, document_sha256: str, page_number: int) -> str:
-    """Digest one identity triple without letting the components be ambiguous.
-
-    The triple is encoded as a JSON array, so an id that contains a NUL or
-    another separator can never be read as a different triple.
-    """
-
-    encoded = json.dumps([document_id, document_sha256, page_number], ensure_ascii=True, separators=(",", ":"))
-    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+    digest = hashlib.sha256(document_id.encode("utf-8")).hexdigest()
+    bounded = f"{PDF_PAGE_IDENTITY_PREFIX}:{digest}:{document_sha256}:{page_number}"
+    if len(bounded) > MAX_SOURCE_ID_LENGTH:  # pragma: no cover - constant bound
+        raise ValueError(f"PDF page source id must not exceed {MAX_SOURCE_ID_LENGTH} characters")  # noqa: TRY003
+    return bounded
 
 
 def parse_pdf_document(value: PDFDocumentInput) -> tuple[PDFPageInput, ...]:
-    """Parse one offline PDF document into its validated physical pages.
+    """Parse one complete PDF document into every physical page, in order.
 
-    The whole document is read and every page is extracted before any page is
-    returned, so a damaged document never yields a partial result. Physical
-    pages are returned in document order and numbered from one, and a page
-    without extractable text is returned with empty text instead of being
-    dropped.
-
-    >>> from io import BytesIO
-    >>> from pypdf import PdfWriter
-    >>> writer = PdfWriter()
-    >>> _ = writer.add_blank_page(width=100, height=200)
-    >>> buffer = BytesIO()
-    >>> _ = writer.write(buffer)
-    >>> pages = parse_pdf_document(PDFDocumentInput(document_id="doc", content=buffer.getvalue()))
-    >>> [(page.page_number, page.text) for page in pages]
-    [(1, '')]
+    The whole document is parsed before any page is returned, so a malformed
+    input never yields a partial result. Page numbers start at ``1`` and cover
+    every physical page, including pages without extractable text.
     """
 
     document_id = value.document_id
-    _validate_document_id(document_id)
+    _require_document_id(document_id)
     content = value.content
     if not content:
         raise ValueError("PDF document must not be empty")  # noqa: TRY003
-
-    digest = hashlib.sha256(content).hexdigest()
-    texts = _extract_pages(content)
+    document_sha256 = hashlib.sha256(content).hexdigest()
+    texts = _extract_page_texts(content)
     return tuple(
         PDFPageInput(
             document_id=document_id,
-            document_sha256=digest,
-            page_number=number,
+            document_sha256=document_sha256,
+            page_number=page_number,
             text=text,
         )
-        for number, text in enumerate(texts, start=1)
+        for page_number, text in enumerate(texts, start=1)
     )
 
 
 class PDFPageSourceAdapter:
-    """Resolve and read the runtime's page-level PDF Source."""
+    """Resolve and read the runtime's captured PDF page Source."""
 
     input_class = PDFPageInput
     name = PDF_PAGE_SOURCE_NAME
@@ -484,7 +134,6 @@ class PDFPageSourceAdapter:
         source_id = pdf_page_source_id(value.document_id, value.document_sha256, value.page_number)
         return PDFPageSource(
             name=source_id,
-            source_id=source_id,
             materialization=SourceMaterialization.CAPTURED,
             document_id=value.document_id,
             document_sha256=value.document_sha256,
@@ -502,7 +151,7 @@ class PDFPageSourceAdapter:
 
 
 class PDFPageTextEvidenceProjection:
-    """Expose one captured PDF page as standard textual evidence."""
+    """Expose one captured page without coupling consumers to ``PDFPageSource``."""
 
     name = TEXT_EVIDENCE_PROJECTION_KEY.name
     version = TEXT_EVIDENCE_PROJECTION_KEY.version
@@ -512,7 +161,7 @@ class PDFPageTextEvidenceProjection:
     def project(self, source: PDFPageSource, /) -> TextEvidence:
         return TextEvidence(
             source_type=PDF_PAGE_SOURCE_NAME,
-            source_id=source.source_id,
+            source_id=source.name,
             content=f"{source.document_id}\n{source.text}",
             metadata={
                 "document_id": source.document_id,
@@ -522,365 +171,155 @@ class PDFPageTextEvidenceProjection:
         )
 
 
+async def search_pdf_pages(memory: Any, question: str, limit: int = 10) -> tuple[MemoryCitation, ...]:
+    """Return exact Memory citations for the pages that best answer ``question``.
+
+    The question is expanded into several lexical queries that are issued through
+    the public Memory search API; every query is read deep enough that the pool
+    covers the whole document. That pool is then re-ranked offline by page
+    structure, because lexical order alone rewards pages that repeat a few common
+    words over the one page that carries the answer. Only pages Memory itself
+    returned are cited, and only one citation per physical page is reported.
+    """
+
+    from powercontext.artifacts import MemoryCitation
+    from powercontext.builtin.runtime import SearchMemoryRequest
+
+    if limit < 1 or not question.strip():
+        return ()
+    hits: dict[tuple[str, str], Any] = {}
+    for query in _build_queries(question):
+        page = await memory.search(SearchMemoryRequest(query=query, mode="fts", limit=_SEARCH_FETCH_LIMIT))
+        for hit in page.hits:
+            hits.setdefault((hit.entry_id, hit.entry_version_id), hit)
+    if not hits:
+        return ()
+    by_key = {f"{entry_id}|{entry_version_id}": hit for (entry_id, entry_version_id), hit in hits.items()}
+    by_key = _focus_on_named_document(question, by_key)
+    pages = [pdf_ranking.prepare(key, hit.text or "") for key, hit in by_key.items()]
+    order = pdf_ranking.rank(question, pages, limit=min(len(pages), max(limit, 1) * _CANDIDATE_MULTIPLIER))
+    citations: list[MemoryCitation] = []
+    cited_pages: set[tuple[str, str]] = set()
+    for key, _score in order:
+        hit = by_key[key]
+        identity = _page_identity(hit.text or "")
+        if identity is not None:
+            if identity in cited_pages:
+                continue
+            cited_pages.add(identity)
+        citations.append(
+            MemoryCitation(
+                memory_ref=hit.memory_ref,
+                entry_id=hit.entry_id,
+                entry_version_id=hit.entry_version_id,
+            )
+        )
+        if len(citations) >= limit:
+            break
+    return tuple(citations)
+
+
+def _focus_on_named_document(question: str, by_key: dict[str, Any]) -> dict[str, Any]:
+    """Keep only the filing a question names, when the pool holds several.
+
+    A scoped Memory may carry more than one document. If the question names a
+    company that exactly one of those documents belongs to, pages of the other
+    filings cannot be evidence and would only take up the citation budget.
+    """
+
+    documents: dict[str, list[str]] = {}
+    for key, hit in by_key.items():
+        identity = _page_identity(hit.text or "")
+        if identity is not None:
+            documents.setdefault(identity[0], []).append(key)
+    if len(documents) < 2:
+        return by_key
+    flat = pdf_ranking.normalize(question)
+    compact = flat.replace(" ", "")
+    named = [document for document in documents if _names_document(flat, compact, document)]
+    if len(named) != 1:
+        return by_key
+    return {key: by_key[key] for key in documents[named[0]]}
+
+
+def _names_document(flat_question: str, compact_question: str, document_id: str) -> bool:
+    """Return whether a question names the company a document id belongs to."""
+
+    name = pdf_ranking.normalize(document_id.split("_", 1)[0])
+    if len(name) < 4:
+        return False
+    return f" {name} " in f" {flat_question} " or name in compact_question
+
+
+def _page_identity(text: str) -> tuple[str, str] | None:
+    """Return the ``(document, page text)`` a Memory entry was captured from.
+
+    Two entries that resolve to the same physical page must not both be cited, so
+    the caller needs an identity that does not depend on entries being unique.
+    """
+
+    document, _, body = text.partition("\n")
+    if not document or not body:
+        return None
+    return document.strip(), body.strip()
+
+
+def _extract_page_texts(content: bytes) -> list[str]:
+    """Return the extractable body text of every physical page, in order."""
+
+    from pypdf import PdfReader
+
+    try:
+        reader = PdfReader(io.BytesIO(content))
+    except Exception as error:
+        raise ValueError(f"PDF document could not be parsed: {error}") from error  # noqa: TRY003
+    # An empty user password unlocks a PDF that only carries a permission flag;
+    # anything else stays unreadable for this capture.
+    if reader.is_encrypted and not reader.decrypt(""):
+        raise ValueError("PDF document requires a user password")  # noqa: TRY003
+    try:
+        return [page.extract_text() or "" for page in reader.pages]
+    except Exception as error:
+        raise ValueError(f"PDF document could not be parsed: {error}") from error  # noqa: TRY003
+
+
+def _require_document_id(document_id: str) -> None:
+    if not isinstance(document_id, str) or not document_id.strip():
+        raise ValueError("document id must be a non-empty string")  # noqa: TRY003
+
+
+def _build_queries(question: str) -> tuple[str, ...]:
+    """Expand one question into the lexical queries used to collect candidates.
+
+    A single wide query is admitted by the backend's lexical floor only when a
+    page repeats enough question words, which hides single-term evidence pages.
+    Issuing each distinctive word on its own, plus the adjacent word pairs that
+    carry the actual financial phrase, keeps those pages in the candidate pool;
+    the offline ranker then decides the order. The last group asks for the
+    finance phrases the question implies, because the page that answers a
+    liquidity or capex question names current assets or purchases of property
+    and equipment instead of the question's own words.
+    """
+
+    terms = list(pdf_ranking.query_terms(question, limit=_MAX_QUERY_TERMS))
+    queries: list[str] = [question.strip()]
+    queries.extend(terms)
+    for left, right in list(combinations(terms, 2))[:_MAX_PAIR_QUERIES]:
+        queries.append(f"{left} {right}")
+    queries.extend(pdf_ranking.expansion_queries(question, limit=_MAX_EXPANSION_QUERIES))
+    return tuple(dict.fromkeys(queries))
+
+
 PDF_PAGE_SOURCE_ADAPTER = PDFPageSourceAdapter()
-PDF_PAGE_SOURCE_DEFINITION: SourceDefinition[PDFPageInput, PDFPageSource, PDFPageInput] = AdapterSourceDefinition(
+PDF_PAGE_SOURCE_DEFINITION = AdapterSourceDefinition(
     PDF_PAGE_SOURCE_ADAPTER,
     version=PDF_PAGE_SOURCE_VERSION,
     projections=(PDFPageTextEvidenceProjection(),),
 )
 
 
-class _ScopedMemory(Protocol):
-    """The scoped Memory surface used to retrieve page evidence."""
-
-    async def search(self, request: SearchMemoryRequest, /) -> MemorySearchPage: ...
-
-    async def get(self, request: GetMemoryEntryRequest, /) -> MemoryEntryRecord: ...
-
-
-async def search_pdf_pages(
-    memory: _ScopedMemory,
-    question: str,
-    limit: int = 10,
-) -> tuple[MemoryCitation, ...]:
-    """Return exact page citations for one natural-language question.
-
-    Candidates come from the scoped Memory that already holds the captured
-    pages. Every term of the question is looked up on its own and the
-    per-term rankings are fused, because a page that answers the question with
-    one decisive term is otherwise dropped by a coverage gate that expects the
-    whole question. The terms of the question are looked up first and are
-    never dropped, and the wordings a report may use instead are looked up
-    afterwards: the abbreviations an analyst writes and the other surface
-    forms of the financial concepts the question names. The words of the
-    question and the wordings of its financial concepts decide the evidence;
-    a year and an abbreviation only order the pages that carry the same
-    evidence, because a year appears on most pages of a report and an
-    abbreviation is a guess about a wording. Every returned citation is
-    resolved back to the Memory entry that owns it, and one physical page is
-    returned at most once.
-    """
-
-    from powercontext.artifacts import MemoryCitation
-    from powercontext.builtin.runtime import GetMemoryEntryRequest
-
-    if limit < 1:
-        return ()
-    lookups = _query_lookups(question)
-    if not lookups:
-        return ()
-
-    candidates = await _collect_candidates(memory, lookups)
-    if not candidates:
-        return ()
-
-    citations: list[MemoryCitation] = []
-    seen_sources: set[str] = set()
-    for hit in _rank(candidates):
-        citation = MemoryCitation(
-            memory_ref=hit.memory_ref,
-            entry_id=hit.entry_id,
-            entry_version_id=hit.entry_version_id,
-        )
-        record = await memory.get(GetMemoryEntryRequest(citation=citation))
-        page_source = _single_page_source(record.entry.sources)
-        if page_source is None:
-            continue
-        source_id = page_source.source_id
-        if source_id in seen_sources:
-            continue
-        seen_sources.add(source_id)
-        citations.append(citation)
-        if len(citations) >= limit:
-            break
-    return tuple(citations)
-
-
-def _single_page_source(sources: Sequence[SourceRef]) -> SourceRef | None:
-    """Return the one captured page of an entry, when the entry holds exactly one.
-
-    An entry that carries another kind of Source is not a page citation, so it
-    never becomes one.
-    """
-
-    pages = [source for source in sources if source.source_type == PDF_PAGE_SOURCE_NAME]
-    if len(pages) != 1:
-        return None
-    return pages[0]
-
-
-async def _collect_candidates(
-    memory: _ScopedMemory, lookups: Sequence[_Lookup]
-) -> dict[tuple[str, str], tuple[float, float, MemoryHit]]:
-    """Gather the page candidates that mention any query term.
-
-    Every term is looked up on its own, so the scoped Memory keeps all pages
-    that mention it instead of only the pages that cover a quarter of the
-    whole question. The per-term rankings are fused by reciprocal rank
-    fusion, which is the score the Memory service already reports per hit.
-    The decisive lookups build the evidence of a page and the ordering lookups
-    only order the pages that carry the same evidence.
-    """
-
-    from powercontext.builtin.runtime import SearchMemoryRequest
-
-    collected: dict[tuple[str, str], tuple[float, float, MemoryHit]] = {}
-    for lookup in lookups:
-        limit = _CANDIDATES_PER_TERM if lookup.decisive else _CANDIDATES_PER_ORDERING
-        page = await memory.search(SearchMemoryRequest(query=lookup.query, mode="fts", limit=limit))
-        for hit in page.hits:
-            key = (hit.entry_id, hit.entry_version_id)
-            evidence, order, existing = collected.get(key, (0.0, 0.0, hit))
-            if lookup.decisive:
-                collected[key] = (evidence + lookup.weight * float(hit.score), order, existing)
-            else:
-                collected[key] = (evidence, order + lookup.weight * float(hit.score), existing)
-    return collected
-
-
-def _rank(candidates: dict[tuple[str, str], tuple[float, float, MemoryHit]]) -> list[MemoryHit]:
-    """Order the fused candidates, breaking ties deterministically."""
-
-    ordered = sorted(candidates.items(), key=lambda item: (-item[1][0], -item[1][1], item[0]))
-    return [hit for _, (_, _, hit) in ordered]
-
-
-def _query_lookups(question: str) -> tuple[_Lookup, ...]:
-    """Return every lookup of one question with the role it plays.
-
-    The original terms of the question come first and are never dropped, so a
-    long question cannot lose a keyword to the budget of the steps that
-    follow it. The steps that follow add the wordings a report may use
-    instead: one morphological variant per term, the other surface forms of the
-    financial concepts the question names, and the abbreviations an analyst
-    writes. Each step has its own budget and the total is bounded, so no step
-    can crowd out the terms of the question itself.
-
-    The words of the question, their morphological variants and the other
-    wordings of the financial concepts they name decide the evidence. A year
-    and the wording an abbreviation stands for only order the pages that
-    carry the same evidence, so they never push the pages that answer the
-    question out of the answer.
-    """
-
-    terms = _query_terms(question)
-    seen: set[str] = set()
-    decisive: list[_Lookup] = []
-    ordering: list[_Lookup] = []
-
-    _collect_terms(terms, seen, decisive, ordering)
-    _collect_variants(terms, seen, decisive)
-    _collect_concepts(terms, seen, decisive)
-    _collect_aliases(question, seen, ordering)
-
-    return tuple((decisive + ordering)[:_MAX_LOOKUPS])
-
-
-def _collect_terms(terms: Sequence[str], seen: set[str], decisive: list[_Lookup], ordering: list[_Lookup]) -> None:
-    """Collect the lookup of every word of the question.
-
-    A word of the question decides the evidence. A year is a word of the
-    question as well, but it appears on most pages of a report, so it only
-    orders the pages.
-    """
-
-    for term in terms:
-        if term in seen:
-            continue
-        seen.add(term)
-        if term.isalpha():
-            decisive.append(_Lookup(term, _WEIGHT_TERM))
-        else:
-            ordering.append(_Lookup(term, _WEIGHT_YEAR, decisive=False))
-
-
-def _collect_variants(terms: Sequence[str], seen: set[str], decisive: list[_Lookup]) -> None:
-    """Collect the comparable form of the words of the question."""
-
-    variants = 0
-    for term in terms:
-        if variants >= _MAX_VARIANT_LOOKUPS:
-            break
-        for variant in _variants(term):
-            if variants >= _MAX_VARIANT_LOOKUPS:
-                break
-            if variant in seen:
-                continue
-            seen.add(variant)
-            decisive.append(_Lookup(variant, _WEIGHT_VARIANT))
-            variants += 1
-
-
-def _collect_concepts(terms: Sequence[str], seen: set[str], decisive: list[_Lookup]) -> None:
-    """Collect the other wordings of the financial concepts of the question."""
-
-    for related in _concept_lookups(terms)[:_MAX_CONCEPT_LOOKUPS]:
-        if related in seen:
-            continue
-        seen.add(related)
-        decisive.append(_Lookup(related, _WEIGHT_CONCEPT))
-
-
-def _collect_aliases(question: str, seen: set[str], ordering: list[_Lookup]) -> None:
-    """Collect the wordings the abbreviations of the question stand for.
-
-    An abbreviation is a guess about the wording of a report, so the wordings
-    it stands for only order the pages that the evidence cannot tell apart.
-    """
-
-    for alias in _abbreviation_lookups(question)[:_MAX_ALIAS_LOOKUPS]:
-        if alias in seen:
-            continue
-        seen.add(alias)
-        ordering.append(_Lookup(alias, _WEIGHT_ALIAS, decisive=False))
-
-
-def _abbreviation_lookups(question: str) -> tuple[str, ...]:
-    """Return the wordings that the abbreviations of a question stand for."""
-
-    lookups: list[str] = []
-    for match in _ABBREVIATION_PATTERN.findall(question.lower()):
-        key = re.sub(r"\s+", "", match)
-        for expansion in dict(_FINANCIAL_ABBREVIATIONS).get(key, ()):
-            if expansion not in lookups:
-                lookups.append(expansion)
-    return tuple(lookups)
-
-
-def _concept_lookups(terms: Sequence[str]) -> tuple[str, ...]:
-    """Return the other surface forms of the financial concepts of the terms.
-
-    A question often names a financial concept in the vocabulary of an
-    analyst, while the report documents that concept in its own words. The
-    other surface forms of every concept the question mentions are added as
-    further lookups, so the page that carries the concept is reachable even
-    when the question never repeats the wording of the report.
-    """
-
-    lookups: list[str] = []
-    seen: set[str] = set()
-    for term in terms:
-        for related in _finance_related(term):
-            if related not in seen:
-                seen.add(related)
-                lookups.append(related)
-    return tuple(lookups)
-
-
-def _query_terms(question: str) -> tuple[str, ...]:
-    """Extract the distinct content terms of one question.
-
-    A token that mixes letters and digits carries a year the document states
-    on its own, so ``fy2022`` contributes ``2022`` rather than a word that no
-    report contains. Numbers too short to carry a year are dropped, because
-    they are mostly fragments of the formatted figures a question quotes.
-    """
-
-    terms: list[str] = []
-    for token in _tokens(question.lower()):
-        if token in _QUERY_STOP_WORDS:
-            continue
-        if token.isalpha() and len(token) < 3:
-            continue
-        if token.isdigit() and len(token) < 4:
-            continue
-        if token not in terms:
-            terms.append(token)
-    return tuple(terms[:_MAX_QUERY_TERMS])
-
-
-def _tokens(text: str) -> list[str]:
-    """Split one text into the tokens a document could contain."""
-
-    tokens: list[str] = []
-    for raw in _TOKEN.findall(text):
-        if raw.isalpha():
-            tokens.append(raw)
-            continue
-        tokens.extend(_ALNUM_PARTS.findall(raw))
-    return tokens
-
-
-def _variants(term: str) -> tuple[str, ...]:
-    """Return the comparable form of one content term, when it has one.
-
-    Only one form is produced, because a term that already has a comparable
-    form rarely needs a second one. A kept form is the same word written
-    another way: the singular of a plural, the base of an adverb that ends in
-    ``ally`` and the base of a past participle. An adverb that ends in ``ly``
-    or ``ing`` is left alone, because dropping that ending does not leave the
-    same word: it leaves another word, which the report uses in an unrelated
-    sense, or a fragment that no page of the report contains at all.
-    """
-
-    if len(term) > 4 and term.endswith("ies"):
-        return (term[:-3] + "y",)
-    if len(term) > 4 and term.endswith("sses"):
-        return (term[:-2],)
-    if len(term) > 3 and term.endswith("s") and not term.endswith(("ss", "us", "is")):
-        return (term[:-1],)
-    if len(term) > 6 and term.endswith("ally"):
-        return (term[:-4] + "al",)
-    if len(term) > 5 and term.endswith("ed"):
-        return (term[:-2],)
-    return ()
-
-
-def _validate_document_id(document_id: str) -> None:
-    if not document_id:
-        raise ValueError("document_id must not be empty")  # noqa: TRY003
-    if not document_id.strip():
-        raise ValueError("document_id must not be blank")  # noqa: TRY003
-
-
-def _extract_pages(content: bytes) -> list[str]:
-    """Extract every physical page of one PDF document, or fail atomically."""
-
-    reader = _open_reader(content)
-    pages = _read_pages(reader)
-    if not pages:
-        raise ValueError("PDF document must contain at least one page")  # noqa: TRY003
-
-    texts: list[str] = []
-    for number, page in enumerate(pages, start=1):
-        try:
-            text = page.extract_text() or ""
-        except Exception as error:
-            raise ValueError(f"PDF page {number} could not be parsed: {type(error).__name__}") from error  # noqa: TRY003
-        # A page that carries no word of its own is a page without text, and
-        # the whitespace around it is not part of the report.
-        texts.append(text if text.strip() else "")
-    return texts
-
-
-def _open_reader(content: bytes) -> PdfReader:
-    """Open one PDF document, unlocking it when it only needs an empty password."""
-
-    try:
-        reader = PdfReader(io.BytesIO(content))
-    except Exception as error:
-        raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
-    if not reader.is_encrypted:
-        return reader
-    try:
-        opened = reader.decrypt("")
-    except Exception as error:
-        raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
-    if not opened:
-        raise ValueError("PDF document requires a password")  # noqa: TRY003
-    return reader
-
-
-def _read_pages(reader: PdfReader) -> list[PageObject]:
-    """Read the physical pages of one opened PDF document."""
-
-    try:
-        return list(reader.pages)
-    except Exception as error:
-        raise ValueError(f"PDF document could not be read: {type(error).__name__}") from error  # noqa: TRY003
-
-
 __all__ = [
+    "PDF_PAGE_IDENTITY_PREFIX",
     "PDF_PAGE_SOURCE_ADAPTER",
     "PDF_PAGE_SOURCE_DEFINITION",
     "PDF_PAGE_SOURCE_NAME",

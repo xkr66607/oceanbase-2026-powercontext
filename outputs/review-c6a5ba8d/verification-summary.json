@@ -1,0 +1,16 @@
+{
+  "619": {
+    "command_exit_codes_verified": true,
+    "test_counts_verified": true,
+    "scan_invariants_verified": true,
+    "sample_pages": 1192,
+    "official_status": "UNKNOWN"
+  },
+  "621": {
+    "command_exit_codes_verified": true,
+    "test_counts_verified": true,
+    "scan_invariants_verified": true,
+    "sample_pages": 1192,
+    "official_status": "UNKNOWN"
+  }
+}

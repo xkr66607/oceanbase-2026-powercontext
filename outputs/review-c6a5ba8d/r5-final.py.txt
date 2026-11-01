@@ -1,0 +1,16 @@
+import json,os,subprocess,sys
+from pathlib import Path
+root=Path('/mnt/d/OceanBase-2026/powercontext-pdf/work/r5-root.txt').read_text().strip();root=Path(root)
+v=sys.argv[1];P='/home/dev/venvs/pc-csv/bin/python';records=[]
+prefix=[str(root/'v621')] if v=='621' else []
+for baseline in ([True,False] if v=='619' else [False]):
+ cwd=root/'base' if baseline else root
+ env=os.environ.copy();env.update(PYTHONPATH=':'.join(prefix+[str(cwd/'src'),str(cwd/'competition')]),PYTHONDONTWRITEBYTECODE='1',PYTHONHASHSEED='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',TZ='UTC')
+ names=['tests/test_pdf_structure.py','tests/test_pdf_pages.py','tests/test_verify_pdf_pages.py']
+ if not baseline:names+=['tests/e2e/test_pdf_roundtrip.py','tests/e2e/test_pdf_pages_evidence.py']
+ command=[P,'-m','pytest','-q','-s',*names]
+ cp=subprocess.run(command,cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=300)
+ name='baseline-final' if baseline else 'pdf-final';log=f'{name}-{v}.log';(root/'outputs'/log).write_text(cp.stdout)
+ records.append(dict(name=name,command=command,cwd=str(cwd),environment={k:env[k] for k in ['PYTHONPATH','PYTHONDONTWRITEBYTECODE','PYTHONHASHSEED','OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','TZ']},exit_code=cp.returncode,timeout_seconds=300,log=log))
+ print(v,name,cp.returncode,cp.stdout[-300:],flush=True)
+(root/'outputs'/f'final-commands-{v}.json').write_text(json.dumps(records,indent=2))

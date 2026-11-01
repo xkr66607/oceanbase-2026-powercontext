@@ -1,0 +1,11 @@
+from pathlib import Path
+import tempfile,shutil,tarfile
+src=Path('/mnt/d/OceanBase-2026/powercontext-pdf');root=Path(tempfile.mkdtemp(prefix='pc-pdf-final-'))
+(root/'outputs').mkdir()
+with tarfile.open(src/'work/pdf-final-base.tar') as archive:archive.extractall(root/'base',filter='data')
+for name in ['src','tests','scripts']:shutil.copytree(src/name,root/name,ignore=shutil.ignore_patterns('__pycache__'))
+shutil.copytree(root/'base/competition',root/'competition');shutil.copytree(root/'tests',root/'base/tests')
+for path in [root,root/'base']:shutil.copy2(src/'pyproject.toml',path/'pyproject.toml')
+(root/'v621').mkdir()
+for name in ['pypdf','pypdf-6.21.3.dist-info']:shutil.copytree(src/'.venv/Lib/site-packages'/name,root/'v621'/name,ignore=shutil.ignore_patterns('__pycache__'))
+(src/'work/pdf-final-root.txt').write_text(str(root));print(root)

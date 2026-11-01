@@ -1,0 +1,82 @@
+﻿query_id,question,baseline_recall,current_recall,baseline_mrr,current_mrr,baseline_non_targets,current_non_targets
+matrix-d1-p6-t2,AlphaCo income,1.0,1.0,1.0,1.0,5,5
+matrix-d1-p6-t3,What was AlphaCo operating income in 2022?,1.0,1.0,1.0,1.0,5,5
+matrix-d1-p6-t5,What was AlphaCo consolidated adjusted operating income in 2022?,1.0,1.0,1.0,1.0,5,5
+matrix-d1-p22-t2,AlphaCo income,1.0,1.0,1.0,1.0,19,19
+matrix-d1-p22-t3,What was AlphaCo operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+matrix-d1-p22-t5,What was AlphaCo consolidated adjusted operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+matrix-d1-p46-t2,AlphaCo income,1.0,1.0,1.0,1.0,19,19
+matrix-d1-p46-t3,What was AlphaCo operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+matrix-d1-p46-t5,What was AlphaCo consolidated adjusted operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+matrix-d2-p6-t2,AlphaCo income,1.0,1.0,1.0,1.0,5,5
+matrix-d2-p6-t3,What was AlphaCo operating income in 2022?,1.0,1.0,1.0,1.0,5,5
+matrix-d2-p6-t5,What was AlphaCo consolidated adjusted operating income in 2022?,1.0,1.0,1.0,1.0,5,5
+matrix-d2-p22-t2,AlphaCo income,1.0,1.0,1.0,1.0,19,19
+matrix-d2-p22-t3,What was AlphaCo operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+matrix-d2-p22-t5,What was AlphaCo consolidated adjusted operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+matrix-d2-p46-t2,AlphaCo income,1.0,1.0,1.0,1.0,19,19
+matrix-d2-p46-t3,What was AlphaCo operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+matrix-d2-p46-t5,What was AlphaCo consolidated adjusted operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+matrix-d5-p6-t2,AlphaCo income,1.0,1.0,1.0,1.0,5,5
+matrix-d5-p6-t3,What was AlphaCo operating income in 2022?,1.0,1.0,1.0,1.0,5,5
+matrix-d5-p6-t5,What was AlphaCo consolidated adjusted operating income in 2022?,1.0,1.0,1.0,1.0,5,5
+matrix-d5-p22-t2,AlphaCo income,1.0,1.0,1.0,1.0,19,19
+matrix-d5-p22-t3,What was AlphaCo operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+matrix-d5-p22-t5,What was AlphaCo consolidated adjusted operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+matrix-d5-p46-t2,AlphaCo income,1.0,1.0,1.0,1.0,19,19
+matrix-d5-p46-t3,What was AlphaCo operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+matrix-d5-p46-t5,What was AlphaCo consolidated adjusted operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+revenue,What was ArborCo revenue in 2022?,1.0,1.0,1.0,1.0,19,19
+operating,What was ArborCo operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+capex,What was ArborCo capex in 2022?,1.0,1.0,1.0,1.0,18,18
+debt,How much debt did CedarLtd report in 2022?,1.0,1.0,1.0,1.0,19,19
+tax,What was ArborCo current tax expense in 2022?,1.0,1.0,1.0,1.0,19,19
+literal-US,US,1.0,1.0,1.0,1.0,0,0
+literal-UK,UK,1.0,1.0,1.0,1.0,0,0
+literal-AI,AI,1.0,1.0,1.0,1.0,0,0
+literal-IT,"""IT""",1.0,1.0,1.0,1.0,0,0
+literal-17,17,1.0,1.0,1.0,1.0,0,0
+literal-3M,3M,,,,,0,0
+literal-BRK.A,BRK.A,1.0,1.0,1.0,1.0,0,0
+literal-BRK.B,BRK.B,1.0,1.0,1.0,1.0,0,0
+literal-B2B,B2B,1.0,1.0,1.0,1.0,0,0
+literal-10-K,10-K,1.0,1.0,1.0,1.0,0,0
+literal-tax,tax,1.0,1.0,1.0,1.0,0,0
+company-only,ArborCo,1.0,1.0,1.0,1.0,0,0
+multi-company,What operating income did ArborCo and CedarLtd report in 2022?,1.0,1.0,1.0,1.0,18,18
+note17,What did Note 17 report about retirement benefits?,1.0,1.0,1.0,1.0,2,2
+us-context,What was ArborCo US revenue in 2022?,1.0,1.0,1.0,1.0,1,1
+it-context,What was ArborCo IT segment revenue in 2022?,1.0,1.0,1.0,1.0,1,1
+repeat-original,ArborCo income income income,1.0,1.0,1.0,1.0,19,19
+concept-pair,ArborCo debt borrowings 2022,1.0,1.0,1.0,1.0,19,19
+stop-in,in,,,,,0,0
+stop-it,it,,,,,0,0
+stop-us,us,,,,,0,0
+stop-sentence,the and of,,,,,0,0
+stop-be,be,,,,,0,0
+unknown,What was QuasarUnseen heliumflux?,,,,,0,0
+number-none,999,,,,,0,0
+symbol-none,ZZQ9,,,,,0,0
+empty,,,,,,0,0
+code-US,US,1.0,1.0,1.0,1.0,0,0
+code-UK,UK,1.0,1.0,1.0,1.0,0,0
+code-17,17,1.0,1.0,1.0,1.0,0,0
+code-18,18,1.0,1.0,1.0,1.0,0,0
+code-3M,3M,1.0,1.0,1.0,1.0,0,0
+code-3N,3N,1.0,1.0,1.0,1.0,0,0
+code-BRK.A,BRK.A,1.0,1.0,1.0,1.0,0,0
+code-BRK.B,BRK.B,1.0,1.0,1.0,1.0,0,0
+code-AAPL,AAPL,1.0,1.0,1.0,1.0,0,0
+code-MSFT,MSFT,1.0,1.0,1.0,1.0,0,0
+code-B2B,B2B,1.0,1.0,1.0,1.0,0,0
+code-B3B,B3B,1.0,1.0,1.0,1.0,0,0
+natural-US,What was US revenue in 2022?,1.0,1.0,1.0,1.0,0,0
+natural-17,What was 17 revenue in 2022?,1.0,1.0,1.0,1.0,11,11
+natural-3M,What was 3M revenue in 2022?,1.0,1.0,1.0,1.0,11,11
+natural-BRK.A,What was BRK.A revenue in 2022?,1.0,1.0,1.0,1.0,11,11
+natural-AAPL,What was AAPL revenue in 2022?,1.0,1.0,1.0,1.0,11,11
+semantic-capex,What was ArborCo's capex amount?,1.0,1.0,1.0,1.0,19,19
+compare-two,Compare ArborCo and CedarLtd operating income in 2022,1.0,1.0,1.0,1.0,18,18
+position-front,What was AlphaCo operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+position-middle,What was AlphaCo operating income in 2022?,1.0,1.0,1.0,1.0,19,19
+position-tail,What was AlphaCo operating income in 2022?,1.0,1.0,1.0,1.0,19,19

@@ -1,0 +1,152 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___ test_plural_wording_and_late_keywords_reach_real_stored_pages[dividend] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-191/test_plural_wording_and_late_k0')
+question = 'dividend'
+
+    @pytest.mark.parametrize(
+        "question",
+        ["dividend", " ".join(f"keyword{chr(97 + i // 26)}{chr(97 + i % 26)}" for i in range(45)) + " tailneedle"],
+    )
+    def test_plural_wording_and_late_keywords_reach_real_stored_pages(tmp_path, question):
+        pages = (_page("independent-report", "8" * 64, 1, "Dividends declared 123 tailneedle"),)
+        config = _config(tmp_path)
+    
+        async def scenario():
+            async with open_builtin_runtime(config, candidate_pipeline=_PDFPagePipeline()) as runtime:
+                assert runtime.scopes is not None
+                scope = await runtime.scopes.create(
+                    ScopeDraft(title="Evidence", summary="Independent wording", idempotency_key="wording")
+                )
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                for observation in await _observations(pages):
+                    await runtime.ingestion.submit(
+                        SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
+                    )
+                memory = runtime.memory.for_scope(scope.scope_id)
+                for _ in range(2):
+                    if not (await memory.flush()).processed:
+                        break
+            async with open_builtin_runtime(config) as runtime:
+                memory = runtime.memory.for_scope(scope.scope_id)
+                citations = await search_pdf_pages(memory, question, limit=20)
+                assert len(citations) == 1
+                record = await memory.get(GetMemoryEntryRequest(citation=citations[0]))
+                assert record.entry.sources[0].source_id == pdf_page_source_id("independent-report", "8" * 64, 1)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_pages_evidence.py:496: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(config, candidate_pipeline=_PDFPagePipeline()) as runtime:
+            assert runtime.scopes is not None
+            scope = await runtime.scopes.create(
+                ScopeDraft(title="Evidence", summary="Independent wording", idempotency_key="wording")
+            )
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            for observation in await _observations(pages):
+                await runtime.ingestion.submit(
+                    SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
+                )
+            memory = runtime.memory.for_scope(scope.scope_id)
+            for _ in range(2):
+                if not (await memory.flush()).processed:
+                    break
+        async with open_builtin_runtime(config) as runtime:
+            memory = runtime.memory.for_scope(scope.scope_id)
+            citations = await search_pdf_pages(memory, question, limit=20)
+>           assert len(citations) == 1
+E           assert 0 == 1
+E            +  where 0 = len(())
+
+tests/e2e/test_pdf_pages_evidence.py:492: AssertionError
+_ test_plural_wording_and_late_keywords_reach_real_stored_pages[keywordaa keywordab keywordac keywordad keywordae keywordaf keywordag keywordah keywordai keywordaj keywordak keywordal keywordam keywordan keywordao keywordap keywordaq keywordar keywordas keywordat keywordau keywordav keywordaw keywordax keyworday keywordaz keywordba keywordbb keywordbc keywordbd keywordbe keywordbf keywordbg keywordbh keywordbi keywordbj keywordbk keywordbl keywordbm keywordbn keywordbo keywordbp keywordbq keywordbr keywordbs tailneedle] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-191/test_plural_wording_and_late_k1')
+question = 'keywordaa keywordab keywordac keywordad keywordae keywordaf keywordag keywordah keywordai keywordaj keywordak keyword...ywordbi keywordbj keywordbk keywordbl keywordbm keywordbn keywordbo keywordbp keywordbq keywordbr keywordbs tailneedle'
+
+    @pytest.mark.parametrize(
+        "question",
+        ["dividend", " ".join(f"keyword{chr(97 + i // 26)}{chr(97 + i % 26)}" for i in range(45)) + " tailneedle"],
+    )
+    def test_plural_wording_and_late_keywords_reach_real_stored_pages(tmp_path, question):
+        pages = (_page("independent-report", "8" * 64, 1, "Dividends declared 123 tailneedle"),)
+        config = _config(tmp_path)
+    
+        async def scenario():
+            async with open_builtin_runtime(config, candidate_pipeline=_PDFPagePipeline()) as runtime:
+                assert runtime.scopes is not None
+                scope = await runtime.scopes.create(
+                    ScopeDraft(title="Evidence", summary="Independent wording", idempotency_key="wording")
+                )
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                for observation in await _observations(pages):
+                    await runtime.ingestion.submit(
+                        SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
+                    )
+                memory = runtime.memory.for_scope(scope.scope_id)
+                for _ in range(2):
+                    if not (await memory.flush()).processed:
+                        break
+            async with open_builtin_runtime(config) as runtime:
+                memory = runtime.memory.for_scope(scope.scope_id)
+                citations = await search_pdf_pages(memory, question, limit=20)
+                assert len(citations) == 1
+                record = await memory.get(GetMemoryEntryRequest(citation=citations[0]))
+                assert record.entry.sources[0].source_id == pdf_page_source_id("independent-report", "8" * 64, 1)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_pages_evidence.py:496: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(config, candidate_pipeline=_PDFPagePipeline()) as runtime:
+            assert runtime.scopes is not None
+            scope = await runtime.scopes.create(
+                ScopeDraft(title="Evidence", summary="Independent wording", idempotency_key="wording")
+            )
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            for observation in await _observations(pages):
+                await runtime.ingestion.submit(
+                    SubmitSourceObservation(scope_id=scope.scope_id, observation=observation)
+                )
+            memory = runtime.memory.for_scope(scope.scope_id)
+            for _ in range(2):
+                if not (await memory.flush()).processed:
+                    break
+        async with open_builtin_runtime(config) as runtime:
+            memory = runtime.memory.for_scope(scope.scope_id)
+            citations = await search_pdf_pages(memory, question, limit=20)
+>           assert len(citations) == 1
+E           assert 0 == 1
+E            +  where 0 = len(())
+
+tests/e2e/test_pdf_pages_evidence.py:492: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_pdf_pages_evidence.py::test_plural_wording_and_late_keywords_reach_real_stored_pages[dividend]
+FAILED tests/e2e/test_pdf_pages_evidence.py::test_plural_wording_and_late_keywords_reach_real_stored_pages[keywordaa keywordab keywordac keywordad keywordae keywordaf keywordag keywordah keywordai keywordaj keywordak keywordal keywordam keywordan keywordao keywordap keywordaq keywordar keywordas keywordat keywordau keywordav keywordaw keywordax keyworday keywordaz keywordba keywordbb keywordbc keywordbd keywordbe keywordbf keywordbg keywordbh keywordbi keywordbj keywordbk keywordbl keywordbm keywordbn keywordbo keywordbp keywordbq keywordbr keywordbs tailneedle]
+2 failed, 8 deselected in 4.91s

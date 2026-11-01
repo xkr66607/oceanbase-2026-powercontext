@@ -1,0 +1,10 @@
+{
+  "head": "74f4147d356ce5f5e58e8e205b34c65964ddf515",
+  "branch": "competition/source-03-pdf",
+  "source_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162",
+  "refs": {
+    "refs/heads/main": "17e7f17385fba6461c67f6e66a89f30a4e094fd1",
+    "refs/heads/integration/powercontext-final": "0989bef7f3f03fcf470937382aecee549474987d",
+    "refs/heads/integration/competition-six-to-nine": "6099e23dd0b046d3970a7fa2f3d80415226fec05"
+  }
+}

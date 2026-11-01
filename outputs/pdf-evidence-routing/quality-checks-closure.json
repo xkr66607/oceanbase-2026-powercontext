@@ -1,0 +1,46 @@
+[
+  {
+    "name": "ruff",
+    "command": [
+      "/home/dev/venvs/powercontext-dev/bin/ruff",
+      "check",
+      "--no-cache",
+      "--no-fix",
+      "src/powercontext/sources/pdf_pages.py",
+      "tests/test_pdf_section_headings.py",
+      "tests/e2e/test_pdf_section_evidence.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.1328885500000001
+  },
+  {
+    "name": "format",
+    "command": [
+      "/home/dev/venvs/powercontext-dev/bin/ruff",
+      "format",
+      "--no-cache",
+      "--check",
+      "src/powercontext/sources/pdf_pages.py",
+      "tests/test_pdf_section_headings.py",
+      "tests/e2e/test_pdf_section_evidence.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.09830653799999967
+  },
+  {
+    "name": "ty",
+    "command": [
+      "/home/dev/venvs/powercontext-dev/bin/ty",
+      "check",
+      "--python",
+      "/home/dev/venvs/pc-csv/bin/python",
+      "--python-version",
+      "3.12",
+      "src/powercontext/sources/pdf_pages.py",
+      "tests/test_pdf_section_headings.py",
+      "tests/e2e/test_pdf_section_evidence.py"
+    ],
+    "exit_code": 0,
+    "seconds": 2.058472385
+  }
+]

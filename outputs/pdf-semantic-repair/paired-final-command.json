@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-semantic-repair/paired-final.py"
+  ],
+  "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+  "environment": {
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "exit_code": 0,
+  "seconds": 168.516590225,
+  "python": "3.12.16",
+  "pypdf": "6.19.0",
+  "pypdf_module": "/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/__init__.py",
+  "source_sha256": "efb4da3f64bb70998a40eddfe9c252077553cd325f20302233eec04b8dc73cb0",
+  "log": "paired-final.log"
+}

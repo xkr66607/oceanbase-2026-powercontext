@@ -1,0 +1,17 @@
+............sss.s.s.s.s.s.s.s.s.....s.s................................. [ 37%]
+.................s.s.s.................................................. [ 75%]
+...............................................                          [100%]
+=========================== short test summary info ============================
+SKIPPED [3] tests/builtin/artifacts/memory/test_capacity.py:88: requires a disposable POWERCONTEXT_TEST_OCEANBASE_URL database
+SKIPPED [1] tests/builtin/artifacts/memory/test_capacity.py:121: requires a disposable POWERCONTEXT_TEST_OCEANBASE_URL database
+SKIPPED [1] tests/builtin/artifacts/memory/test_capacity.py:163: requires a disposable POWERCONTEXT_TEST_OCEANBASE_URL database
+SKIPPED [1] tests/builtin/artifacts/memory/test_capacity.py:187: requires a disposable POWERCONTEXT_TEST_OCEANBASE_URL database
+SKIPPED [1] tests/builtin/artifacts/memory/test_capacity.py:259: requires a disposable POWERCONTEXT_TEST_OCEANBASE_URL database
+SKIPPED [1] tests/builtin/artifacts/memory/test_capacity.py:287: requires a disposable POWERCONTEXT_TEST_OCEANBASE_URL database
+SKIPPED [1] tests/builtin/artifacts/memory/test_capacity.py:327: requires a disposable POWERCONTEXT_TEST_OCEANBASE_URL database
+SKIPPED [1] tests/builtin/artifacts/memory/test_capacity.py:352: requires a disposable POWERCONTEXT_TEST_OCEANBASE_URL database
+SKIPPED [1] tests/builtin/artifacts/memory/test_capacity.py:396: requires a disposable POWERCONTEXT_TEST_OCEANBASE_URL database
+SKIPPED [1] tests/builtin/artifacts/memory/test_capacity.py:436: requires a disposable POWERCONTEXT_TEST_OCEANBASE_URL database
+SKIPPED [1] tests/builtin/artifacts/memory/test_capacity.py:466: requires a disposable POWERCONTEXT_TEST_OCEANBASE_URL database
+SKIPPED [3] tests/e2e/test_memory_search_concurrency.py:261: set POWERCONTEXT_TEST_OCEANBASE_URL to a dedicated OceanBase MySQL-mode test database
+175 passed, 16 skipped in 52.77s

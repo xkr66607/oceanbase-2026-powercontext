@@ -1,0 +1,19 @@
+{
+  "preserved_declarations": [
+    "PDFDocumentInput",
+    "PDFPageInput",
+    "parse_pdf_document",
+    "pdf_page_source_id",
+    "_identity_digest",
+    "PDFPageSourceAdapter",
+    "PDFPageTextEvidenceProjection",
+    "search_pdf_pages",
+    "_collect_candidates",
+    "_single_page_source",
+    "_extract_pages",
+    "_read_pages",
+    "_validate_page_tree"
+  ],
+  "source_sha256": "4bd7b6b30e5b11c0e21435ecabd1e44d1be1699ba71579a4291f2c56e237c3ce",
+  "baseline": "c5f670d497eaa1e497165c9ae4bf376e41cfd943"
+}

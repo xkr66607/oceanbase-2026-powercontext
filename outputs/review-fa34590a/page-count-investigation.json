@@ -1,0 +1,9 @@
+{
+  "upstream_provenance_reference": "../review-81fad74a/upstream.json",
+  "both_versions_sample_pages": 1192,
+  "official_stated_pages": 1151,
+  "delta": 41,
+  "duplicate_page_references_both_versions": 0,
+  "counts_agree_for_each_sample": true,
+  "conclusion": "No sample enumeration discrepancy observed. Official file identities are missing; the 41-page cause remains unconfirmed."
+}

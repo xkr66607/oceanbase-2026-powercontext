@@ -1,0 +1,4445 @@
+{
+  "rows": [
+    {
+      "question": "What was 3M's consolidated income for the year ended December 31, 2022?",
+      "target": [
+        "3M_2022_10K",
+        48
+      ],
+      "rank": 4,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 238,
+      "search_calls": 12,
+      "locations": [
+        [
+          "3M_2022_10K",
+          2
+        ],
+        [
+          "3M_2022_10K",
+          129
+        ],
+        [
+          "3M_2022_10K",
+          49
+        ],
+        [
+          "3M_2022_10K",
+          48
+        ],
+        [
+          "3M_2022_10K",
+          28
+        ],
+        [
+          "3M_2022_10K",
+          61
+        ],
+        [
+          "3M_2022_10K",
+          128
+        ],
+        [
+          "3M_2022_10K",
+          24
+        ],
+        [
+          "3M_2022_10K",
+          39
+        ],
+        [
+          "3M_2022_10K",
+          70
+        ],
+        [
+          "3M_2022_10K",
+          20
+        ],
+        [
+          "3M_2022_10K",
+          35
+        ],
+        [
+          "3M_2022_10K",
+          51
+        ],
+        [
+          "3M_2022_10K",
+          52
+        ],
+        [
+          "3M_2022_10K",
+          21
+        ],
+        [
+          "3M_2022_10K",
+          4
+        ],
+        [
+          "3M_2022_10K",
+          45
+        ],
+        [
+          "3M_2022_10K",
+          41
+        ],
+        [
+          "3M_2022_10K",
+          59
+        ],
+        [
+          "3M_2022_10K",
+          30
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f0d99e89ef7c4e84bad29fc32c703f73",
+          "entry_version_id": "mem_ver_a14b2e83b3234d8bb6cb0889303675c9"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_368fda1943424565aeaeb0e559be7705",
+          "entry_version_id": "mem_ver_c898d9b8701f44a490b2911a7fa11053"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_7ad750271d3e44679af910c3873b0cb3",
+          "entry_version_id": "mem_ver_c22eee06f595467595b44cd62ad20122"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_04f28aca6fa34cf7971f3aaf2c777409",
+          "entry_version_id": "mem_ver_8538ed7524344e9bb4b5d75577c5056d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_22b3002e329f41bbaa3aa677286b3b38",
+          "entry_version_id": "mem_ver_902750cdd9dc4c8e8bc16f8a22eb103f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_1671044b3a8b499bb9049268b84e201f",
+          "entry_version_id": "mem_ver_30320be5ac6c4f17b7349588e944dbf5"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_933779ecf7ac41cf8af80698a3ea0831",
+          "entry_version_id": "mem_ver_8a226ea877a44eae84838bc979ebfefa"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_75d00e4e18d5438ea77c12fa422b6535",
+          "entry_version_id": "mem_ver_e2fb30df29f24b49877c9f3ac5e58d67"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_494425dc59844359b57ea42655ef5823",
+          "entry_version_id": "mem_ver_d9b0d4e151124c4fb6fcefc49be80c73"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_fe20b2884654441dad636572b7493948",
+          "entry_version_id": "mem_ver_0a79c031572b46d0a6244845da3fc2c4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_b198127333ba470695d5af075610f1aa",
+          "entry_version_id": "mem_ver_b77cc6dbc3a2470a9b5c7df3feb81ee0"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_7597749035b749dab8ab1a41f63925d2",
+          "entry_version_id": "mem_ver_45bd4e13e4764b858e1540892af6df67"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_26799dd69f314567a71190bcac15d3fd",
+          "entry_version_id": "mem_ver_1ec81081aaf34383a08a4e7f1494d527"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d61a2ec0b5bf497b9cda27dbee350730",
+          "entry_version_id": "mem_ver_9759c7f80e4f4514bb8c6da2905471bd"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f3d2779720e249f58d1433a3f7f4b9ec",
+          "entry_version_id": "mem_ver_764b94f786fc472e970b60fa1ba752d9"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_36c49cd9caa445d7b924da65f47a9f25",
+          "entry_version_id": "mem_ver_57c7983aef2f434093183df5bc4a7ed4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_472ed69318f44ee3b9f3cf0e82d8b990",
+          "entry_version_id": "mem_ver_f8e6910d0fe64f91beeae13b34a6caba"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_bc7752dff5bc478ba08445b2d1e6a0ea",
+          "entry_version_id": "mem_ver_85ceec19baf04ec79c486276e3f7418b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_b4f5cf4fad4047b7929625e1ed7db2a1",
+          "entry_version_id": "mem_ver_8708647d6fe44ace957a3dea83badb68"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_4e5ea3edd4064b4ebbcf872377e1b3aa",
+          "entry_version_id": "mem_ver_dc87879819304eeb8329734390612970"
+        }
+      ],
+      "seconds": 4.486734408000018
+    },
+    {
+      "question": "What were 3M's total assets as of December 31, 2022?",
+      "target": [
+        "3M_2022_10K",
+        50
+      ],
+      "rank": 1,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 158,
+      "search_calls": 8,
+      "locations": [
+        [
+          "3M_2022_10K",
+          50
+        ],
+        [
+          "3M_2022_10K",
+          63
+        ],
+        [
+          "3M_2022_10K",
+          26
+        ],
+        [
+          "3M_2022_10K",
+          38
+        ],
+        [
+          "3M_2022_10K",
+          72
+        ],
+        [
+          "3M_2022_10K",
+          64
+        ],
+        [
+          "3M_2022_10K",
+          69
+        ],
+        [
+          "3M_2022_10K",
+          92
+        ],
+        [
+          "3M_2022_10K",
+          6
+        ],
+        [
+          "3M_2022_10K",
+          79
+        ],
+        [
+          "3M_2022_10K",
+          35
+        ],
+        [
+          "3M_2022_10K",
+          101
+        ],
+        [
+          "3M_2022_10K",
+          252
+        ],
+        [
+          "3M_2022_10K",
+          48
+        ],
+        [
+          "3M_2022_10K",
+          25
+        ],
+        [
+          "3M_2022_10K",
+          68
+        ],
+        [
+          "3M_2022_10K",
+          83
+        ],
+        [
+          "3M_2022_10K",
+          80
+        ],
+        [
+          "3M_2022_10K",
+          61
+        ],
+        [
+          "3M_2022_10K",
+          93
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_a3d8379c08c94570a745342dbecbf9d3",
+          "entry_version_id": "mem_ver_99a3cd53ceac46dcb1943e7283152c99"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d162754b36ce46b18f567b049c505512",
+          "entry_version_id": "mem_ver_0511c3ece06f4c639d5575812e82f4c9"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d6eab12964d4406e97dc1a89bf9cf5bd",
+          "entry_version_id": "mem_ver_e8d60a89d4184a7e98568c2f0f274aac"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_06a8e90b3ff64eb89df9051363100c2f",
+          "entry_version_id": "mem_ver_da6ff5f8c45147ca8d7bef92f9b38c34"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_b43e4585b67b47a2857cf49812edbf51",
+          "entry_version_id": "mem_ver_81348e0e0df249d392d4f7d86909d6e6"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_8584ba9888a941d69f8c24c171511da4",
+          "entry_version_id": "mem_ver_f5fe90f52fe34986bda508d5c4329cff"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_99f3c39bd43543d2ba8b0eb0070e2917",
+          "entry_version_id": "mem_ver_e040ffdf3eb646f3980f257d7e28d161"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_ded3d264358443bf89a97a17021eeed3",
+          "entry_version_id": "mem_ver_e2ae4589791040319a0c7d0f80a59fde"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_8e73bc40968a494c9f283a1a8d277051",
+          "entry_version_id": "mem_ver_0fbf144fd6f746d4be57b0a3729d3c01"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_bc3057f8231241bb8595075282b648a7",
+          "entry_version_id": "mem_ver_13f0fe1246ec40b7917b89a074c84cc7"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_7597749035b749dab8ab1a41f63925d2",
+          "entry_version_id": "mem_ver_45bd4e13e4764b858e1540892af6df67"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_58f82128e1ba45e9a43b52ac1e0211bf",
+          "entry_version_id": "mem_ver_33bcfe38bf7c47719746eac84fa290ed"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f922345fddfa462d8a0d8e4938410cd1",
+          "entry_version_id": "mem_ver_bca2b0d126b044ae9c3040b3031ff454"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_04f28aca6fa34cf7971f3aaf2c777409",
+          "entry_version_id": "mem_ver_8538ed7524344e9bb4b5d75577c5056d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_233d33fd1a314c758de8230c72fb12ec",
+          "entry_version_id": "mem_ver_b99ae4ea2d0b43c699d14a9e5a12d04d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d578c000f2644b4eb797c406a30c8f3c",
+          "entry_version_id": "mem_ver_79b6a46c717241e99d32f4e7617167d1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f0842e5c865c49fabecfeb64b421efaa",
+          "entry_version_id": "mem_ver_85ff1ef9cc554f1da36223952d83b132"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f163ade18c9948fda7f37f558714d4c2",
+          "entry_version_id": "mem_ver_187ad0f1a739431195e5510c1821aa12"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_1671044b3a8b499bb9049268b84e201f",
+          "entry_version_id": "mem_ver_30320be5ac6c4f17b7349588e944dbf5"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_0b886298adcf4e75af4325b552c59433",
+          "entry_version_id": "mem_ver_b3f1b4ed59a247438c8f34dbec5d972d"
+        }
+      ],
+      "seconds": 3.4084606179999923
+    },
+    {
+      "question": "How much cash did 3M generate from operating activities in 2022?",
+      "target": [
+        "3M_2022_10K",
+        52
+      ],
+      "rank": 4,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 185,
+      "search_calls": 8,
+      "locations": [
+        [
+          "3M_2022_10K",
+          41
+        ],
+        [
+          "3M_2022_10K",
+          15
+        ],
+        [
+          "3M_2022_10K",
+          39
+        ],
+        [
+          "3M_2022_10K",
+          52
+        ],
+        [
+          "3M_2022_10K",
+          64
+        ],
+        [
+          "3M_2022_10K",
+          117
+        ],
+        [
+          "3M_2022_10K",
+          9
+        ],
+        [
+          "3M_2022_10K",
+          65
+        ],
+        [
+          "3M_2022_10K",
+          66
+        ],
+        [
+          "3M_2022_10K",
+          7
+        ],
+        [
+          "3M_2022_10K",
+          67
+        ],
+        [
+          "3M_2022_10K",
+          57
+        ],
+        [
+          "3M_2022_10K",
+          232
+        ],
+        [
+          "3M_2022_10K",
+          38
+        ],
+        [
+          "3M_2022_10K",
+          157
+        ],
+        [
+          "3M_2022_10K",
+          121
+        ],
+        [
+          "3M_2022_10K",
+          196
+        ],
+        [
+          "3M_2022_10K",
+          61
+        ],
+        [
+          "3M_2022_10K",
+          244
+        ],
+        [
+          "3M_2022_10K",
+          40
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_bc7752dff5bc478ba08445b2d1e6a0ea",
+          "entry_version_id": "mem_ver_85ceec19baf04ec79c486276e3f7418b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_7bcc90f146a94351bc4233b3b3f9ed09",
+          "entry_version_id": "mem_ver_8581512ddd09472888144a2c266df34a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_494425dc59844359b57ea42655ef5823",
+          "entry_version_id": "mem_ver_d9b0d4e151124c4fb6fcefc49be80c73"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d61a2ec0b5bf497b9cda27dbee350730",
+          "entry_version_id": "mem_ver_9759c7f80e4f4514bb8c6da2905471bd"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_8584ba9888a941d69f8c24c171511da4",
+          "entry_version_id": "mem_ver_f5fe90f52fe34986bda508d5c4329cff"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_236980baea9b48038e44841de802ce5e",
+          "entry_version_id": "mem_ver_fd6a862b9800411c929d62c2438bbd47"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_a0049b6d6e884cad98ee2fa719fc489b",
+          "entry_version_id": "mem_ver_aa4af0111ed2444ea1d35f1bbbb3fa32"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_c41ccfda2e154ffca81591ff4eaaefb7",
+          "entry_version_id": "mem_ver_7822a887d5ba49d1bd8c6d0d0aa0e731"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_13d3b271f1f340e3a51963716ed34796",
+          "entry_version_id": "mem_ver_d1f48246ad3b4da29570e74708d344c4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_596116e6b4464b14a28f406ec8e7abd8",
+          "entry_version_id": "mem_ver_f1005f1e9271448682128aeabfb07fb3"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_ef10845d0be947faaeaff55b242d8bcb",
+          "entry_version_id": "mem_ver_cd9e4099970741e18672f1d943148937"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_fb59ec3209a44ed9a6177163f010df99",
+          "entry_version_id": "mem_ver_3c8039050312417a8c206d0062689703"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_194210148e6c4481a121ba9fb5e770b0",
+          "entry_version_id": "mem_ver_70d3a77c29bd44ae9c5549b45c898609"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_06a8e90b3ff64eb89df9051363100c2f",
+          "entry_version_id": "mem_ver_da6ff5f8c45147ca8d7bef92f9b38c34"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_954238dc9805417c8262f43be1d74402",
+          "entry_version_id": "mem_ver_55c03cbc666f49528ee3ccae07d4e67f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_6c56cfc7027b45e09759365f5b1e5280",
+          "entry_version_id": "mem_ver_50cd60279f684a5fa8389d9538d30709"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_56a0d93df11946c782e8272814101826",
+          "entry_version_id": "mem_ver_479ff11241d9426b9802608d5f000def"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_1671044b3a8b499bb9049268b84e201f",
+          "entry_version_id": "mem_ver_30320be5ac6c4f17b7349588e944dbf5"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_20fd7b7cc9ed426da158cfb8a779c702",
+          "entry_version_id": "mem_ver_f3494023a5094c20a761c57d20ec4463"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_87b25f18da624d0dac4d97651b394ea1",
+          "entry_version_id": "mem_ver_3ed79ad442e543e6a03793b4f887de60"
+        }
+      ],
+      "seconds": 3.8558788749999735
+    },
+    {
+      "question": "How did 3M's sales and operating results vary across its business segments in 2022?",
+      "target": [
+        "3M_2022_10K",
+        25
+      ],
+      "rank": 4,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 370,
+      "search_calls": 17,
+      "locations": [
+        [
+          "3M_2022_10K",
+          28
+        ],
+        [
+          "3M_2022_10K",
+          121
+        ],
+        [
+          "3M_2022_10K",
+          41
+        ],
+        [
+          "3M_2022_10K",
+          25
+        ],
+        [
+          "3M_2022_10K",
+          4
+        ],
+        [
+          "3M_2022_10K",
+          19
+        ],
+        [
+          "3M_2022_10K",
+          55
+        ],
+        [
+          "3M_2022_10K",
+          3
+        ],
+        [
+          "3M_2022_10K",
+          33
+        ],
+        [
+          "3M_2022_10K",
+          61
+        ],
+        [
+          "3M_2022_10K",
+          65
+        ],
+        [
+          "3M_2022_10K",
+          29
+        ],
+        [
+          "3M_2022_10K",
+          23
+        ],
+        [
+          "3M_2022_10K",
+          31
+        ],
+        [
+          "3M_2022_10K",
+          32
+        ],
+        [
+          "3M_2022_10K",
+          30
+        ],
+        [
+          "3M_2022_10K",
+          9
+        ],
+        [
+          "3M_2022_10K",
+          62
+        ],
+        [
+          "3M_2022_10K",
+          7
+        ],
+        [
+          "3M_2022_10K",
+          124
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_22b3002e329f41bbaa3aa677286b3b38",
+          "entry_version_id": "mem_ver_902750cdd9dc4c8e8bc16f8a22eb103f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_6c56cfc7027b45e09759365f5b1e5280",
+          "entry_version_id": "mem_ver_50cd60279f684a5fa8389d9538d30709"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_bc7752dff5bc478ba08445b2d1e6a0ea",
+          "entry_version_id": "mem_ver_85ceec19baf04ec79c486276e3f7418b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_233d33fd1a314c758de8230c72fb12ec",
+          "entry_version_id": "mem_ver_b99ae4ea2d0b43c699d14a9e5a12d04d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_36c49cd9caa445d7b924da65f47a9f25",
+          "entry_version_id": "mem_ver_57c7983aef2f434093183df5bc4a7ed4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_291b227ec7e1456bb0216f4ebdaa9973",
+          "entry_version_id": "mem_ver_5957601896ef4d279d64fce8086f1a43"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_323171d80d3645b19b639babe29322e4",
+          "entry_version_id": "mem_ver_dd3531252d024955ad88c585fed42832"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_a57ba51a69a8494298af9706c029fd64",
+          "entry_version_id": "mem_ver_f66605657b264f279e29c3b1564f223b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_b69d95349f1945c5b0245ee2c9ccef68",
+          "entry_version_id": "mem_ver_5da9f246e14d41d79f453fbadbb9175a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_1671044b3a8b499bb9049268b84e201f",
+          "entry_version_id": "mem_ver_30320be5ac6c4f17b7349588e944dbf5"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_c41ccfda2e154ffca81591ff4eaaefb7",
+          "entry_version_id": "mem_ver_7822a887d5ba49d1bd8c6d0d0aa0e731"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_ae06ceb37b57418cadd7d3f381779d03",
+          "entry_version_id": "mem_ver_428619a15c29469e90418b8f6eed3df6"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_45ea3ccdd112478c9e9b7e458aaed6cc",
+          "entry_version_id": "mem_ver_6e640fe1cd8b4c069f6c83a1288b1874"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_3c2ceebe8ecd44578fa51763e49a70ca",
+          "entry_version_id": "mem_ver_c65aa6ef5db6440a891b700f43fe74df"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_37dbd1aedc9748f7b822f025344476b1",
+          "entry_version_id": "mem_ver_1bccaa956f8642d49c3a7dc78f841bf8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_4e5ea3edd4064b4ebbcf872377e1b3aa",
+          "entry_version_id": "mem_ver_dc87879819304eeb8329734390612970"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_a0049b6d6e884cad98ee2fa719fc489b",
+          "entry_version_id": "mem_ver_aa4af0111ed2444ea1d35f1bbbb3fa32"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_0d3a4882cd424827bdb33d5f80c381ba",
+          "entry_version_id": "mem_ver_2883f0dff3d149b1b1e6ed6fa6577bef"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_596116e6b4464b14a28f406ec8e7abd8",
+          "entry_version_id": "mem_ver_f1005f1e9271448682128aeabfb07fb3"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e637e68c9a934cd9b4ddd5bea33bbc7e",
+          "entry_version_id": "mem_ver_c96aa6be68a8424ab6e8ddcda3a8a0c2"
+        }
+      ],
+      "seconds": 8.122897196999986
+    },
+    {
+      "question": "What were Adobe's total assets as of December 2, 2022?",
+      "target": [
+        "ADOBE_2022_10K",
+        53
+      ],
+      "rank": 2,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 164,
+      "search_calls": 8,
+      "locations": [
+        [
+          "ADOBE_2022_10K",
+          71
+        ],
+        [
+          "ADOBE_2022_10K",
+          53
+        ],
+        [
+          "ADOBE_2022_10K",
+          69
+        ],
+        [
+          "ADOBE_2022_10K",
+          78
+        ],
+        [
+          "ADOBE_2022_10K",
+          54
+        ],
+        [
+          "ADOBE_2022_10K",
+          74
+        ],
+        [
+          "ADOBE_2022_10K",
+          10
+        ],
+        [
+          "ADOBE_2022_10K",
+          72
+        ],
+        [
+          "ADOBE_2022_10K",
+          70
+        ],
+        [
+          "ADOBE_2022_10K",
+          66
+        ],
+        [
+          "ADOBE_2022_10K",
+          39
+        ],
+        [
+          "ADOBE_2022_10K",
+          88
+        ],
+        [
+          "ADOBE_2022_10K",
+          9
+        ],
+        [
+          "ADOBE_2022_10K",
+          13
+        ],
+        [
+          "ADOBE_2022_10K",
+          68
+        ],
+        [
+          "ADOBE_2022_10K",
+          43
+        ],
+        [
+          "ADOBE_2022_10K",
+          14
+        ],
+        [
+          "ADOBE_2022_10K",
+          77
+        ],
+        [
+          "ADOBE_2022_10K",
+          99
+        ],
+        [
+          "ADOBE_2022_10K",
+          5
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_0b478e80352349b198f467b271fd67fa",
+          "entry_version_id": "mem_ver_e4e55c5dac314054827ab2a14b5267da"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_5a1f69e15a5843dea71f68f15550925b",
+          "entry_version_id": "mem_ver_904f96c7ee4d4c399cfad4acf2e19bb2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_91a53a8f5b494aebaeb2cd45bf99bb9f",
+          "entry_version_id": "mem_ver_c554e5aa6dc44b6fa736d9b15f7074bb"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_fb17b9360e7b431390e4bc2def2591d4",
+          "entry_version_id": "mem_ver_d19e0f5b0d594d01ba73dfe0a3ec80f5"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e98d6e44356d4ff0bdfd2fe9d4ae5def",
+          "entry_version_id": "mem_ver_f8eef4d5e03646ce8cd59ae23f6f476a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d5ef9169dc7649da890b908adaf0f49a",
+          "entry_version_id": "mem_ver_00ad407d6ae746288c55c35b1ae305e8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_49fd263042fb418bb2ac6f7ad1fd237a",
+          "entry_version_id": "mem_ver_a5186cfe53184a94808d4ba93aaa0fb2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_997e679daf5a47eb9d890332582c54ba",
+          "entry_version_id": "mem_ver_160a6e95e83a48168c9e6e9c0c79ab8b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_9bb0db94f4414743958bbabb4ba6f215",
+          "entry_version_id": "mem_ver_f0a7d8e8ec884ca18cc39fffa114ccf2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_6cf7809017e84cc7a199ce87faad1913",
+          "entry_version_id": "mem_ver_cbe94627e4fd4bae92a4559516e24c32"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_db08e76bdbb94d3f8e7fd16c56ab0e14",
+          "entry_version_id": "mem_ver_bea40e70346e4d79ad75eb066e538f71"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e7f324c3aa4d4728bdd359159963460e",
+          "entry_version_id": "mem_ver_ea4ca05358224a6b8166d69c2ca15d66"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e27e5a24e2404b5e9aebff20f0f1dd0b",
+          "entry_version_id": "mem_ver_5c9121c8bc9c4e1ca9ccfc2c70336576"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_93268a07c5244d9a8a42e8f662acd118",
+          "entry_version_id": "mem_ver_63cad4f0fcba4a069aab48aa4c52d0d7"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_46c2265481604b2ca80fd46ab84865a7",
+          "entry_version_id": "mem_ver_c86ddaf85a274149a05a361994a79442"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_85cabe22eabe496989b197b18fd4528b",
+          "entry_version_id": "mem_ver_00fbac8cf67c4237ae40be18c5e7e377"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_ff9cab5efb1d4769a7f8bce53b7be600",
+          "entry_version_id": "mem_ver_671b33ae5566453e97792d5f693f5d9d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f680456c379f4440a95e096223e1f0b9",
+          "entry_version_id": "mem_ver_e26e54f241784e46a7f151a052eebc07"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_11148e464edb4af093f99bf5dd5c812e",
+          "entry_version_id": "mem_ver_7161923e19c741288d6767511c32feb8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_536b1912906b4791993232a048d91561",
+          "entry_version_id": "mem_ver_e4b65fc77f044b29b2fc48e9ded385d3"
+        }
+      ],
+      "seconds": 4.319803221000029
+    },
+    {
+      "question": "What were Adobe's revenue and net income in fiscal 2022?",
+      "target": [
+        "ADOBE_2022_10K",
+        54
+      ],
+      "rank": 2,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 264,
+      "search_calls": 11,
+      "locations": [
+        [
+          "ADOBE_2022_10K",
+          83
+        ],
+        [
+          "ADOBE_2022_10K",
+          54
+        ],
+        [
+          "ADOBE_2022_10K",
+          45
+        ],
+        [
+          "ADOBE_2022_10K",
+          89
+        ],
+        [
+          "ADOBE_2022_10K",
+          39
+        ],
+        [
+          "ADOBE_2022_10K",
+          40
+        ],
+        [
+          "ADOBE_2022_10K",
+          42
+        ],
+        [
+          "ADOBE_2022_10K",
+          88
+        ],
+        [
+          "ADOBE_2022_10K",
+          65
+        ],
+        [
+          "ADOBE_2022_10K",
+          74
+        ],
+        [
+          "ADOBE_2022_10K",
+          84
+        ],
+        [
+          "ADOBE_2022_10K",
+          38
+        ],
+        [
+          "ADOBE_2022_10K",
+          77
+        ],
+        [
+          "ADOBE_2022_10K",
+          58
+        ],
+        [
+          "ADOBE_2022_10K",
+          47
+        ],
+        [
+          "ADOBE_2022_10K",
+          55
+        ],
+        [
+          "ADOBE_2022_10K",
+          82
+        ],
+        [
+          "ADOBE_2022_10K",
+          73
+        ],
+        [
+          "ADOBE_2022_10K",
+          63
+        ],
+        [
+          "ADOBE_2022_10K",
+          76
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_3c0a55d61ee74b90ad69d7f8bc66fb11",
+          "entry_version_id": "mem_ver_9f42fca173cf4efdaecd931a1ebb153f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e98d6e44356d4ff0bdfd2fe9d4ae5def",
+          "entry_version_id": "mem_ver_f8eef4d5e03646ce8cd59ae23f6f476a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_49a9338c105f4942a397a26d23fb0788",
+          "entry_version_id": "mem_ver_68ef64c6653442d6be62b0724c3105a0"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_15ffafad80f345538e9e916a2cc0f026",
+          "entry_version_id": "mem_ver_e264408a5be74c9d9e770d4c18c5e295"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_db08e76bdbb94d3f8e7fd16c56ab0e14",
+          "entry_version_id": "mem_ver_bea40e70346e4d79ad75eb066e538f71"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_eea23bb7748d4a458c67aebf377e60ec",
+          "entry_version_id": "mem_ver_6e95cb13aa93400b98f1b46158b6dea2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_06a6af942ac24e27b518452f0896a984",
+          "entry_version_id": "mem_ver_0efbd7d33d9947889f614e185c92f105"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e7f324c3aa4d4728bdd359159963460e",
+          "entry_version_id": "mem_ver_ea4ca05358224a6b8166d69c2ca15d66"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_aeb3f4d905964c848f33037056baf655",
+          "entry_version_id": "mem_ver_7e55e6612eff41f1835ceb9cf9bab56c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d5ef9169dc7649da890b908adaf0f49a",
+          "entry_version_id": "mem_ver_00ad407d6ae746288c55c35b1ae305e8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_00d3fb5b457c47c4a7d439adf761fcd5",
+          "entry_version_id": "mem_ver_a4269c36bef644dd915f18696d444435"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f03f035f61f249bcbdfa9df39551eead",
+          "entry_version_id": "mem_ver_a4cbd1c4bb2e447f83eac88fd02f23c3"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f680456c379f4440a95e096223e1f0b9",
+          "entry_version_id": "mem_ver_e26e54f241784e46a7f151a052eebc07"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d2e1d3129962449a9fe451a6fa62b64e",
+          "entry_version_id": "mem_ver_00be6e0c97f749e387948c99a9544878"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e8b8ff397ccd400abb8a6d9710230669",
+          "entry_version_id": "mem_ver_491cb14d7583491daadf85e4799daaf8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_03c5b6bdfdfd45cf8bfc940e290fbea2",
+          "entry_version_id": "mem_ver_54c51c0bb2634cdd9c7593a612b25360"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_0fb34ad9b00847eabb78fba730fc1365",
+          "entry_version_id": "mem_ver_4120e4b50a4442e7b003748470f7d4b8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_54bd919ee59f4514a693be4a9ced68c7",
+          "entry_version_id": "mem_ver_42da8364db364e5eb9213be5235b1ccf"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_482b2fe7f1304a6bb9922e0f09edbc40",
+          "entry_version_id": "mem_ver_e235ff5d9bbe4b8b9778c0ce4be66021"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_5fc96aff0cbc4a0e8fa8522d1d20437d",
+          "entry_version_id": "mem_ver_0592800c2d784d0d95524011334c8859"
+        }
+      ],
+      "seconds": 5.216940249999993
+    },
+    {
+      "question": "How much net cash did Adobe generate from operating activities in fiscal 2022?",
+      "target": [
+        "ADOBE_2022_10K",
+        57
+      ],
+      "rank": 2,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 223,
+      "search_calls": 10,
+      "locations": [
+        [
+          "ADOBE_2022_10K",
+          47
+        ],
+        [
+          "ADOBE_2022_10K",
+          57
+        ],
+        [
+          "ADOBE_2022_10K",
+          48
+        ],
+        [
+          "ADOBE_2022_10K",
+          88
+        ],
+        [
+          "ADOBE_2022_10K",
+          43
+        ],
+        [
+          "ADOBE_2022_10K",
+          10
+        ],
+        [
+          "ADOBE_2022_10K",
+          89
+        ],
+        [
+          "ADOBE_2022_10K",
+          45
+        ],
+        [
+          "ADOBE_2022_10K",
+          8
+        ],
+        [
+          "ADOBE_2022_10K",
+          40
+        ],
+        [
+          "ADOBE_2022_10K",
+          73
+        ],
+        [
+          "ADOBE_2022_10K",
+          75
+        ],
+        [
+          "ADOBE_2022_10K",
+          64
+        ],
+        [
+          "ADOBE_2022_10K",
+          51
+        ],
+        [
+          "ADOBE_2022_10K",
+          78
+        ],
+        [
+          "ADOBE_2022_10K",
+          62
+        ],
+        [
+          "ADOBE_2022_10K",
+          54
+        ],
+        [
+          "ADOBE_2022_10K",
+          27
+        ],
+        [
+          "ADOBE_2022_10K",
+          39
+        ],
+        [
+          "ADOBE_2022_10K",
+          74
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e8b8ff397ccd400abb8a6d9710230669",
+          "entry_version_id": "mem_ver_491cb14d7583491daadf85e4799daaf8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d0188089ad1d4fd4a1fd2d1b78f5eac0",
+          "entry_version_id": "mem_ver_f2f448afa7c24bbb8e99fd6d23241e28"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_3d49ff4bd10848bc9dca1633808499ee",
+          "entry_version_id": "mem_ver_f84d17e78a5e4cfabba2f99e5730b347"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e7f324c3aa4d4728bdd359159963460e",
+          "entry_version_id": "mem_ver_ea4ca05358224a6b8166d69c2ca15d66"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_85cabe22eabe496989b197b18fd4528b",
+          "entry_version_id": "mem_ver_00fbac8cf67c4237ae40be18c5e7e377"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_49fd263042fb418bb2ac6f7ad1fd237a",
+          "entry_version_id": "mem_ver_a5186cfe53184a94808d4ba93aaa0fb2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_15ffafad80f345538e9e916a2cc0f026",
+          "entry_version_id": "mem_ver_e264408a5be74c9d9e770d4c18c5e295"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_49a9338c105f4942a397a26d23fb0788",
+          "entry_version_id": "mem_ver_68ef64c6653442d6be62b0724c3105a0"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_87da054dfca64bd8902c9567083cf582",
+          "entry_version_id": "mem_ver_3a8a1a32d5804332ac4a1d840b89aad6"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_eea23bb7748d4a458c67aebf377e60ec",
+          "entry_version_id": "mem_ver_6e95cb13aa93400b98f1b46158b6dea2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_54bd919ee59f4514a693be4a9ced68c7",
+          "entry_version_id": "mem_ver_42da8364db364e5eb9213be5235b1ccf"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d3b5776b5ca64dfd907b12ef294d2a95",
+          "entry_version_id": "mem_ver_fa3b31728f3b4c719e72825e007b7bb2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_36e44f607d584938b508b0af7f637979",
+          "entry_version_id": "mem_ver_2d9f910651844daf826059d96453c69e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_08d21163fc7f4897876d027865691aac",
+          "entry_version_id": "mem_ver_2b566a96a6da4a538b0a671330bcf329"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_fb17b9360e7b431390e4bc2def2591d4",
+          "entry_version_id": "mem_ver_d19e0f5b0d594d01ba73dfe0a3ec80f5"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_92bf036e41fb4f938b430874321881cb",
+          "entry_version_id": "mem_ver_25215304c42844889baf20a617f11418"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e98d6e44356d4ff0bdfd2fe9d4ae5def",
+          "entry_version_id": "mem_ver_f8eef4d5e03646ce8cd59ae23f6f476a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_2fe8d8c317c94ddb9163ce46af8a40c5",
+          "entry_version_id": "mem_ver_097a91a014e549a0aa80ab6525dce1fa"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_db08e76bdbb94d3f8e7fd16c56ab0e14",
+          "entry_version_id": "mem_ver_bea40e70346e4d79ad75eb066e538f71"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d5ef9169dc7649da890b908adaf0f49a",
+          "entry_version_id": "mem_ver_00ad407d6ae746288c55c35b1ae305e8"
+        }
+      ],
+      "seconds": 4.553764881999996
+    },
+    {
+      "question": "How much subscription revenue did Adobe report for Digital Media in fiscal 2022?",
+      "target": [
+        "ADOBE_2022_10K",
+        41
+      ],
+      "rank": 6,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 196,
+      "search_calls": 10,
+      "locations": [
+        [
+          "ADOBE_2022_10K",
+          65
+        ],
+        [
+          "ADOBE_2022_10K",
+          40
+        ],
+        [
+          "ADOBE_2022_10K",
+          39
+        ],
+        [
+          "ADOBE_2022_10K",
+          42
+        ],
+        [
+          "ADOBE_2022_10K",
+          38
+        ],
+        [
+          "ADOBE_2022_10K",
+          41
+        ],
+        [
+          "ADOBE_2022_10K",
+          37
+        ],
+        [
+          "ADOBE_2022_10K",
+          4
+        ],
+        [
+          "ADOBE_2022_10K",
+          3
+        ],
+        [
+          "ADOBE_2022_10K",
+          15
+        ],
+        [
+          "ADOBE_2022_10K",
+          64
+        ],
+        [
+          "ADOBE_2022_10K",
+          58
+        ],
+        [
+          "ADOBE_2022_10K",
+          43
+        ],
+        [
+          "ADOBE_2022_10K",
+          10
+        ],
+        [
+          "ADOBE_2022_10K",
+          14
+        ],
+        [
+          "ADOBE_2022_10K",
+          9
+        ],
+        [
+          "ADOBE_2022_10K",
+          6
+        ],
+        [
+          "ADOBE_2022_10K",
+          5
+        ],
+        [
+          "ADOBE_2022_10K",
+          36
+        ],
+        [
+          "ADOBE_2022_10K",
+          75
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_aeb3f4d905964c848f33037056baf655",
+          "entry_version_id": "mem_ver_7e55e6612eff41f1835ceb9cf9bab56c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_eea23bb7748d4a458c67aebf377e60ec",
+          "entry_version_id": "mem_ver_6e95cb13aa93400b98f1b46158b6dea2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_db08e76bdbb94d3f8e7fd16c56ab0e14",
+          "entry_version_id": "mem_ver_bea40e70346e4d79ad75eb066e538f71"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_06a6af942ac24e27b518452f0896a984",
+          "entry_version_id": "mem_ver_0efbd7d33d9947889f614e185c92f105"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f03f035f61f249bcbdfa9df39551eead",
+          "entry_version_id": "mem_ver_a4cbd1c4bb2e447f83eac88fd02f23c3"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_ee84c0931c844fe3ae29f69da94a780b",
+          "entry_version_id": "mem_ver_05c99fbca1734e1ca96d3e8b6e88aca6"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_9e74c80a53624b2e94faf8319f6a1480",
+          "entry_version_id": "mem_ver_4653af219ef14541b96c9fe019e011c2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_1f5771efab0f42daba7865e5d6d5b7f4",
+          "entry_version_id": "mem_ver_46d1b177e04c4a59911d864294d83f58"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_256c02ae12b54b4fa2eae2243d0b9adb",
+          "entry_version_id": "mem_ver_7f1507c2d48142768780f24156d915d9"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_af18eb71567444568fce53fd0240f256",
+          "entry_version_id": "mem_ver_ce5625fca29d45aebbfdf5236418c24f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_36e44f607d584938b508b0af7f637979",
+          "entry_version_id": "mem_ver_2d9f910651844daf826059d96453c69e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d2e1d3129962449a9fe451a6fa62b64e",
+          "entry_version_id": "mem_ver_00be6e0c97f749e387948c99a9544878"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_85cabe22eabe496989b197b18fd4528b",
+          "entry_version_id": "mem_ver_00fbac8cf67c4237ae40be18c5e7e377"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_49fd263042fb418bb2ac6f7ad1fd237a",
+          "entry_version_id": "mem_ver_a5186cfe53184a94808d4ba93aaa0fb2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_ff9cab5efb1d4769a7f8bce53b7be600",
+          "entry_version_id": "mem_ver_671b33ae5566453e97792d5f693f5d9d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e27e5a24e2404b5e9aebff20f0f1dd0b",
+          "entry_version_id": "mem_ver_5c9121c8bc9c4e1ca9ccfc2c70336576"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f4fc9133aec2465e850968f00ef55515",
+          "entry_version_id": "mem_ver_f95b37aedb7b44f290b1d96b5b7a21a6"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_536b1912906b4791993232a048d91561",
+          "entry_version_id": "mem_ver_e4b65fc77f044b29b2fc48e9ded385d3"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e7be3fc9d3cb483d84bf1c56bf6b5d93",
+          "entry_version_id": "mem_ver_99fffce372f444a5a2c4bbd6827001e2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d3b5776b5ca64dfd907b12ef294d2a95",
+          "entry_version_id": "mem_ver_fa3b31728f3b4c719e72825e007b7bb2"
+        }
+      ],
+      "seconds": 4.604735657999981
+    },
+    {
+      "question": "What were AES's total assets at December 31, 2022?",
+      "target": [
+        "AES_2022_10K",
+        130
+      ],
+      "rank": 2,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 208,
+      "search_calls": 9,
+      "locations": [
+        [
+          "AES_2022_10K",
+          162
+        ],
+        [
+          "AES_2022_10K",
+          130
+        ],
+        [
+          "AES_2022_10K",
+          214
+        ],
+        [
+          "AES_2022_10K",
+          154
+        ],
+        [
+          "AES_2022_10K",
+          183
+        ],
+        [
+          "AES_2022_10K",
+          156
+        ],
+        [
+          "AES_2022_10K",
+          185
+        ],
+        [
+          "AES_2022_10K",
+          220
+        ],
+        [
+          "AES_2022_10K",
+          111
+        ],
+        [
+          "AES_2022_10K",
+          15
+        ],
+        [
+          "AES_2022_10K",
+          157
+        ],
+        [
+          "AES_2022_10K",
+          153
+        ],
+        [
+          "AES_2022_10K",
+          187
+        ],
+        [
+          "AES_2022_10K",
+          134
+        ],
+        [
+          "AES_2022_10K",
+          166
+        ],
+        [
+          "AES_2022_10K",
+          165
+        ],
+        [
+          "AES_2022_10K",
+          161
+        ],
+        [
+          "AES_2022_10K",
+          221
+        ],
+        [
+          "AES_2022_10K",
+          17
+        ],
+        [
+          "AES_2022_10K",
+          169
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_728637c68529469a9b0947eaf756109c",
+          "entry_version_id": "mem_ver_da67861b5b1f4a5fb59231b93b3a36cc"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_6283d8dbc6f8429baf3d1ee1a4f6c6da",
+          "entry_version_id": "mem_ver_223c2c2cc7fa403384721312003206dc"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_47f1ec0f2359473abdefae73fb6ef772",
+          "entry_version_id": "mem_ver_dd026ed33eb341fc9492ace757aad49e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_5ff6f5c009014a008ef7510f97bf805e",
+          "entry_version_id": "mem_ver_15cd9c7ab9784d1a83213302a7e2f613"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_ebc90386727744a78c2445534cb7fc60",
+          "entry_version_id": "mem_ver_7270120410ac41a4bb785e2c78a1c01e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_985de40517054c52b1d6b693b4c70b87",
+          "entry_version_id": "mem_ver_1430e0d57b284096b160ce398c0254c8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_a8114b9eb83a418d96e4dc773d26696d",
+          "entry_version_id": "mem_ver_3a31fe720d0345a484f37d573e44cb5c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_3ca81a724a444e76a3bba82085f41e1a",
+          "entry_version_id": "mem_ver_1036693864af4d51b303d7f8d81d2f0f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d866826adae946658772f5150c6452bd",
+          "entry_version_id": "mem_ver_83894844bec34fb189ab1056fbaae5b4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_20ab2d8eaac6407d83b6da27865f7673",
+          "entry_version_id": "mem_ver_6bf2d2a387684cb984607dc763e60264"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_08df032e8f0b4c74a46adb6d2d9f871d",
+          "entry_version_id": "mem_ver_bc55d2f34fc64cd981ea3f9dce3dfc5a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_32f3b63066034653abb32586e3ed28d4",
+          "entry_version_id": "mem_ver_82bdfd8ceb664c339e2e116a5cd01054"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_dd4153f39d6b423facb8ffed4200484a",
+          "entry_version_id": "mem_ver_70c9601bf7cb4d20a15d4f7df172a465"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d66a41dafa984f3089adf50a63ac446d",
+          "entry_version_id": "mem_ver_4551153a24a8483eaa5dbc0b966ffa8e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_5fdc34063bfb4566bf60bc67940b02de",
+          "entry_version_id": "mem_ver_67df21c6ee994f8a85792ff05d8618f3"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_959bab79955849c1993df7174019f3cc",
+          "entry_version_id": "mem_ver_3bc9622f909d4867bcad03ce6489002d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f85b130d32774b2997e9bd59c61980ce",
+          "entry_version_id": "mem_ver_0d639e5a761c444da0d04cd628f51721"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_afffc78d5bd940abb989cfa7e74415ee",
+          "entry_version_id": "mem_ver_dec8dc8956334b938ba93230fb9e1cce"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_45ed9c8134104a0bbc95c7fd4d6ea266",
+          "entry_version_id": "mem_ver_885c4b89d9a74803a2db203c56bb455c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_79bf47917e3c443eb998fee7e20c12f5",
+          "entry_version_id": "mem_ver_eebd0ef999524d659f99cd48307dd94f"
+        }
+      ],
+      "seconds": 4.869765016999963
+    },
+    {
+      "question": "What was AES's revenue from regulated operations in 2022?",
+      "target": [
+        "AES_2022_10K",
+        132
+      ],
+      "rank": 1,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 271,
+      "search_calls": 11,
+      "locations": [
+        [
+          "AES_2022_10K",
+          132
+        ],
+        [
+          "AES_2022_10K",
+          86
+        ],
+        [
+          "AES_2022_10K",
+          185
+        ],
+        [
+          "AES_2022_10K",
+          202
+        ],
+        [
+          "AES_2022_10K",
+          186
+        ],
+        [
+          "AES_2022_10K",
+          181
+        ],
+        [
+          "AES_2022_10K",
+          10
+        ],
+        [
+          "AES_2022_10K",
+          143
+        ],
+        [
+          "AES_2022_10K",
+          47
+        ],
+        [
+          "AES_2022_10K",
+          19
+        ],
+        [
+          "AES_2022_10K",
+          20
+        ],
+        [
+          "AES_2022_10K",
+          30
+        ],
+        [
+          "AES_2022_10K",
+          9
+        ],
+        [
+          "AES_2022_10K",
+          157
+        ],
+        [
+          "AES_2022_10K",
+          36
+        ],
+        [
+          "AES_2022_10K",
+          33
+        ],
+        [
+          "AES_2022_10K",
+          142
+        ],
+        [
+          "AES_2022_10K",
+          41
+        ],
+        [
+          "AES_2022_10K",
+          122
+        ],
+        [
+          "AES_2022_10K",
+          104
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_eb522567084c446abbecbcf8fe55d664",
+          "entry_version_id": "mem_ver_7068dde571f4420f95d01b99e66680ad"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_b7b0ca6460da4054a9e5bfc5305df964",
+          "entry_version_id": "mem_ver_9fef6d47a256423a9a545ad4aaab3f62"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_a8114b9eb83a418d96e4dc773d26696d",
+          "entry_version_id": "mem_ver_3a31fe720d0345a484f37d573e44cb5c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_a9add671b3ff419d96b9a9c209ea073b",
+          "entry_version_id": "mem_ver_e697d9b2e5fe43df9ea2626826b09896"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_4cdda5c30d97431a8ef45ac0b263b5ea",
+          "entry_version_id": "mem_ver_868762836e1b449193e1f4f273c74c19"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_5a9b856489464b60b3508fe44ee5cbd0",
+          "entry_version_id": "mem_ver_8e6ad536ae06413d96065dcaf3a55cb1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_8ca775d9f73b46299a1d6614e0899c4f",
+          "entry_version_id": "mem_ver_d50610c66da54441990a00eb1d0629c5"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_54c7ddb91a8d42269d8d68a976dbe64e",
+          "entry_version_id": "mem_ver_7e4767db5fd14e5abb8134e6f74526ab"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_4265a8dfdec94c059fa350303c565e0d",
+          "entry_version_id": "mem_ver_8a61cdaab0cd410c91bddb8b66632965"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_cca4affb2fd648b8addf06ccfd749095",
+          "entry_version_id": "mem_ver_7a9a6962c5ce4e6c8875edf2f2f3a98e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f3a69ee4f18c4c28ab7535947f073379",
+          "entry_version_id": "mem_ver_003fb58292574f74bfd02485867f1fcc"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f08b1c87e5db415f9b7be3a8b30a9727",
+          "entry_version_id": "mem_ver_f486d8350b92495cab33229070989363"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_97c9ace736374b418781c2393d13d972",
+          "entry_version_id": "mem_ver_a804f5c798a64604b316986c1fc32129"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_08df032e8f0b4c74a46adb6d2d9f871d",
+          "entry_version_id": "mem_ver_bc55d2f34fc64cd981ea3f9dce3dfc5a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_67f02488de514b3c989289fc6d01d71e",
+          "entry_version_id": "mem_ver_93f730be3a9d4efaae221e46878fd545"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_340007c22a8c458894590ad4646d47cd",
+          "entry_version_id": "mem_ver_98211952464c48b19234b72165ac3856"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_88ea4bf20669492cb0e725bf66dd35c5",
+          "entry_version_id": "mem_ver_c8eee707895e44db9d40a94887aacd2e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_edb4003962d744388b3c04c9eb2f3c9e",
+          "entry_version_id": "mem_ver_eda6897382574ae58b83cbfd1852e421"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_84801745562e4a7eb74a935259fd949b",
+          "entry_version_id": "mem_ver_b63f02a86de7431ba69c5dc5b607decf"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_affe06bbabfc4fafa9047888b83268d7",
+          "entry_version_id": "mem_ver_083f3806e1d545c482151092286b94fb"
+        }
+      ],
+      "seconds": 4.116665762000025
+    },
+    {
+      "question": "How much net cash was provided by AES's operating activities in 2022?",
+      "target": [
+        "AES_2022_10K",
+        135
+      ],
+      "rank": 4,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 255,
+      "search_calls": 11,
+      "locations": [
+        [
+          "AES_2022_10K",
+          111
+        ],
+        [
+          "AES_2022_10K",
+          217
+        ],
+        [
+          "AES_2022_10K",
+          110
+        ],
+        [
+          "AES_2022_10K",
+          135
+        ],
+        [
+          "AES_2022_10K",
+          84
+        ],
+        [
+          "AES_2022_10K",
+          220
+        ],
+        [
+          "AES_2022_10K",
+          86
+        ],
+        [
+          "AES_2022_10K",
+          108
+        ],
+        [
+          "AES_2022_10K",
+          115
+        ],
+        [
+          "AES_2022_10K",
+          116
+        ],
+        [
+          "AES_2022_10K",
+          132
+        ],
+        [
+          "AES_2022_10K",
+          140
+        ],
+        [
+          "AES_2022_10K",
+          122
+        ],
+        [
+          "AES_2022_10K",
+          103
+        ],
+        [
+          "AES_2022_10K",
+          170
+        ],
+        [
+          "AES_2022_10K",
+          92
+        ],
+        [
+          "AES_2022_10K",
+          216
+        ],
+        [
+          "AES_2022_10K",
+          218
+        ],
+        [
+          "AES_2022_10K",
+          133
+        ],
+        [
+          "AES_2022_10K",
+          109
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d866826adae946658772f5150c6452bd",
+          "entry_version_id": "mem_ver_83894844bec34fb189ab1056fbaae5b4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_81bf8e6a4b1747fc92c5b31842fa1467",
+          "entry_version_id": "mem_ver_29037434f15a4917baa5cc6a13c3ee4c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_23dc2e56c1bb4baa9d4b2e74cb4a59e7",
+          "entry_version_id": "mem_ver_73142a3047f74a639b4d615e284c097f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e90b87d8b4144f5b8cd2c637e6f5c232",
+          "entry_version_id": "mem_ver_cde4443fd92845b39d395fd2f24681c1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_3c5cd8ea17e74a8d85ab5cd844102aa2",
+          "entry_version_id": "mem_ver_87b68dc79eb24d1fa18cfc835ceab8f7"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_3ca81a724a444e76a3bba82085f41e1a",
+          "entry_version_id": "mem_ver_1036693864af4d51b303d7f8d81d2f0f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_b7b0ca6460da4054a9e5bfc5305df964",
+          "entry_version_id": "mem_ver_9fef6d47a256423a9a545ad4aaab3f62"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_123366e0974949acbc1254f019f9cd13",
+          "entry_version_id": "mem_ver_8ee3323fcd8641bba7c8be3f2ef874ed"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_93aede64776e43dba7f0a9b5541c9ed0",
+          "entry_version_id": "mem_ver_0f08be6f5ad34a94a7c37928276e83d3"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_44fe6aee3c144ab79711ea8298db7a2a",
+          "entry_version_id": "mem_ver_f18fe88220cc41479a4f084ee5f2f8e1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_eb522567084c446abbecbcf8fe55d664",
+          "entry_version_id": "mem_ver_7068dde571f4420f95d01b99e66680ad"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_bcd75375ebe14bf48eeef0f351d313dd",
+          "entry_version_id": "mem_ver_82b1a90c38e949469875fe5288020e22"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_84801745562e4a7eb74a935259fd949b",
+          "entry_version_id": "mem_ver_b63f02a86de7431ba69c5dc5b607decf"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d38c125c20e944959badc66d8639ed3c",
+          "entry_version_id": "mem_ver_65d0093aa78d4d999a55a89a548116b6"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_ffb1f467504149f5ad8b2650c7e30d42",
+          "entry_version_id": "mem_ver_89cef06e68774d80b70c2a2f6840a888"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_a7139612c1404dea9b47e49141ea8cb4",
+          "entry_version_id": "mem_ver_cdbd04592fa04b93bf39a0372ec79206"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_c5894b84dd864109aa8e6a7988674838",
+          "entry_version_id": "mem_ver_710c24055a504e94a6e3994fd04d6be7"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_0956d8da2b6243b6916276b193686228",
+          "entry_version_id": "mem_ver_4e2b6db871174b2f9e10597382d6be65"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_64f1134e1b8a4b89aebe04a042cf1814",
+          "entry_version_id": "mem_ver_b5f59920af7a4e4ea337e6c92b1539a2"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_2771480e526a435b8fb58f99d311e100",
+          "entry_version_id": "mem_ver_b8d97b762d6740e0b6ec68c80ed8fc2f"
+        }
+      ],
+      "seconds": 4.47503044299998
+    },
+    {
+      "question": "How did AES report total revenue and capital expenditures by geographic area in 2022?",
+      "target": [
+        "AES_2022_10K",
+        183
+      ],
+      "rank": 15,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 319,
+      "search_calls": 17,
+      "locations": [
+        [
+          "AES_2022_10K",
+          56
+        ],
+        [
+          "AES_2022_10K",
+          11
+        ],
+        [
+          "AES_2022_10K",
+          220
+        ],
+        [
+          "AES_2022_10K",
+          18
+        ],
+        [
+          "AES_2022_10K",
+          185
+        ],
+        [
+          "AES_2022_10K",
+          199
+        ],
+        [
+          "AES_2022_10K",
+          129
+        ],
+        [
+          "AES_2022_10K",
+          17
+        ],
+        [
+          "AES_2022_10K",
+          110
+        ],
+        [
+          "AES_2022_10K",
+          19
+        ],
+        [
+          "AES_2022_10K",
+          78
+        ],
+        [
+          "AES_2022_10K",
+          63
+        ],
+        [
+          "AES_2022_10K",
+          162
+        ],
+        [
+          "AES_2022_10K",
+          181
+        ],
+        [
+          "AES_2022_10K",
+          183
+        ],
+        [
+          "AES_2022_10K",
+          135
+        ],
+        [
+          "AES_2022_10K",
+          43
+        ],
+        [
+          "AES_2022_10K",
+          104
+        ],
+        [
+          "AES_2022_10K",
+          221
+        ],
+        [
+          "AES_2022_10K",
+          5
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_b2bec4f30f054eed8fe5ea82781ca04b",
+          "entry_version_id": "mem_ver_9580a35229c04255a44ae04702b7910d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_11e8b2a8f1e441d2b7b6cc78ec2446af",
+          "entry_version_id": "mem_ver_c383a5da746945e3948a45b6fb5ca18d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_3ca81a724a444e76a3bba82085f41e1a",
+          "entry_version_id": "mem_ver_1036693864af4d51b303d7f8d81d2f0f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_8ee3a31f2348411c9f581c833a2885b8",
+          "entry_version_id": "mem_ver_ec54827634244dd8bda86f86a057339a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_a8114b9eb83a418d96e4dc773d26696d",
+          "entry_version_id": "mem_ver_3a31fe720d0345a484f37d573e44cb5c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_167f5888a1c3418591d4ba36cfcdacba",
+          "entry_version_id": "mem_ver_8fb480ed039a4e398f408e114102c5f9"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_1e11038343084bc49c080aadf6e1594e",
+          "entry_version_id": "mem_ver_dce4ebde35fa47ea895656fb69c02754"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_45ed9c8134104a0bbc95c7fd4d6ea266",
+          "entry_version_id": "mem_ver_885c4b89d9a74803a2db203c56bb455c"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_23dc2e56c1bb4baa9d4b2e74cb4a59e7",
+          "entry_version_id": "mem_ver_73142a3047f74a639b4d615e284c097f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_cca4affb2fd648b8addf06ccfd749095",
+          "entry_version_id": "mem_ver_7a9a6962c5ce4e6c8875edf2f2f3a98e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_b83f8baebdf348898526a3ccf9b14ccc",
+          "entry_version_id": "mem_ver_7ae8eff076a24acda82ff3f5af96f6df"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_5c3029e4f2974c9992345075dbe3e354",
+          "entry_version_id": "mem_ver_c4212d5a66f84946a7d3dab1bb77ea09"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_728637c68529469a9b0947eaf756109c",
+          "entry_version_id": "mem_ver_da67861b5b1f4a5fb59231b93b3a36cc"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_5a9b856489464b60b3508fe44ee5cbd0",
+          "entry_version_id": "mem_ver_8e6ad536ae06413d96065dcaf3a55cb1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_ebc90386727744a78c2445534cb7fc60",
+          "entry_version_id": "mem_ver_7270120410ac41a4bb785e2c78a1c01e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e90b87d8b4144f5b8cd2c637e6f5c232",
+          "entry_version_id": "mem_ver_cde4443fd92845b39d395fd2f24681c1"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e449e9a9c38a42b79c48bf4584b97df3",
+          "entry_version_id": "mem_ver_6385810489f74f5f99c4c7292579137e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_affe06bbabfc4fafa9047888b83268d7",
+          "entry_version_id": "mem_ver_083f3806e1d545c482151092286b94fb"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_afffc78d5bd940abb989cfa7e74415ee",
+          "entry_version_id": "mem_ver_dec8dc8956334b938ba93230fb9e1cce"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_21d3b63fe90845d5971adbdc37e686df",
+          "entry_version_id": "mem_ver_5db43a042dc34c3e9431aa286e5772f6"
+        }
+      ],
+      "seconds": 5.477051071000005
+    },
+    {
+      "question": "What were Amazon's net product sales in 2022?",
+      "target": [
+        "AMAZON_2022_10K",
+        37
+      ],
+      "rank": 2,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 232,
+      "search_calls": 9,
+      "locations": [
+        [
+          "AMAZON_2022_10K",
+          67
+        ],
+        [
+          "AMAZON_2022_10K",
+          37
+        ],
+        [
+          "AMAZON_2022_10K",
+          23
+        ],
+        [
+          "AMAZON_2022_10K",
+          19
+        ],
+        [
+          "AMAZON_2022_10K",
+          26
+        ],
+        [
+          "AMAZON_2022_10K",
+          38
+        ],
+        [
+          "AMAZON_2022_10K",
+          3
+        ],
+        [
+          "AMAZON_2022_10K",
+          13
+        ],
+        [
+          "AMAZON_2022_10K",
+          25
+        ],
+        [
+          "AMAZON_2022_10K",
+          36
+        ],
+        [
+          "AMAZON_2022_10K",
+          54
+        ],
+        [
+          "AMAZON_2022_10K",
+          43
+        ],
+        [
+          "AMAZON_2022_10K",
+          24
+        ],
+        [
+          "AMAZON_2022_10K",
+          20
+        ],
+        [
+          "AMAZON_2022_10K",
+          46
+        ],
+        [
+          "AMAZON_2022_10K",
+          28
+        ],
+        [
+          "AMAZON_2022_10K",
+          49
+        ],
+        [
+          "AMAZON_2022_10K",
+          44
+        ],
+        [
+          "AMAZON_2022_10K",
+          66
+        ],
+        [
+          "AMAZON_2022_10K",
+          42
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_91d7ec6b2f2e48d7aaa775fbaf402a12",
+          "entry_version_id": "mem_ver_59faff83c1494566ae13129f703c370d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_de985a166e5d42d5872acf5971e9d371",
+          "entry_version_id": "mem_ver_a038263a2abe41d2ad5f96c2a6cf70fd"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_8a6fa0736e88484ba0231722f70722c8",
+          "entry_version_id": "mem_ver_c73272cd86fd4323bd118c3c7940c234"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_9117c92915184d30a28363ba7099c523",
+          "entry_version_id": "mem_ver_d6776f2b221343ed9a9a5f93c1345c40"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_af722ff276eb43328efb11672ec77838",
+          "entry_version_id": "mem_ver_8d361d6547364c05897370eb1dc07306"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_70c30983b8884b08ae3b8586ff78d790",
+          "entry_version_id": "mem_ver_ec9a32acfff9476aab2a0abffc5f101b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_ed7c57c7752c4f44808b2c1ae414b8ae",
+          "entry_version_id": "mem_ver_db62e589c6104deab9f75d1550864622"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_68d3235e1698442d993d44e093ed712c",
+          "entry_version_id": "mem_ver_fe94dd5852b44e6cbc3ab141d94fd451"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_3e989e2df49f4f8b92e6a02a54e902be",
+          "entry_version_id": "mem_ver_4aedf475a7784e45923d8aadbe99385f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f49f412662f64236a1da6110a41873a2",
+          "entry_version_id": "mem_ver_7dbf04ca61c847f3a942ce37243e4e3a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_255a55e3f67c47379b873edb6794b3ab",
+          "entry_version_id": "mem_ver_4f6e8c1814264ebaafabbfa1d983ac16"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_52bb2fdf05124011af8fc71c7397d092",
+          "entry_version_id": "mem_ver_c8ebe2f609e64728b3c4bb2c100260a9"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_9d4215a024fc41508b1bfd0b43065418",
+          "entry_version_id": "mem_ver_7a7245e134c540eeb859c1c83f77b576"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_6310e6e7f1b849628e28b46ae1ba3575",
+          "entry_version_id": "mem_ver_ab2cc3f99c7648b6bbfdd27bb103a537"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_691cd3ae5aa74db1b81db601f2c13a4a",
+          "entry_version_id": "mem_ver_f2a1873c9dd44d2d9bcd787026548a55"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_0bc0ff0a9a334e1ca441eb337c0d1948",
+          "entry_version_id": "mem_ver_4132c5fb89c24dfabd9c7979b775e148"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_7a49f4f8a4994440baeea926ec619e34",
+          "entry_version_id": "mem_ver_cf17f4d31e9e458e8264e47ee8754fa5"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_69684224d6fa47b98478a917a6801065",
+          "entry_version_id": "mem_ver_6f651d99d16b4e00ae4894630534a7c7"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_4cbf5f643ae24b83aade9a8a7a752ed9",
+          "entry_version_id": "mem_ver_aa8bfb620f8e46d593d67cd508a52949"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f93708bf99614942820d575599eb0419",
+          "entry_version_id": "mem_ver_b09fdc47870b4b8caf90b36114d74362"
+        }
+      ],
+      "seconds": 3.581782727000018
+    },
+    {
+      "question": "What were Amazon's total assets at December 31, 2022?",
+      "target": [
+        "AMAZON_2022_10K",
+        39
+      ],
+      "rank": 1,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 159,
+      "search_calls": 8,
+      "locations": [
+        [
+          "AMAZON_2022_10K",
+          39
+        ],
+        [
+          "AMAZON_2022_10K",
+          74
+        ],
+        [
+          "AMAZON_2022_10K",
+          55
+        ],
+        [
+          "AMAZON_2022_10K",
+          52
+        ],
+        [
+          "AMAZON_2022_10K",
+          53
+        ],
+        [
+          "AMAZON_2022_10K",
+          38
+        ],
+        [
+          "AMAZON_2022_10K",
+          40
+        ],
+        [
+          "AMAZON_2022_10K",
+          48
+        ],
+        [
+          "AMAZON_2022_10K",
+          68
+        ],
+        [
+          "AMAZON_2022_10K",
+          49
+        ],
+        [
+          "AMAZON_2022_10K",
+          64
+        ],
+        [
+          "AMAZON_2022_10K",
+          51
+        ],
+        [
+          "AMAZON_2022_10K",
+          76
+        ],
+        [
+          "AMAZON_2022_10K",
+          42
+        ],
+        [
+          "AMAZON_2022_10K",
+          45
+        ],
+        [
+          "AMAZON_2022_10K",
+          50
+        ],
+        [
+          "AMAZON_2022_10K",
+          63
+        ],
+        [
+          "AMAZON_2022_10K",
+          77
+        ],
+        [
+          "AMAZON_2022_10K",
+          44
+        ],
+        [
+          "AMAZON_2022_10K",
+          60
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_c1c5ea93d9dc46019a890cf97501ff8e",
+          "entry_version_id": "mem_ver_be015033284046339b30d5e5de2f0e24"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_a76931f7a1dd4fd1bae81f08fb0029cc",
+          "entry_version_id": "mem_ver_a1f5ed645a2547d39d47e04acaeb1211"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_56556fe6f08b415db93069af348714e0",
+          "entry_version_id": "mem_ver_d33c9f146ae54724988cda9f126a099f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_a8999c8adaf34d23aa3f98bbd9094a2e",
+          "entry_version_id": "mem_ver_a095023a31ca4b0db6d12977b024fb19"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_ec3ad6b198eb4255bc4c4cd3bc44caff",
+          "entry_version_id": "mem_ver_1caf28b2364e4f91940d0e45d1de910d"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_70c30983b8884b08ae3b8586ff78d790",
+          "entry_version_id": "mem_ver_ec9a32acfff9476aab2a0abffc5f101b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_a8dc6e058cc348ef8840fb9dddb330f2",
+          "entry_version_id": "mem_ver_1c96cc5b442041b3a8beb597a529e6e7"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_06e45747639f416ab63c5235e89aa312",
+          "entry_version_id": "mem_ver_1b8b8b0ea5ef4bf6ac53336ca4489bbd"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_c4a2c810610d40edb12af59007d84f06",
+          "entry_version_id": "mem_ver_810af90d8b694fc7b3a94fd98fdc90c8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_7a49f4f8a4994440baeea926ec619e34",
+          "entry_version_id": "mem_ver_cf17f4d31e9e458e8264e47ee8754fa5"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_948750ffe6d340d3a449a7d218e0136f",
+          "entry_version_id": "mem_ver_0550911595c5486d8e03f8fdfabdefc4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d25cadf3deba44ccb369d586832a3f44",
+          "entry_version_id": "mem_ver_9f4c6b516b1f43e8a3a2aaa07a4dedf7"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_6d5fed21ad754b1e8c80b670d2f9d0e8",
+          "entry_version_id": "mem_ver_ef6471d24c10479ea5591d6672e4bddc"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f93708bf99614942820d575599eb0419",
+          "entry_version_id": "mem_ver_b09fdc47870b4b8caf90b36114d74362"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_5b4c87275ae4483196dde1fb9c5bddea",
+          "entry_version_id": "mem_ver_9a26d35eb25145c38730b864e9e8acdd"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_aac9a372c6654f549d8640a77e3be41f",
+          "entry_version_id": "mem_ver_6e1bf82afdce48039fa20be091149237"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f2c12d117c3f48d09732b4477e55747d",
+          "entry_version_id": "mem_ver_984d2d2461b647d2b8f1df1c0ca513df"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_da29742b37f54ce4baaf5eff2c550299",
+          "entry_version_id": "mem_ver_a487f3c2a02b43be89748a7c78d1cc71"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_69684224d6fa47b98478a917a6801065",
+          "entry_version_id": "mem_ver_6f651d99d16b4e00ae4894630534a7c7"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_5798dd17cddf4868841b25a2ae5c395d",
+          "entry_version_id": "mem_ver_67eb431b91bb474492120fbfa6618f70"
+        }
+      ],
+      "seconds": 3.290169671000001
+    },
+    {
+      "question": "How much net cash did Amazon generate from operating activities in 2022?",
+      "target": [
+        "AMAZON_2022_10K",
+        36
+      ],
+      "rank": 1,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 205,
+      "search_calls": 9,
+      "locations": [
+        [
+          "AMAZON_2022_10K",
+          36
+        ],
+        [
+          "AMAZON_2022_10K",
+          28
+        ],
+        [
+          "AMAZON_2022_10K",
+          29
+        ],
+        [
+          "AMAZON_2022_10K",
+          27
+        ],
+        [
+          "AMAZON_2022_10K",
+          37
+        ],
+        [
+          "AMAZON_2022_10K",
+          25
+        ],
+        [
+          "AMAZON_2022_10K",
+          42
+        ],
+        [
+          "AMAZON_2022_10K",
+          22
+        ],
+        [
+          "AMAZON_2022_10K",
+          21
+        ],
+        [
+          "AMAZON_2022_10K",
+          7
+        ],
+        [
+          "AMAZON_2022_10K",
+          44
+        ],
+        [
+          "AMAZON_2022_10K",
+          41
+        ],
+        [
+          "AMAZON_2022_10K",
+          55
+        ],
+        [
+          "AMAZON_2022_10K",
+          8
+        ],
+        [
+          "AMAZON_2022_10K",
+          49
+        ],
+        [
+          "AMAZON_2022_10K",
+          38
+        ],
+        [
+          "AMAZON_2022_10K",
+          26
+        ],
+        [
+          "AMAZON_2022_10K",
+          39
+        ],
+        [
+          "AMAZON_2022_10K",
+          60
+        ],
+        [
+          "AMAZON_2022_10K",
+          13
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f49f412662f64236a1da6110a41873a2",
+          "entry_version_id": "mem_ver_7dbf04ca61c847f3a942ce37243e4e3a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_0bc0ff0a9a334e1ca441eb337c0d1948",
+          "entry_version_id": "mem_ver_4132c5fb89c24dfabd9c7979b775e148"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_1a770612cb70473a96576dcf630a33e4",
+          "entry_version_id": "mem_ver_2bc186ff5f8442b39d74e3e6e99be0ed"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_9b5b66b1305847ccb5e74fb3c4ec7845",
+          "entry_version_id": "mem_ver_f49303992f2c44a7a1d22781a65d3691"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_de985a166e5d42d5872acf5971e9d371",
+          "entry_version_id": "mem_ver_a038263a2abe41d2ad5f96c2a6cf70fd"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_3e989e2df49f4f8b92e6a02a54e902be",
+          "entry_version_id": "mem_ver_4aedf475a7784e45923d8aadbe99385f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f93708bf99614942820d575599eb0419",
+          "entry_version_id": "mem_ver_b09fdc47870b4b8caf90b36114d74362"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_e2b5dae53b3b4da2b70703a724f0d7f9",
+          "entry_version_id": "mem_ver_15e7a5d8da6d45bcacdaac4f8aaf215a"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_5fd4fe8d447144ca9ed47227d53dccd1",
+          "entry_version_id": "mem_ver_315b07322d634d82bdffae45d100e87e"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_eb5e4e345b894252ad861aa36c79c61c",
+          "entry_version_id": "mem_ver_3763c5710b20422e80e75477adb24479"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_69684224d6fa47b98478a917a6801065",
+          "entry_version_id": "mem_ver_6f651d99d16b4e00ae4894630534a7c7"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_7fdc06f924274a3eb2333dbd27d1d584",
+          "entry_version_id": "mem_ver_b22a5e620c0b44e9904acd7111b050f8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_56556fe6f08b415db93069af348714e0",
+          "entry_version_id": "mem_ver_d33c9f146ae54724988cda9f126a099f"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_c53c180e7fca463fb38a3ccd3d5c29f9",
+          "entry_version_id": "mem_ver_d75c080dc30c4b848e6da440137f91a4"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_7a49f4f8a4994440baeea926ec619e34",
+          "entry_version_id": "mem_ver_cf17f4d31e9e458e8264e47ee8754fa5"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_70c30983b8884b08ae3b8586ff78d790",
+          "entry_version_id": "mem_ver_ec9a32acfff9476aab2a0abffc5f101b"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_af722ff276eb43328efb11672ec77838",
+          "entry_version_id": "mem_ver_8d361d6547364c05897370eb1dc07306"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_c1c5ea93d9dc46019a890cf97501ff8e",
+          "entry_version_id": "mem_ver_be015033284046339b30d5e5de2f0e24"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_5798dd17cddf4868841b25a2ae5c395d",
+          "entry_version_id": "mem_ver_67eb431b91bb474492120fbfa6618f70"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_68d3235e1698442d993d44e093ed712c",
+          "entry_version_id": "mem_ver_fe94dd5852b44e6cbc3ab141d94fd451"
+        }
+      ],
+      "seconds": 3.6030515140000148
+    },
+    {
+      "question": "What share of Amazon's consolidated revenue came from its International segment in 2022?",
+      "target": [
+        "AMAZON_2022_10K",
+        32
+      ],
+      "rank": 7,
+      "returned": 20,
+      "false_positives": 19,
+      "candidates": 374,
+      "search_calls": 17,
+      "locations": [
+        [
+          "AMAZON_2022_10K",
+          66
+        ],
+        [
+          "AMAZON_2022_10K",
+          68
+        ],
+        [
+          "AMAZON_2022_10K",
+          41
+        ],
+        [
+          "AMAZON_2022_10K",
+          42
+        ],
+        [
+          "AMAZON_2022_10K",
+          23
+        ],
+        [
+          "AMAZON_2022_10K",
+          49
+        ],
+        [
+          "AMAZON_2022_10K",
+          32
+        ],
+        [
+          "AMAZON_2022_10K",
+          74
+        ],
+        [
+          "AMAZON_2022_10K",
+          24
+        ],
+        [
+          "AMAZON_2022_10K",
+          17
+        ],
+        [
+          "AMAZON_2022_10K",
+          54
+        ],
+        [
+          "AMAZON_2022_10K",
+          43
+        ],
+        [
+          "AMAZON_2022_10K",
+          72
+        ],
+        [
+          "AMAZON_2022_10K",
+          7
+        ],
+        [
+          "AMAZON_2022_10K",
+          20
+        ],
+        [
+          "AMAZON_2022_10K",
+          34
+        ],
+        [
+          "AMAZON_2022_10K",
+          48
+        ],
+        [
+          "AMAZON_2022_10K",
+          37
+        ],
+        [
+          "AMAZON_2022_10K",
+          3
+        ],
+        [
+          "AMAZON_2022_10K",
+          77
+        ]
+      ],
+      "citations": [
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_4cbf5f643ae24b83aade9a8a7a752ed9",
+          "entry_version_id": "mem_ver_aa8bfb620f8e46d593d67cd508a52949"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_c4a2c810610d40edb12af59007d84f06",
+          "entry_version_id": "mem_ver_810af90d8b694fc7b3a94fd98fdc90c8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_7fdc06f924274a3eb2333dbd27d1d584",
+          "entry_version_id": "mem_ver_b22a5e620c0b44e9904acd7111b050f8"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_f93708bf99614942820d575599eb0419",
+          "entry_version_id": "mem_ver_b09fdc47870b4b8caf90b36114d74362"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_8a6fa0736e88484ba0231722f70722c8",
+          "entry_version_id": "mem_ver_c73272cd86fd4323bd118c3c7940c234"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_7a49f4f8a4994440baeea926ec619e34",
+          "entry_version_id": "mem_ver_cf17f4d31e9e458e8264e47ee8754fa5"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_d4fe981dbe86436291ffc2232192eb2b",
+          "entry_version_id": "mem_ver_111c33c60282409ba15217f0cc68a3b0"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_a76931f7a1dd4fd1bae81f08fb0029cc",
+          "entry_version_id": "mem_ver_a1f5ed645a2547d39d47e04acaeb1211"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_9d4215a024fc41508b1bfd0b43065418",
+          "entry_version_id": "mem_ver_7a7245e134c540eeb859c1c83f77b576"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_322829d20f8d43feab8381084d10de3c",
+          "entry_version_id": "mem_ver_a8404c2985c04656acb6fb4f054a0010"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_255a55e3f67c47379b873edb6794b3ab",
+          "entry_version_id": "mem_ver_4f6e8c1814264ebaafabbfa1d983ac16"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_52bb2fdf05124011af8fc71c7397d092",
+          "entry_version_id": "mem_ver_c8ebe2f609e64728b3c4bb2c100260a9"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_0da342d6eb9145b48f3b809be8e23ba3",
+          "entry_version_id": "mem_ver_6f45ba009ab845fd9fe9fbd50691ec24"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_eb5e4e345b894252ad861aa36c79c61c",
+          "entry_version_id": "mem_ver_3763c5710b20422e80e75477adb24479"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_6310e6e7f1b849628e28b46ae1ba3575",
+          "entry_version_id": "mem_ver_ab2cc3f99c7648b6bbfdd27bb103a537"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_602a9e32d43f440682132ad7f9f65ed6",
+          "entry_version_id": "mem_ver_421e41cf07da4c78b4a49e970ea6a3b3"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_06e45747639f416ab63c5235e89aa312",
+          "entry_version_id": "mem_ver_1b8b8b0ea5ef4bf6ac53336ca4489bbd"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_de985a166e5d42d5872acf5971e9d371",
+          "entry_version_id": "mem_ver_a038263a2abe41d2ad5f96c2a6cf70fd"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_ed7c57c7752c4f44808b2c1ae414b8ae",
+          "entry_version_id": "mem_ver_db62e589c6104deab9f75d1550864622"
+        },
+        {
+          "memory_ref": {
+            "family": "memory",
+            "artifact_id": "memory",
+            "revision": 12
+          },
+          "entry_id": "mem_ent_da29742b37f54ce4baaf5eff2c550299",
+          "entry_version_id": "mem_ver_a487f3c2a02b43be89748a7c78d1cc71"
+        }
+      ],
+      "seconds": 4.936639338000077
+    }
+  ],
+  "python": "3.12.16",
+  "source": "/mnt/d/OceanBase-2026/powercontext-pdf/src/powercontext/sources/pdf_pages.py",
+  "source_sha256": "efb4da3f64bb70998a40eddfe9c252077553cd325f20302233eec04b8dc73cb0",
+  "memory_ref": {
+    "family": "memory",
+    "artifact_id": "memory",
+    "revision": 12
+  },
+  "entries": 1192
+}

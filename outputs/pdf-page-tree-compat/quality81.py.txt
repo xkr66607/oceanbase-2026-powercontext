@@ -1,0 +1,46 @@
+import asyncio,argparse,json,hashlib,tempfile,time,statistics,platform,importlib.metadata
+from pathlib import Path
+from powercontext.builtin.runtime import BuiltinConfig,SubmitSourceObservation,GetMemoryEntryRequest,open_builtin_runtime
+from powercontext.builtin.persistence.sqlite import SQLiteConfig
+from powercontext.builtin.scope import ScopeDraft
+from powercontext.sources import SourceDefinitionRegistry,project_source_for_transport,manifest_for_definition
+import powercontext.sources.pdf_pages as pdf
+from selftest_support.source_acceptance import EvidencePipeline
+from tests.test_pdf_pages import _pdf_with_text
+parser=argparse.ArgumentParser();parser.add_argument('phase');parser.add_argument('group');args=parser.parse_args();root=Path('/mnt/d/OceanBase-2026/powercontext-pdf');out=root/'outputs/pdf-page-tree-compat'/args.phase;out.mkdir(exist_ok=True)
+protocol_path=root/'outputs/pdf-retrieval-minimal-fix-validation/frozen-protocol-and-inputs.json';raw=protocol_path.read_bytes();assert hashlib.sha256(raw).hexdigest()=='0cf137e385276c8be9e0504349cdfcbe5b78b5ac048deeded78ec7b80ac43938';protocol=json.loads(raw)
+class Trace:
+ def __init__(self,m):self.m=m;self.calls=[];self.gets=0
+ async def search(self,r,/):
+  p=await self.m.search(r);self.calls.append((r,p));return p
+ async def get(self,r,/):self.gets+=1;return await self.m.get(r)
+async def main():
+ rows=[];tmp=Path(tempfile.mkdtemp(prefix='pc-directed-'+args.phase+'-'));source=Path(pdf.__file__);env=dict(python=platform.python_version(),pypdf=importlib.metadata.version('pypdf'),source_path=str(source),source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),protocol_sha256=hashlib.sha256(raw).hexdigest(),workspace=str(tmp))
+ for corpus in protocol['corpora']:
+  if corpus['group']!=args.group:continue
+  async with open_builtin_runtime(BuiltinConfig(database=SQLiteConfig(url=f'sqlite+aiosqlite:///{tmp/(corpus["id"]+".db")}')),candidate_pipeline=EvidencePipeline()) as rt:
+   await rt.ingestion.register(manifest_for_definition(pdf.PDF_PAGE_SOURCE_DEFINITION));scope=await rt.scopes.create(ScopeDraft(title=corpus['id'],summary='Frozen directed check',idempotency_key=corpus['id']));reg=SourceDefinitionRegistry((pdf.PDF_PAGE_SOURCE_DEFINITION,));locations={};count=0;fingerprints=[]
+   for doc in corpus['docs']:
+    raw_pdf=_pdf_with_text(doc['texts']);digest=hashlib.sha256(raw_pdf).hexdigest()
+    if 'expected_pdf_sha256' in doc:assert digest==doc['expected_pdf_sha256']
+    pages=pdf.parse_pdf_document(pdf.PDFDocumentInput(document_id=doc['id'],content=raw_pdf));fingerprints.append(dict(document=doc['id'],sha256=digest,pages=len(pages)))
+    for p in pages:
+     obs=project_source_for_transport(reg,await reg.resolve(p));locations[obs.name]=[p.document_id,p.page_number];await rt.ingestion.submit(SubmitSourceObservation(scope_id=scope.scope_id,observation=obs));count+=1
+   m=rt.memory.for_scope(scope.scope_id)
+   for _ in range(count+1):
+    if not (await m.flush()).processed:break
+   listing=await m.list();assert len(listing.entries)==count;head=listing.memory_ref;byentry={(r.entry.entry_id,r.entry.entry_version_id):locations[r.entry.sources[0].source_id] for r in listing.entries}
+   for q in corpus['queries']:
+    repeats=[];last=None
+    for repetition in range(3):
+     trace=Trace(m);start=time.perf_counter();citations=await pdf.search_pdf_pages(trace,q['question'],20);elapsed=time.perf_counter()-start;found=[]
+     for c in citations:
+      rec=await m.get(GetMemoryEntryRequest(citation=c));found.append(locations[rec.entry.sources[0].source_id])
+     assert len({tuple(p) for p in found})==len(found)
+     if last is not None:assert found==last
+     last=found;repeats.append(elapsed)
+    targets=set(map(tuple,q['targets']));rank=[i+1 for i,p in enumerate(found) if tuple(p) in targets];pool={(h.entry_id,h.entry_version_id) for _,page in trace.calls for h in page.hits};calls=[dict(query=r.query,mode=r.mode,limit=r.limit,returned=len(p.hits),hits=[dict(location=byentry[(h.entry_id,h.entry_version_id)],score=h.score) for h in p.hits]) for r,p in trace.calls]
+    row=dict(query_id=q['id'],question=q['question'],group=corpus['group'],categories=q['category'],targets=q['targets'],returned=found,target_ranks=[dict(location=list(t),rank=found.index(list(t))+1 if list(t) in found else None) for t in sorted(targets)],recall20=len(targets.intersection(map(tuple,found)))/len(targets) if targets else None,mrr20=1/rank[0] if rank else (0 if targets else None),false_positives=sum(tuple(p) not in targets for p in found),candidate_count=len(pool),target_in_pool=[dict(location=list(t),present=list(t) in [byentry[k] for k in pool]) for t in sorted(targets)],search_calls=len(calls),calls=calls,median_seconds=statistics.median(repeats),repeat_seconds=repeats,citations=[c.model_dump(mode='json') for c in citations],documents=fingerprints);rows.append(row);print(args.phase,q['id'],row['recall20'],row['mrr20'],flush=True)
+   assert (await m.list()).memory_ref==head
+ (out/(args.group+'.json')).write_text(json.dumps(dict(environment=env,rows=rows),indent=2));print('DONE',args.phase,args.group,len(rows),flush=True)
+asyncio.run(main())

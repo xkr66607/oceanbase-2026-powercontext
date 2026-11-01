@@ -1,0 +1,36 @@
+{
+  "parent_commit": "9ce9617601042b29dcce1ba52a3fa4a159988586",
+  "branch": "competition/source-03-pdf",
+  "product_test_files": {
+    "src/powercontext/sources/pdf_pages.py": {
+      "git_blob_sha256": "809b36acced98a06cb8dde6a6d5c8b624b8b0674accdf2c87e4d312d130a9b4f",
+      "worktree_raw_sha256": "d5a5aa048d583f9e19c15ac00a71444e674186e5126cc51338fc1b2e2591a162"
+    },
+    "tests/test_pdf_page_tree_indirection.py": {
+      "git_blob_sha256": "f53a5bbc642133ab3e732fd2cac734c060d6354c0e6bde6f0cb7a38183608fa3",
+      "worktree_raw_sha256": "f53a5bbc642133ab3e732fd2cac734c060d6354c0e6bde6f0cb7a38183608fa3"
+    },
+    "tests/e2e/test_pdf_indirect_page_tree_roundtrip.py": {
+      "git_blob_sha256": "5fa95d46fbf4a32220116e642731e4ca86291d0a51e9fdaef0e74a0876df2e19",
+      "worktree_raw_sha256": "5fa95d46fbf4a32220116e642731e4ca86291d0a51e9fdaef0e74a0876df2e19"
+    },
+    "tests/test_pdf_query_edges.py": {
+      "git_blob_sha256": "b4e843a9df9945c4edb0827564a0375d4a13a96a47c62659ea53e6ba98cd5f39",
+      "worktree_raw_sha256": "4225c79bc657a7494e032a366d044abb9f367065ade6c2eb9106f752a1e9574e"
+    },
+    "tests/e2e/test_pdf_query_edges_runtime.py": {
+      "git_blob_sha256": "bb05737e0250ff7fd74f6b7b6de822e2e5143625668bf637dfb7c78d39b71070",
+      "worktree_raw_sha256": "bb05737e0250ff7fd74f6b7b6de822e2e5143625668bf637dfb7c78d39b71070"
+    },
+    "tests/test_pdf_final_closure.py": {
+      "git_blob_sha256": "c4c4139c9fe1593b39218ac1afc2ce6c949142c73b09f94149b07401f3ff04b2",
+      "worktree_raw_sha256": "c4c4139c9fe1593b39218ac1afc2ce6c949142c73b09f94149b07401f3ff04b2"
+    },
+    "tests/e2e/test_pdf_final_closure_runtime.py": {
+      "git_blob_sha256": "037e29d20ddac2173682df4a2c32be96002200d9518baf2b79a3ca618cccde1f",
+      "worktree_raw_sha256": "037e29d20ddac2173682df4a2c32be96002200d9518baf2b79a3ca618cccde1f"
+    }
+  },
+  "evidence_manifest": "manifest.json",
+  "note": "Use git_blob_sha256 for fresh checkout/git-archive; original manifest source hashes describe the precommit worktree. Evidence bytes are preserved by local -text attributes."
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "version": "619",
+    "command": [
+      "/home/dev/venvs/powercontext-dev/bin/ty",
+      "check",
+      "--python",
+      "/home/dev/venvs/pc-csv/bin/python",
+      "--python-version",
+      "3.12",
+      "src/powercontext/sources/pdf_pages.py",
+      "scripts/verify_pdf_pages.py",
+      "tests/test_pdf_structure.py",
+      "tests/test_verify_pdf_pages.py"
+    ],
+    "cwd": "/tmp/pc-pdf-final-nizw_ly2",
+    "exit_code": 0,
+    "timeout_seconds": 120,
+    "log": "ty-final-619.log"
+  },
+  {
+    "version": "621",
+    "command": [
+      "/home/dev/venvs/powercontext-dev/bin/ty",
+      "check",
+      "--python",
+      "/home/dev/venvs/pc-csv/bin/python",
+      "--python-version",
+      "3.12",
+      "--extra-search-path",
+      "/tmp/pc-pdf-final-nizw_ly2/v621",
+      "src/powercontext/sources/pdf_pages.py",
+      "scripts/verify_pdf_pages.py",
+      "tests/test_pdf_structure.py",
+      "tests/test_verify_pdf_pages.py"
+    ],
+    "cwd": "/tmp/pc-pdf-final-nizw_ly2",
+    "exit_code": 0,
+    "timeout_seconds": 120,
+    "log": "ty-final-621.log"
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_pdf_pages.py",
+    "tests/test_pdf_structure.py",
+    "tests/test_verify_pdf_pages.py",
+    "tests/test_pdf_query_edges.py",
+    "tests/test_pdf_final_closure.py",
+    "tests/test_pdf_page_tree_indirection.py",
+    "tests/test_pdf_section_headings.py",
+    "tests/e2e/test_pdf_roundtrip.py",
+    "tests/e2e/test_pdf_pages_evidence.py",
+    "tests/e2e/test_pdf_retrieval_quality.py",
+    "tests/e2e/test_pdf_query_edges_runtime.py",
+    "tests/e2e/test_pdf_final_closure_runtime.py",
+    "tests/e2e/test_pdf_indirect_page_tree_roundtrip.py",
+    "tests/e2e/test_pdf_section_evidence.py"
+  ],
+  "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+  "environment": {
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "exit_code": 0,
+  "seconds": 155.833446125,
+  "python": "3.12.16",
+  "pypdf": "6.19.0",
+  "source_sha256": "58a244672682c500f59a7187b70d7af9f695ef680746ffeac82db80fe9ca8a45",
+  "log": "pdf-final.log"
+}

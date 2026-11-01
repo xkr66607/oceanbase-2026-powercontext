@@ -1,0 +1,13 @@
+from pathlib import Path
+import json,statistics,csv,hashlib
+r=Path(r'D:/OceanBase-2026/powercontext-pdf');o=r/'outputs/pdf-page-tree-compat';prior=r/'outputs/pdf-final-closure';allrows={};result={}
+for phase,base in [('baseline',prior/'final'),('current',o/'verified')]:
+ rows=sum((json.loads((base/(g+'.json')).read_text())['rows'] for g in ['old27','holdout','positions']),[]);assert len(rows)==81;allrows[phase]={x['query_id']:x for x in rows};positive=[x for x in rows if x['targets']];n=sum(len(x['targets']) for x in positive);h=sum(round(x['recall20']*len(x['targets'])) for x in positive)
+ f=json.loads((prior/'final-financial.json' if phase=='baseline' else o/'verified-financial.json').read_text())['rows'];result[phase]=dict(query81=dict(hits=h,targets=n,recall20=h/n,mrr20=statistics.mean(x['mrr20'] for x in positive),non_target_returns=sum(x['false_positives'] for x in rows),negative_returns=sum(len(x['returned']) for x in rows if not x['targets']),mean_candidates=statistics.mean(x['candidate_count'] for x in rows),mean_calls=statistics.mean(x['search_calls'] for x in rows),max_calls=max(x['search_calls'] for x in rows),mean_query_median_seconds=statistics.mean(x['median_seconds'] for x in rows)),financial16=dict(hits=sum(x['rank'] is not None for x in f),recall20=sum(x['rank'] is not None for x in f)/16,mrr20=statistics.mean(1/x['rank'] if x['rank'] else 0 for x in f),non_target_returns=sum(x['false_positives'] for x in f),mean_seconds=statistics.mean(x['seconds'] for x in f)))
+comparisons=[]
+for k,a in allrows['baseline'].items():
+ b=allrows['current'][k];assert a['question']==b['question'] and a['targets']==b['targets'] and a['documents']==b['documents'];comparisons.append(dict(query_id=k,question=a['question'],baseline_recall=a['recall20'],current_recall=b['recall20'],baseline_mrr=a['mrr20'],current_mrr=b['mrr20'],baseline_non_targets=a['false_positives'],current_non_targets=b['false_positives']))
+result['regressions']=[x for x in comparisons if x['baseline_recall'] is not None and (x['current_recall']<x['baseline_recall'] or x['current_mrr']<x['baseline_mrr'])];result['non_target_increases']=[x for x in comparisons if x['current_non_targets']>x['baseline_non_targets']]
+(o/'quality-summary.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+with (o/'comparison81.csv').open('w',encoding='utf-8-sig',newline='') as f:w=csv.DictWriter(f,fieldnames=list(comparisons[0]));w.writeheader();w.writerows(comparisons)
+print(json.dumps(result,indent=2))

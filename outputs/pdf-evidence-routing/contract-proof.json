@@ -1,0 +1,16 @@
+{
+  "baseline_sha256": "809b36acced98a06cb8dde6a6d5c8b624b8b0674accdf2c87e4d312d130a9b4f",
+  "candidate_sha256": "58a244672682c500f59a7187b70d7af9f695ef680746ffeac82db80fe9ca8a45",
+  "changed_executable_declarations": [
+    "_rank"
+  ],
+  "added_private_declarations": [
+    "_matching_headings",
+    "_retain_section_evidence"
+  ],
+  "removed_declarations": [],
+  "unchanged_declarations": 40,
+  "public_search_executable_body_and_signature_unchanged": true,
+  "parse_pdf_document_unchanged": true,
+  "note": "AST comparison ignores declaration docstrings; full Git diff is also included. This is not a proof of hidden quality."
+}

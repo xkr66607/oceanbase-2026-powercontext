@@ -29,15 +29,17 @@ back through the public Memory API.
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import io
 import json
 import math
 import re
+import unicodedata
 from collections.abc import Sequence
 from itertools import zip_longest
 from typing import TYPE_CHECKING, Any, NamedTuple, Protocol
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 from pydantic import BaseModel
 from pypdf import PageObject, PdfReader
@@ -570,6 +572,116 @@ class _ScopedMemory(Protocol):
     async def get(self, request: GetMemoryEntryRequest, /) -> MemoryEntryRecord: ...
 
 
+class _PageContext(NamedTuple):
+    document: str | None
+    revision: str
+    body: str | None
+
+
+async def _cached_page_record(
+    memory: _ScopedMemory, hit: MemoryHit, cache: dict[tuple[str, str], MemoryEntryRecord]
+) -> MemoryEntryRecord:
+    from powercontext.artifacts import MemoryCitation
+    from powercontext.builtin.runtime import GetMemoryEntryRequest
+
+    key = (hit.entry_id, hit.entry_version_id)
+    if key not in cache:
+        if len(cache) >= _MAX_MEMORY_GETS:
+            raise ValueError("PDF query exceeds Memory get budget")  # noqa: TRY003
+        citation = MemoryCitation(
+            memory_ref=hit.memory_ref, entry_id=hit.entry_id, entry_version_id=hit.entry_version_id
+        )
+        cache[key] = await memory.get(GetMemoryEntryRequest(citation=citation))
+    return cache[key]
+
+
+def _page_context(hit: MemoryHit, record: MemoryEntryRecord) -> _PageContext:
+    source = _single_page_source(record.entry.sources)
+    unknown = _PageContext(None, source.source_id if source else hit.entry_id, None)
+    if source is None:
+        return unknown
+    text = getattr(record.entry, "text", hit.text)
+    if re.fullmatch(r"pdf-h:[0-9a-f]{64}", source.source_id):
+        # The public Memory record cannot recover this legacy document label.
+        # Preserve single-page projection retrieval, but never infer a shared
+        # document/revision or promote a heading/issuer from this identity.
+        return _PageContext(None, source.source_id, text)
+    match = re.fullmatch(r"pdf:([^:]*):([0-9a-f]{64}):[1-9][0-9]*", source.source_id)
+    if match is None:
+        # Historical opaque identities cannot safely be joined across pages.
+        return unknown
+    try:
+        document = unquote(match[1], errors="strict")
+    except ValueError:
+        return unknown
+    prefix = unicodedata.normalize("NFC", document).lstrip() + "\n"
+    if text.startswith(prefix):
+        return _PageContext(document, match[2], text[len(prefix) :])
+    if text == unicodedata.normalize("NFC", document).strip():
+        return _PageContext(document, match[2], "")
+    return unknown
+
+
+async def _candidate_contexts(
+    memory: _ScopedMemory,
+    candidates: dict[tuple[str, str], tuple[float, float, MemoryHit, float, float]],
+    cache: dict[tuple[str, str], MemoryEntryRecord],
+) -> dict[tuple[str, str], _PageContext]:
+    """Resolve exact candidate records using the caller's public scoped API.
+
+    A large pool can reuse one current-head snapshot instead of reopening the
+    Runtime for every entry. Only identical revisions, entry versions and text
+    are reused; historical hits fall back to exact citation reads. Small pools
+    and Memory adapters without list keep the bounded get path.
+    """
+    snapshot = getattr(memory, "list", None)
+    if len(candidates) > _CANDIDATES_PER_TERM and callable(snapshot):
+        page = await snapshot()
+        for record in page.entries:
+            key = (record.entry.entry_id, record.entry.entry_version_id)
+            candidate = candidates.get(key)
+            if (
+                candidate is not None
+                and record.state == "active"
+                and record.memory_ref == page.memory_ref == candidate[2].memory_ref
+                and record.entry.text == candidate[2].text
+            ):
+                if key not in cache and len(cache) >= _MAX_MEMORY_GETS:
+                    raise ValueError("PDF query exceeds Memory get budget")  # noqa: TRY003
+                cache[key] = record
+    contexts = {key: _page_context(value[2], cache[key]) for key, value in candidates.items() if key in cache}
+    items = [(key, value) for key, value in candidates.items() if key not in cache]
+    offset = 0
+    while offset < len(items):
+        remaining = _MAX_MEMORY_GETS - len(cache)
+        if remaining < 1:
+            raise ValueError("PDF query exceeds Memory get budget")  # noqa: TRY003
+        # Validate the first response before scheduling bounded parallel reads.
+        # Each batch reserves no more than the remaining unique-get budget.
+        width = 1 if offset == 0 else min(4, remaining)
+        batch = items[offset : offset + width]
+        records = await _read_page_batch(memory, [value[2] for _key, value in batch], cache)
+        for (key, value), record in zip(batch, records, strict=True):
+            contexts[key] = _page_context(value[2], record)
+        offset += len(batch)
+    return contexts
+
+
+async def _read_page_batch(
+    memory: _ScopedMemory, hits: Sequence[MemoryHit], cache: dict[tuple[str, str], MemoryEntryRecord]
+) -> list[MemoryEntryRecord]:
+    if len(hits) == 1:
+        return [await _cached_page_record(memory, hits[0], cache)]
+    tasks = [asyncio.create_task(_cached_page_record(memory, hit, cache)) for hit in hits]
+    try:
+        return list(await asyncio.gather(*tasks))
+    except BaseException:
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        raise
+
+
 async def search_pdf_pages(
     memory: _ScopedMemory,
     question: str,
@@ -589,15 +701,19 @@ async def search_pdf_pages(
 
     A question requiring more than 256 lookups raises ValueError before any
     Memory search. Within that budget no original content term is discarded.
-    Searches are sequential; caller cancellation propagates without returning
-    partial citations. At most 10240 hit occurrences (including duplicates)
+    Searches are sequential; at most four exact citation reads run concurrently.
+    Large candidate pools may reuse one public scoped Memory.list snapshot;
+    its whole-scope cost depends on that scope's size. Different-revision hits
+    still use exact get. Opaque legacy IDs support single-page projection
+    matching, with no inferred document grouping or verified body boundary.
+    Cancellation joins pending reads without returning partial citations.
+    At most 10240 hit occurrences (including duplicates)
     and 10240 Memory gets are allowed, with at most 256 sources per record;
     oversized responses fail explicitly.
     This function adds no wall-clock timeout of its own.
     """
 
     from powercontext.artifacts import MemoryCitation
-    from powercontext.builtin.runtime import GetMemoryEntryRequest
 
     if limit < 1:
         return ()
@@ -613,15 +729,21 @@ async def search_pdf_pages(
 
     citations: list[MemoryCitation] = []
     seen_sources: set[str] = set()
-    for index, hit in enumerate(_rank(candidates, question)):
-        if index >= _MAX_MEMORY_GETS:
-            raise ValueError("PDF query exceeds Memory get budget")  # noqa: TRY003
+    cache: dict[tuple[str, str], MemoryEntryRecord] = {}
+    terms = _query_terms(question)
+    ordering = _ordering_terms(question)
+    # Removing a document label cannot create a missing positive qualifier.
+    # Reject these impossible matches before reading any Source identity;
+    # candidates that pass still need verified context for body filtering.
+    inspect = {key: value for key, value in candidates.items() if _qualifier_evidence(value[2].text, terms, ordering)}
+    contexts = await _candidate_contexts(memory, inspect, cache)
+    for hit in _rank(candidates, question, contexts):
         citation = MemoryCitation(
             memory_ref=hit.memory_ref,
             entry_id=hit.entry_id,
             entry_version_id=hit.entry_version_id,
         )
-        record = await memory.get(GetMemoryEntryRequest(citation=citation))
+        record = await _cached_page_record(memory, hit, cache)
         page_source = _single_page_source(record.entry.sources)
         if page_source is None:
             continue
@@ -688,7 +810,9 @@ async def _collect_candidates(
 
 
 def _rank(
-    candidates: dict[tuple[str, str], tuple[float, float, MemoryHit, float, float]], question: str
+    candidates: dict[tuple[str, str], tuple[float, float, MemoryHit, float, float]],
+    question: str,
+    contexts: dict[tuple[str, str], _PageContext] | None = None,
 ) -> list[MemoryHit]:
     """Score unique concepts against stored text, not truncated lookup membership.
 
@@ -699,49 +823,87 @@ def _rank(
     rather than unconditionally outranking a page absent from that channel.
     A bounded section-diversity step preserves concise requested statements.
     """
-    groups: set[frozenset[str]] = set()
-    ordering_terms = _ordering_terms(question)
-    for term in _query_terms(question):
-        if term in ordering_terms:
-            continue
-        forms = _FINANCE_CONCEPTS.get(_singular(term), (term, *_variants(term)))
-        groups.add(frozenset(_singular(form) for form in forms))
+    groups = _query_groups(question)
     tokens = {key: {_singular(t) for t in _tokens(value[2].text)} for key, value in candidates.items()}
     matched = {group: {key for key, terms in tokens.items() if group.intersection(terms)} for group in groups}
     weights = {group: math.log1p(len(candidates) / len(keys)) for group, keys in matched.items() if keys}
     coverage = {key: math.fsum(weights[g] for g in weights if key in matched[g]) for key in candidates}
-    eligible = _eligible_candidates(candidates, question)
+    eligible = _eligible_candidates(candidates, question, contexts)
     ordered = sorted(
         eligible, key=lambda item: (-coverage[item[0]] * (1.0 + item[1][3]), -item[1][0], -item[1][1], item[0])
     )
     lexical = sorted(eligible, key=lambda item: (-item[1][4], -item[1][1], item[0]))
     ranked = _merge_page_rankings([item[1][2] for item in lexical], [item[1][2] for item in ordered])
-    diversified = _retain_section_evidence(ranked, candidates, groups)
-    return _document_evidence_first(diversified, question)
+    diversified = _retain_section_evidence(ranked, candidates, groups, contexts)
+    return _document_evidence_first(diversified, question, contexts)
 
 
-def _document_evidence_first(ranked: Sequence[MemoryHit], question: str) -> list[MemoryHit]:
-    """Prefer explicitly named filings without excluding cross-document evidence.
+def _query_groups(question: str) -> set[frozenset[str]]:
+    ordering = _ordering_terms(question)
+    return {
+        frozenset(_singular(f) for f in _FINANCE_CONCEPTS.get(_singular(t), (t, *_variants(t))))
+        for t in _query_terms(question)
+        if t not in ordering
+    }
 
-    A financial concept can be common to all filings; an original query term
-    matching a filing identifier is independent document evidence. This stable
-    ordering preserves both evidence routes and all candidates. With no named
-    identifier it leaves the ranking unchanged.
+
+def _names_filing(document: str, question: str) -> bool:
+    """Recognize an explicit filing reference, without inferring an issuer.
+
+    A quoted label, possessive, subject reference or full filing ID can order results.
+    A filename shape and ordinary question-word overlap alone cannot.
     """
-    terms = (
-        set(_query_terms(question))
-        - _ordering_terms(question)
-        - set(_FINANCE_CONCEPTS)
-        - _QUERY_STOP_WORDS
-        - {"report", "annual", "form", "filing", "10k", "10q"}
+    match = re.fullmatch(
+        r"([A-Za-z0-9][A-Za-z0-9_.& -]*?)[_-](?:19|20)[0-9]{2}[_-]10[-_ ]?[KQ](?:\.pdf)?", document, re.IGNORECASE
     )
-    return sorted(ranked, key=lambda hit: not terms.intersection(_tokens(hit.text.partition("\n")[0])))
+    if match is None:
+        return False
+    words = re.findall(r"[A-Za-z0-9]+", match[1])
+    pattern = r"(?<![A-Za-z0-9])" + r"[\s_.&-]+".join(re.escape(w) for w in words) + r"(?![A-Za-z0-9])"
+    explicit = pattern + r"['\u2019]s\b|[\"“]" + pattern + r"[\"”]"
+    subject = r"\b(?:did|does|do|has|have|had|is|are|was|were|for|at|by|from|of)\s+" + pattern
+    return bool(
+        words
+        and (
+            re.search(explicit, question, re.IGNORECASE)
+            or re.search(subject, question, re.IGNORECASE)
+            or re.search(r"(?<![A-Za-z0-9])" + re.escape(document) + r"(?![A-Za-z0-9])", question, re.IGNORECASE)
+        )
+    )
+
+
+def _document_evidence_first(
+    ranked: Sequence[MemoryHit], question: str, contexts: dict[tuple[str, str], _PageContext] | None = None
+) -> list[MemoryHit]:
+    """Use filing labels only when the page also supplies independent evidence.
+
+    A filename shape does not establish an issuer. A label match alone must
+    not promote pages containing no query evidence outside that label.
+    """
+    documents = contexts or {}
+    groups = _query_groups(question)
+    return sorted(
+        ranked,
+        key=lambda h: not _filing_body_evidence(documents.get((h.entry_id, h.entry_version_id)), question, groups),
+    )
+
+
+def _filing_body_evidence(context: _PageContext | None, question: str, groups: set[frozenset[str]]) -> bool:
+    if context is None or context.document is None or context.body is None:
+        return False
+    if not _names_filing(context.document, question):
+        return False
+    label = {_singular(t) for t in _tokens(context.document)}
+    independent = [g for g in groups if not g.intersection(label)]
+    body = {_singular(t) for t in _tokens(context.body)}
+    return any(g.intersection(body) for g in independent)
 
 
 def _retain_section_evidence(
     ranked: Sequence[MemoryHit],
     candidates: dict[tuple[str, str], tuple[float, float, MemoryHit, float, float]],
     groups: set[frozenset[str]],
+    contexts: dict[tuple[str, str], _PageContext] | None = None,
 ) -> list[MemoryHit]:
     """Keep a bounded set of distinct section facets in the recall window.
 
@@ -753,11 +915,15 @@ def _retain_section_evidence(
     per document, so a comparison can keep the same statement in two filings.
     """
     topics = {group for group in groups if group.intersection(_FINANCE_CONCEPTS)}
-    best: dict[tuple[str, frozenset[frozenset[str]]], tuple[tuple[float, ...], MemoryHit]] = {}
+    best: dict[tuple[tuple[str | None, str], frozenset[frozenset[str]]], tuple[tuple[float, ...], MemoryHit]] = {}
     for position, hit in enumerate(ranked):
         key = (hit.entry_id, hit.entry_version_id)
-        document = hit.text.partition("\n")[0]
-        for profile, heading_priority in _matching_headings(hit.text, groups, topics):
+        context = (contexts or {}).get(key)
+        if context is not None and context.document is None:
+            continue
+        document = (context.document, context.revision) if context else (None, hit.entry_id)
+        text = "\n" + context.body if context and context.body is not None else hit.text
+        for profile, heading_priority in _matching_headings(text, groups, topics):
             priority = (*heading_priority, candidates[key][0], -float(position))
             facet = (document, profile)
             if facet not in best or priority > best[facet][0]:
@@ -1029,6 +1195,7 @@ def _query_terms(question: str) -> tuple[str, ...]:
     seen = set(terms)
     quoted = {t.lower() for t in re.findall(r'["“]([A-Za-z0-9.\-]+)["”]', question)}
     context = bool(re.search(r"\b(segment|region|ticker|symbol|code|model)\b", question, re.IGNORECASE))
+    lower_countries = _lower_country_terms(question)
     for raw in re.findall(r"[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*", remaining):
         token = "IT" if raw == "IT" else raw.lower()
         if re.fullmatch(r"fy[0-9]{4}", token):
@@ -1037,6 +1204,7 @@ def _query_terms(question: str) -> tuple[str, ...]:
             (token.lower() in quoted and token.lower() not in {"us", "it"})
             or (raw.isupper() and context)
             or raw == "IT"
+            or token in lower_countries
         )
         if token.lower() in _QUERY_STOP_WORDS and not explicit:
             continue
@@ -1046,9 +1214,37 @@ def _query_terms(question: str) -> tuple[str, ...]:
             seen.add(token)
             terms.append(token)
     for name, canonical in (("United States", "us"), ("United Kingdom", "uk"), ("Information Technology", "IT")):
-        if re.search(r"\b" + name + r"\b", question, re.IGNORECASE) and canonical not in seen:
+        if re.search(_phrase_pattern(name), question, re.IGNORECASE) and canonical not in seen:
             terms.append(canonical)
     return tuple(terms)
+
+
+def _phrase_pattern(phrase: str) -> str:
+    return r"\b" + r"\s+".join(re.escape(p) for p in phrase.split()) + r"\b"
+
+
+def _lower_country_terms(question: str) -> set[str]:
+    """Recognize financial country qualifiers, without converting requests to us."""
+    nouns = r"(?:revenues?|sales|income|profits?|earnings|assets|spending|operations|regions?|segments?)"
+    result = set()
+    for match in re.finditer(
+        r"\b(us|uk)\s+(?:(?:net|total|operating|regional)\s+)?" + nouns + r"\b", question, re.IGNORECASE
+    ):
+        previous = re.findall(r"[A-Za-z]+", question[: match.start()])
+        if not previous or previous[-1].lower() not in {"tell", "give", "show", "provide", "send", "inform", "ask"}:
+            result.add(match[1].lower())
+    pair = re.search(
+        r"\b(us|uk)\s+(?:and|versus|vs\.?|&)\s+(us|uk)\s+(?:(?:net|total|operating|regional)\s+)?" + nouns + r"\b",
+        question,
+        re.IGNORECASE,
+    )
+    if pair:
+        previous = re.findall(r"[A-Za-z]+", question[: pair.start()])
+        if not previous or previous[-1].lower() not in {"tell", "give", "show", "provide", "send", "inform", "ask"}:
+            result.update(p.lower() for p in pair.groups())
+    if question.strip().lower() == "uk":
+        result.add("uk")
+    return result
 
 
 def _ordering_terms(question: str) -> set[str]:
@@ -1056,6 +1252,7 @@ def _ordering_terms(question: str) -> set[str]:
     terms = _query_terms(question)
     ordering = {term for term in terms if re.fullmatch(r"(?:19|20)[0-9]{2}", term)}
     ordering.update(re.findall(r"(?<![0-9.])([0-9]+(?:\.[0-9]+)?)\s*%", question))
+    ordering.update(_output_numbers(question))
     for match in re.finditer(r"\b(?:[0-9]{4}[-/][0-9]{1,2}[-/][0-9]{1,2}|[0-9]{1,2}/[0-9]{1,2}/[0-9]{4})\b", question):
         ordering.add(match[0])
         ordering.update(re.split(r"[-/]", match[0]))
@@ -1068,6 +1265,47 @@ def _ordering_terms(question: str) -> set[str]:
     return ordering
 
 
+def _output_numbers(question: str) -> set[str]:
+    """Keep response defaults and format counts out of document-value constraints.
+
+    The original terms are still searched. A conditional instruction to return
+    a value is not evidence that the PDF contains it; neither is answer precision.
+    """
+    normalized = _normalize_amounts(question)
+    spans: dict[str, list[tuple[int, int]]] = {}
+    verbs = r"(?:answer|say|provide|use|state|return|output|write|give|respond|list)"
+    fillers = r"(?:\s+(?:a|the|value|of|with|answer))*"
+    command = rf"\b{verbs}{fillers}\s+([0-9]+(?:\.[0-9]+)?)\b"
+    for match in re.finditer(command, normalized, re.IGNORECASE):
+        prefix = re.split(r"[?!;\n]|\.\s+", normalized[: match.start()])[-1].strip(" \t,:—-")
+        suffix = normalized[match.end() :]
+        conditional = re.match(r"(?:if|when|where|unless)\b", prefix, re.IGNORECASE)
+        trailing = re.fullmatch(r"(?:please|then)?", prefix, re.IGNORECASE) and re.match(
+            r"\s*[,;:]?\s*(?:if|when|unless|otherwise|else)\b", suffix, re.IGNORECASE
+        )
+        default = re.fullmatch(r"(?:please|then)?", prefix, re.IGNORECASE) and re.match(
+            r"\s+as\s+(?:(?:a|the)\s+)?default\b", suffix, re.IGNORECASE
+        )
+        if conditional or trailing or default or prefix.lower() in {"otherwise", "else"}:
+            spans.setdefault(match[1], []).append(match.span(1))
+    for pattern in (
+        r"\b(?:to|with|use|using)\s+([0-9]+)\s+(?:decimal\s+places?|significant\s+(?:digits?|figures?))\b",
+        rf"\b{verbs}{fillers}\s+([0-9]+)\s+(?:examples?|items?|sentences?|words?|bullets?)\b",
+    ):
+        for match in re.finditer(pattern, normalized, re.IGNORECASE):
+            spans.setdefault(match[1], []).append(match.span(1))
+    # The same value can occur as both a document fact and an output default.
+    # Only downgrade it when every occurrence belongs to an instruction.
+    return {
+        value
+        for value, positions in spans.items()
+        if all(
+            match.span() in positions
+            for match in re.finditer(_literal_evidence_pattern(value), normalized, re.IGNORECASE)
+        )
+    }
+
+
 def _retrieval_aliases(question: str) -> tuple[str, ...]:
     normalized = _normalize_initialisms(question)
     aliases = []
@@ -1075,8 +1313,15 @@ def _retrieval_aliases(question: str) -> tuple[str, ...]:
         if country in _query_terms(question):
             aliases.append(name)
     for term in _query_terms(question):
-        if term.isdigit() and len(term) >= 4 and term not in _ordering_terms(question):
-            aliases.append(format(int(term), ","))
+        value = re.fullmatch(r"([0-9]{4,})(\.[0-9]+)?", term)
+        if value and term not in _ordering_terms(question):
+            integer = value[1]
+            first = len(integer) % 3 or 3
+            aliases.append(
+                integer[:first]
+                + "".join("," + integer[i : i + 3] for i in range(first, len(integer), 3))
+                + (value[2] or "")
+            )
     for _canonical, pattern, forms in _COMPOUND_FORMS:
         if re.search(pattern, normalized, re.IGNORECASE):
             aliases.extend(forms)
@@ -1087,16 +1332,28 @@ def _retrieval_aliases(question: str) -> tuple[str, ...]:
 
 
 def _eligible_candidates(
-    candidates: dict[tuple[str, str], tuple[float, float, MemoryHit, float, float]], question: str
+    candidates: dict[tuple[str, str], tuple[float, float, MemoryHit, float, float]],
+    question: str,
+    contexts: dict[tuple[str, str], _PageContext] | None = None,
 ) -> list[tuple[tuple[str, str], tuple[float, float, MemoryHit, float, float]]]:
     terms = _query_terms(question)
     eligible = list(candidates.items())
     compounds = (set(terms) & {form[0] for form in _COMPOUND_FORMS}) - {"year over year"}
-    row_components: dict[str, set[str]] = {}
+    phrases = _hyphenated_phrases(question)
+    row_components: dict[tuple[str, str], set[str]] = {}
+    documents = contexts or {}
+    if contexts is not None and _requires_page_body(question):
+        # Reversible identities use verified bodies. Opaque legacy identities
+        # retain their stored-projection compatibility, without cross-page use.
+        eligible = [(k, v) for k, v in eligible if k in documents and documents[k].body is not None]
+    groups = _query_groups(question)
+    eligible = [(k, v) for k, v in eligible if not _label_only_evidence(documents.get(k), groups)]
+    texts = {}
+    for key, value in candidates.items():
+        context = documents.get(key)
+        texts[key] = context.body if context is not None and context.body is not None else value[2].text
     if "depreciation and amortization" in compounds:
-        for value in candidates.values():
-            document, _, body = value[2].text.partition("\n")
-            row_components.setdefault(document, set()).update(_accounting_rows(body))
+        row_components = _revision_rows(documents)
     if compounds:
         # A compound with only temporal qualifiers must match as a whole.
         # Multi-evidence questions may require different pages for cash flow,
@@ -1107,30 +1364,38 @@ def _eligible_candidates(
         eligible = [
             (key, value)
             for key, value in eligible
-            if (tokens := set(_tokens(value[2].text))) & compounds
+            if (tokens := set(_tokens(texts[key]))) & compounds
             or any(tokens & group for group in groups)
+            or any(re.search(_hyphen_pattern(p), texts[key], re.IGNORECASE) for p in phrases)
             or (
                 "depreciation and amortization" in compounds
-                and row_components.get(value[2].text.partition("\n")[0]) == {"depreciation", "amortization"}
-                and _accounting_rows(value[2].text.partition("\n")[2])
+                and key in documents
+                and documents[key].document is not None
+                and row_components.get((documents[key].document, documents[key].revision))
+                == {"depreciation", "amortization"}
+                and _accounting_rows(texts[key])
             )
         ]
-    if "year over year" in terms:
+    ordering = _ordering_terms(question)
+    eligible = [(key, value) for key, value in eligible if _qualifier_evidence(texts[key], terms, ordering)]
+    if phrases:
         eligible = [
             (key, value)
             for key, value in eligible
-            if _comparative_evidence(value[2].text) and _subject_evidence(value[2].text, terms)
+            if _hyphen_evidence(
+                texts[key],
+                phrases,
+                terms,
+                accounting_pair=(
+                    "depreciation and amortization" in compounds
+                    and key in documents
+                    and documents[key].document is not None
+                    and row_components.get((documents[key].document, documents[key].revision))
+                    == {"depreciation", "amortization"}
+                ),
+            )
         ]
     countries = set(terms) & {"us", "uk"}
-    if countries:
-        eligible = [
-            (key, value)
-            for key, value in eligible
-            if any(_country_mention(value[2].text, country) for country in countries)
-            and _subject_evidence(value[2].text, terms)
-        ]
-    if "IT" in terms:
-        eligible = [(key, value) for key, value in eligible if "IT" in _tokens(value[2].text)]
     literal = _normalize_initialisms(question.strip().strip('"“”')).strip()
     literal = _normalize_amounts(literal)
     if (
@@ -1138,7 +1403,11 @@ def _eligible_candidates(
         or literal == "IT"
         or (not literal.isupper() and "-" in literal and all(p.isalpha() and len(p) >= 3 for p in literal.split("-")))
     ):
-        return eligible
+        return [
+            (key, value)
+            for key, value in eligible
+            if countries or literal == "IT" or re.search(_hyphen_pattern(literal), texts[key], re.IGNORECASE)
+        ]
     exact = bool(re.fullmatch(r"[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*", literal)) and (
         len(literal) < 3 or not literal.isalpha()
     )
@@ -1148,9 +1417,7 @@ def _eligible_candidates(
     # Letter acronyms share case variants; IT remains distinct from the pronoun.
     sensitive = literal.isupper() and (not literal.isalpha() or literal == "IT")
     flags = 0 if sensitive else re.IGNORECASE
-    strict = [
-        (key, value) for key, value in eligible if re.search(pattern, _normalize_initialisms(value[2].text), flags)
-    ]
+    strict = [(key, value) for key, value in eligible if re.search(pattern, _normalize_initialisms(texts[key]), flags)]
     if literal == "IT":
         return strict
     # Case-insensitive identifiers may coexist with exact-case hits. The same
@@ -1158,8 +1425,90 @@ def _eligible_candidates(
     return [
         (key, value)
         for key, value in eligible
-        if re.search(pattern, _normalize_amounts(_normalize_initialisms(value[2].text)), re.IGNORECASE)
+        if re.search(pattern, _normalize_amounts(_normalize_initialisms(texts[key])), re.IGNORECASE)
     ]
+
+
+def _revision_rows(contexts: dict[tuple[str, str], _PageContext]) -> dict[tuple[str, str], set[str]]:
+    rows: dict[tuple[str, str], set[str]] = {}
+    for context in contexts.values():
+        if context.document is not None and context.body is not None:
+            rows.setdefault((context.document, context.revision), set()).update(_accounting_rows(context.body))
+    return rows
+
+
+def _label_only_evidence(context: _PageContext | None, groups: set[frozenset[str]]) -> bool:
+    if context is None or context.document is None or context.body is None:
+        return False
+    label = {_singular(t) for t in _tokens(context.document)}
+    independent = [g for g in groups if not g.intersection(label)]
+    body = {_singular(t) for t in _tokens(context.body)}
+    concepts = set(_FINANCE_CONCEPTS) | {canonical for canonical, _pattern, _aliases in _COMPOUND_FORMS}
+    return (
+        bool(independent)
+        and any(g.intersection(label) for g in groups)
+        # A real financial concept in the body remains independent evidence,
+        # even when the document label happens to contain that same concept.
+        and not any(g.intersection(concepts) and g.intersection(body) for g in groups)
+        and not any(g.intersection(body) for g in independent)
+    )
+
+
+def _hyphen_pattern(literal: str) -> str:
+    return r"(?<![A-Za-z0-9])" + r"[\s-]+".join(re.escape(p) for p in literal.split("-")) + r"(?![A-Za-z0-9])"
+
+
+def _hyphenated_phrases(question: str) -> tuple[str, ...]:
+    return tuple(
+        t
+        for t in re.findall(r"[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*", question)
+        if re.fullmatch(r"[A-Za-z]{3,}(?:-[A-Za-z]{3,})+", t) and not _compound_terms(t)[1]
+    )
+
+
+def _hyphen_evidence(text: str, phrases: Sequence[str], terms: Sequence[str], *, accounting_pair: bool = False) -> bool:
+    financial = [p for p in phrases if any(_singular(t.lower()) in _FINANCE_CONCEPTS for t in p.split("-"))]
+    if any(not re.search(_hyphen_pattern(p), text, re.IGNORECASE) for p in phrases if p not in financial):
+        return False
+    if not financial or any(re.search(_hyphen_pattern(p), text, re.IGNORECASE) for p in financial):
+        return True
+    # A question can ask for income and capex on different pages. A page
+    # may supply that separate requested concept, never half the hyphen phrase.
+    tokens = set(_tokens(text))
+    compounds = {canonical for canonical, _pattern, _aliases in _COMPOUND_FORMS} - {"year over year"}
+    return any(
+        tokens.intersection(_FINANCE_CONCEPTS.get(_singular(t), (t,)))
+        for t in terms
+        if t not in phrases and (_singular(t) in _FINANCE_CONCEPTS or t in compounds)
+    ) or (accounting_pair and bool(_accounting_rows(text)))
+
+
+def _requires_page_body(question: str) -> bool:
+    terms = set(_query_terms(question))
+    return bool(
+        terms.intersection({"us", "uk", "IT", *(form[0] for form in _COMPOUND_FORMS)})
+        or _hyphenated_phrases(question)
+        or any(re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", t) for t in terms - _ordering_terms(question))
+    )
+
+
+def _qualifier_evidence(text: str, terms: Sequence[str], ordering: set[str]) -> bool:
+    countries = set(terms) & {"us", "uk"}
+    return (
+        ("year over year" not in terms or (_comparative_evidence(text) and _subject_evidence(text, terms)))
+        and (not countries or (any(_country_mention(text, c) for c in countries) and _subject_evidence(text, terms)))
+        and ("IT" not in terms or "IT" in _tokens(text))
+        and _numeric_evidence(text, terms, ordering)
+    )
+
+
+def _numeric_evidence(text: str, terms: Sequence[str], ordering: set[str]) -> bool:
+    """A decisive value needs an exact match; different pages may supply different values."""
+    values = {t for t in terms if t not in ordering and re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", t)}
+    if not values:
+        return True
+    normalized = _normalize_amounts(text)
+    return any(re.search(_literal_evidence_pattern(v), normalized) for v in values)
 
 
 def _literal_evidence_pattern(literal: str) -> str:
@@ -1170,7 +1519,14 @@ def _literal_evidence_pattern(literal: str) -> str:
 
 
 def _normalize_amounts(text: str) -> str:
-    return re.sub(r"(?<![A-Za-z0-9])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![A-Za-z0-9])", lambda m: m[0].replace(",", ""), text)
+    grouped = re.sub(
+        r"(?<![A-Za-z0-9])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![A-Za-z0-9])", lambda m: m[0].replace(",", ""), text
+    )
+    return re.sub(
+        r"(?<![A-Za-z0-9.])([0-9]+)\.([0-9]+)(?![A-Za-z0-9.])",
+        lambda m: m[1] + ("." + m[2].rstrip("0") if m[2].rstrip("0") else ""),
+        grouped,
+    )
 
 
 def _accounting_rows(text: str) -> set[str]:
@@ -1200,11 +1556,13 @@ def _country_mention(text: str, country: str) -> bool:
     """
     normalized = _normalize_initialisms(text)
     name = "United States" if country == "us" else "United Kingdom"
-    if re.search(r"\b" + name + r"\b", text, re.IGNORECASE):
+    if re.search(_phrase_pattern(name), text, re.IGNORECASE):
         return True
     if re.search(r"\b" + country.upper() + r"\b", normalized):
         return True
-    return bool(re.search(r"(?:^|\n)\s*" + country + r"\s+(?:revenue|sales|segment|operations)\b", text))
+    return bool(
+        re.search(r"(?:^|\n|[:;|])\s*" + country + r"\s+(?:revenue|sales|segment|operations)\b", text, re.IGNORECASE)
+    )
 
 
 def _tokens(text: str) -> list[str]:
@@ -1213,7 +1571,7 @@ def _tokens(text: str) -> list[str]:
     _remaining, compounds = _compound_terms(normalized)
     tokens = list(compounds)
     for name, canonical in (("United States", "us"), ("United Kingdom", "uk")):
-        if re.search(r"\b" + name + r"\b", normalized, re.IGNORECASE):
+        if re.search(_phrase_pattern(name), normalized, re.IGNORECASE):
             tokens.append(canonical)
     if re.search(r"\bIT\b", normalized) or re.search(r"\binformation\s+technology\b", normalized, re.IGNORECASE):
         tokens.append("IT")
@@ -1221,7 +1579,9 @@ def _tokens(text: str) -> list[str]:
         tokens.append("profit and loss")
     lowered = normalized.lower()
     tokens.extend(re.findall(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*", lowered))
-    for raw in _TOKEN.findall(lowered):
+    # Decimal values are indivisible numeric evidence, not integer prefixes.
+    legacy = re.sub(r"(?<![A-Za-z0-9.])[0-9]+\.[0-9]+(?![A-Za-z0-9.])", " ", lowered)
+    for raw in _TOKEN.findall(legacy):
         if raw.isalpha():
             tokens.append(raw)
         else:

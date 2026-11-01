@@ -1,0 +1,305 @@
+{
+  "parent_head": "deb1fb692f88e99eb97336f8c2847ab7952f2e65",
+  "branch": "competition/source-03-pdf",
+  "reviewed_source_sha256": "77289806d9bab71a64b538d960b1bd403c6eb028bb9c4af9cfc9cc7bf459e4c0",
+  "workspace_files": {
+    "src/powercontext/sources/pdf_pages.py": "77289806d9bab71a64b538d960b1bd403c6eb028bb9c4af9cfc9cc7bf459e4c0",
+    "tests/e2e/test_pdf_review_semantics.py": "5f63c980f0b9848aece4e6d9598ab086a67c7fc7ad273b8098eea8360687c8cb",
+    "tests/e2e/test_pdf_evidence_constraints.py": "72b8b6eabafaa357af3d4445bb544252a382aca2478a3b860397ef542ad3c8fc",
+    "tests/e2e/test_pdf_review_followup.py": "020798980a13bdd4e82f2131d13d239bb7f26741a65a38e49833e691ac69734c"
+  },
+  "independent_review": "User-provided DeepSeek report: APPROVE WITH NITS; reviewer did not independently rerun pytest",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "x86_64",
+    "pypdf": "6.19.0",
+    "locked_package_versions_matched": 78,
+    "locked_package_versions_total": 78,
+    "requirements_worktree_sha256": "03665f09ea9f955773919b4c4763237132f492a4f45810f6a07bb4890f22a1b5",
+    "official_docker_image_executed": false
+  },
+  "resource_limits": {
+    "name": "pc-pdf-20261101-4aa47d8a44ba",
+    "groups": {
+      "cpu": "/sys/fs/cgroup/cpu/pc-pdf-20261101-4aa47d8a44ba",
+      "memory": "/sys/fs/cgroup/memory/pc-pdf-20261101-4aa47d8a44ba",
+      "pids": "/sys/fs/cgroup/pids/pc-pdf-20261101-4aa47d8a44ba"
+    },
+    "cpu_quota_us": 100000,
+    "cpu_period_us": 100000,
+    "memory_bytes": 2147483648,
+    "pids_max": 512,
+    "method": "Dedicated cgroup v1; actual kernel limits; not the official Docker image"
+  },
+  "resource_results": [
+    {
+      "name": "pdf-acceptance",
+      "command": [
+        "/home/dev/venvs/pc-csv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "-c",
+        "competition/pytest.ini",
+        "--confcutdir=competition",
+        "competition/challenges/source-03-pdf-retrieval/acceptance"
+      ],
+      "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+      "environment": {
+        "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTHONHASHSEED": "0",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TZ": "UTC",
+        "TMPDIR": "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-preflight-20261101/tmp"
+      },
+      "exit_code": 0,
+      "seconds": 59.01520668100056,
+      "source_sha256_before": "77289806d9bab71a64b538d960b1bd403c6eb028bb9c4af9cfc9cc7bf459e4c0",
+      "source_sha256_after": "77289806d9bab71a64b538d960b1bd403c6eb028bb9c4af9cfc9cc7bf459e4c0",
+      "cumulative_memory_peak_bytes": 180408320,
+      "memory_failcnt": 0,
+      "cpu_stat": "nr_periods 592\nnr_throttled 0\nthrottled_time 0\n",
+      "log": "pdf-acceptance.log"
+    },
+    {
+      "name": "public503",
+      "command": [
+        "/home/dev/venvs/pc-csv/bin/python",
+        "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-preflight-20261101/public503.py",
+        "public503.json"
+      ],
+      "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+      "environment": {
+        "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTHONHASHSEED": "0",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TZ": "UTC",
+        "TMPDIR": "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-preflight-20261101/tmp"
+      },
+      "exit_code": 0,
+      "seconds": 113.04390263999812,
+      "source_sha256_before": "77289806d9bab71a64b538d960b1bd403c6eb028bb9c4af9cfc9cc7bf459e4c0",
+      "source_sha256_after": "77289806d9bab71a64b538d960b1bd403c6eb028bb9c4af9cfc9cc7bf459e4c0",
+      "cumulative_memory_peak_bytes": 180408320,
+      "memory_failcnt": 0,
+      "cpu_stat": "nr_periods 1722\nnr_throttled 1\nthrottled_time 20396500\n",
+      "log": "public503.log"
+    },
+    {
+      "name": "financial16",
+      "command": [
+        "/home/dev/venvs/pc-csv/bin/python",
+        "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-preflight-20261101/financial.py",
+        "resource"
+      ],
+      "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+      "environment": {
+        "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTHONHASHSEED": "0",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TZ": "UTC",
+        "TMPDIR": "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-preflight-20261101/tmp"
+      },
+      "exit_code": 0,
+      "seconds": 99.44683926899961,
+      "source_sha256_before": "77289806d9bab71a64b538d960b1bd403c6eb028bb9c4af9cfc9cc7bf459e4c0",
+      "source_sha256_after": "77289806d9bab71a64b538d960b1bd403c6eb028bb9c4af9cfc9cc7bf459e4c0",
+      "cumulative_memory_peak_bytes": 180408320,
+      "memory_failcnt": 0,
+      "cpu_stat": "nr_periods 2715\nnr_throttled 1\nthrottled_time 20396500\n",
+      "log": "financial16.log"
+    }
+  ],
+  "resource_proofs": {
+    "pdf-acceptance": {
+      "command": [
+        "/home/dev/venvs/pc-csv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "-c",
+        "competition/pytest.ini",
+        "--confcutdir=competition",
+        "competition/challenges/source-03-pdf-retrieval/acceptance"
+      ],
+      "uid": 1000,
+      "python": "3.12.16",
+      "machine": "x86_64",
+      "pypdf": "6.19.0",
+      "pypdf_module": "/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/__init__.py",
+      "cgroups": "13:rdma:/\n12:pids:/pc-pdf-20261101-4aa47d8a44ba\n11:hugetlb:/\n10:net_prio:/\n9:perf_event:/\n8:net_cls:/\n7:freezer:/\n6:devices:/\n5:blkio:/\n4:cpuacct:/\n3:cpu:/pc-pdf-20261101-4aa47d8a44ba\n2:cpuset:/\n1:memory:/pc-pdf-20261101-4aa47d8a44ba\n0::/\n",
+      "limits": {
+        "name": "pc-pdf-20261101-4aa47d8a44ba",
+        "groups": {
+          "cpu": "/sys/fs/cgroup/cpu/pc-pdf-20261101-4aa47d8a44ba",
+          "memory": "/sys/fs/cgroup/memory/pc-pdf-20261101-4aa47d8a44ba",
+          "pids": "/sys/fs/cgroup/pids/pc-pdf-20261101-4aa47d8a44ba"
+        },
+        "cpu_quota_us": 100000,
+        "cpu_period_us": 100000,
+        "memory_bytes": 2147483648,
+        "pids_max": 512,
+        "method": "Dedicated cgroup v1; actual kernel limits; not the official Docker image"
+      },
+      "source_sha256": "77289806d9bab71a64b538d960b1bd403c6eb028bb9c4af9cfc9cc7bf459e4c0"
+    },
+    "public503": {
+      "command": [
+        "/home/dev/venvs/pc-csv/bin/python",
+        "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-preflight-20261101/public503.py",
+        "public503.json"
+      ],
+      "uid": 1000,
+      "python": "3.12.16",
+      "machine": "x86_64",
+      "pypdf": "6.19.0",
+      "pypdf_module": "/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/__init__.py",
+      "cgroups": "13:rdma:/\n12:pids:/pc-pdf-20261101-4aa47d8a44ba\n11:hugetlb:/\n10:net_prio:/\n9:perf_event:/\n8:net_cls:/\n7:freezer:/\n6:devices:/\n5:blkio:/\n4:cpuacct:/\n3:cpu:/pc-pdf-20261101-4aa47d8a44ba\n2:cpuset:/\n1:memory:/pc-pdf-20261101-4aa47d8a44ba\n0::/\n",
+      "limits": {
+        "name": "pc-pdf-20261101-4aa47d8a44ba",
+        "groups": {
+          "cpu": "/sys/fs/cgroup/cpu/pc-pdf-20261101-4aa47d8a44ba",
+          "memory": "/sys/fs/cgroup/memory/pc-pdf-20261101-4aa47d8a44ba",
+          "pids": "/sys/fs/cgroup/pids/pc-pdf-20261101-4aa47d8a44ba"
+        },
+        "cpu_quota_us": 100000,
+        "cpu_period_us": 100000,
+        "memory_bytes": 2147483648,
+        "pids_max": 512,
+        "method": "Dedicated cgroup v1; actual kernel limits; not the official Docker image"
+      },
+      "source_sha256": "77289806d9bab71a64b538d960b1bd403c6eb028bb9c4af9cfc9cc7bf459e4c0"
+    },
+    "financial16": {
+      "command": [
+        "/home/dev/venvs/pc-csv/bin/python",
+        "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-preflight-20261101/financial.py",
+        "resource"
+      ],
+      "uid": 1000,
+      "python": "3.12.16",
+      "machine": "x86_64",
+      "pypdf": "6.19.0",
+      "pypdf_module": "/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/__init__.py",
+      "cgroups": "13:rdma:/\n12:pids:/pc-pdf-20261101-4aa47d8a44ba\n11:hugetlb:/\n10:net_prio:/\n9:perf_event:/\n8:net_cls:/\n7:freezer:/\n6:devices:/\n5:blkio:/\n4:cpuacct:/\n3:cpu:/pc-pdf-20261101-4aa47d8a44ba\n2:cpuset:/\n1:memory:/pc-pdf-20261101-4aa47d8a44ba\n0::/\n",
+      "limits": {
+        "name": "pc-pdf-20261101-4aa47d8a44ba",
+        "groups": {
+          "cpu": "/sys/fs/cgroup/cpu/pc-pdf-20261101-4aa47d8a44ba",
+          "memory": "/sys/fs/cgroup/memory/pc-pdf-20261101-4aa47d8a44ba",
+          "pids": "/sys/fs/cgroup/pids/pc-pdf-20261101-4aa47d8a44ba"
+        },
+        "cpu_quota_us": 100000,
+        "cpu_period_us": 100000,
+        "memory_bytes": 2147483648,
+        "pids_max": 512,
+        "method": "Dedicated cgroup v1; actual kernel limits; not the official Docker image"
+      },
+      "source_sha256": "77289806d9bab71a64b538d960b1bd403c6eb028bb9c4af9cfc9cc7bf459e4c0"
+    }
+  },
+  "peak_memory_mib": 172.05078125,
+  "public503": {
+    "pages": 503,
+    "sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+    "reopens": [
+      503,
+      503
+    ],
+    "exact_page_gets": 1006,
+    "duplicate_flush_processed": false,
+    "queries_per_reopen": 5,
+    "all_returned_counts": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "max_normalized_projection_bytes": 4951,
+    "max_page": 19
+  },
+  "financial_proxy": {
+    "queries": 16,
+    "hit_targets": 16,
+    "mrr20": 0.49255952380952384,
+    "entries": 1192,
+    "memory_ref": {
+      "family": "memory",
+      "artifact_id": "memory",
+      "revision": 12
+    },
+    "target_ranks_unchanged": true,
+    "official_gold": false
+  },
+  "previous_same_source_validation": {
+    "pypdf_619": "585 passed, 16 skipped",
+    "pypdf_621": "585 passed, 16 skipped",
+    "combined_acceptance": "38 passed per version; Pi uses existing LF mirror",
+    "original_pi_path": "1 failed / 14 passed per version at raw frozen input SHA, before PDF implementation",
+    "query81": "101/101 targets; MRR@20=1.0; ten negative queries empty",
+    "quality_tools": "Ruff, format, ty and Git whitespace checks passed",
+    "evidence_directory": "outputs/pdf-review-closure2",
+    "not_rerun_whole_suite_in_this_preflight": true
+  },
+  "known_limits": [
+    "WSL with kernel cgroups, not the official CentOS Docker image or read-only/network-isolated container",
+    "Dedicated OceanBase database tests were not run",
+    "Official 1151-page mapping, frozen term counts, full-page F1, evidence-term recall and hidden Recall@20 remain NOT VERIFIED",
+    "Opaque pdf-h identity supports stored-projection matching; arbitrary multiline label/body boundaries cannot be proven; no unknown-identity cross-page aggregation",
+    "Optional whole-scope snapshot cost depends on scope size; list NotImplementedError fallback remains a non-blocking review nit"
+  ],
+  "no_official_submission_performed": true,
+  "git_committed_source_sha256": "2127d87b1eb64519a454c877ce1bfb01f7a83a5af14f50d7fa6854cd3830b156",
+  "git_newline_normalization": [
+    {
+      "path": "src/powercontext/sources/pdf_pages.py",
+      "working_sha256": "77289806d9bab71a64b538d960b1bd403c6eb028bb9c4af9cfc9cc7bf459e4c0",
+      "staged_sha256": "2127d87b1eb64519a454c877ce1bfb01f7a83a5af14f50d7fa6854cd3830b156",
+      "ast_with_locations_identical": true,
+      "compiled_code_identical": true,
+      "compiled_sha256": "35e942e3ea92a7948fa2c1ed9c360b90af918ad5008563f6b58d7bca7721c9c7"
+    },
+    {
+      "path": "tests/e2e/test_pdf_review_semantics.py",
+      "working_sha256": "5f63c980f0b9848aece4e6d9598ab086a67c7fc7ad273b8098eea8360687c8cb",
+      "staged_sha256": "5f63c980f0b9848aece4e6d9598ab086a67c7fc7ad273b8098eea8360687c8cb",
+      "ast_with_locations_identical": true,
+      "compiled_code_identical": true,
+      "compiled_sha256": "46be9a13c18b0f4fd4a5fcaab1912114cb40a02b7bef9bb9989cfd077a1788be"
+    },
+    {
+      "path": "tests/e2e/test_pdf_evidence_constraints.py",
+      "working_sha256": "72b8b6eabafaa357af3d4445bb544252a382aca2478a3b860397ef542ad3c8fc",
+      "staged_sha256": "72b8b6eabafaa357af3d4445bb544252a382aca2478a3b860397ef542ad3c8fc",
+      "ast_with_locations_identical": true,
+      "compiled_code_identical": true,
+      "compiled_sha256": "49b408c75e8b2e53863c0f441129a19be9691c19106b53508f9ad98fa2562903"
+    },
+    {
+      "path": "tests/e2e/test_pdf_review_followup.py",
+      "working_sha256": "020798980a13bdd4e82f2131d13d239bb7f26741a65a38e49833e691ac69734c",
+      "staged_sha256": "020798980a13bdd4e82f2131d13d239bb7f26741a65a38e49833e691ac69734c",
+      "ast_with_locations_identical": true,
+      "compiled_code_identical": true,
+      "compiled_sha256": "8eddb505f22b92179d9d0d7065813c33d84c9ddc897cf1d792e0c1cd06d3f085"
+    }
+  ],
+  "git_newline_note": "Only CRLF to LF normalization by existing core.autocrlf; all Python ASTs including locations and compiled code are byte-identical; no frozen input changed."
+}

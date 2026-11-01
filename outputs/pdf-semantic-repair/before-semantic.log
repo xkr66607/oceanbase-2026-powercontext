@@ -1,0 +1,846 @@
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+_ test_semantic_evidence_survives_scoped_retrieval[Year-over-year revenue growth in 2023-pages0-Year-over-year hiring growth 2023] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1191/test_semantic_evidence_survive0')
+question = 'Year-over-year revenue growth in 2023'
+pages = ['Revenue 2023 120\nRevenue 2022 100']
+bad = 'Year-over-year hiring growth 2023'
+
+    @pytest.mark.parametrize(
+        ("question", "pages", "bad"),
+        [
+            ("Year-over-year revenue growth in 2023", ["Revenue 2023 120\nRevenue 2022 100"], "Year-over-year hiring growth 2023"),
+            ("US revenue 2023", ["United States\nRevenue 2023 100"], "Revenue was paid to us by customers"),
+            ("UK revenue 2023", ["United Kingdom\nRevenue 2023 100"], "US revenue 2023 200"),
+            ("IT spending 2023", ["Information Technology\nSpending 2023 100"], "It is marketing spending 2023"),
+            ("IT", ["Information Technology spending"], "It is a pronoun"),
+            ("US", ["United States revenue"], "Please contact us"),
+            ("Compare US and UK revenue 2023", ["US Revenue 2023 100", "UK Revenue 2023 200"], "US and UK headcount 2023"),
+            ("D&A 2023", ["Depreciation 2023 100\nAmortization 2023 30"], "Depreciation 2023 without amortization"),
+            ("D&A 2023", ["Depreciation 2023 100", "Amortization 2023 30"], "Depreciation alone 2023 70"),
+            ("P&L 2023", ["Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023"], "Recruitment policies 2023"),
+            ("operating-income", ["Operating income 100"], "Unrelated facilities"),
+            ("1234", ["Total amount 1,234"], "Total amount 5678"),
+        ],
+    )
+    def test_semantic_evidence_survives_scoped_retrieval(tmp_path, question, pages, bad):
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+                await _store(runtime, [("private", pages)], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                sources = []
+                for citation in citations:
+                    entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                    sources.append(entry.sources[0].source_id)
+                assert len(sources) == len(pages)
+                assert all(s.startswith("pdf:evidence:") for s in sources)
+                assert len(set(sources)) == len(pages)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_semantic_evidence.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+            await _store(runtime, [("private", pages)], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            sources = []
+            for citation in citations:
+                entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                sources.append(entry.sources[0].source_id)
+>           assert len(sources) == len(pages)
+E           AssertionError: assert 20 == 1
+E            +  where 20 = len(['pdf:distractor:acb06f374e0ce414f18dd42f25cc007a114cb1765781de98a7d17c2c71b9fd74:7', 'pdf:distractor:acb06f374e0ce414...5781de98a7d17c2c71b9fd74:2', 'pdf:distractor:acb06f374e0ce414f18dd42f25cc007a114cb1765781de98a7d17c2c71b9fd74:22', ...])
+E            +  and   1 = len(['Revenue 2023 120\nRevenue 2022 100'])
+
+tests/e2e/test_pdf_semantic_evidence.py:42: AssertionError
+_ test_semantic_evidence_survives_scoped_retrieval[US revenue 2023-pages1-Revenue was paid to us by customers] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1191/test_semantic_evidence_survive1')
+question = 'US revenue 2023', pages = ['United States\nRevenue 2023 100']
+bad = 'Revenue was paid to us by customers'
+
+    @pytest.mark.parametrize(
+        ("question", "pages", "bad"),
+        [
+            ("Year-over-year revenue growth in 2023", ["Revenue 2023 120\nRevenue 2022 100"], "Year-over-year hiring growth 2023"),
+            ("US revenue 2023", ["United States\nRevenue 2023 100"], "Revenue was paid to us by customers"),
+            ("UK revenue 2023", ["United Kingdom\nRevenue 2023 100"], "US revenue 2023 200"),
+            ("IT spending 2023", ["Information Technology\nSpending 2023 100"], "It is marketing spending 2023"),
+            ("IT", ["Information Technology spending"], "It is a pronoun"),
+            ("US", ["United States revenue"], "Please contact us"),
+            ("Compare US and UK revenue 2023", ["US Revenue 2023 100", "UK Revenue 2023 200"], "US and UK headcount 2023"),
+            ("D&A 2023", ["Depreciation 2023 100\nAmortization 2023 30"], "Depreciation 2023 without amortization"),
+            ("D&A 2023", ["Depreciation 2023 100", "Amortization 2023 30"], "Depreciation alone 2023 70"),
+            ("P&L 2023", ["Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023"], "Recruitment policies 2023"),
+            ("operating-income", ["Operating income 100"], "Unrelated facilities"),
+            ("1234", ["Total amount 1,234"], "Total amount 5678"),
+        ],
+    )
+    def test_semantic_evidence_survives_scoped_retrieval(tmp_path, question, pages, bad):
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+                await _store(runtime, [("private", pages)], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                sources = []
+                for citation in citations:
+                    entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                    sources.append(entry.sources[0].source_id)
+                assert len(sources) == len(pages)
+                assert all(s.startswith("pdf:evidence:") for s in sources)
+                assert len(set(sources)) == len(pages)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_semantic_evidence.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+            await _store(runtime, [("private", pages)], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            sources = []
+            for citation in citations:
+                entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                sources.append(entry.sources[0].source_id)
+>           assert len(sources) == len(pages)
+E           AssertionError: assert 0 == 1
+E            +  where 0 = len([])
+E            +  and   1 = len(['United States\nRevenue 2023 100'])
+
+tests/e2e/test_pdf_semantic_evidence.py:42: AssertionError
+_ test_semantic_evidence_survives_scoped_retrieval[UK revenue 2023-pages2-US revenue 2023 200] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1191/test_semantic_evidence_survive2')
+question = 'UK revenue 2023', pages = ['United Kingdom\nRevenue 2023 100']
+bad = 'US revenue 2023 200'
+
+    @pytest.mark.parametrize(
+        ("question", "pages", "bad"),
+        [
+            ("Year-over-year revenue growth in 2023", ["Revenue 2023 120\nRevenue 2022 100"], "Year-over-year hiring growth 2023"),
+            ("US revenue 2023", ["United States\nRevenue 2023 100"], "Revenue was paid to us by customers"),
+            ("UK revenue 2023", ["United Kingdom\nRevenue 2023 100"], "US revenue 2023 200"),
+            ("IT spending 2023", ["Information Technology\nSpending 2023 100"], "It is marketing spending 2023"),
+            ("IT", ["Information Technology spending"], "It is a pronoun"),
+            ("US", ["United States revenue"], "Please contact us"),
+            ("Compare US and UK revenue 2023", ["US Revenue 2023 100", "UK Revenue 2023 200"], "US and UK headcount 2023"),
+            ("D&A 2023", ["Depreciation 2023 100\nAmortization 2023 30"], "Depreciation 2023 without amortization"),
+            ("D&A 2023", ["Depreciation 2023 100", "Amortization 2023 30"], "Depreciation alone 2023 70"),
+            ("P&L 2023", ["Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023"], "Recruitment policies 2023"),
+            ("operating-income", ["Operating income 100"], "Unrelated facilities"),
+            ("1234", ["Total amount 1,234"], "Total amount 5678"),
+        ],
+    )
+    def test_semantic_evidence_survives_scoped_retrieval(tmp_path, question, pages, bad):
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+                await _store(runtime, [("private", pages)], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                sources = []
+                for citation in citations:
+                    entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                    sources.append(entry.sources[0].source_id)
+                assert len(sources) == len(pages)
+                assert all(s.startswith("pdf:evidence:") for s in sources)
+                assert len(set(sources)) == len(pages)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_semantic_evidence.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+            await _store(runtime, [("private", pages)], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            sources = []
+            for citation in citations:
+                entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                sources.append(entry.sources[0].source_id)
+>           assert len(sources) == len(pages)
+E           AssertionError: assert 0 == 1
+E            +  where 0 = len([])
+E            +  and   1 = len(['United Kingdom\nRevenue 2023 100'])
+
+tests/e2e/test_pdf_semantic_evidence.py:42: AssertionError
+_ test_semantic_evidence_survives_scoped_retrieval[IT spending 2023-pages3-It is marketing spending 2023] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1191/test_semantic_evidence_survive3')
+question = 'IT spending 2023'
+pages = ['Information Technology\nSpending 2023 100']
+bad = 'It is marketing spending 2023'
+
+    @pytest.mark.parametrize(
+        ("question", "pages", "bad"),
+        [
+            ("Year-over-year revenue growth in 2023", ["Revenue 2023 120\nRevenue 2022 100"], "Year-over-year hiring growth 2023"),
+            ("US revenue 2023", ["United States\nRevenue 2023 100"], "Revenue was paid to us by customers"),
+            ("UK revenue 2023", ["United Kingdom\nRevenue 2023 100"], "US revenue 2023 200"),
+            ("IT spending 2023", ["Information Technology\nSpending 2023 100"], "It is marketing spending 2023"),
+            ("IT", ["Information Technology spending"], "It is a pronoun"),
+            ("US", ["United States revenue"], "Please contact us"),
+            ("Compare US and UK revenue 2023", ["US Revenue 2023 100", "UK Revenue 2023 200"], "US and UK headcount 2023"),
+            ("D&A 2023", ["Depreciation 2023 100\nAmortization 2023 30"], "Depreciation 2023 without amortization"),
+            ("D&A 2023", ["Depreciation 2023 100", "Amortization 2023 30"], "Depreciation alone 2023 70"),
+            ("P&L 2023", ["Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023"], "Recruitment policies 2023"),
+            ("operating-income", ["Operating income 100"], "Unrelated facilities"),
+            ("1234", ["Total amount 1,234"], "Total amount 5678"),
+        ],
+    )
+    def test_semantic_evidence_survives_scoped_retrieval(tmp_path, question, pages, bad):
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+                await _store(runtime, [("private", pages)], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                sources = []
+                for citation in citations:
+                    entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                    sources.append(entry.sources[0].source_id)
+                assert len(sources) == len(pages)
+                assert all(s.startswith("pdf:evidence:") for s in sources)
+                assert len(set(sources)) == len(pages)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_semantic_evidence.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+            await _store(runtime, [("private", pages)], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            sources = []
+            for citation in citations:
+                entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                sources.append(entry.sources[0].source_id)
+>           assert len(sources) == len(pages)
+E           AssertionError: assert 0 == 1
+E            +  where 0 = len([])
+E            +  and   1 = len(['Information Technology\nSpending 2023 100'])
+
+tests/e2e/test_pdf_semantic_evidence.py:42: AssertionError
+_ test_semantic_evidence_survives_scoped_retrieval[IT-pages4-It is a pronoun] __
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1191/test_semantic_evidence_survive4')
+question = 'IT', pages = ['Information Technology spending']
+bad = 'It is a pronoun'
+
+    @pytest.mark.parametrize(
+        ("question", "pages", "bad"),
+        [
+            ("Year-over-year revenue growth in 2023", ["Revenue 2023 120\nRevenue 2022 100"], "Year-over-year hiring growth 2023"),
+            ("US revenue 2023", ["United States\nRevenue 2023 100"], "Revenue was paid to us by customers"),
+            ("UK revenue 2023", ["United Kingdom\nRevenue 2023 100"], "US revenue 2023 200"),
+            ("IT spending 2023", ["Information Technology\nSpending 2023 100"], "It is marketing spending 2023"),
+            ("IT", ["Information Technology spending"], "It is a pronoun"),
+            ("US", ["United States revenue"], "Please contact us"),
+            ("Compare US and UK revenue 2023", ["US Revenue 2023 100", "UK Revenue 2023 200"], "US and UK headcount 2023"),
+            ("D&A 2023", ["Depreciation 2023 100\nAmortization 2023 30"], "Depreciation 2023 without amortization"),
+            ("D&A 2023", ["Depreciation 2023 100", "Amortization 2023 30"], "Depreciation alone 2023 70"),
+            ("P&L 2023", ["Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023"], "Recruitment policies 2023"),
+            ("operating-income", ["Operating income 100"], "Unrelated facilities"),
+            ("1234", ["Total amount 1,234"], "Total amount 5678"),
+        ],
+    )
+    def test_semantic_evidence_survives_scoped_retrieval(tmp_path, question, pages, bad):
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+                await _store(runtime, [("private", pages)], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                sources = []
+                for citation in citations:
+                    entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                    sources.append(entry.sources[0].source_id)
+                assert len(sources) == len(pages)
+                assert all(s.startswith("pdf:evidence:") for s in sources)
+                assert len(set(sources)) == len(pages)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_semantic_evidence.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+            await _store(runtime, [("private", pages)], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            sources = []
+            for citation in citations:
+                entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                sources.append(entry.sources[0].source_id)
+>           assert len(sources) == len(pages)
+E           AssertionError: assert 0 == 1
+E            +  where 0 = len([])
+E            +  and   1 = len(['Information Technology spending'])
+
+tests/e2e/test_pdf_semantic_evidence.py:42: AssertionError
+_ test_semantic_evidence_survives_scoped_retrieval[US-pages5-Please contact us] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1191/test_semantic_evidence_survive5')
+question = 'US', pages = ['United States revenue'], bad = 'Please contact us'
+
+    @pytest.mark.parametrize(
+        ("question", "pages", "bad"),
+        [
+            ("Year-over-year revenue growth in 2023", ["Revenue 2023 120\nRevenue 2022 100"], "Year-over-year hiring growth 2023"),
+            ("US revenue 2023", ["United States\nRevenue 2023 100"], "Revenue was paid to us by customers"),
+            ("UK revenue 2023", ["United Kingdom\nRevenue 2023 100"], "US revenue 2023 200"),
+            ("IT spending 2023", ["Information Technology\nSpending 2023 100"], "It is marketing spending 2023"),
+            ("IT", ["Information Technology spending"], "It is a pronoun"),
+            ("US", ["United States revenue"], "Please contact us"),
+            ("Compare US and UK revenue 2023", ["US Revenue 2023 100", "UK Revenue 2023 200"], "US and UK headcount 2023"),
+            ("D&A 2023", ["Depreciation 2023 100\nAmortization 2023 30"], "Depreciation 2023 without amortization"),
+            ("D&A 2023", ["Depreciation 2023 100", "Amortization 2023 30"], "Depreciation alone 2023 70"),
+            ("P&L 2023", ["Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023"], "Recruitment policies 2023"),
+            ("operating-income", ["Operating income 100"], "Unrelated facilities"),
+            ("1234", ["Total amount 1,234"], "Total amount 5678"),
+        ],
+    )
+    def test_semantic_evidence_survives_scoped_retrieval(tmp_path, question, pages, bad):
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+                await _store(runtime, [("private", pages)], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                sources = []
+                for citation in citations:
+                    entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                    sources.append(entry.sources[0].source_id)
+                assert len(sources) == len(pages)
+                assert all(s.startswith("pdf:evidence:") for s in sources)
+                assert len(set(sources)) == len(pages)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_semantic_evidence.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+            await _store(runtime, [("private", pages)], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            sources = []
+            for citation in citations:
+                entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                sources.append(entry.sources[0].source_id)
+>           assert len(sources) == len(pages)
+E           AssertionError: assert 0 == 1
+E            +  where 0 = len([])
+E            +  and   1 = len(['United States revenue'])
+
+tests/e2e/test_pdf_semantic_evidence.py:42: AssertionError
+_ test_semantic_evidence_survives_scoped_retrieval[Compare US and UK revenue 2023-pages6-US and UK headcount 2023] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1191/test_semantic_evidence_survive6')
+question = 'Compare US and UK revenue 2023'
+pages = ['US Revenue 2023 100', 'UK Revenue 2023 200']
+bad = 'US and UK headcount 2023'
+
+    @pytest.mark.parametrize(
+        ("question", "pages", "bad"),
+        [
+            ("Year-over-year revenue growth in 2023", ["Revenue 2023 120\nRevenue 2022 100"], "Year-over-year hiring growth 2023"),
+            ("US revenue 2023", ["United States\nRevenue 2023 100"], "Revenue was paid to us by customers"),
+            ("UK revenue 2023", ["United Kingdom\nRevenue 2023 100"], "US revenue 2023 200"),
+            ("IT spending 2023", ["Information Technology\nSpending 2023 100"], "It is marketing spending 2023"),
+            ("IT", ["Information Technology spending"], "It is a pronoun"),
+            ("US", ["United States revenue"], "Please contact us"),
+            ("Compare US and UK revenue 2023", ["US Revenue 2023 100", "UK Revenue 2023 200"], "US and UK headcount 2023"),
+            ("D&A 2023", ["Depreciation 2023 100\nAmortization 2023 30"], "Depreciation 2023 without amortization"),
+            ("D&A 2023", ["Depreciation 2023 100", "Amortization 2023 30"], "Depreciation alone 2023 70"),
+            ("P&L 2023", ["Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023"], "Recruitment policies 2023"),
+            ("operating-income", ["Operating income 100"], "Unrelated facilities"),
+            ("1234", ["Total amount 1,234"], "Total amount 5678"),
+        ],
+    )
+    def test_semantic_evidence_survives_scoped_retrieval(tmp_path, question, pages, bad):
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+                await _store(runtime, [("private", pages)], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                sources = []
+                for citation in citations:
+                    entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                    sources.append(entry.sources[0].source_id)
+                assert len(sources) == len(pages)
+                assert all(s.startswith("pdf:evidence:") for s in sources)
+                assert len(set(sources)) == len(pages)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_semantic_evidence.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+            await _store(runtime, [("private", pages)], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            sources = []
+            for citation in citations:
+                entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                sources.append(entry.sources[0].source_id)
+>           assert len(sources) == len(pages)
+E           AssertionError: assert 20 == 2
+E            +  where 20 = len(['pdf:distractor:34c2dd8280a28b9cd77216ac1495c70b5ee05c0e2863cd64d80775aa4730707c:21', 'pdf:distractor:34c2dd8280a28b9...2863cd64d80775aa4730707c:10', 'pdf:distractor:34c2dd8280a28b9cd77216ac1495c70b5ee05c0e2863cd64d80775aa4730707c:4', ...])
+E            +  and   2 = len(['US Revenue 2023 100', 'UK Revenue 2023 200'])
+
+tests/e2e/test_pdf_semantic_evidence.py:42: AssertionError
+_ test_semantic_evidence_survives_scoped_retrieval[D&A 2023-pages7-Depreciation 2023 without amortization] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1191/test_semantic_evidence_survive7')
+question = 'D&A 2023', pages = ['Depreciation 2023 100\nAmortization 2023 30']
+bad = 'Depreciation 2023 without amortization'
+
+    @pytest.mark.parametrize(
+        ("question", "pages", "bad"),
+        [
+            ("Year-over-year revenue growth in 2023", ["Revenue 2023 120\nRevenue 2022 100"], "Year-over-year hiring growth 2023"),
+            ("US revenue 2023", ["United States\nRevenue 2023 100"], "Revenue was paid to us by customers"),
+            ("UK revenue 2023", ["United Kingdom\nRevenue 2023 100"], "US revenue 2023 200"),
+            ("IT spending 2023", ["Information Technology\nSpending 2023 100"], "It is marketing spending 2023"),
+            ("IT", ["Information Technology spending"], "It is a pronoun"),
+            ("US", ["United States revenue"], "Please contact us"),
+            ("Compare US and UK revenue 2023", ["US Revenue 2023 100", "UK Revenue 2023 200"], "US and UK headcount 2023"),
+            ("D&A 2023", ["Depreciation 2023 100\nAmortization 2023 30"], "Depreciation 2023 without amortization"),
+            ("D&A 2023", ["Depreciation 2023 100", "Amortization 2023 30"], "Depreciation alone 2023 70"),
+            ("P&L 2023", ["Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023"], "Recruitment policies 2023"),
+            ("operating-income", ["Operating income 100"], "Unrelated facilities"),
+            ("1234", ["Total amount 1,234"], "Total amount 5678"),
+        ],
+    )
+    def test_semantic_evidence_survives_scoped_retrieval(tmp_path, question, pages, bad):
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+                await _store(runtime, [("private", pages)], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                sources = []
+                for citation in citations:
+                    entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                    sources.append(entry.sources[0].source_id)
+                assert len(sources) == len(pages)
+                assert all(s.startswith("pdf:evidence:") for s in sources)
+                assert len(set(sources)) == len(pages)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_semantic_evidence.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+            await _store(runtime, [("private", pages)], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            sources = []
+            for citation in citations:
+                entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                sources.append(entry.sources[0].source_id)
+>           assert len(sources) == len(pages)
+E           AssertionError: assert 0 == 1
+E            +  where 0 = len([])
+E            +  and   1 = len(['Depreciation 2023 100\nAmortization 2023 30'])
+
+tests/e2e/test_pdf_semantic_evidence.py:42: AssertionError
+_ test_semantic_evidence_survives_scoped_retrieval[D&A 2023-pages8-Depreciation alone 2023 70] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1191/test_semantic_evidence_survive8')
+question = 'D&A 2023', pages = ['Depreciation 2023 100', 'Amortization 2023 30']
+bad = 'Depreciation alone 2023 70'
+
+    @pytest.mark.parametrize(
+        ("question", "pages", "bad"),
+        [
+            ("Year-over-year revenue growth in 2023", ["Revenue 2023 120\nRevenue 2022 100"], "Year-over-year hiring growth 2023"),
+            ("US revenue 2023", ["United States\nRevenue 2023 100"], "Revenue was paid to us by customers"),
+            ("UK revenue 2023", ["United Kingdom\nRevenue 2023 100"], "US revenue 2023 200"),
+            ("IT spending 2023", ["Information Technology\nSpending 2023 100"], "It is marketing spending 2023"),
+            ("IT", ["Information Technology spending"], "It is a pronoun"),
+            ("US", ["United States revenue"], "Please contact us"),
+            ("Compare US and UK revenue 2023", ["US Revenue 2023 100", "UK Revenue 2023 200"], "US and UK headcount 2023"),
+            ("D&A 2023", ["Depreciation 2023 100\nAmortization 2023 30"], "Depreciation 2023 without amortization"),
+            ("D&A 2023", ["Depreciation 2023 100", "Amortization 2023 30"], "Depreciation alone 2023 70"),
+            ("P&L 2023", ["Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023"], "Recruitment policies 2023"),
+            ("operating-income", ["Operating income 100"], "Unrelated facilities"),
+            ("1234", ["Total amount 1,234"], "Total amount 5678"),
+        ],
+    )
+    def test_semantic_evidence_survives_scoped_retrieval(tmp_path, question, pages, bad):
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+                await _store(runtime, [("private", pages)], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                sources = []
+                for citation in citations:
+                    entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                    sources.append(entry.sources[0].source_id)
+                assert len(sources) == len(pages)
+                assert all(s.startswith("pdf:evidence:") for s in sources)
+                assert len(set(sources)) == len(pages)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_semantic_evidence.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+            await _store(runtime, [("private", pages)], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            sources = []
+            for citation in citations:
+                entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                sources.append(entry.sources[0].source_id)
+>           assert len(sources) == len(pages)
+E           AssertionError: assert 0 == 2
+E            +  where 0 = len([])
+E            +  and   2 = len(['Depreciation 2023 100', 'Amortization 2023 30'])
+
+tests/e2e/test_pdf_semantic_evidence.py:42: AssertionError
+_ test_semantic_evidence_survives_scoped_retrieval[P&L 2023-pages9-Recruitment policies 2023] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1191/test_semantic_evidence_survive9')
+question = 'P&L 2023'
+pages = ['Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023']
+bad = 'Recruitment policies 2023'
+
+    @pytest.mark.parametrize(
+        ("question", "pages", "bad"),
+        [
+            ("Year-over-year revenue growth in 2023", ["Revenue 2023 120\nRevenue 2022 100"], "Year-over-year hiring growth 2023"),
+            ("US revenue 2023", ["United States\nRevenue 2023 100"], "Revenue was paid to us by customers"),
+            ("UK revenue 2023", ["United Kingdom\nRevenue 2023 100"], "US revenue 2023 200"),
+            ("IT spending 2023", ["Information Technology\nSpending 2023 100"], "It is marketing spending 2023"),
+            ("IT", ["Information Technology spending"], "It is a pronoun"),
+            ("US", ["United States revenue"], "Please contact us"),
+            ("Compare US and UK revenue 2023", ["US Revenue 2023 100", "UK Revenue 2023 200"], "US and UK headcount 2023"),
+            ("D&A 2023", ["Depreciation 2023 100\nAmortization 2023 30"], "Depreciation 2023 without amortization"),
+            ("D&A 2023", ["Depreciation 2023 100", "Amortization 2023 30"], "Depreciation alone 2023 70"),
+            ("P&L 2023", ["Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023"], "Recruitment policies 2023"),
+            ("operating-income", ["Operating income 100"], "Unrelated facilities"),
+            ("1234", ["Total amount 1,234"], "Total amount 5678"),
+        ],
+    )
+    def test_semantic_evidence_survives_scoped_retrieval(tmp_path, question, pages, bad):
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+                await _store(runtime, [("private", pages)], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                sources = []
+                for citation in citations:
+                    entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                    sources.append(entry.sources[0].source_id)
+                assert len(sources) == len(pages)
+                assert all(s.startswith("pdf:evidence:") for s in sources)
+                assert len(set(sources)) == len(pages)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_semantic_evidence.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+            await _store(runtime, [("private", pages)], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            sources = []
+            for citation in citations:
+                entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                sources.append(entry.sources[0].source_id)
+>           assert len(sources) == len(pages)
+E           AssertionError: assert 0 == 1
+E            +  where 0 = len([])
+E            +  and   1 = len(['Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023'])
+
+tests/e2e/test_pdf_semantic_evidence.py:42: AssertionError
+_ test_semantic_evidence_survives_scoped_retrieval[operating-income-pages10-Unrelated facilities] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1191/test_semantic_evidence_survive10')
+question = 'operating-income', pages = ['Operating income 100']
+bad = 'Unrelated facilities'
+
+    @pytest.mark.parametrize(
+        ("question", "pages", "bad"),
+        [
+            ("Year-over-year revenue growth in 2023", ["Revenue 2023 120\nRevenue 2022 100"], "Year-over-year hiring growth 2023"),
+            ("US revenue 2023", ["United States\nRevenue 2023 100"], "Revenue was paid to us by customers"),
+            ("UK revenue 2023", ["United Kingdom\nRevenue 2023 100"], "US revenue 2023 200"),
+            ("IT spending 2023", ["Information Technology\nSpending 2023 100"], "It is marketing spending 2023"),
+            ("IT", ["Information Technology spending"], "It is a pronoun"),
+            ("US", ["United States revenue"], "Please contact us"),
+            ("Compare US and UK revenue 2023", ["US Revenue 2023 100", "UK Revenue 2023 200"], "US and UK headcount 2023"),
+            ("D&A 2023", ["Depreciation 2023 100\nAmortization 2023 30"], "Depreciation 2023 without amortization"),
+            ("D&A 2023", ["Depreciation 2023 100", "Amortization 2023 30"], "Depreciation alone 2023 70"),
+            ("P&L 2023", ["Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023"], "Recruitment policies 2023"),
+            ("operating-income", ["Operating income 100"], "Unrelated facilities"),
+            ("1234", ["Total amount 1,234"], "Total amount 5678"),
+        ],
+    )
+    def test_semantic_evidence_survives_scoped_retrieval(tmp_path, question, pages, bad):
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+                await _store(runtime, [("private", pages)], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                sources = []
+                for citation in citations:
+                    entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                    sources.append(entry.sources[0].source_id)
+                assert len(sources) == len(pages)
+                assert all(s.startswith("pdf:evidence:") for s in sources)
+                assert len(set(sources)) == len(pages)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_semantic_evidence.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+            await _store(runtime, [("private", pages)], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            sources = []
+            for citation in citations:
+                entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                sources.append(entry.sources[0].source_id)
+>           assert len(sources) == len(pages)
+E           AssertionError: assert 0 == 1
+E            +  where 0 = len([])
+E            +  and   1 = len(['Operating income 100'])
+
+tests/e2e/test_pdf_semantic_evidence.py:42: AssertionError
+_ test_semantic_evidence_survives_scoped_retrieval[1234-pages11-Total amount 5678] _
+
+tmp_path = PosixPath('/tmp/pytest-of-dev/pytest-1191/test_semantic_evidence_survive11')
+question = '1234', pages = ['Total amount 1,234'], bad = 'Total amount 5678'
+
+    @pytest.mark.parametrize(
+        ("question", "pages", "bad"),
+        [
+            ("Year-over-year revenue growth in 2023", ["Revenue 2023 120\nRevenue 2022 100"], "Year-over-year hiring growth 2023"),
+            ("US revenue 2023", ["United States\nRevenue 2023 100"], "Revenue was paid to us by customers"),
+            ("UK revenue 2023", ["United Kingdom\nRevenue 2023 100"], "US revenue 2023 200"),
+            ("IT spending 2023", ["Information Technology\nSpending 2023 100"], "It is marketing spending 2023"),
+            ("IT", ["Information Technology spending"], "It is a pronoun"),
+            ("US", ["United States revenue"], "Please contact us"),
+            ("Compare US and UK revenue 2023", ["US Revenue 2023 100", "UK Revenue 2023 200"], "US and UK headcount 2023"),
+            ("D&A 2023", ["Depreciation 2023 100\nAmortization 2023 30"], "Depreciation 2023 without amortization"),
+            ("D&A 2023", ["Depreciation 2023 100", "Amortization 2023 30"], "Depreciation alone 2023 70"),
+            ("P&L 2023", ["Consolidated Statement of Income\nRevenue 500\nNet income 100\n2023"], "Recruitment policies 2023"),
+            ("operating-income", ["Operating income 100"], "Unrelated facilities"),
+            ("1234", ["Total amount 1,234"], "Total amount 5678"),
+        ],
+    )
+    def test_semantic_evidence_survives_scoped_retrieval(tmp_path, question, pages, bad):
+        async def scenario():
+            async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+                await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+                memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+                await _store(runtime, [("private", pages)], "private")
+                citations = await search_pdf_pages(memory, question, 20)
+                sources = []
+                for citation in citations:
+                    entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                    sources.append(entry.sources[0].source_id)
+                assert len(sources) == len(pages)
+                assert all(s.startswith("pdf:evidence:") for s in sources)
+                assert len(set(sources)) == len(pages)
+    
+>       asyncio.run(scenario())
+
+tests/e2e/test_pdf_semantic_evidence.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/dev/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario():
+        async with open_builtin_runtime(_config(tmp_path), candidate_pipeline=_PDFPagePipeline()) as runtime:
+            await runtime.ingestion.register(manifest_for_definition(PDF_PAGE_SOURCE_DEFINITION))
+            memory = await _store(runtime, [("evidence", pages), ("distractor", [bad] * 22)], "allowed")
+            await _store(runtime, [("private", pages)], "private")
+            citations = await search_pdf_pages(memory, question, 20)
+            sources = []
+            for citation in citations:
+                entry = (await memory.get(GetMemoryEntryRequest(citation=citation))).entry
+                sources.append(entry.sources[0].source_id)
+>           assert len(sources) == len(pages)
+E           AssertionError: assert 0 == 1
+E            +  where 0 = len([])
+E            +  and   1 = len(['Total amount 1,234'])
+
+tests/e2e/test_pdf_semantic_evidence.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED tests/e2e/test_pdf_semantic_evidence.py::test_semantic_evidence_survives_scoped_retrieval[Year-over-year revenue growth in 2023-pages0-Year-over-year hiring growth 2023]
+FAILED tests/e2e/test_pdf_semantic_evidence.py::test_semantic_evidence_survives_scoped_retrieval[US revenue 2023-pages1-Revenue was paid to us by customers]
+FAILED tests/e2e/test_pdf_semantic_evidence.py::test_semantic_evidence_survives_scoped_retrieval[UK revenue 2023-pages2-US revenue 2023 200]
+FAILED tests/e2e/test_pdf_semantic_evidence.py::test_semantic_evidence_survives_scoped_retrieval[IT spending 2023-pages3-It is marketing spending 2023]
+FAILED tests/e2e/test_pdf_semantic_evidence.py::test_semantic_evidence_survives_scoped_retrieval[IT-pages4-It is a pronoun]
+FAILED tests/e2e/test_pdf_semantic_evidence.py::test_semantic_evidence_survives_scoped_retrieval[US-pages5-Please contact us]
+FAILED tests/e2e/test_pdf_semantic_evidence.py::test_semantic_evidence_survives_scoped_retrieval[Compare US and UK revenue 2023-pages6-US and UK headcount 2023]
+FAILED tests/e2e/test_pdf_semantic_evidence.py::test_semantic_evidence_survives_scoped_retrieval[D&A 2023-pages7-Depreciation 2023 without amortization]
+FAILED tests/e2e/test_pdf_semantic_evidence.py::test_semantic_evidence_survives_scoped_retrieval[D&A 2023-pages8-Depreciation alone 2023 70]
+FAILED tests/e2e/test_pdf_semantic_evidence.py::test_semantic_evidence_survives_scoped_retrieval[P&L 2023-pages9-Recruitment policies 2023]
+FAILED tests/e2e/test_pdf_semantic_evidence.py::test_semantic_evidence_survives_scoped_retrieval[operating-income-pages10-Unrelated facilities]
+FAILED tests/e2e/test_pdf_semantic_evidence.py::test_semantic_evidence_survives_scoped_retrieval[1234-pages11-Total amount 5678]
+12 failed in 24.76s

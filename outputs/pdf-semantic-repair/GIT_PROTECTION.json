@@ -1,0 +1,64 @@
+{
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "output": "c5f670d497eaa1e497165c9ae4bf376e41cfd943"
+    },
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "output": "competition/source-03-pdf"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--name-only"
+      ],
+      "exit_code": 0,
+      "output": "src/powercontext/sources/pdf_pages.py"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "protected_refs": {
+    "refs/heads/main": {
+      "value": "17e7f17385fba6461c67f6e66a89f30a4e094fd1",
+      "unchanged": true
+    },
+    "refs/heads/integration/powercontext-final": {
+      "value": "0989bef7f3f03fcf470937382aecee549474987d",
+      "unchanged": true
+    },
+    "refs/heads/integration/competition-six-to-nine": {
+      "value": "6099e23dd0b046d3970a7fa2f3d80415226fec05",
+      "unchanged": true
+    }
+  }
+}

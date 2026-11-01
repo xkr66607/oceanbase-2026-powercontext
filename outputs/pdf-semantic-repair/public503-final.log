@@ -1,0 +1,17 @@
+{
+  "python": "3.12.16",
+  "pypdf": "6.19.0",
+  "source_sha256": "efb4da3f64bb70998a40eddfe9c252077553cd325f20302233eec04b8dc73cb0",
+  "sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+  "pages": 503,
+  "max_normalized_projection_bytes": 4951,
+  "max_page": 19,
+  "counts_after_reopen": [
+    503,
+    503
+  ],
+  "duplicate_all_pages_flush_processed": false,
+  "all_pages_get_verified": 1006,
+  "official_quality": "UNKNOWN",
+  "workspace": "/tmp/pc-pdf-directed-public-aju69n55"
+}

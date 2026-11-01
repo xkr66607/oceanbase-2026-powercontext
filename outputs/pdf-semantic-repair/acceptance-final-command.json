@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-s",
+    "-c",
+    "competition/pytest.ini",
+    "--confcutdir=competition",
+    "competition/challenges/source-01-table-evidence/acceptance",
+    "work/pdf-page-tree-compat/lf-checkout/competition/challenges/source-02-pi-history/acceptance",
+    "competition/challenges/source-03-pdf-retrieval/acceptance"
+  ],
+  "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+  "environment": {
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "exit_code": 0,
+  "seconds": 52.963276909,
+  "python": "3.12.16",
+  "pypdf": "6.19.0",
+  "source_sha256": "efb4da3f64bb70998a40eddfe9c252077553cd325f20302233eec04b8dc73cb0",
+  "log": "acceptance-final.log"
+}

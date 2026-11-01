@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/e2e/test_pdf_semantic_evidence.py",
+    "-k",
+    "decimal"
+  ],
+  "cwd": "/mnt/d/OceanBase-2026/powercontext-pdf",
+  "environment": {
+    "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TZ": "UTC"
+  },
+  "exit_code": 0,
+  "seconds": 11.74317847399999,
+  "python": "3.12.16",
+  "pypdf": "6.19.0",
+  "pypdf_module": "/home/dev/venvs/pc-csv/lib/python3.12/site-packages/pypdf/__init__.py",
+  "source_sha256": "93b77b79d58833b5bdd8a31db770f30f3f7a8d49b66089ab15592e6a57d9ecc4",
+  "log": "decimal-fixed.log"
+}

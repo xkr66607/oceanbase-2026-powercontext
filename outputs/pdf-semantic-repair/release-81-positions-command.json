@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/dev/venvs/pc-csv/bin/python",
+    "/mnt/d/OceanBase-2026/powercontext-pdf/work/pdf-semantic-repair/quality81.py",
+    "release",
+    "positions"
+  ],
+  "exit_code": 0,
+  "seconds": 17.90412489000005,
+  "PYTHONPATH": "/mnt/d/OceanBase-2026/powercontext-pdf/src:/mnt/d/OceanBase-2026/powercontext-pdf/competition:/mnt/d/OceanBase-2026/powercontext-pdf",
+  "source_sha256": "93b77b79d58833b5bdd8a31db770f30f3f7a8d49b66089ab15592e6a57d9ecc4"
+}

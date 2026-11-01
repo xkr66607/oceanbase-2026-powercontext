@@ -1,0 +1,6 @@
+* -text whitespace=cr-at-eol
+# Preserve raw verification logs, patches and CSV bytes.
+*.log -diff
+*.diff -diff
+*.patch -diff
+*.csv -diff
